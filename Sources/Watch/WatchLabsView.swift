@@ -8,7 +8,7 @@ import NurseVaultCore
 /// layout rather than the iOS `Grid` tables because watch screens are too
 /// narrow for multi-column tables.
 struct WatchLabsView: View {
-    private let reference = LabReferences.all[0]
+    private let reference: LabReference = LabReferences.fallback
 
     var body: some View {
         ScrollView {

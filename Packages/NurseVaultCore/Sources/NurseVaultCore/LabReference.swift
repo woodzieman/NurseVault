@@ -180,8 +180,10 @@ public enum LabReferences {
     ]
 
     /// The single bundled reference, used as a non-forcing fallback when `all`
-    /// is ever empty.
-    public static let fallback: LabReference = LabReferences.all[0]
+    /// is ever empty. The catalog currently holds exactly this one reference,
+    /// so it is referenced directly instead of through a force subscript — an
+    /// empty catalog can no longer trap here.
+    public static let fallback: LabReference = .merckLaboratoryReferenceRanges
 }
 
 extension LabReference {
