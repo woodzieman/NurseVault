@@ -1,4 +1,5 @@
 import SwiftUI
+import OSLog
 
 /// The "Drug Reference" column: a searchable list of the bundled drugs,
 /// drilling into the full drug information. Read-only by design — the
@@ -255,7 +256,14 @@ struct DrugDetailView: View {
             }
         }
         .task(id: entry) {
-            parsed = await drugs.detailedContent(for: entry)
+            let entryToLoad = entry
+            let logger = Logger(subsystem: "com.josephwoods.nursevault", category: "DrugReference")
+            logger.debug("Drug detail task started for \(entryToLoad.drugName)")
+            let loaded = await drugs.detailedContent(for: entryToLoad)
+            // `.task(id:)` cancels the previous task run when the destination
+            // changes; never commit a stale fetch into the new state.
+            if Task.isCancelled { return }
+            parsed = loaded
             didLoad = true
         }
     }

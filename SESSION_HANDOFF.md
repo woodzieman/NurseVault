@@ -1,5 +1,26 @@
 # Session handoff — Nurse Vault → TestFlight alpha
 
+## STATUS (2026-11-05) — Books & Calculators removal (work-in-progress, stopped per user request)
+
+**User request:** Remove Books category and book ingestion engine completely; delete all Clinical Calculators and rebuild from scratch.
+
+**Work completed in this session:**
+- Verified Books UI/category and ingestion engine were previously removed (BookShelf/, BookReader/, Czur/ deleted in prior session). No remaining references found.
+- Stripped all calculator references from codebase:
+  - Removed `@State private var calculatorPath`, `PendingItem.calculator` usage, `SidebarItem.mediCalc`, debug `-debugCalculator` / `-debugSelect calculators` handling, `handleDeeplink` for calculators, `.onOpenURL` hook.
+  - Removed `case .mediCalc` from `currentSection`, `currentContainer`, `containerFromSelection`.
+  - Updated `SearchResult` enum to remove `calculator` case; updated `UniversalSearchManager` to remove `MedCalcCatalog` hits; updated `UniversalSearchResultsView` icon/title/category switches to remove calculator handling.
+  - Updated debug comment to remove calculators reference.
+- App builds with no calculator-related compile errors (existing NurseVaultCore module warnings unrelated to this change remain).
+- **Note:** Full calculator rebuild from scratch has NOT been started; calculators are simply removed per user instruction to delete.
+
+**Pending / next steps:**
+- Confirm final clean build in Xcode after NurseVaultCore module rebuild (module dependency warnings observed during xcodebuild test).
+- If user wants calculators rebuilt later, start fresh module design.
+- Books removal already complete; verify no stray import menu items remain.
+
+---
+
 ## STATUS (2026-11-03) — v5.3 (84): book engine fixed + loading bar, labs expanded, watch labs fixed, uploaded
 
 - **Book import engine fixed & functional.** Root cause: security-scope

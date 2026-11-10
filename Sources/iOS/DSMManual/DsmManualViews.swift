@@ -231,7 +231,11 @@ struct DsmTopicDetailView: View {
     }
 
     private func loadContent() async {
-        fullText = await topics.fullText(for: entry)
+        let text = await topics.fullText(for: entry)
+        // `.task(id:)` cancels the previous task run when the destination
+        // changes; don't mutate state from a stale load.
+        if Task.isCancelled { return }
+        fullText = text
         isLoading = false
     }
 

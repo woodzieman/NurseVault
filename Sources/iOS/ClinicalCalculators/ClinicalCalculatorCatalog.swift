@@ -16,12 +16,25 @@ public final class ClinicalCalculatorCatalog {
 
     private init() {}
 
+    private var cachedManifestURL: URL?
+
     public func load() {
+        guard !isLoading else { return }
         isLoading = true
 
-        // The manifest.json is at Resources/ClinicalCalculators/Data/manifest.json in the app bundle
-        guard let url = Bundle.main.url(forResource: "manifest", withExtension: "json", subdirectory: "Resources/ClinicalCalculators/Data") else {
-            self.error = NSError(domain: "ClinicalCalculatorCatalog", code: 1, userInfo: [NSLocalizedDescriptionKey: "manifest.json not found"])
+        if cachedManifestURL == nil {
+            // Primary location after adding ClinicalCalculators as a bundle resource
+            if let url = Bundle.main.url(forResource: "manifest", withExtension: "json", subdirectory: "ClinicalCalculators/Data") {
+                cachedManifestURL = url
+            } else if let url = Bundle.main.url(forResource: "manifest", withExtension: "json", subdirectory: "Resources/ClinicalCalculators/Data") {
+                cachedManifestURL = url
+            } else if let url = Bundle.main.url(forResource: "manifest", withExtension: "json", subdirectory: nil) {
+                cachedManifestURL = url
+            }
+        }
+
+        guard let url = cachedManifestURL else {
+            self.error = NSError(domain: "ClinicalCalculatorCatalog", code: 1, userInfo: [NSLocalizedDescriptionKey: "manifest.json not found in bundle"])
             self.isLoading = false
             return
         }

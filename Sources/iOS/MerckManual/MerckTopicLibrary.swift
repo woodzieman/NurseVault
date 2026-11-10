@@ -350,8 +350,18 @@ final class MerckTopicLibrary {
         for entry in entries {
             groups[entry.specialty, default: []].append(entry)
         }
-        // Sort specialty names
-        return Dictionary(uniqueKeysWithValues: groups.sorted { $0.key.localizedCaseInsensitiveCompare($1.key) == .orderedAscending })
+        // Sort specialty names. Build the grouped dictionary from explicitly
+        // sorted, de-duplicated keys instead of Dictionary(uniqueKeysWithValues:),
+        // which traps on duplicate keys and is the suspected crash path when a
+        // drug/section switch rebuilds the catalog.
+        let sortedKeys = groups.keys.sorted { lhs, rhs in
+            lhs.localizedCaseInsensitiveCompare(rhs) == .orderedAscending
+        }
+        var sortedGroups: [String: [MerckTopicEntry]] = [:]
+        for key in sortedKeys {
+            sortedGroups[key] = groups[key] ?? []
+        }
+        return sortedGroups
     }
 }
 

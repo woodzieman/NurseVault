@@ -958,7 +958,7 @@ public final class Library {
     
     /// Documents flagged as books (totalPages > 0, set by `addBook`).
     /// These are excluded from the general document list and appear
-    /// only on the BookShelf.
+    /// only in the Books section.
     public var books: [VaultDoc] {
         docs.filter { $0.isBook }
             .sorted { ($0.title ?? "").localizedCompare($1.title ?? "") == .orderedAscending }

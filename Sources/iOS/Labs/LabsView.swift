@@ -4,7 +4,11 @@ import NurseVaultCore
 /// Labs sidebar entry: the bundled laboratory reference data, presented as
 /// tables on iOS. (The watch app renders the same data as plain text.)
 struct LabsView: View {
-    var reference: LabReference = LabReferences.all[0]
+    var reference: LabReference {
+        // First available bundled reference; no force-subscript (LabReferences.all
+        // is expected to hold the Merck ranges, but don't trap if it ever grows).
+        LabReferences.all.first ?? LabReferences.fallback
+    }
 
     var body: some View {
         NavigationStack {

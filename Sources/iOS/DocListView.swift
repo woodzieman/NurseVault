@@ -708,9 +708,6 @@ struct VaultListToolbarView: View {
     var body: some View {
         HStack {
             Menu {
-                Button { importKind = .book } label: {
-                    Label("Import Book…", systemImage: "book.closed.fill")
-                }
                 Button { importKind = .files } label: {
                     Label("Import Files…", systemImage: "folder")
                 }

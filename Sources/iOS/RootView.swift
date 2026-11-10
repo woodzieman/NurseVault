@@ -1,7 +1,10 @@
 import SwiftUI
 import NurseVaultCore
+import OSLog
 
 struct RootView: View {
+    private static let log = Logger(subsystem: "com.josephwoods.nursevault", category: "RootView")
+
     @Environment(Library.self) private var library
     @Environment(DrugLibrary.self) private var drugLibrary
     @Environment(MerckTopicLibrary.self) private var merckLibrary
@@ -35,12 +38,6 @@ struct RootView: View {
     /// The last document chosen from universal search. Fallback resolution
     /// for OS versions whose SDK can't map a URI back to a managed object.
     @State private var pendingDoc: VaultDoc?
-    /// The calculator stack. Value-based so a calculator chosen from
-    /// universal search (or a deep link) can be pushed programmatically.
-    @State private var calculatorPath: [CalculatorInfo] = []
-    /// The book reader stack. Books opened from the BookShelf are pushed
-    /// here so the RootView's detail column can show the reader.
-    @State private var bookReaderPath: [VaultDoc] = []
 
     /// A specific item chosen from universal search, to be opened by its
     /// reference view when that view appears.
@@ -48,7 +45,6 @@ struct RootView: View {
         case drug(DrugEntry)
         case merck(MerckTopicEntry)
         case dsm(DsmTopicEntry)
-        case calculator(CalculatorInfo)
         /// Persistent-ID URI of a vault document.
         case document(String)
     }
@@ -62,16 +58,13 @@ struct RootView: View {
         case merckManual
         /// The read-only DSM-5-TR nursing reference bundled with the app.
         case dsmManual
-        /// 174 clinical calculators (MedCalc library).
-        case mediCalc
         /// Bundled laboratory reference ranges (tables).
         case labs
-        /// User-imported books (PDFs, text, RTF).
-        case books
         /// Results of the universal search.
         case searchResults
         /// Built-in resuscitation algorithms (ACLS + PALS).
         case codeBlue
+        case clinicalCalculators
     }
 
     /// Wrapper so a section can drive a sheet (`item:` requires Identifiable).
@@ -98,7 +91,7 @@ struct RootView: View {
 
     #if DEBUG
     /// DEBUG deep-selection: launch with
-    /// `-debugSelect <all|drugs|calculators|merck|dsm|labs>` to jump straight
+    /// `-debugSelect <all|drugs|merck|dsm|labs>` to jump straight
     /// into a reference, `-debugSearch <text>` to fill the search field,
     /// `-debugSelectResult <text>` to also tap the first result, and
     /// `-hideSidebar` to pre-collapse the menu column —
@@ -138,28 +131,19 @@ struct RootView: View {
                 }
             }
         }
-        guard let i = args.firstIndex(of: "-debugSelect"), i + 1 < args.count else { return }
-        switch args[i + 1] {
-        case "all": selection = .all
-        case "drugs": selection = .drugReference
-        case "calculators": selection = .mediCalc
-        case "merck": selection = .merckManual
-        case "dsm": selection = .dsmManual
-        case "labs": selection = .labs
-        case "codeblue": selection = .codeBlue
-        default: break
-        }
+            guard let i = args.firstIndex(of: "-debugSelect"), i + 1 < args.count else { return }
+            switch args[i + 1] {
+            case "all": selection = .all
+            case "drugs": selection = .drugReference
+            case "merck": selection = .merckManual
+            case "dsm": selection = .dsmManual
+            case "labs": selection = .labs
+            case "codeblue": selection = .codeBlue
+            case "clinicalcalculators": selection = .clinicalCalculators
+            default: break
+            }
     }
     #endif
-
-    /// Handles deep links like `nursevault://calculator/<id>` by navigating to
-    /// Clinical Calculators and opening the specified calculator.
-    private func handleDeeplink(_ url: URL) {
-        guard let id = MedCalcDeepLink.calculatorID(from: url),
-              let calc = MedCalcCatalog.calculator(withID: id) else { return }
-        selection = .mediCalc
-        pendingItem = .calculator(calc)
-    }
 
     private var readyContent: some View {
         NavigationSplitView(
@@ -203,13 +187,6 @@ struct RootView: View {
                         initialEntry: pendingDrug,
                         onEntryOpened: { pendingItem = nil }
                     )
-                case .mediCalc:
-                    NavigationStack(path: $calculatorPath) {
-                        CategoryListView(initialCalculator: pendingCalculator)
-                    }
-                    .navigationDestination(for: CalculatorInfo.self) { calc in
-                        CalculatorDetailView(calculator: calc)
-                    }
                 case .merckManual:
                     MerckManualView(
                         initialEntry: pendingTopic,
@@ -224,19 +201,8 @@ struct RootView: View {
                     LabsView()
                 case .codeBlue:
                     CodeBlueView()
-                case .books:
-                    NavigationStack {
-                        if bookReaderPath.isEmpty {
-                            BookShelfView(library: library) { doc in
-                                bookReaderPath.append(doc)
-                            }
-                        } else {
-                            NavigationStack(path: $bookReaderPath) { bookShelf }
-                        }
-                    }
-                    .navigationDestination(for: VaultDoc.self) { doc in
-                        BookReaderView(doc: doc)
-                    }
+                case .clinicalCalculators:
+                    ClinicalCalculatorListView()
                 case .all, .section(_), .none, .searchResults:
                     NavigationStack(path: $vaultPath) {
                         VaultListView(container: currentContainer)
@@ -298,6 +264,7 @@ struct RootView: View {
         #endif
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .active {
+                Self.log.debug("Scene phase became active — reloading library")
                 Task { await library.reload() }
             }
         }
@@ -368,6 +335,7 @@ struct RootView: View {
         }
         .onChange(of: selection) { _, _ in
             // Choosing a section (or a search result) supersedes the query.
+            Self.log.debug("Sidebar selection changed")
             localSearchText = ""
         }
         .onChange(of: pendingItem) { _, item in
@@ -379,9 +347,6 @@ struct RootView: View {
             case .document(let uri):
                 pendingItem = nil
                 vaultPath.append(VaultDocRef(uri: uri))
-            case .calculator(let calc):
-                pendingItem = nil
-                calculatorPath.append(calc)
             default:
                 break
             }
@@ -392,9 +357,6 @@ struct RootView: View {
             if localSearchText != newText {
                 localSearchText = newText
             }
-        }
-        .onOpenURL { url in
-            handleDeeplink(url)
         }
     }
 
@@ -409,8 +371,8 @@ struct RootView: View {
                 .tag(SidebarItem.drugReference)
 
             Label("Clinical Calculators", systemImage: "calculator.fill")
-                .badge(MedCalcCatalog.all.count)
-                .tag(SidebarItem.mediCalc)
+                .badge(ClinicalCalculatorCatalog.shared.calculators.count)
+                .tag(SidebarItem.clinicalCalculators)
 
             Label("Merck Manual", systemImage: "book")
                 .badge(merckLibrary.entries.count)
@@ -425,9 +387,6 @@ struct RootView: View {
 
             Label("Code Blue", systemImage: "cross.vial")
                 .tag(SidebarItem.codeBlue)
-
-            Label("Books", systemImage: "book.closed.fill")
-                .tag(SidebarItem.books)
 
             ForEach(library.sections, id: \.self) { section in
                 Label(section.name ?? "Untitled", systemImage: section.icon ?? "folder")
@@ -506,14 +465,6 @@ struct RootView: View {
         }
     }
 
-    // MARK: - Book reader navigation property
-    /// The BookShelf content, used when the book reader is pushed.
-    private var bookShelf: some View {
-        BookShelfView(library: library) { doc in
-            bookReaderPath.append(doc)
-        }
-    }
-
     private func handleSearchResultSelection(_ result: SearchResult) {
         // Open the *specific* item chosen, not just its category root.
         switch result {
@@ -526,9 +477,6 @@ struct RootView: View {
         case .dsmTopic(let entry):
             selection = .dsmManual
             pendingItem = .dsm(entry)
-        case .calculator(let calc):
-            selection = .mediCalc
-            pendingItem = .calculator(calc)
         case .document(let doc):
             if let section = doc.section {
                 selection = .section(section)
@@ -559,39 +507,29 @@ struct RootView: View {
         return entry
     }
 
-    private var pendingCalculator: CalculatorInfo? {
-        guard case .calculator(let calc) = pendingItem else { return nil }
-        return calc
-    }
-
     private var currentSection: VaultSection? {
         switch selection {
-        case .all, .none, .drugReference, .merckManual, .dsmManual, .labs, .codeBlue, .books, .searchResults:
+        case .none:
             return nil
         case .section(let section):
             return section
-        case .some(.mediCalc):
-            // MediCalc is not a VaultSection, so return nil
+        default:
             return nil
         }
     }
 
     private var currentContainer: VaultContainer? {
-        // MediCalc selection is handled separately — no VaultContainer needed.
-        switch selection {
-        case .mediCalc:
-            return nil
-        default:
-            return containerFromSelection()
-        }
+        return containerFromSelection()
     }
 
     private func containerFromSelection() -> VaultContainer? {
         switch selection {
-        case .all, .none, .drugReference, .merckManual, .dsmManual, .mediCalc, .labs, .codeBlue, .books, .searchResults:
+        case .none:
             return nil
         case .section(let section):
             return .section(section)
+        default:
+            return nil
         }
     }
 }

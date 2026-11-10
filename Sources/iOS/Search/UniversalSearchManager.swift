@@ -58,9 +58,6 @@ class UniversalSearchManager {
         // Search in DSM-5-TR Topics (Name/Title/Code)
         let dsmHits = dsmLibrary.nameHits(for: query).map { SearchResult.dsmTopic($0.entry) }
         
-        // Search in Calculators (Title)
-        let calcHits = MedCalcCatalog.all.filter { $0.title.localizedCaseInsensitiveContains(query) }.map { SearchResult.calculator($0) }
-        
         // Search in User Vault Documents (Title/Content/Extracted Text)
         let docHits = library.docs.filter { doc in
             (doc.title?.localizedCaseInsensitiveContains(query) == true) ||
@@ -68,7 +65,7 @@ class UniversalSearchManager {
             (doc.extractedText?.localizedCaseInsensitiveContains(query) == true)
         }.map { SearchResult.document($0) }
         
-        results = drugHits + topicHits + dsmHits + calcHits + docHits
+        results = drugHits + topicHits + dsmHits + docHits
         isSearching = false
     }
 }

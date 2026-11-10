@@ -311,7 +311,7 @@ public enum VaultModel {
 extension VaultDoc {
     /// Whether this document is flagged as a book (imported through the
     /// book import path). Books are excluded from the general document list
-    /// and appear only on the BookShelf.
+    /// and appear only in the Books section.
     public var isBook: Bool {
         totalPages > 0
     }

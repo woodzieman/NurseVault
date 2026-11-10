@@ -80,7 +80,6 @@ struct SearchResultRow: View {
         case .drug: return Image(systemName: "pills")
         case .topic: return Image(systemName: "book")
         case .dsmTopic: return Image(systemName: "cross.case")
-        case .calculator: return Image(systemName: "calculator")
         case .document: return Image(systemName: "doc.text")
         }
     }
@@ -90,7 +89,6 @@ struct SearchResultRow: View {
         case .drug(let entry): return entry.drugName
         case .topic(let topic): return topic.title
         case .dsmTopic(let entry): return entry.title
-        case .calculator(let calc): return calc.title
         case .document(let doc): return doc.title ?? "Untitled"
         }
     }
@@ -100,7 +98,6 @@ struct SearchResultRow: View {
         case .drug: return "Drug Reference"
         case .topic: return "Merck Manual"
         case .dsmTopic: return "DSM-5-TR"
-        case .calculator(let calc): return "Calculator: \(calc.category)"
         case .document: return "Vault Document"
         }
     }

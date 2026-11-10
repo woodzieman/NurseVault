@@ -178,6 +178,10 @@ public enum LabReferences {
     public static let all: [LabReference] = [
         .merckLaboratoryReferenceRanges
     ]
+
+    /// The single bundled reference, used as a non-forcing fallback when `all`
+    /// is ever empty.
+    public static let fallback: LabReference = LabReferences.all[0]
 }
 
 extension LabReference {

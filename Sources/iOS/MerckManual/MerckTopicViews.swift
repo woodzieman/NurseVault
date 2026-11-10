@@ -246,7 +246,13 @@ struct MerckTopicDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         #endif
         .task(id: entry) {
-            await loadContent()
+            let entryToLoad = entry
+            let text = await topics.fullText(for: entryToLoad)
+            // `.task(id:)` cancels the previous task run when the destination
+            // changes; don't mutate state from a stale load.
+            if Task.isCancelled { return }
+            fullText = text
+            isLoading = false
         }
         .onChange(of: fullText) { _, _ in
             ensureCachedBodyString()
@@ -295,7 +301,11 @@ struct MerckTopicDetailView: View {
 
     // MARK: - Loading
     private func loadContent() async {
-        fullText = await topics.fullText(for: entry)
+        let text = await topics.fullText(for: entry)
+        // `.task(id:)` cancels the previous task run when the destination
+        // changes; don't mutate state from a stale load.
+        if Task.isCancelled { return }
+        fullText = text
         isLoading = false
     }
 }

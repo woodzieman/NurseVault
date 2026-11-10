@@ -4,19 +4,29 @@ import WebKit
 struct ClinicalCalculatorWebView: UIViewRepresentable {
     let fileName: String
 
+    @MainActor
     func makeUIView(context: Context) -> WKWebView {
         let webView = WKWebView()
         webView.scrollView.isScrollEnabled = true
         webView.allowsBackForwardNavigationGestures = true
+
+        let baseName = fileName.replacingOccurrences(of: ".htm", with: "")
         
-        // The .htm files are at Resources/ClinicalCalculators/Data/*.htm in the app bundle
-                if let url = Bundle.main.url(forResource: fileName.replacingOccurrences(of: ".htm", with: ""), withExtension: "htm", subdirectory: "Resources/ClinicalCalculators/Data") {
-            webView.loadFileURL(url, allowingReadAccessTo: url)
+        // Primary bundle location after ClinicalCalculators is a bundle resource
+        var url = Bundle.main.url(forResource: baseName, withExtension: "htm", subdirectory: "ClinicalCalculators/Data")
+        if url == nil {
+            url = Bundle.main.url(forResource: baseName, withExtension: "htm", subdirectory: "Resources/ClinicalCalculators/Data")
+        }
+        if url == nil {
+            url = Bundle.main.url(forResource: baseName, withExtension: "html", subdirectory: nil)
+        }
+
+        if let url {
+            let readAccess = url.deletingLastPathComponent()
+            webView.loadFileURL(url, allowingReadAccessTo: readAccess)
         } else {
-            // Fallback to looking for .html if .htm doesn't match
-            if let url = Bundle.main.url(forResource: fileName.replacingOccurrences(of: ".htm", with: ""), withExtension: "html", subdirectory: nil) {
-                webView.loadFileURL(url, allowingReadAccessTo: url)
-            }
+            let html = "<html><body><h2>Calculator file not found</h2><p>\(fileName)</p></body></html>"
+            webView.loadHTMLString(html, baseURL: nil)
         }
         
         return webView
