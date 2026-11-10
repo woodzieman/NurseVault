@@ -82,7 +82,7 @@ Generated: 2026-11-10
 - **Location:** `Sources/iOS/MerckManual/MerckTopicLibrary.swift:354`, `Sources/iOS/DSMManual/DsmTopicLibrary.swift:236`.
 - **What:** `Dictionary(uniqueKeysWithValues:)` used to group topics by specialty.
 - **Why:** Traps on duplicate keys; grouping sources are dictionaries, so currently safe, but fragile.
-- **Action:** Replace with `Dictionary(uniqueKeysWithValues:)` → safe grouped construction.
+- **Action:** Replace with `Dictionary(uniqueKeysWithValues:)` → safe grouped construction. **DONE** (2026-11-10): replaced with an explicitly sorted, de-duplicated key grouping; build green.
 - **Severity:** Medium.
 
 ## 6. Security
@@ -157,11 +157,10 @@ Generated: 2026-11-10
 # Audit fixes applied this session (2026-11-10)
 
 - **§5.3:** Added `Task.isCancelled` guards before committing async content into view state (Drug, Merck, DSM detail views).
-- **§5.4:** Replaced force subscript with `LabReferences.all.first ?? LabReferences.fallback`.
+- **§5.4:** Replaced force subscript with `LabReferences.all.first ?? LabReferences.fallback`; follow-up pass re-pointed the fallback itself away from the force subscript (`LabReferences.all[0]`), then to the catalog member directly.
 - **§8.1 / §5.2:** Added `Logger` diagnostics around scene-phase reload and selection changes; task-start logging in drug detail.
 
 # Audit fixes still recommended
 
 - **§8.1:** Unify navigation container ownership (single `NavigationStack` model).
-- **§5.5:** Replace `Dictionary(uniqueKeysWithValues:)` grouping with safe grouped construction.
 - **§9.1 / §7.1:** Decompose the 1081-line Library class.
