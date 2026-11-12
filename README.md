@@ -305,6 +305,225 @@ The watch drug/Merck reference went through several iterations to resolve a blan
 
 ---
 
+## Drug Card Format & How to Add Drugs (keep this in mind for future data updates)
+
+The Drug Reference card is one of the app's core surfaces. When new drug
+information arrives (another book, a manual refresh, a one-off update),
+format it the way this section describes and the card will render exactly
+like the existing ones.
+
+### 1. What the card looks like (the layout)
+
+```
+┌──────────────────────────────────────────────┐
+│ ‹  Abiraterone                        [share]│
+│ ┌──────────────────────────────────────────┐ │
+│ │ Quick Reference Summary                  │ │
+│ │ Class:         antineoplastics;          │ │
+│ │              enzyme inhibitors           │ │
+│ │ Routes:        PO (Adults): 1000 mg once │ │
+│ │              daily; …                    │ │
+│ │ Side Effects:  Sean arrhythmia, edema, … │ │
+│ │ Overdose:      …                         │ │
+│ │ Nursing:       Monitor BP and assess …   │ │
+│ └──────────────────────────────────────────┘ │
+│ Classification                              >│
+│ Indications                                 >│
+│ Action                                      >│
+│ Pharmacokinetics                            >│
+│ Contraindications and Precautions           >│
+│ Adverse Reactions                           >│
+│ Interactions                                >│
+│ Route/Dosage                                >│
+│ Availability                                >│
+│ Nursing Implications                        >│
+└──────────────────────────────────────────────┘
+```
+
+Rendering rules (`DrugDetailView` in `Sources/iOS/DrugReferenceViews.swift`,
+parsing in `DrugLibrary.parse()` in `Sources/iOS/DrugReference.swift`):
+
+- **Summary box** — key/value rows, key column is a fixed 120 pt leading
+  column, values wrap. Only the lines that exist are shown; a drug missing
+  e.g. an Overdose section simply has no Overdose row.
+- **Summary line keys** (always these five, in this order):
+  `Class`, `Routes`, `Side Effects`, `Overdose`, `Nursing`.
+- **Value limits** — values are truncated at **300 characters** (250 for
+  Nursing) with a `…`; anything shorter is shown whole. Keep the *first*
+  sentence of each source field high-value, since that is what survives.
+- **Section rows** — one tappable DisclosureGroup per non-empty section,
+  in the order the headers appear in the file. Empty sections are hidden.
+- **Boilerplate never displayed** — page-break banners (`====…`, ≥10 `=`
+  chars), `[Page NNNN] - Source: …` lines, `Close`, and the Elsevier
+  disclaimer lines are dropped automatically.
+
+### 2. `drug-information.txt` — the two supported source formats
+
+The parser picks the format from the header. A file whose text contains
+`Updated with Davis` is treated as a Davis file; anything else is treated
+as the Merck/Elsevier format. You can keep using either; the card looks
+the same.
+
+**Option A — Merck/Elsevier format (includes its own summary).** The
+summary block is machine-readable and displayed verbatim:
+
+```
+=== NAME — Drug Information (Merck Manual) ===
+Source: …
+
+NURSING QUICK-REFERENCE SUMMARY
+Auto-generated …
+
+Drug Class: <one or two lines>
+
+Routes: <one or two lines>
+
+Common Side Effects (most common): <…>
+
+In an Overdose: <…>
+
+Key Nursing Considerations: <…>
+
+<blank line — summary block ends>
+<detail sections…>
+```
+
+- Pairs are read until the first non-blank, non-pair line.
+- Pair key prefixes recognized: `Drug Class:`, `Routes:`, any line
+  containing `Common Side Effects` + `:`, `In an Overdose:`,
+  `Key Nursing Considerations:`.
+- Detail section headers (exact case-sensitive match): `Brand Name(s)`,
+  `Indication Specific Dosing`, `Contraindications And Precaution(s)`,
+  `Pregnancy And Lactation`, `Interactions`, `Adverse Reaction(s)`,
+  `Description`, `Mechanism Of Action`, `Pharmacokinetics`,
+  `Administration`, `Maximum Dosage Limit(s)`, `Dosage Forms`,
+  `Dosage Adjustment Guideline(s)`.
+
+**Option B — Davis's Drug Guide format (no summary block; the app
+synthesizes one).** This is the format scanned books currently use:
+
+```
+=== Updated with Davis's Drug Guide for Nurses (19th ed.) ===
+
+Classification
+Therapeutic: <class>
+Pharmacologic: <class>
+
+Indications
+<text…>
+
+Action
+<text…>
+
+Pharmacokinetics
+<text…>
+
+Contraindications/Precautions
+<text…>
+
+Adverse Reactions/Side Effects
+<text…>
+
+Interactions
+<text…>
+
+Route/Dosage
+<text…>
+
+Availability (generic available)
+<text…>
+
+NURSING IMPLICATIONS
+Assessment
+<text…>
+Implementation
+<text…>
+Patient/Family Teaching
+<text…>
+```
+
+How the synthesized summary is built (so you know what to write first):
+
+| Card line      | Taken from                                                        |
+|----------------|-------------------------------------------------------------------|
+| Class          | `Therapeutic:` + `Pharmacologic:` values in **Classification**, joined with `; ` |
+| Routes         | first line of **Route/Dosage** that starts with a route code: `po iv im sc sq sl inhaled topical rectal otic ophthalmic transdermal nasal sublingual` (followed by space or `(`) |
+| Side Effects   | first non-empty line of **Adverse Reactions**                     |
+| Overdose       | first non-empty line of **Overdose** (only if the section exists) |
+| Nursing        | first non-sub-header bullet under **Nursing Implications** (leading OCR glyph `© @ • · ▪` or a stray `e `/`o ` is dropped) |
+
+Matching tolerances (already handled — no need to fight the scanner):
+Davis headers match case-insensitively with stray trailing `_-` removed, and
+label words tolerate up to two clipped/OCR'd leading characters (`herapeutic:`,
+`4 Therapeutic:`); lines wrapped mid-word by the scanner (trailing `-`) are
+rejoined into the summary value. `NURSING IMPLICATIONS` sub-headers
+(Assessment, Implementation, …) stay inside that section and are *not* their
+own sections. Other recognized Davis headers: `Reactions/Side Effects`,
+`Precautions`, `Contraindications`, `General Use`,
+`General Action and Information`, `Pharmacologic Profile`, any
+`Availability …` line.
+
+**Practical tips for writing/refreshing files**
+- Lead the first line of Reactions/Route/Dosage/Nursing with the most
+  important fact — that line is the summary.
+- Keep the `Therapeutic:` / `Pharmacologic:` values short (they *are* the
+  Class line and also feed the watch summary).
+- Blank lines between sections are fine and expected; repeated section
+  headers (per-brand blocks) merge into one section.
+
+### 3. `names.txt` (per drug folder)
+
+```
+Drug: cloZAPine
+Generic name: Clozapine
+Trade/Brand names (3):
+  - Clozaril
+  - Fazaclo
+  - …
+```
+
+`Drug:` is the card title; `Generic name:` is the fallback when there is
+no `Drug:` line (keep the real generic spelling there); the brand bullets
+feed search and the watch index (first two). If names.txt is missing, the
+app falls back to the folder name.
+
+### 4. `WatchDrugIndex.txt` (watch drug list)
+
+The watch's current drug list (read by `WatchDrugLibrary` in
+NurseVaultCore) is this simple pipe file — it replaced the older
+brotli `drugs.index`/`drugs.content` system described above.
+
+Plain text, one drug per line, pipe-delimited, in
+`Packages/NurseVaultCore/Sources/NurseVaultCore/Resources/`:
+
+```
+<generic>|<brand1>|<brand2>|<summary>
+```
+
+- `|` cannot appear inside any field (the sanitizer rewrites it to `/`).
+- `brand2` may be empty; summary ≤ 500 characters, no pipes/newlines.
+- Davis-derived rows use the drug's class (e.g. `antineoplastics;
+  enzyme inhibitors`); legacy rows use the old Merck one-liner.
+- **After any `DrugInfo/` change, regenerate it:**
+  `python3 scripts/build_drug_guide_watch.py`
+  (the script knows both formats; run it, then diff the result before
+  committing — never hand-edit 2,000+ lines).
+
+### 5. Check-list for adding or refreshing drugs
+
+1. One folder per drug in `DrugInfo/`, named `<Generic> and <Brand1> <Brand2>…`.
+2. Put `names.txt` (format above) + `drug-information.txt` (format A or B)
+   in the folder.
+3. `python3 scripts/build_drug_guide_watch.py` → review the diff of
+   `WatchDrugIndex.txt`.
+4. Build, then verify on a booted simulator:
+   `xcrun simctl launch <device> com.josephwoods.nursevault -debugSelect drugs -debugSearch <name> -debugSelectResult <Exact Name>`
+   and screenshot — the summary box must have values and no `====` banners.
+5. Bump version/build in `NurseVault.xcodeproj/project.pbxproj`,
+   `fastlane ios upload` (see App Store Publishing section above).
+
+---
+
 ## Project Structure
 
 ```
