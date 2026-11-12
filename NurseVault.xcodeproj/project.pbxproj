@@ -13,7 +13,7 @@
 		A10000000000000000000202 /* DrugInfo in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000201 /* DrugInfo */; };
 		A10000000000000000000204 /* MerckTopics in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000203 /* MerckTopics */; };
 		A10000000000000000000206 /* DSM5TR in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000205 /* DSM5TR */; };
-		A10000000000000000000212 /* ClinicalCalculators in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000210 /* ClinicalCalculators */; };
+		A10000000000000000000212 /* Sources/iOS/Resources/ClinicalCalculators in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000210 /* Sources/iOS/Resources/ClinicalCalculators */; };
 		AF95AFB43064C33500E29321 /* NurseVaultCore in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000131 /* NurseVaultCore */; };
 		AF95AFB53064C33500E29321 /* NurseVaultCore in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000131 /* NurseVaultCore */; };
 /* End PBXBuildFile section */
@@ -68,7 +68,7 @@
 		A10000000000000000000201 /* DrugInfo */ = {isa = PBXFileReference; lastKnownFileType = folder; path = DrugInfo; sourceTree = "<group>"; };
 		A10000000000000000000203 /* MerckTopics */ = {isa = PBXFileReference; lastKnownFileType = folder; path = MerckTopics; sourceTree = "<group>"; };
 		A10000000000000000000205 /* DSM5TR */ = {isa = PBXFileReference; lastKnownFileType = folder; path = DSM5TR; sourceTree = "<group>"; };
-		A10000000000000000000210 /* ClinicalCalculators */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Sources/iOS/Resources/ClinicalCalculators; sourceTree = "<group>"; };
+		A10000000000000000000210 /* Sources/iOS/Resources/ClinicalCalculators */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Sources/iOS/Resources/ClinicalCalculators; sourceTree = "<group>"; };
 		AF9F3BB63069E5DB00E8A97A /* TestPlan.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = TestPlan.xctestplan; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -118,6 +118,7 @@
 				A10000000000000000000203 /* MerckTopics */,
 				A10000000000000000000205 /* DSM5TR */,
 				A10000000000000000000105 /* Products */,
+				AF8135FB30A6406000BCE25E /* Recovered References */,
 			);
 			name = "=This Project=";
 			sourceTree = "<group>";
@@ -138,6 +139,14 @@
 				A10000000000000000000166 /* Info.plist */,
 			);
 			path = Support;
+			sourceTree = "<group>";
+		};
+		AF8135FB30A6406000BCE25E /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000210 /* Sources/iOS/Resources/ClinicalCalculators */,
+			);
+			name = "Recovered References";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -268,7 +277,7 @@
 				A10000000000000000000202 /* DrugInfo in Resources */,
 				A10000000000000000000204 /* MerckTopics in Resources */,
 				A10000000000000000000206 /* DSM5TR in Resources */,
-				A10000000000000000000212 /* ClinicalCalculators in Resources */,
+				A10000000000000000000212 /* Sources/iOS/Resources/ClinicalCalculators in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -379,7 +388,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Sources/iOS/NurseVault.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 101;
+				CURRENT_PROJECT_VERSION = 102;
 				DEVELOPMENT_TEAM = 2LFBN27WK8;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
@@ -407,7 +416,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 5.5.0;
+				MARKETING_VERSION = 5.6.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.josephwoods.nursevault;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
