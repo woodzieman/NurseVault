@@ -25,6 +25,7 @@ Design notes
 Read by ``WatchDrugLibrary`` in NurseVaultCore. Regenerate after any
 ``DrugInfo/`` data refresh.
 """
+import re
 from pathlib import Path
 
 drug_root = Path("/Users/josephwoods/Documents/Nursing app/DrugInfo")
@@ -58,12 +59,86 @@ def parse_names(path: Path):
     return generic, brands
 
 
+DAVIS_HEADERS = ("indications", "action", "pharmacokinetics", "contraindications",
+                 "precautions", "adverse", "reactions", "interactions", "route",
+                 "dosage", "availability", "nursing", "overdose", "general use",
+                 "pharmacologic profile", "special populations", "storage")
+
+# OCR of the Davis scans mangles label words (stray leading characters from
+# bullet glyphs: "4 Therapeutic:", clipped/substituted letters: "herapeutic:",
+# "eutic:"), so allow 0-2 stray leading characters and first-character variants.
+DAVIS_LABEL = re.compile(
+    r"^\s*[A-Za-z0-9]{0,2}\s*(?:therapeutic|erapeutic|pharmacologic|harma[c]ologic)\s*:\s*(.*)$",
+    re.I,
+)
+
+
+def davis_class(content: str) -> str:
+    """Extract the Classification (Therapeutic/Pharmacologic) values from a
+    Davis's Drug Guide drug-information.txt file.
+
+    Davis files have no NURSING QUICK-REFERENCE SUMMARY block; the
+    Classification section's Therapeutic/Pharmacologic lines are the
+    at-a-glance class. Continuation lines of a value wrapped mid-word by the
+    scanner (value ending in a hyphen) are joined back in.
+    """
+    lines = content.splitlines()
+    in_cls = False
+    parts: list[str] = []
+    seen = set()
+    i = 0
+    while i < len(lines):
+        s = lines[i].strip()
+        low = s.lower()
+        if in_cls and (
+            low in DAVIS_HEADERS
+            or (len(s) >= 10 and s.startswith("="))
+            or s.startswith("[Page")
+        ):
+            break
+        m = DAVIS_LABEL.match(lines[i]) if in_cls else None
+        if in_cls and m:
+            key = "ph" if re.search(r"pharma|harmaco", low) else "th"
+            val = m.group(1).strip()
+            # Rejoin scanner line-wraps: the value ends mid-word with a hyphen.
+            j = i + 1
+            while j < len(lines) and len(val) < MAX_SUMMARY_CHARS:
+                cont = lines[j].strip()
+                if (
+                    cont.lower() in DAVIS_HEADERS
+                    or (len(cont) >= 10 and cont.startswith("="))
+                    or cont.startswith("[Page")
+                    or DAVIS_LABEL.match(lines[j])
+                ):
+                    break
+                if val.endswith("-"):
+                    val = val[:-1] + re.sub(r"\s+", " ", cont).strip()
+                else:
+                    break
+                i = j
+                j += 1
+            if val and key not in seen:
+                parts.append(val[:MAX_SUMMARY_CHARS])
+                seen.add(key)
+        if low.startswith("classification"):
+            in_cls = True
+        i += 1
+    return "; ".join(parts)
+
+
 def drug_class(content: str) -> str:
     """Extract the nursing 'Drug Class' summary line from a drug-information.txt.
 
+    Davis's Drug Guide files (header "Updated with Davis's...") have no
+    quick-reference block, so their Classification section is used instead.
     Falls back to the first few non-header lines so every entry has *some*
     at-a-glance text.
     """
+    if "Updated with Davis" in content[:200] or "Davis's Drug Guide" in content[:200]:
+        # Davis files have no quick-reference block; never fall through to the
+        # first-body-line fallback for them (that yields the useless literal
+        # "Classification" header word when the section is OCR-mangled).
+        return davis_class(content)
     lines = content.splitlines()
     in_block = False
     for line in lines:
