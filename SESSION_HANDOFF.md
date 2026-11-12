@@ -1,5 +1,58 @@
 # Session handoff — Nurse Vault → TestFlight alpha
 
+## STATUS (2026-11-11, continued) — Full audit remediation complete, all builds green, verified on simulator
+
+**User request:** implement ALL audit fixes without asking, complete every finding, commit safely, bump version, push to App Store Connect.
+
+**Applied (continuing from the earlier 2026-11-11 entry):**
+- `Library.swift` split (audit §9.1/§7.1) into `Library+Watch.swift`, `Library+Imports.swift`, `Library+CodeBlue.swift` extension files; added `reloadIfStale(maxAge:)` (used by the scene-phase handler, §5.2); `context`/`iso8601Formatter`/`isStoreLoaded` widened to internal for the extension files.
+- Folder import off the main actor (§7.2): `importFolder` is now async — a `nonisolated` recursive `collectImportDirectory` reads the tree (files via `FileSupport.importFileAsync`) on the cooperative pool, returning a plain `Sendable` `ImportedDirectory`; the main actor applies it with a single save. Per-level name de-duplication semantics preserved. Callers updated: `DocListView.importMultiple` (now async, uses `importFileAsync`) and `ImportView` fileImporter (`Task { @MainActor }`).
+- Books API removed from `VaultModels.swift` (§9.3): four book `@NSManaged` props + the convenience extension deleted; the four **schema attributes stay in `makeModel()`** (existing user stores contain them). `isValidDocument` force-unwrap fixed (§2.2).
+- `AppLimits` (§2.3/§2.4): dead `AppLogging` enum + `saveRetryDelay`/`maxPDFSearchSize`/`itemProviderTimeout` removed; added `providerTimeout = 5` and `DocListView` now uses it for the drop-provider timeout.
+- `UniversalSearchManager` (§7.3): vault document hits routed through `library.docs(matching:)` (cached, diacritic-folded, sorted).
+- `RootView` (§8.1): the six reference tabs are retained in a detail-column `ZStack` (built lazily on first visit, hidden via opacity/zIndex/allowsHitTesting; `builtReferenceTabs` iterates `allCases` for stable ForEach identity); vault/search branch unchanged. The three entry-driven reference views (Drug/Merck/DSM) gained `onChange(of: initialEntry)` so a retained tab opens a later universal-search choice (a retained view never re-fires `onAppear`). New DEBUG hook `-debugTabChurn` cycles all six tabs for headless verification.
+- `README.md` (§9.3): Books sidebar row + Books bullet removed; search bullet no longer claims books.
+- Stale artifacts deleted (§2.1/§9.4): `CODE_AUDIT.`, tracked `project.pbxproj.bak`, untracked `project.pbxproj.bak.1793936717`.
+- `CODE_AUDIT.md` rewritten with the second pass; all findings marked DONE.
+
+**Verified:**
+- Builds green: iOS (iPhone 17 sim), macOS, NurseVault Watch (Debug).
+- Simulator: `-debugTabChurn` — 12 rapid switches across all six tabs; retained set grows 1→6 then stays 6 (no rebuilds); final tab renders.
+- Simulator: `-debugSelect clinicalcalculators -debugCalcOpen "Lean Body Weight (Male)" -debugCalcInput 170` → 64.68 kg (Phase-1 fix still good).
+- Simulator: `-debugSearch acetaminophen` → drug hits render in the results column (`docs(matching:)` path OK).
+
+**Next:** commit (3 logical groups), version bump, App Store Connect upload.
+
+---
+
+## STATUS (2026-11-11) — Lean Body Weight calculators "not functional": root cause found, current build verified working
+
+**User report:** the Lean Body Weight (Mass) calculators in Clinical Calculators don't work.
+
+**Investigation (in order):**
+1. The bundled `LeanBodyWgtF/M.htm` are byte-identical to the live Merck Manual versions (diffed against `merckmanuals.com/iframe/...`), so the HTML/JS itself is not corrupt.
+2. Ran the page in a headless macOS `WKWebView` harness (scratchpad `wvtest`): page loads, form is found, typing a height computes the LBW result correctly → the page works in WebKit when loaded from the source tree.
+3. The bundle *content* was fine in recent builds (folder reference added in 3a1ae02 puts `ClinicalCalculators/Data/` in the bundle).
+4. **Root cause:** the project uses a `PBXFileSystemSynchronizedRootGroup` on `Sources/iOS`, which flattens *every* resource under it (all 178 `ClinicalCalculators/Data/*` files: htm/css/gif/manifest.json) to the **top level** of the app bundle. In the v5.4.6-era `ClinicalCalculatorWebView` code the lookup was only: `Resources/ClinicalCalculators/Data` (never present — the clincalc shell scripts were never wired as build phases, and the Fastfile upload lane no longer runs `copy_clincalc_to_bundle.sh`) → then top-level **`.html`** (files are **`.htm`** → never matches). Result: the list rendered (the catalog's manifest lookup *did* have a top-level fallback) but every calculator detail showed the "Calculator file not found" fallback page. Builds from that era (e.g. the 5.4.6/97–98 binaries) are the ones with the bug.
+5. Commit 3a1ae02 already fixed the primary path (folder reference + 3-tier lookup + `allowingReadAccessTo: <directory>`); 5.4.8/99+ binaries are fine.
+
+**Verified on iOS 27 simulator (iPhone 17) with the current source (5.4.9/100):**
+- Launch args `-debugSelect clinicalcalculators -debugCalcOpen "Lean Body Weight (Male)" -debugCalcInput 170` → page loads from `NurseVault.app/ClinicalCalculators/Data/LeanBodyWgtM.htm` (WebKit sandbox logs confirm file + `medcalcstyles.css` + `pubmed.gif` all load), UI screenshot shows **Height 170 → LBW 64.68 kg** (0.73×170 − 59.42 ✓).
+- Female variant: `-debugCalcInput 160` → logged field values `["160","53.26"]` (0.65×160 − 50.74 ✓).
+
+**Changes made (Sources/iOS/ClinicalCalculators/):**
+- `ClinicalCalculatorWebView.swift`: added a `WKNavigationDelegate` coordinator that logs every load result/failure (the old code was completely silent on failure); added a top-level **`.htm`** fallback to the bundle lookup chain (covers the flattened sync-group layout on any older build);
+  made the view **cross-platform** (`NSViewRepresentable`/`makeNSView` on macOS via a shared `makeWebView` helper) — the file used iOS-only `UIViewRepresentable`, so the **macOS build had been broken since 5.4.6** (pre-existing, verified by building pristine HEAD for macOS); `ClinicalCalculatorDetailView`'s `navigationBarTitleDisplayMode` is now iOS-guarded. Both platforms now build.
+  DEBUG-only `-debugCalcInput <value>` hook: after the page loads it types the value into the first input (fire blur/change/keyup like a user) and logs all resulting field values.
+- `ClinicalCalculatorListView.swift`: navigation is now path-based (`NavigationStack(path:)` + `navigationDestination`) so the DEBUG `-debugCalcOpen <title-substring>` launch argument can deep-open a specific calculator headlessly (matches the existing `-debugSelect`/`-debugSearch` convention in RootView).
+
+**Pending / next steps:**
+- Commit the two modified source files + this handoff (left uncommitted for review).
+- **Action for the user: install a current build (5.4.9/100 or 5.4.8/99+)** — the broken behavior only exists in 5.4.6/97–98-era binaries. If the user's device still misbehaves after updating, the new load-failure logging (`com.josephwoods.nursevault` / `ClinicalCalculators`) will show exactly what failed.
+- Optional cleanup for a later session: the clincalc shell scripts (`build_scripts/add_clincalc.sh`, `scripts/copy_clincalc*.sh`, `scripts/post_build_clincalc.sh`) are all dead (no build phase references them; Fastfile upload lane no longer calls them) and the `NurseVault.xcodeproj/Resources/` folder duplicates `Sources/iOS/Resources/ClinicalCalculators` — candidates for deletion.
+
+---
+
 ## STATUS (2026-11-05) — Books & Calculators removal (work-in-progress, stopped per user request)
 
 **User request:** Remove Books category and book ingestion engine completely; delete all Clinical Calculators and rebuild from scratch.
