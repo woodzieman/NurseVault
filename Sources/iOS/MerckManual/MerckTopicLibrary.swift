@@ -226,76 +226,31 @@ final class MerckTopicLibrary {
         entries: [MerckTopicEntry],
         directory: URL?
     ) async -> [MerckTopicSearchHit] {
-        let needle = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard needle.count >= 2, let directory else { return [] }
-
-        let foldedNeedle = VaultSearch.normalize(needle)
-        let targets = entries
-        guard !targets.isEmpty else { return [] }
-        let chunkSize = max(1, (targets.count + merckScanWorkers - 1) / merckScanWorkers)
-
-        var hits: [MerckTopicSearchHit] = []
-        await withTaskGroup(of: [MerckTopicSearchHit].self) { group in
-            for start in stride(from: 0, to: targets.count, by: chunkSize) {
-                let chunk = targets[start ..< min(start + chunkSize, targets.count)]
-                group.addTask {
-                    var workerHits: [MerckTopicSearchHit] = []
-                    for entry in chunk {
-                        if Task.isCancelled { break }
-                        let fileURL = directory
-                            .appendingPathComponent(entry.relativePath)
-                        guard let text = try? String(contentsOf: fileURL, encoding: .utf8) else {
-                            continue
-                        }
-                        let folded = VaultSearch.normalize(text)
-                        guard let match = folded.range(of: foldedNeedle) else { continue }
-                        // Convert the match range to integer offsets before passing
-                        // across function boundaries. String.Index values are only
-                        // valid for the exact string instance they were created on;
-                        // under concurrent load (COW buffer aliasing, compiler
-                        // specialization), passing them into another function can
-                        // trigger a validateCharacterIndex assertion failure.
-                        let matchStart = folded.distance(from: folded.startIndex, to: match.lowerBound)
-                        let matchEnd = folded.distance(from: folded.startIndex, to: match.upperBound)
-                        workerHits.append(
-                            MerckTopicSearchHit(
-                                entry: entry,
-                                snippet: Self.snippet(in: folded, matchStart: matchStart, matchEnd: matchEnd)
-                            )
-                        )
-                    }
-                    return workerHits
-                }
-            }
-            for await workerHits in group {
-                hits.append(contentsOf: workerHits)
-            }
+        guard let directory else { return [] }
+        // Shared `VaultSearch.scanContent` handles the file reads, folding,
+        // matching, and snippet windowing; this wrapper maps entries onto
+        // scan targets and builds the hits.
+        let targets = entries.map {
+            ContentScanTarget(
+                id: $0.id,
+                fileURL: directory.appendingPathComponent($0.relativePath),
+                payload: $0
+            )
         }
-        return hits
-    }
-
-    /// A short window of `text` around the matched term for display under a
-    /// content search result. Takes integer character offsets (not String.Index)
-    /// so it can't trap on cross-boundary index validation failures.
-    nonisolated private static func snippet(
-        in text: String,
-        matchStart: Int,
-        matchEnd: Int,
-        context: Int = 120
-    ) -> String {
-        // Derive all indices from this local string instance using integer offsets.
-        let startOffset = max(0, matchStart - context)
-        let endOffset = min(text.count, matchEnd + context)
-        let startIndex = text.index(text.startIndex, offsetBy: startOffset)
-        let endIndex = text.index(text.startIndex, offsetBy: endOffset)
-        var snippet = String(text[startIndex..<endIndex]).replacingOccurrences(of: "\n", with: " ")
-        snippet = snippet.replacingOccurrences(of: "\t", with: " ")
-        while snippet.contains("  ") {
-            snippet = snippet.replacingOccurrences(of: "  ", with: " ")
+        return await VaultSearch.scanContent(
+            query: query,
+            targets: targets,
+            workers: merckScanWorkers
+        ) { target, folded, match in
+            MerckTopicSearchHit(
+                entry: target.payload,
+                snippet: VaultSearch.snippet(
+                    in: folded,
+                    matchStart: match.lowerBound,
+                    matchEnd: match.upperBound
+                )
+            )
         }
-        if startIndex != text.startIndex { snippet = "…" + snippet }
-        if endIndex != text.endIndex { snippet += "…" }
-        return snippet
     }
 
     // MARK: - Full text

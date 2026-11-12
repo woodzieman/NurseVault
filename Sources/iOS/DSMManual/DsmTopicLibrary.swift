@@ -161,51 +161,31 @@ final class DsmTopicLibrary {
         entries: [DsmTopicEntry],
         directory: URL?
     ) async -> [DsmTopicSearchHit] {
-        let needle = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard needle.count >= 2, let directory else { return [] }
-        let foldedNeedle = VaultSearch.normalize(needle)
-        guard !foldedNeedle.isEmpty else { return [] }
-        guard !entries.isEmpty else { return [] }
-
-        let chunkSize = max(1, (entries.count + AppLimits.scanWorkers - 1) / AppLimits.scanWorkers)
-        var hits: [DsmTopicSearchHit] = []
-        await withTaskGroup(of: [DsmTopicSearchHit].self) { group in
-            for start in stride(from: 0, to: entries.count, by: chunkSize) {
-                let chunk = entries[start ..< min(start + chunkSize, entries.count)]
-                group.addTask {
-                    var workerHits: [DsmTopicSearchHit] = []
-                    for entry in chunk {
-                        if Task.isCancelled { break }
-                        let fileURL = directory.appendingPathComponent(entry.relativePath)
-                        guard let text = try? String(contentsOf: fileURL, encoding: .utf8) else { continue }
-                        let folded = VaultSearch.normalize(text)
-                        guard let range = folded.range(of: foldedNeedle) else { continue }
-                        let matchStart = folded.distance(from: folded.startIndex, to: range.lowerBound)
-                        let matchEnd = folded.distance(from: folded.startIndex, to: range.upperBound)
-                        workerHits.append(DsmTopicSearchHit(
-                            entry: entry,
-                            snippet: Self.snippet(in: folded, matchStart: matchStart, matchEnd: matchEnd)
-                        ))
-                    }
-                    return workerHits
-                }
-            }
-            for await workerHits in group { hits.append(contentsOf: workerHits) }
+        guard let directory else { return [] }
+        // Shared `VaultSearch.scanContent` handles the file reads, folding,
+        // matching, and snippet windowing; this wrapper maps entries onto
+        // scan targets and builds the hits.
+        let targets = entries.map {
+            ContentScanTarget(
+                id: $0.id,
+                fileURL: directory.appendingPathComponent($0.relativePath),
+                payload: $0
+            )
         }
-        return hits
-    }
-
-    nonisolated private static func snippet(in text: String, matchStart: Int, matchEnd: Int, context: Int = 120) -> String {
-        let startOffset = max(0, matchStart - context)
-        let endOffset = min(text.count, matchEnd + context)
-        let startIndex = text.index(text.startIndex, offsetBy: startOffset)
-        let endIndex = text.index(text.startIndex, offsetBy: endOffset)
-        var snippet = String(text[startIndex..<endIndex]).replacingOccurrences(of: "\n", with: " ")
-        snippet = snippet.replacingOccurrences(of: "\t", with: " ")
-        while snippet.contains("  ") { snippet = snippet.replacingOccurrences(of: "  ", with: " ") }
-        if startIndex != text.startIndex { snippet = "…" + snippet }
-        if endIndex != text.endIndex { snippet += "…" }
-        return snippet
+        return await VaultSearch.scanContent(
+            query: query,
+            targets: targets,
+            workers: AppLimits.scanWorkers
+        ) { target, folded, match in
+            DsmTopicSearchHit(
+                entry: target.payload,
+                snippet: VaultSearch.snippet(
+                    in: folded,
+                    matchStart: match.lowerBound,
+                    matchEnd: match.upperBound
+                )
+            )
+        }
     }
 
     // MARK: - Full text

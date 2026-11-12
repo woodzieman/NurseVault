@@ -204,74 +204,43 @@ final class DrugLibrary {
         await Self.contentScan(query: query, entries: entries, directory: directoryURL)
     }
 
+    /// Shared `VaultSearch.scanContent` does the file reads, folding,
+    /// matching, and snippet windowing (benchmarked ~2.5x faster than
+    /// `range(of:options:)` on this data); this wrapper only maps the
+    /// library's entries onto scan targets.
     nonisolated private static func contentScan(
         query: String,
         entries: [DrugEntry],
         directory: URL?
     ) async -> [DrugSearchHit] {
-        let needle = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard needle.count >= 2, let directory else { return [] }
-
-        // Fold each file once, then match with a plain substring search.
-        // Benchmarked ~2.5x faster than `range(of:options:)` on this data.
-        let foldedNeedle = VaultSearch.normalize(needle)
-        let targets = entries.filter(\.hasInfo)
-        guard !targets.isEmpty else { return [] }
-        let chunkSize = max(1, (targets.count + drugScanWorkers - 1) / drugScanWorkers)
-
-        var hits: [DrugSearchHit] = []
-        await withTaskGroup(of: [DrugSearchHit].self) { group in
-            for start in stride(from: 0, to: targets.count, by: chunkSize) {
-                let chunk = targets[start ..< min(start + chunkSize, targets.count)]
-                group.addTask {
-                    var workerHits: [DrugSearchHit] = []
-                    for entry in chunk {
-                        if Task.isCancelled { break }
-                        let fileURL = directory
-                            .appendingPathComponent(entry.folderName)
-                            .appendingPathComponent("drug-information.txt")
-                        guard let text = try? String(contentsOf: fileURL, encoding: .utf8) else {
-                            continue
-                        }
-                        let folded = VaultSearch.normalize(text)
-                        guard let match = folded.range(of: foldedNeedle) else { continue }
-                        workerHits.append(
-                            DrugSearchHit(entry: entry, snippet: Self.snippet(in: folded, around: match))
-                        )
-                    }
-                    return workerHits
-                }
+        guard let directory else { return [] }
+        let targets = entries
+            .filter(\.hasInfo)
+            .map { entry in
+                ContentScanTarget(
+                    id: entry.folderName,
+                    fileURL: directory
+                        .appendingPathComponent(entry.folderName)
+                        .appendingPathComponent("drug-information.txt"),
+                    payload: entry
+                )
             }
-            for await workerHits in group {
-                hits.append(contentsOf: workerHits)
-            }
+        return await VaultSearch.scanContent(
+            query: query,
+            targets: targets,
+            workers: drugScanWorkers
+        ) { target, folded, match in
+            // The snippet is built from the folded text, so it may drop
+            // accents — a cosmetic difference only.
+            DrugSearchHit(
+                entry: target.payload,
+                snippet: VaultSearch.snippet(
+                    in: folded,
+                    matchStart: match.lowerBound,
+                    matchEnd: match.upperBound
+                )
+            )
         }
-        return hits
-    }
-
-    /// A short window of `text` around `match` for display under a
-    /// content search result. (`text` is the folded text, so the snippet
-    /// may drop accents — a cosmetic difference only.)
-    nonisolated private static func snippet(
-        in text: String,
-        around match: Range<String.Index>,
-        context: Int = 120
-    ) -> String {
-        let back = min(context, text.distance(from: text.startIndex, to: match.lowerBound))
-        let start = text.index(
-            match.lowerBound, offsetBy: -back, limitedBy: text.startIndex
-        ) ?? text.startIndex
-        let end = text.index(
-            match.upperBound, offsetBy: context, limitedBy: text.endIndex
-        ) ?? text.endIndex
-        var snippet = String(text[start...end]).replacingOccurrences(of: "\n", with: " ")
-        snippet = snippet.replacingOccurrences(of: "\t", with: " ")
-        while snippet.contains("  ") {
-            snippet = snippet.replacingOccurrences(of: "  ", with: " ")
-        }
-        if start != text.startIndex { snippet = "…" + snippet }
-        if end != text.endIndex { snippet += "…" }
-        return snippet
     }
 
     // MARK: - Full text

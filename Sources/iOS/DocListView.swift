@@ -285,7 +285,7 @@ struct VaultListView: View {
             Task { @MainActor in
                 let urls = await collectDroppedURLs(from: providers)
                 guard !urls.isEmpty else { return }
-                importMultiple(urls)
+                await importMultiple(urls)
             }
             return true
         }
@@ -383,7 +383,7 @@ struct VaultListView: View {
     /// Extracts a dropped item's URL without blocking the main thread.
     ///
     /// `NSItemProvider.loadItem` is completion-based; we bridge it to async with
-    /// `withCheckedContinuation`. A 5-second timeout (enforced by a background
+    /// `withCheckedContinuation`. A timeout of `AppLimits.providerTimeout` (enforced by a background
     /// `Task`, which is `Sendable`) preserves the safety margin the old
     /// `DispatchSemaphore` gave, so a provider that never callbacks can neither
     /// hang the drop nor freeze the UI. The `ResumeGate` guarantees the
@@ -404,7 +404,7 @@ struct VaultListView: View {
         return await withCheckedContinuation { continuation in
             gate.start(continuation)
             let timeout = Task {
-                try? await Task.sleep(for: .seconds(5))
+                try? await Task.sleep(for: .seconds(AppLimits.providerTimeout))
                 gate.resume(with: nil)
             }
             provider.loadItem(forTypeIdentifier: typeID, options: nil) { item, _ in
@@ -441,15 +441,17 @@ struct VaultListView: View {
     }
 
     /// Imports multiple dropped items and shows a single aggregated alert.
-    private func importMultiple(_ urls: [URL]) {
+    /// File reads and the folder walk run off the main actor; this only
+    /// applies results and shows the summary.
+    private func importMultiple(_ urls: [URL]) async {
         var messages: [String] = []
         for url in urls {
             if FileSupport.isDirectory(at: url) {
-                let result = library.importFolder(at: url, to: currentSection, in: currentFolder)
+                let result = await library.importFolder(at: url, to: currentSection, in: currentFolder)
                 messages.append(result.summary)
             } else {
                 do {
-                    let imported = try FileSupport.importFile(at: url)
+                    let imported = try await FileSupport.importFileAsync(at: url)
                     library.addDocument(
                         imported: imported,
                         to: currentSection,

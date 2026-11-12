@@ -35,6 +35,22 @@ struct RootView: View {
     /// The vault document stack. Value-based so a document chosen from
     /// universal search can be pushed programmatically.
     @State private var vaultPath: [VaultDocRef] = []
+
+    /// The read-only reference tabs rendered in the detail column.
+    enum ReferenceTab: CaseIterable, Hashable {
+        case drugReference
+        case clinicalCalculators
+        case merckManual
+        case dsmManual
+        case labs
+        case codeBlue
+    }
+
+    /// Reference tabs the user has visited. Their views are built lazily on
+    /// first visit and then *retained* (hidden) instead of torn down on tab
+    /// switch, so each tab's `NavigationStack` and drill-down state survive
+    /// (audit §8.1 — the old `switch` churn destroyed stacks on every change).
+    @State private var visitedReferenceTabs: Set<ReferenceTab> = []
     /// The last document chosen from universal search. Fallback resolution
     /// for OS versions whose SDK can't map a URI back to a managed object.
     @State private var pendingDoc: VaultDoc?
@@ -115,6 +131,30 @@ struct RootView: View {
                 localSearchText = args[j + 1]
             }
         }
+        if args.contains("-debugTabChurn") {
+            // Headless verification of the retained reference tabs (audit §8.1):
+            // cycle through every tab twice and log the retained set, so a
+            // rebuild-on-switch regression shows up as a non-growing set.
+            let tabs: [(String, SidebarItem)] = [
+                ("drugs", .drugReference),
+                ("calc", .clinicalCalculators),
+                ("merck", .merckManual),
+                ("dsm", .dsmManual),
+                ("labs", .labs),
+                ("codeblue", .codeBlue)
+            ]
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(500))
+                for pass in 0..<2 {
+                    for (name, item) in tabs {
+                        selection = item
+                        Self.log.debug("tab-churn pass \(pass): \(name) (built \(builtReferenceTabs.count) tabs)")
+                        try? await Task.sleep(for: .milliseconds(700))
+                    }
+                }
+                Self.log.debug("tab-churn done (built \(builtReferenceTabs.count) tabs, visited \(visitedReferenceTabs.count))")
+            }
+        }
         if let k = args.firstIndex(of: "-debugSelectResult"), k + 1 < args.count {
             // Search, then simulate tapping the first result once the
             // libraries have produced any — verifies the "open the specific
@@ -180,46 +220,35 @@ struct RootView: View {
                     handleSearchResultSelection(result)
                 }
             }
-            } else {
-                switch selection {
-                case .drugReference:
-                    DrugReferenceView(
-                        initialEntry: pendingDrug,
-                        onEntryOpened: { pendingItem = nil }
-                    )
-                case .merckManual:
-                    MerckManualView(
-                        initialEntry: pendingTopic,
-                        onEntryOpened: { pendingItem = nil }
-                    )
-                case .dsmManual:
-                    DsmManualView(
-                        initialEntry: pendingDsmTopic,
-                        onEntryOpened: { pendingItem = nil }
-                    )
-                case .labs:
-                    LabsView()
-                case .codeBlue:
-                    CodeBlueView()
-                case .clinicalCalculators:
-                    ClinicalCalculatorListView()
-                case .all, .section(_), .none, .searchResults:
-                    NavigationStack(path: $vaultPath) {
-                        VaultListView(container: currentContainer)
+            } else if activeReferenceTab == nil {
+                NavigationStack(path: $vaultPath) {
+                    VaultListView(container: currentContainer)
+                }
+                .navigationDestination(for: VaultDocRef.self) { ref in
+                    let doc = library.doc(withPersistentURI: ref.uri)
+                        ?? (pendingDoc?.objectID.uriRepresentation().absoluteString == ref.uri
+                            ? pendingDoc : nil)
+                    if let doc {
+                        DocDetailView(doc: doc)
+                    } else {
+                        ContentUnavailableView(
+                            "Document Not Found",
+                            systemImage: "doc.questionmark",
+                            description: Text("This document may have been deleted.")
+                        )
                     }
-                    .navigationDestination(for: VaultDocRef.self) { ref in
-                        let doc = library.doc(withPersistentURI: ref.uri)
-                            ?? (pendingDoc?.objectID.uriRepresentation().absoluteString == ref.uri
-                                ? pendingDoc : nil)
-                        if let doc {
-                            DocDetailView(doc: doc)
-                        } else {
-                            ContentUnavailableView(
-                                "Document Not Found",
-                                systemImage: "doc.questionmark",
-                                description: Text("This document may have been deleted.")
-                            )
-                        }
+                }
+            } else {
+                // Reference tabs are retained in this `ZStack`: every visited
+                // tab stays built, with the unselected ones hidden, so their
+                // stacks and state survive selection changes (audit §8.1).
+                ZStack {
+                    ForEach(builtReferenceTabs, id: \.self) { tab in
+                        referenceView(for: tab)
+                            .zIndex(tab == activeReferenceTab ? 1 : 0)
+                            .opacity(tab == activeReferenceTab ? 1 : 0)
+                            .allowsHitTesting(tab == activeReferenceTab)
+                            .accessibilityHidden(tab != activeReferenceTab)
                     }
                 }
             }
@@ -264,8 +293,12 @@ struct RootView: View {
         #endif
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .active {
-                Self.log.debug("Scene phase became active — reloading library")
-                Task { await library.reload() }
+                // Coalesced: returns to the foreground within `maxAge` of the
+                // last full reload (a launch, a save, a sync import) are no-ops
+                // instead of each re-fetching the vault and rewriting the App
+                // Group summary (audit §5.2).
+                Self.log.debug("Scene phase became active — reloading library if stale")
+                Task { await library.reloadIfStale(maxAge: 60) }
             }
         }
         .onChange(of: library.storeWasReset) { _, reset in
@@ -337,6 +370,9 @@ struct RootView: View {
             // Choosing a section (or a search result) supersedes the query.
             Self.log.debug("Sidebar selection changed")
             localSearchText = ""
+            if let tab = activeReferenceTab {
+                visitedReferenceTabs.insert(tab)
+            }
         }
         .onChange(of: pendingItem) { _, item in
             // Items whose navigation stack lives in RootView are pushed here.
@@ -490,6 +526,67 @@ struct RootView: View {
         }
         // Dismiss search UI so the detail view switches to the selected content
         localSearchText = ""
+    }
+
+    /// The reference tab matching the current sidebar selection, if any.
+    private var activeReferenceTab: ReferenceTab? {
+        switch selection {
+        case .drugReference:
+            return .drugReference
+        case .clinicalCalculators:
+            return .clinicalCalculators
+        case .merckManual:
+            return .merckManual
+        case .dsmManual:
+            return .dsmManual
+        case .labs:
+            return .labs
+        case .codeBlue:
+            return .codeBlue
+        case .all, .section(_), .searchResults, .none:
+            return nil
+        }
+    }
+
+    /// The reference tabs currently built: every visited tab plus the active
+    /// one, in a fixed order so `ForEach` identities are stable across renders
+    /// (a `Set` iterates in undefined order; `allCases` doesn't).
+    private var builtReferenceTabs: [ReferenceTab] {
+        var tabs = visitedReferenceTabs
+        if let active = activeReferenceTab {
+            tabs.insert(active)
+        }
+        return ReferenceTab.allCases.filter { tabs.contains($0) }
+    }
+
+    /// The retained view for one reference tab. A tab only receives its
+    /// pending search entry while it is the selected one; retained (hidden)
+    /// tabs receive `nil` so a stale entry can't be consumed off-screen.
+    @ViewBuilder
+    private func referenceView(for tab: ReferenceTab) -> some View {
+        switch tab {
+        case .drugReference:
+            DrugReferenceView(
+                initialEntry: tab == activeReferenceTab ? pendingDrug : nil,
+                onEntryOpened: { pendingItem = nil }
+            )
+        case .merckManual:
+            MerckManualView(
+                initialEntry: tab == activeReferenceTab ? pendingTopic : nil,
+                onEntryOpened: { pendingItem = nil }
+            )
+        case .dsmManual:
+            DsmManualView(
+                initialEntry: tab == activeReferenceTab ? pendingDsmTopic : nil,
+                onEntryOpened: { pendingItem = nil }
+            )
+        case .labs:
+            LabsView()
+        case .codeBlue:
+            CodeBlueView()
+        case .clinicalCalculators:
+            ClinicalCalculatorListView()
+        }
     }
 
     private var pendingDrug: DrugEntry? {

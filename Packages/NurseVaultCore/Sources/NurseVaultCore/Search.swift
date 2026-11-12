@@ -57,12 +57,19 @@ public enum VaultSearch {
     }
 
     /// Extracts all the text in a PDF, page by page.
+    ///
+    /// Checks `Task.isCancelled` per page: the caller may run this in a
+    /// `Task.detached` (which does not inherit cancellation of the task that
+    /// spawned it), and a cancelled outer task still waits on the detached
+    /// `.value` — the per-page check is the only way the extraction can stop
+    /// early when its document is deleted mid-run.
     nonisolated public static func pdfText(from data: Data) -> String {
         #if canImport(PDFKit)
         guard let document = PDFDocument(data: data) else { return "" }
         let pageLimit = min(document.pageCount, 500)
         var pages: [String] = []
         for index in 0..<pageLimit {
+            if Task.isCancelled { break }
             if let page = document.page(at: index), let text = page.string {
                 pages.append(text)
             }
@@ -77,14 +84,16 @@ public enum VaultSearch {
 extension Library {
 
     /// Keeps the in-memory search cache in sync with `docs`.
+    ///
+    /// All state it touches is MainActor-isolated (this is an extension of
+    /// the `@MainActor` `Library`), so no explicit locking is needed; CPU
+    /// work is handed to nonisolated async helpers instead.
     internal func maintainSearchIndex() async {
         // Skip redundant full-index passes: rapid saves/import/moves coalesce.
         let now = Date()
-        searchLock.withLock {}
         if let last = lastIndexTimestamp, now.timeIntervalSince(last) < 3 {
             return
         }
-        // searchLock.unlock()
         
         let liveIDs = Set(docs.compactMap(\.cacheID))
 
@@ -92,8 +101,7 @@ extension Library {
         pruneSearchIndex(liveIDs: liveIDs)
 
         // Process each document. CPU-heavy decode/normalization work is handed
-        // to a nonisolated async helper so it runs off the main actor; the
-        // `searchLock` is held only inside the synchronous cache helpers.
+        // to a nonisolated async helper so it runs off the main actor.
         for doc in docs {
             guard let id = doc.cacheID else { continue }
             let fingerprint = VaultSearch.fingerprint(for: doc)
@@ -147,10 +155,10 @@ extension Library {
                     }
                 }
             case .image, .other, .note:
-                // No decodable text content of their own — but the book
-                // ingestion engine stores extracted text on `extractedText`
-                // for kinds this classifier calls `.other` (notably RTF
-                // books), so index that persisted copy instead of dropping it.
+                // No decodable text content of their own — but imports can
+                // carry pre-extracted text on `extractedText` for kinds this
+                // classifier calls `.other`, so index that persisted copy
+                // instead of dropping it.
                 let persisted = doc.extractedText ?? ""
                 if documentStillExists(id) {
                     let normalized = await Self.normalizeSearchContent(persisted)
@@ -159,9 +167,7 @@ extension Library {
             }
         }
         // Record completion time for future debounce checks.
-        searchLock.withLock {
-            lastIndexTimestamp = Date()
-        }
+        lastIndexTimestamp = Date()
     }
 
     /// Runs pure string normalization off the main actor. Called with `await`
@@ -182,7 +188,6 @@ extension Library {
 
     /// Removes stale cache entries and cancels in-flight extractions.
     private func pruneSearchIndex(liveIDs: Set<URL>) {
-        // searchLock.lock()
         for key in searchCache.keys where !liveIDs.contains(key) {
             searchCache[key] = nil
         }
@@ -191,17 +196,17 @@ extension Library {
         searchInflight.formIntersection(liveIDs)
         // Cancel any extraction still running for a document that's been removed,
         // so its task can't outlive the document and write stale content.
+        // (`Task.detached` does not inherit this cancellation, so the
+        // completion path also re-checks liveness — see `schedulePDFExtraction`.)
         for (key, task) in inFlightExtractions where !liveIDs.contains(key) {
             task.cancel()
             inFlightExtractions[key] = nil
         }
-        // searchLock.unlock()
     }
 
     /// Returns `true` when the cache already has a fresh entry for `id`.
     /// Evicts stale entries when the cache exceeds its limits.
     private func searchCacheIsCurrent(id: URL, fingerprint: String) -> Bool {
-        searchLock.withLock {}
         if let entry = searchCache[id], entry.fingerprint == fingerprint {
             return true
         }
@@ -213,28 +218,28 @@ extension Library {
     /// deterministic eviction (uses `searchCacheKeysOrder` rather than
     /// undefined dictionary iteration order).
     private func setSearchCacheEntry(_ entry: SearchEntry, for id: URL) {
-        // searchLock.lock()
         if searchCache[id] == nil {
             searchCacheKeysOrder.append(id)
         }
         searchCache[id] = entry
-        // searchLock.unlock()
     }
 
-    /// Evicts oldest entries from the search cache when it exceeds limits.
-    /// Must be called with `searchLock` held.
     /// Persists extracted text on the document so a future launch can seed
     /// the search cache without re-extracting (PDFs) or re-decoding.
     /// Saves only when the stored value actually changes, so repeated index
     /// maintenance never triggers sync churn.
+    ///
+    /// Refuses to touch a document that was deleted while background work was
+    /// in flight: setting an attribute on a deleted managed object raises an
+    /// NSException in Core Data.
     private func persistExtractedText(_ text: String, for doc: VaultDoc) {
+        guard !doc.isDeleted else { return }
         guard (doc.extractedText ?? "") != text else { return }
         doc.extractedText = text
         _ = save()
     }
 
     /// Evicts oldest entries from the search cache when it exceeds limits.
-    /// Must be called with `searchLock` held.
     ///
     /// Evicts by `searchCacheKeysOrder` — the earliest-inserted entries —
     /// rather than arbitrary dictionary iteration order.
@@ -265,11 +270,8 @@ extension Library {
         )
         guard !needle.isEmpty else { return docs(in: nil as VaultSection?) }
 
-        // Snapshot cache under lock to prevent concurrent modification during search
-        var snapshot: [URL: String]
-        // searchLock.lock()
-        snapshot = searchCache.mapValues { $0.content }
-        // searchLock.unlock()
+        // Snapshot the cache before the search loop (MainActor: no concurrent mutation possible).
+        let snapshot: [URL: String] = searchCache.mapValues { $0.content }
 
         var matches: [VaultDoc] = []
         
@@ -322,25 +324,32 @@ extension Library {
             data.count <= VaultSearch.maxPDFSearchBytes
         else { return }
 
-        // Check-and-insert without holding the lock across the whole closure.
-        // searchLock.lock()
-        guard !searchInflight.contains(id) else {
-            // searchLock.unlock()
-            return
-        }
+        guard !searchInflight.contains(id) else { return }
         searchInflight.insert(id)
         let dataCopy = data
-        // searchLock.unlock()
 
         // Track the task so it can be cancelled if its document is removed
-        // before extraction finishes (see maintainSearchIndex).
+        // before extraction finishes (see `pruneSearchIndex`).
         let extraction = Task { @MainActor in
             let extracted = await Task.detached(priority: .utility) {
                 VaultSearch.pdfText(from: dataCopy)
             }.value
+            // `Task.detached` does not inherit cancellation of this outer task,
+            // and the outer task can be cancelled (document deleted) while the
+            // detached work runs. Stop before any state write in that case.
+            guard !Task.isCancelled else {
+                searchInflight.remove(id)
+                inFlightExtractions[id] = nil
+                return
+            }
             let normalized = await Task.detached(priority: .utility) {
                 VaultSearch.normalize(extracted)
             }.value
+            guard !Task.isCancelled else {
+                searchInflight.remove(id)
+                inFlightExtractions[id] = nil
+                return
+            }
 
             updateSearchCacheAfterPDFExtraction(id: id, fingerprint: fingerprint, content: normalized)
 
@@ -349,20 +358,18 @@ extension Library {
             }
         }
 
-        // searchLock.lock()
         inFlightExtractions[id] = extraction
-        // searchLock.unlock()
     }
 
-    /// Applies a finished PDF extraction to the cache under the search lock.
+    /// Applies a finished PDF extraction to the cache.
     private func updateSearchCacheAfterPDFExtraction(id: URL, fingerprint: String, content: String) {
-        // searchLock.lock()
         searchInflight.remove(id)
         inFlightExtractions[id] = nil
+        // The document may have been deleted since extraction started; a
+        // pruned cache has no entry to update, so this is a no-op then.
         if let entry = searchCache[id], entry.fingerprint == fingerprint {
             evictOldestSearchEntries()
             searchCache[id]?.content = content
         }
-        // searchLock.unlock()
     }
 }

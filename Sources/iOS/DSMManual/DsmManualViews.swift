@@ -82,6 +82,15 @@ struct DsmManualView: View {
                 onEntryOpened?()
             }
         }
+        .onChange(of: initialEntry) { _, entry in
+            // This tab is retained (hidden) when another tab is selected, so
+            // `onAppear` doesn't re-fire for a later universal-search choice;
+            // react to a new entry arriving while the tab is retained.
+            guard let entry else { return }
+            searchText = entry.title
+            path.append(entry)
+            onEntryOpened?()
+        }
     }
 
     // MARK: - Search

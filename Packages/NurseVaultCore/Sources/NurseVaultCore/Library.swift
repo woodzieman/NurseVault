@@ -42,12 +42,12 @@ public final class Library {
     public private(set) var lastSaveError: Error? = nil
 
     @ObservationIgnored private let container: NSPersistentCloudKitContainer
-    @ObservationIgnored private let context: NSManagedObjectContext
+    @ObservationIgnored let context: NSManagedObjectContext
     @ObservationIgnored private var pathMonitor: NWPathMonitor?
     @ObservationIgnored private var syncObserver: NSObjectProtocol?
     @ObservationIgnored private var cloudAvailable = false
     @ObservationIgnored private var isOnline = false
-    @ObservationIgnored private var isStoreLoaded = false
+    @ObservationIgnored var isStoreLoaded = false
     @ObservationIgnored var searchCache: [URL: SearchEntry] = [:]
     /// Tracks cache entry insertion order so `evictOldestSearchEntries`
     /// removes the *earliest inserted* entries (not arbitrary dictionary
@@ -57,14 +57,14 @@ public final class Library {
     /// Timestamp of the last full index pass; skips redundant full passes
     /// within 3 seconds (rapid saves, imports, moves coalesce).
     @ObservationIgnored var lastIndexTimestamp: Date? = nil
-    /// Protects concurrent access to `searchCache`, `searchCacheKeysOrder`,
-    /// `searchInflight`, and `lastIndexTimestamp`.
-    @ObservationIgnored var searchLock = NSLock()
+    /// Completion time of the last full `reload()`; lets lifecycle-driven
+    /// refreshes coalesce (see `reloadIfStale`).
+    @ObservationIgnored var lastFullReloadDate: Date? = nil
 
     /// In-flight PDF-extraction tasks keyed by document cache ID, so a task can
     /// be cancelled if its document is removed before extraction finishes.
     @ObservationIgnored var inFlightExtractions: [URL: Task<Void, Never>] = [:]
-    private var iso8601Formatter: ISO8601DateFormatter = { let f = ISO8601DateFormatter(); return f }()
+    var iso8601Formatter: ISO8601DateFormatter = { let f = ISO8601DateFormatter(); return f }()
 
     /// Watch-friendly summary data, loaded from the App Group file.
     /// Used on watchOS when the Core Data store is empty.
@@ -234,21 +234,13 @@ public final class Library {
         setOnline(monitor.currentPath.status == .satisfied)
     }
 
-    /// `CKContainer.default()` throws when the app has no CloudKit container
-    /// entitlement (e.g. an unsigned development build), so check first.
-    nonisolated private static func hasCloudKitEntitlement() -> Bool {
-        // Bundle.infoDictionary does not reliably expose entitlements.
-        // The presence of the CloudKit entitlement can only be tested at runtime
-        // by attempting to use CKContainer. Returning true lets refreshAccountStatus
-        // try the account check and fail gracefully if the entitlement is missing.
-        return true
-    }
-
+    /// Queries the CloudKit account state.
+    ///
+    /// `CKContainer.default()` can throw when the running build has no
+    /// CloudKit container entitlement (e.g. an unsigned development build);
+    /// the `accountStatus` callback reports that as `.noAccount`, so no
+    /// separate entitlement pre-check is needed.
     private func refreshAccountStatus() {
-        guard Self.hasCloudKitEntitlement() else {
-            setCloudAvailable(false)
-            return
-        }
         CKContainer.default().accountStatus { [weak self] status, _ in
             let available = status == .available
             Task { @MainActor in
@@ -365,6 +357,7 @@ public final class Library {
         }
         await maintainSearchIndex()
         writeSummary()
+        lastFullReloadDate = Date()
         // On watchOS the Core Data store is always empty (separate store URL).
         // Fall back to the watch-friendly summary written by the main app.
         #if os(watchOS)
@@ -380,53 +373,17 @@ public final class Library {
         #endif
     }
 
-    // MARK: - Watch-friendly computed properties
-
-    /// Sections available on the watch: Core Data if populated, otherwise from summary.
-    public var watchSections: [WatchSection] {
-        if !sections.isEmpty {
-            // Core Data has data (running on iPhone/Mac) — wrap it.
-            return sections.map { WatchSection(id: $0.objectID.uriRepresentation().absoluteString, name: $0.name, icon: $0.icon) }
-        }
-        // Core Data is empty (watchOS) — use summary.
-        guard let summary = watchSummary else { return [] }
-        return summary.sections.map { WatchSection(
-            id: $0.name ?? "", 
-            name: $0.name, 
-            icon: $0.icon
-        )}
-    }
-
-    private func watchDoc(from doc: VaultDoc) -> WatchDoc {
-        WatchDoc(
-            id: doc.objectID.uriRepresentation().absoluteString,
-            title: doc.title,
-            fileName: doc.fileName,
-            mimeType: doc.mimeType,
-            noteText: doc.extractedText ?? doc.noteText,
-            addedDateISO: doc.addedDate.map { iso8601Formatter.string(from: $0) },
-            sectionName: doc.section?.name,
-            sectionIcon: doc.section?.icon
-        )
-    }
-
-    /// Documents available on the watch: Core Data if populated, otherwise from summary.
-    public var watchDocs: [WatchDoc] {
-        if !docs.isEmpty {
-            return docs.map(watchDoc(from:))
-        }
-        guard let summary = watchSummary else { return [] }
-        return summary.documents.enumerated().map { idx, doc in
-            WatchDoc(
-                id: doc.title ?? doc.fileName ?? "doc-\(idx)",
-                title: doc.title,
-                fileName: doc.fileName,
-                mimeType: doc.mimeType,
-                noteText: doc.noteText,
-                addedDateISO: doc.addedDateISO,
-                sectionName: doc.sectionName,
-                sectionIcon: doc.sectionIcon
-            )
+    /// Reloads local data only when the last full `reload()` finished more
+    /// than `maxAge` seconds ago, so routine lifecycle events (returning to
+    /// the foreground) coalesce instead of each triggering a full vault
+    /// re-fetch plus an App Group summary rewrite (audit §5.2). CloudKit
+    /// sync-import events deliberately bypass this and call `reload()`
+    /// directly — they are the reason reloads exist.
+    public func reloadIfStale(maxAge: TimeInterval = 60) async {
+        guard let last = lastFullReloadDate,
+              Date().timeIntervalSince(last) < maxAge else {
+            await reload()
+            return
         }
     }
 
@@ -443,89 +400,6 @@ public final class Library {
         request.predicate = NSPredicate(format: "objectID == %@", objectID)
         request.fetchLimit = 1
         return try? context.fetch(request).first
-    }
-
-    /// Filtered documents matching the search text, from either source.
-    public func watchDocs(matching query: String) -> [WatchDoc] {
-        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return [] }
-        return watchDocs.filter { doc in
-            (doc.title ?? "").localizedCaseInsensitiveContains(trimmed) ||
-            (doc.fileName ?? "").localizedCaseInsensitiveContains(trimmed) ||
-            (doc.noteText ?? "").localizedCaseInsensitiveContains(trimmed)
-        }
-    }
-
-    /// Documents in a specific watch section.
-    public func watchDocs(in watchSection: WatchSection) -> [WatchDoc] {
-        guard !sections.isEmpty else {
-            return watchDocs.filter { $0.sectionName == watchSection.name }
-        }
-        let target = sections.first { $0.name == watchSection.name }
-        guard let section = target else { return [] }
-        return docs(in: section).map(watchDoc(from:))
-    }
-
-    /// Refreshes the small summary the watch widget reads for its complication,
-    /// plus the detailed watch summary with section/document metadata.
-    private func writeSummary() {
-        VaultSummary.write(
-            .init(
-                sectionCount: sections.count,
-                documentCount: docs.count,
-                updatedAt: Date()
-            )
-        )
-        writeWatchSummaryInternal()
-        #if os(watchOS)
-        // The watch app is the only process on the watch, so it can ask
-        // WidgetKit to re-run the widget's timeline right away instead of
-        // letting the complication wait for its 30-minute refresh.
-        // watchOS's WidgetCenter has no no-argument `reloadTimelines()`,
-        // so the kind is passed explicitly (single source of truth in
-        // `VaultWidget.complicationKind`). Other platforms have no Nurse
-        // Vault widget, so this is a no-op there.
-        WidgetCenter.shared.reloadTimelines(ofKind: VaultWidget.complicationKind)
-        #endif
-    }
-
-    /// Writes the watch summary immediately, even outside the normal save/reload
-    /// cycle. Used by the main app on launch to ensure the watch has data right away.
-    public func writeWatchSummaryForced() {
-        guard isStoreLoaded else { return }
-        writeWatchSummaryInternal()
-    }
-
-    private func writeWatchSummaryInternal() {
-        // Only include sections that are set to sync to watch.
-        let syncedSections = sections.filter { $0.syncToWatch }
-        let sectionEntries = syncedSections.map { WatchVaultSummary.SectionEntry(
-            name: $0.name,
-            icon: $0.icon
-        )}
-        // Only include docs from synced sections.
-        let syncedSectionIDs = Set(syncedSections.map { $0.objectID })
-        let docEntries = docs.filter { doc in
-            guard let section = doc.section else { return false }
-            return syncedSectionIDs.contains(section.objectID)
-        }.map { doc -> WatchVaultSummary.DocEntry in
-            WatchVaultSummary.DocEntry(
-                title: doc.title,
-                fileName: doc.fileName,
-                mimeType: doc.mimeType,
-                noteText: doc.noteText,
-                addedDateISO: doc.addedDate.map { iso8601Formatter.string(from: $0) },
-                sectionName: doc.section?.name,
-                sectionIcon: doc.section?.icon
-            )
-        }
-        WatchVaultSummary.write(
-            .init(
-                sections: sectionEntries,
-                documents: docEntries,
-                updatedAt: Date()
-            )
-        )
     }
 
     /// Saves pending Core Data changes to the store. Returns `true` on
@@ -546,41 +420,6 @@ public final class Library {
             lastSaveError = error
             return false
         }
-    }
-
-    // MARK: - Code Blue content
-
-    /// The built-in vault section that hosts the resuscitation content.
-    private static let codeBlueSectionName = "Code Blue"
-    private static let codeBlueSectionIcon = "cross.vial"
-
-    /// Ensures the built-in Code Blue content — the ACLS and PALS resuscitation
-    /// algorithms plus the drug dosing used during those algorithms — is present
-    /// in the vault.
-    ///
-    /// Fresh installs create the empty "Code Blue" default section and seed the
-    /// built-in documents through `ensureDefaultSections`. Installs that already
-    /// have a vault get the built-in documents added to their existing Code Blue
-    /// section when missing, so the new ACLS/PALS material ships without a vault
-    /// reset.
-    public func ensureCodeBlueContent() {
-        guard isStoreLoaded else { return }
-        guard let section = codeBlueSection() else { return }
-        let existingTitles = Set(docs(in: section).map { $0.title ?? "" })
-        for algorithm in [CodeBlueContent.adultACLS, CodeBlueContent.pediatricPALS] {
-            if existingTitles.contains(algorithm.title) { continue }
-            _ = addNote(title: algorithm.title, body: algorithm.documentBody, to: section)
-        }
-    }
-
-    /// Finds the built-in Code Blue section.
-    private func codeBlueSection() -> VaultSection? {
-        if let existing = sections.first(where: { $0.name == Self.codeBlueSectionName }) {
-            return existing
-        }
-        let request = NSFetchRequest<VaultSection>(entityName: "Section")
-        request.predicate = NSPredicate(format: "name == %@", Self.codeBlueSectionName)
-        return try? context.fetch(request).first
     }
 
     // MARK: - Sections
@@ -730,185 +569,6 @@ public final class Library {
     // MARK: - Documents
 
     @discardableResult
-    public func addDocument(
-        imported: ImportedFile,
-        noteText: String? = nil,
-        extractedText: String? = nil,
-        to section: VaultSection? = nil,
-        in folder: VaultFolder? = nil
-    ) -> VaultDoc {
-        let doc = VaultDoc(context: context)
-        doc.title = imported.title
-        doc.noteText = noteText
-        doc.extractedText = extractedText
-        doc.fileName = imported.fileName
-        doc.mimeType = imported.mimeType
-        doc.fileData = imported.data
-        doc.addedDate = Date()
-        doc.section = folder?.section ?? section
-        doc.folder = folder
-        let saved = save()
-        Task { await reload(suppressIfSaved: saved) }
-        return doc
-    }
-
-    /// The outcome of a folder import, for the UI to summarize.
-    public struct FolderImportResult: Sendable {
-        public var folderName: String
-        public var importedCount: Int
-        public var skippedNames: [String]
-        public var skippedByTotalLimit: Int
-
-        public var summary: String {
-            let skippedDetails = skippedDetails
-            guard importedCount > 0 else {
-                return skippedNames.isEmpty
-                    ? "“\(folderName)” didn’t contain any importable files."
-                    : "Nothing could be imported from “\(folderName)”.\n\(skippedDetails)"
-            }
-            let imported = importedCount == 1 ? "1 document" : "\(importedCount) documents"
-            let base = "Imported \(imported) into “\(folderName)”."
-            guard skippedNames.isEmpty else { return base + "\n" + skippedDetails }
-            guard skippedByTotalLimit > 0 else { return base }
-            return base + " (folder total limit reached; \(skippedByTotalLimit) additional file\(skippedByTotalLimit == 1 ? " was" : "s were") skipped due to total import limit)"
-        }
-
-        private var skippedDetails: String {
-            let count = skippedNames.count
-            let verb = count == 1 ? "1 file was" : "\(count) files were"
-            let names = skippedNames.prefix(5).joined(separator: ", ")
-            let extra = count > 5 ? ", and \(count - 5) more" : ""
-            var text = "\(verb) skipped (too large or unreadable): \(names)\(extra)"
-            if skippedByTotalLimit > 0 {
-                text += "; \(skippedByTotalLimit) additional file\(skippedByTotalLimit == 1 ? " was" : "s were") skipped (total import limit reached)"
-            }
-            return text
-        }
-    }
-
-    /// Imports a directory as a new folder, mirroring its subdirectories as
-    /// nested vault folders. Files that are unreadable or over the size
-    /// limit are skipped and reported, never fatal.
-    public func importFolder(
-        at url: URL,
-        to section: VaultSection? = nil,
-        in folder: VaultFolder? = nil
-    ) -> FolderImportResult {
-        let name = url.lastPathComponent
-        let neededScope = url.startAccessingSecurityScopedResource()
-        defer {
-            if neededScope {
-                url.stopAccessingSecurityScopedResource()
-            }
-        }
-
-        // Sibling folders of the destination, for collision-free naming.
-        var destinationNames = Set(
-            folders
-                .filter {
-                    if let folder {
-                        return $0.parent === folder
-                    }
-                    return $0.parent == nil && (section == nil || $0.section === section)
-                }
-                .compactMap { $0.name?.lowercased() }
-        )
-
-        let rootName = Self.uniqueName(name, among: &destinationNames)
-        let root = VaultFolder(context: context)
-        root.name = rootName
-        root.section = folder?.section ?? section
-        root.parent = folder
-
-        var progress = ImportProgress()
-        importDirectory(url, into: root, section: section, existingNames: destinationNames, progress: &progress)
-        let saved = save()
-        Task { await reload(suppressIfSaved: saved) }
-        return .init(
-            folderName: rootName,
-            importedCount: progress.imported,
-            skippedNames: progress.skipped,
-            skippedByTotalLimit: progress.skippedByLimit
-        )
-    }
-
-    /// The maximum total data size for a single folder import. Files beyond
-    /// this limit are skipped (even if they are under 48 MB individually).
-    private static let maxImportBytes = 1 * 1024 * 1024 * 1024  // 1 GB
-
-    private struct ImportProgress {
-        var imported: Int = 0
-        var skipped: [String] = []
-        var bytesUsed: Int64 = 0
-        var skippedByLimit: Int = 0
-    }
-
-    /// Walks `url` into `vaultFolder`, creating nested folders and documents.
-    /// Files that would push the total beyond `maxImportBytes` are skipped.
-    private func importDirectory(
-        _ url: URL,
-        into vaultFolder: VaultFolder,
-        section: VaultSection?,
-        existingNames: Set<String>,
-        progress: inout ImportProgress
-    ) {
-        var names = existingNames
-        for entry in FileSupport.directoryEntries(at: url) {
-            if FileSupport.isDirectory(at: entry) {
-                let unique = Self.uniqueName(entry.lastPathComponent, among: &names)
-                let subfolder = VaultFolder(context: context)
-                subfolder.name = unique
-                subfolder.section = vaultFolder.section ?? section
-                subfolder.parent = vaultFolder
-                names.insert(unique.lowercased())
-                importDirectory(entry, into: subfolder, section: section, existingNames: [], progress: &progress)
-            } else if progress.bytesUsed < Self.maxImportBytes {
-                do {
-                    let file = try FileSupport.importFile(at: entry)
-                    let doc = VaultDoc(context: context)
-                    doc.title = file.title
-                    doc.fileName = file.fileName
-                    doc.mimeType = file.mimeType
-                    doc.fileData = file.data
-                    doc.addedDate = Date()
-                    doc.section = vaultFolder.section ?? section
-                    doc.folder = vaultFolder
-                    progress.imported += 1
-                    progress.bytesUsed += Int64(file.data.count)
-                } catch {
-                    progress.skipped.append(entry.lastPathComponent)
-                }
-            } else {
-                progress.skippedByLimit += 1
-                progress.skipped.append(entry.lastPathComponent)
-            }
-        }
-    }
-
-    /// A name that doesn’t collide with the given sibling names
-    /// (case-insensitive); appends “ (2)”, “ (3)”, and so on.
-    /// The chosen name is recorded in `names` so later calls in the same
-    /// run can’t reuse it.
-    private static func uniqueName(_ base: String, among names: inout Set<String>) -> String {
-        var candidate = base
-        var index = 2
-        var attempts = 0
-        let maxAttempts = 1_000
-        while names.contains(candidate.lowercased()) {
-            attempts += 1
-            if attempts > maxAttempts {
-                // Prevent pathological infinite loops; return a timestamped name.
-                candidate = "\(base) (\(Int(Date().timeIntervalSince1970)))"
-                break
-            }
-            candidate = "\(base) (\(index))"
-            index += 1
-        }
-        names.insert(candidate.lowercased())
-        return candidate
-    }
-
-    @discardableResult
     public func addNote(title: String, body: String, to section: VaultSection?, in folder: VaultFolder? = nil) -> VaultDoc {
         let doc = VaultDoc(context: context)
         doc.title = title
@@ -954,62 +614,6 @@ public final class Library {
         Task { await reload(suppressIfSaved: saved) }
     }
 
-    // MARK: - Books
-    
-    /// Documents flagged as books (totalPages > 0, set by `addBook`).
-    /// These are excluded from the general document list and appear
-    /// only in the Books section.
-    public var books: [VaultDoc] {
-        docs.filter { $0.isBook }
-            .sorted { ($0.title ?? "").localizedCompare($1.title ?? "") == .orderedAscending }
-    }
-    
-    /// Adds a document as a book with extracted text and page metadata.
-    /// Returns the created document.
-    @discardableResult
-    public func addBook(
-        imported: ImportedFile,
-        extractedText: String? = nil
-    ) -> VaultDoc {
-        let doc = addDocument(
-            imported: imported,
-            extractedText: extractedText,
-            to: nil,
-            in: nil
-        )
-        // Determine page count from PDF data.
-        let pageCount: Int
-        #if canImport(PDFKit)
-        if let pdf = PDFDocument(data: imported.data) {
-            pageCount = pdf.pageCount
-        } else {
-            pageCount = 0
-        }
-        #else
-        pageCount = 0
-        #endif
-        doc.markAsBook(totalPages: pageCount)
-        let saved = save()
-        Task { await reload(suppressIfSaved: saved) }
-        return doc
-    }
-    
-    /// Toggles a bookmark on a specific page of a book document.
-    /// Updates the in-memory state and persists the change.
-    public func toggleBookmark(_ doc: VaultDoc, page: Int) {
-        doc.toggleBookmarkPage(page)
-        let saved = save()
-        Task { await reload(suppressIfSaved: saved) }
-    }
-    
-    /// Saves reading progress for a book document.
-    /// Updates the current page and last-read timestamp, persists the change.
-    public func saveBookReadingProgress(_ doc: VaultDoc, page: Int) {
-        doc.updateReadingProgress(to: page)
-        let saved = save()
-        Task { await reload(suppressIfSaved: saved) }
-    }
-    
     /// Documents directly in one section, or everything when `section` is
     /// nil. Documents inside folders of the section count toward the section
     /// (a document's `section` always names the top-level section it

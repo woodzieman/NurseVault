@@ -30,7 +30,6 @@ The sidebar ships with fixed read-only reference entries (plus your own user sec
 | Merck Manual | book | 2,834 medical topics by specialty |
 | DSM-5-TR | book.fill | 54 disorders with full diagnostic criteria, searchable |
 | Labs | testtube.2 | Normal lab values (~70 tests in 15 categories, each described), standardized panels, therapeutic drug monitoring |
-| Books | book.closed.fill | Imported PDF/text/RTF books, indexed for full-text search |
 
 User sections can be renamed, reordered (drag), or deleted at any time. All reference entries are bundled with the app — read-only, offline-capable, never synced to iCloud.
 
@@ -53,8 +52,7 @@ User sections can be renamed, reordered (drag), or deleted at any time. All refe
 - **Bundled drug reference** — Complete Merck Manual Professional drug dataset (2,383 drugs, ~350 MB in `DrugInfo/`). Lives in the app bundle, not the vault: always present, offline-capable, never synced to iCloud. Search by name, brand name (instant), or full content (few-second scan with snippets).
 - **Notes** — Pure text references (**Add → New Note**).
 - **Camera** — Capture from camera and store as a syncing image (iPhone/iPad).
-- **Books** — **Add → Import Book** (or the Books sidebar entry) ingests PDF, text, or RTF files: a progress bar tracks extraction, the full text is stored on the document, and it is indexed so the book is immediately searchable from the universal search bar (including on the watch).
-- **Search** — Find documents by title, file name, notes, or file content (PDFs/text/books). Available in main app toolbar and watch search pages.
+- **Search** — Find documents by title, file name, notes, or file content (PDFs/text). Available in main app toolbar and watch search pages.
 
 ---
 

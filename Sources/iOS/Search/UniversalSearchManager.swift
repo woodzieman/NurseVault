@@ -58,12 +58,10 @@ class UniversalSearchManager {
         // Search in DSM-5-TR Topics (Name/Title/Code)
         let dsmHits = dsmLibrary.nameHits(for: query).map { SearchResult.dsmTopic($0.entry) }
         
-        // Search in User Vault Documents (Title/Content/Extracted Text)
-        let docHits = library.docs.filter { doc in
-            (doc.title?.localizedCaseInsensitiveContains(query) == true) ||
-            (doc.noteText?.localizedCaseInsensitiveContains(query) == true) ||
-            (doc.extractedText?.localizedCaseInsensitiveContains(query) == true)
-        }.map { SearchResult.document($0) }
+        // Search in User Vault Documents (Title/Content/Extracted Text).
+        // `docs(matching:)` uses the cached, diacritic-folded index instead
+        // of re-scanning raw content on the main actor per keystroke.
+        let docHits = library.docs(matching: query).map { SearchResult.document($0) }
         
         results = drugHits + topicHits + dsmHits + docHits
         isSearching = false

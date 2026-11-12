@@ -190,37 +190,42 @@ struct ImportView: View {
                 switch result {
                 case .success(let urls):
                     let targetFolder = makeSaveFolder()
-                    var failures: [String] = []
-                    var folderSummaries: [String] = []
-                    for url in urls {
-                        if FileSupport.isDirectory(at: url) {
-                            let summary = library.importFolder(
-                                at: url,
-                                to: targetFolder?.section ?? section,
-                                in: targetFolder
-                            ).summary
-                            folderSummaries.append(summary)
-                        } else {
-                            do {
-                                let imported = try FileSupport.importFile(at: url)
-                                library.addDocument(
-                                    imported: imported,
+                    // The file reads and folder walk run off the main actor
+                    // (`importFileAsync` / `importFolder`); the results are
+                    // applied on the main actor with a single save each.
+                    Task { @MainActor in
+                        var failures: [String] = []
+                        var folderSummaries: [String] = []
+                        for url in urls {
+                            if FileSupport.isDirectory(at: url) {
+                                let summary = await library.importFolder(
+                                    at: url,
                                     to: targetFolder?.section ?? section,
                                     in: targetFolder
-                                )
-                            } catch {
-                                failures.append(error.localizedDescription)
+                                ).summary
+                                folderSummaries.append(summary)
+                            } else {
+                                do {
+                                    let imported = try await FileSupport.importFileAsync(at: url)
+                                    library.addDocument(
+                                        imported: imported,
+                                        to: targetFolder?.section ?? section,
+                                        in: targetFolder
+                                    )
+                                } catch {
+                                    failures.append(error.localizedDescription)
+                                }
                             }
                         }
-                    }
-                    if !folderSummaries.isEmpty {
-                        errorMessage = folderSummaries.joined(separator: "\n")
-                        showingErrorAlert = true
-                    } else if let first = failures.first {
-                        errorMessage = first
-                        showingErrorAlert = true
-                    } else {
-                        dismiss()
+                        if !folderSummaries.isEmpty {
+                            errorMessage = folderSummaries.joined(separator: "\n")
+                            showingErrorAlert = true
+                        } else if let first = failures.first {
+                            errorMessage = first
+                            showingErrorAlert = true
+                        } else {
+                            dismiss()
+                        }
                     }
                 case .failure(let error):
                     errorMessage = error.localizedDescription
