@@ -53,11 +53,14 @@ platform :ios do
       api_key: ASC_API_KEY,
       # Pin the version explicitly: with no ipa passed, deliver's dynamic :ipa
       # default (newest *.ipa in cwd) would make it infer the version from a
-      # stale repo-root .ipa.
-      app_version: "2.4",
+      # stale repo-root .ipa. Keep in sync with MARKETING_VERSION.
+      app_version: "5.8.0",
       skip_binary_upload: true,
       force: true,
-      precheck_include_in_app_purchases: false
+      precheck_include_in_app_purchases: false,
+      # The local metadata dir holds untracked helper folders (e.g. version/)
+      # that aren't valid locale names; we never upload from them here.
+      ignore_language_directory_validation: true
     )
   end
 end
