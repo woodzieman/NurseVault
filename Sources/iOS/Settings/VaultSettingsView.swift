@@ -63,6 +63,18 @@ struct VaultSettingsView: View {
                           systemImage: "lock.shield")
                 }
 
+                Section("AI Assistant") {
+                    Toggle(isOn: Binding(
+                        get: { UserDefaults.standard.bool(forKey: "assistant.thinking.enabled") },
+                        set: { UserDefaults.standard.set($0, forKey: "assistant.thinking.enabled") }
+                    )) {
+                        Label("Show reasoning steps", systemImage: "brain")
+                    }
+                    Text("When enabled, models that support chain-of-thought (e.g., Qwen3) will show their reasoning process before the final answer. MedGemma 2 does not use this — answers appear immediately.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
                 Section("Agreement & Compliance") {
                     NavigationLink {
                         AgreementSettingsView()

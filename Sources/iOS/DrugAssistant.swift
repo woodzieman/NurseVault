@@ -107,7 +107,11 @@ final class AssistantController {
 
     /// Whether the active model needs explicit `/no_think` prompting. Qwen3-family
     /// models otherwise burn the token budget on chain-of-thought meta-analysis.
+    /// Respects the user's Settings toggle: when "Show reasoning steps" is on,
+    /// the model is allowed to think even if the family would normally suppress it.
     var disableThinkingForCurrentModel: Bool {
+        let userWantsThinking = UserDefaults.standard.bool(forKey: "assistant.thinking.enabled")
+        if userWantsThinking { return false }
         if case .loaded(let url) = modelState {
             return GroundingPromptBuilder.modelRequiresNoThinking(modelFileName: url.lastPathComponent)
         }
