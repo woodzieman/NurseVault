@@ -11,7 +11,7 @@ Method: (1) re-verified a sample of the 2026-12-05 audit's §13 "implemented" cl
 Priority order:
 
 1. **[High] Watch drug index is stale and internally inconsistent.** `Sources/Watch/Resources/WatchReference/drugs.{index,content}` were built **Nov 3** (4,004 index entries) but `DrugInfo/` now holds **2,556** monographs — the 173 folders added **Nov 12** postdate the build, and the entry count doesn't match either the old 2,383 baseline or the current 2,556. The watch drug reference cannot be trusted until `python3 scripts/build_watch_reference.py` is rerun and the diff reviewed (the README's own rule). This must happen before any card work so the rebuild baseline is known.
-2. **[High] `monograph_report.csv` has corrupted quoting.** Of 319 rows, only ~66 carry real flags (33 `pronunciation_like`, 31 `no_drug_name`, 2 `short_or_numeric`); ~100 rows have brand names with unquoted commas bleeding into the `issue` column. Fix the CSV writer (quote all fields) before using the report as curation input for the card replacement — it is the primary quality signal for that project.
+2. **[Medium] `monograph_report.csv` flag counts undercounted by naive parsing.** The CSV is properly quoted (verified with Python `csv` module: all 319 rows have exactly 6 fields). However, naive `awk -F,` parsing miscounts because brand names contain quoted commas. Correct totals: **59** `pronunciation_like` + **31** `no_drug_name` + **2** `short_or_numeric` = **92 flags** across 318 data rows. Use `csv.reader` (not field-splitting) when consuming this file for curation.
 3. **[Medium] No automated tests for NurseVaultCore.** The vault engine (store load/save, import pipeline, search cache, eviction) has zero test coverage; the two highest-risk areas from the Dec 5 audit (§5.1 store-load failure, §5.2 save failures) were fixed but are unverified by tests. `NurseVaultLLM` by contrast has 21 passing tests including real-monograph grounding.
 4. **[Medium] 5.8.0 store metadata (description + what's-new) is not yet pushed.** `fastlane upload_metadata` hits the ASC API bug where deliver tries to *create* the existing `en-US` localization ("already exists. Try updating."). A direct spaceship update works; the correct attribute payload is documented in §5.4 and still needs one run.
 5. **[Medium] App Store distribution profile is manually maintained.** `nv-store-580` (created via `sigh` + API key, expires **2027-09-29**) is the only store profile carrying `increased-memory-limit`. Headless automatic signing cannot regenerate profiles (no Apple ID account visible outside the Xcode GUI session). Procedure documented in §5.3 — keep it there until a `match`-style setup exists.
@@ -115,7 +115,7 @@ No regressions found in the sampled items. The remaining §13 claims were not re
 6. **Count surfaces:** README, App Store description (2,556), `RootView.swift:743,1021` comments (stale 2,383).
 
 ### 6.2 Quality signals for the refresh
-- `monograph_report.csv`: 319 rows; real flags = 33 `pronunciation_like` + 31 `no_drug_name` + 2 `short_or_numeric`; **~100 rows corrupted by unquoted commas** (§1.2). These flags are exactly the OCR/pronunciation noise the "clean cards" effort should eliminate.
+- `monograph_report.csv`: 319 rows (318 data + header); properly quoted CSV (verified with Python `csv` module). Flags: **59** `pronunciation_like` + **31** `no_drug_name` + **2** `short_or_numeric` = **92 total**. These flags are exactly the OCR/pronunciation noise the "clean cards" effort should eliminate. **Parse with `csv.reader`, not `awk -F,`** — brand names contain quoted commas that break naive field splitting.
 - 173 monographs added Nov 12 postdate the watch build — any card work should start from a regenerated index (§1.1).
 
 ### 6.3 Replacement plan — IV set + all-others set
@@ -147,7 +147,7 @@ No regressions found in the sampled items. The remaining §13 claims were not re
 ## 7. Known issues & risks (current short list)
 
 1. Watch drug index stale/inconsistent (§1.1) — **High**, blocks trust in the watch reference.
-2. `monograph_report.csv` quoting corruption (§1.2) — **High** for the card project specifically.
+2. `monograph_report.csv` parsing caveat (§1.2) — **Medium**: file is correctly quoted, but naive parsers miscount; use `csv.reader`.
 3. NurseVaultCore untested (§1.3) — **Medium**.
 4. 5.8.0 whatsNew/description push pending (§5.4) — **Medium**, 5-minute fix, payload verified.
 5. Store profile is hand-maintained; headless signing cannot regenerate (§5.3) — **Medium**, documented.

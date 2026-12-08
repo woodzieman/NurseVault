@@ -40,7 +40,7 @@ AuthKey_*.p8
 # fastlane deliver artifacts (regenerated on every run)
 fastlane/report.xml
 fastlane/Preview.html
-fastlane/metadata/
+# fastlane/metadata/ is tracked (en-US description/keywords/release_notes are source, not artifacts)
 fastlane/screenshots/
 
 # macOS
