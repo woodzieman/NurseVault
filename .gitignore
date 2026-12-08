@@ -18,6 +18,17 @@ NurseVault 2026-09-27 19-09-24/
 
 # Experiment / backup folders from earlier sessions (local only)
 project_backup/
+
+# Local tool caches (regenerable)
+.fastlane/
+.local/
+
+# Stray Xcode output created when HOME resolves to the project dir
+# (tooling quirk: Xcode wrote Archives/Logs/Caches here instead of ~/Library)
+/Library/
+
+# Old root-level IPAs are the deliver "newest *.ipa in cwd" trap — never regenerate;
+# release IPAs belong in build/export/fastlane/ (ignored above) or .asc/ (tracked).
 project_backup_*.tar.gz
 nursevault 2.0/
 test 3 on fast lane or whatever/
