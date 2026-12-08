@@ -13,6 +13,7 @@ NurseVault 2026-09-27 19-09-24/
 *.xctestproducts/
 
 # Build artifacts (regenerable; never commit)
+.asc/artifacts/*.dSYM.zip
 *.ipa
 *.cer
 
