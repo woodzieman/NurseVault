@@ -9,7 +9,14 @@ struct NurseVaultApp: App {
     @State private var dsmLibrary = DsmTopicLibrary()
     /// Versioned professional-use agreement manager. Gates first launch and
     /// re-prompts when the agreement version changes (HAI-DEF §3.1 flow-down).
-    @State private var agreementManager = AgreementManager()
+    ///
+    /// MUST be @StateObject, not @State: AgreementManager is a classic
+    /// ObservableObject (@Published status), and @State does not observe
+    /// ObservableObject classes — only @Observable types. With @State the
+    /// App body never invalidates when recordAcceptance() updates status,
+    /// so the gate condition below never re-evaluates and the user is stuck
+    /// on AgreementView after tapping "I Agree" (fixed 2026-12-08).
+    @StateObject private var agreementManager = AgreementManager()
     /// Drives the re-acceptance sheet; set on launch if a newer agreement
     /// version exists than the one last accepted.
     @State private var showingReAcceptance = false
