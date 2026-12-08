@@ -1,5 +1,6 @@
 • New: AI assistant answers from the app's references first; when nothing matches it answers from general knowledge and clearly says so
 • New: "Thinking…" indicator while the model prepares its answer
-• New: tokens-per-second (⚡ tok/s) shown after each AI response
+• New: tokens-per-second shown after each AI response
+• New: Settings toggle to show or suppress model reasoning steps
 • Fixed: AI model download now continues with the screen locked (background transfer); progress updates reliably
 • Fixed: the professional-use agreement screen could hang after tapping "I Agree"
