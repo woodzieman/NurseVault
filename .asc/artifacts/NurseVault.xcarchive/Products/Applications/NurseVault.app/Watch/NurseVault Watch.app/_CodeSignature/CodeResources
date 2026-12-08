@@ -6,15 +6,15 @@
 	<dict>
 		<key>Assets.car</key>
 		<data>
-		oqwvQ+iY/2NDybZA9Nudl71e8mg=
+		eSeiGmFTUS6sqM2OuDTJMxQa7eY=
 		</data>
 		<key>Info.plist</key>
 		<data>
-		rZn2nOlorAonzuUWu85qBbgcXnk=
+		FZUUeOHkbXYt1A3MqI7j076tDBk=
 		</data>
 		<key>NurseVaultCore_NurseVaultCore.bundle/Info.plist</key>
 		<data>
-		xxYS/R+RY6RhG1AKgeyZtrCmiPc=
+		RQRbevfcmlNFZNxd8DFjxZyAj/8=
 		</data>
 		<key>NurseVaultCore_NurseVaultCore.bundle/WatchDrugIndex.txt</key>
 		<data>
@@ -30,15 +30,15 @@
 		</data>
 		<key>PlugIns/NurseVault Watch Widget.appex/Info.plist</key>
 		<data>
-		KlCYtGNdq0C0tqdgrR3X6VgAMPo=
+		rTKGbos8dtjBOPY+mqIP9pOwqPQ=
 		</data>
 		<key>PlugIns/NurseVault Watch Widget.appex/NurseVault Watch Widget</key>
 		<data>
-		DSOBRHzVQyZ9eWWdWHzuXtWgEbk=
+		HpVcH4kPU//QOms3IzIgZhqQONU=
 		</data>
 		<key>PlugIns/NurseVault Watch Widget.appex/NurseVaultCore_NurseVaultCore.bundle/Info.plist</key>
 		<data>
-		xxYS/R+RY6RhG1AKgeyZtrCmiPc=
+		RQRbevfcmlNFZNxd8DFjxZyAj/8=
 		</data>
 		<key>PlugIns/NurseVault Watch Widget.appex/NurseVaultCore_NurseVaultCore.bundle/WatchDrugIndex.txt</key>
 		<data>
@@ -50,7 +50,7 @@
 		</data>
 		<key>PlugIns/NurseVault Watch Widget.appex/_CodeSignature/CodeResources</key>
 		<data>
-		yVEZgaWs91+DeTBpzzeRO4bLZyk=
+		gg8nkyD7KZJtMGpYZ2KEmyQv1cI=
 		</data>
 		<key>PlugIns/NurseVault Watch Widget.appex/embedded.mobileprovision</key>
 		<data>
@@ -58,11 +58,11 @@
 		</data>
 		<key>drugs.content</key>
 		<data>
-		sZ/6lkfDUvqntlkg88YvtHo2ujo=
+		lz28eYYuBK9f1+DXXS0aDhVleRI=
 		</data>
 		<key>drugs.index</key>
 		<data>
-		ny6N0S6iITzcUWoKB+TVtrOnq4U=
+		2mYjQbnQO/VyrtByF1dBaFaYP6w=
 		</data>
 		<key>embedded.mobileprovision</key>
 		<data>
@@ -83,22 +83,22 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			oqwvQ+iY/2NDybZA9Nudl71e8mg=
+			eSeiGmFTUS6sqM2OuDTJMxQa7eY=
 			</data>
 			<key>hash2</key>
 			<data>
-			WSrHxJI81aGz9BDmjMtxX8KyC5JKOY2TDdiRLug1nNQ=
+			5kMwJVhkYEcVuhdsZRjhcOiJqJUa+qySA2LiG7ge/Bo=
 			</data>
 		</dict>
 		<key>NurseVaultCore_NurseVaultCore.bundle/Info.plist</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			xxYS/R+RY6RhG1AKgeyZtrCmiPc=
+			RQRbevfcmlNFZNxd8DFjxZyAj/8=
 			</data>
 			<key>hash2</key>
 			<data>
-			3m9aZuKrajDy/5u8GcwvXnAHfcJDTc3iweTViAIAOBM=
+			c1Egnu0aKC1CrIwBuOvXW/CPtGsvIiIurCjYJ9rjPco=
 			</data>
 		</dict>
 		<key>NurseVaultCore_NurseVaultCore.bundle/WatchDrugIndex.txt</key>
@@ -127,33 +127,33 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			KlCYtGNdq0C0tqdgrR3X6VgAMPo=
+			rTKGbos8dtjBOPY+mqIP9pOwqPQ=
 			</data>
 			<key>hash2</key>
 			<data>
-			XLTRMI9FTdm3oasC+V+s/546Z040Cc1D/ryFYrSesas=
+			2tbwBJMJFIZKdNOyLjKffIavvlZ3uR11mhGQITmXTag=
 			</data>
 		</dict>
 		<key>PlugIns/NurseVault Watch Widget.appex/NurseVault Watch Widget</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			DSOBRHzVQyZ9eWWdWHzuXtWgEbk=
+			HpVcH4kPU//QOms3IzIgZhqQONU=
 			</data>
 			<key>hash2</key>
 			<data>
-			PtR0ZTBgYK663bBFyy3LsWvhemWnxmf8B1JfJpz9SH0=
+			hUsw/5ijp0I1rT32cFhWMbBudjfcBFwPZPj56RUfeVM=
 			</data>
 		</dict>
 		<key>PlugIns/NurseVault Watch Widget.appex/NurseVaultCore_NurseVaultCore.bundle/Info.plist</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			xxYS/R+RY6RhG1AKgeyZtrCmiPc=
+			RQRbevfcmlNFZNxd8DFjxZyAj/8=
 			</data>
 			<key>hash2</key>
 			<data>
-			3m9aZuKrajDy/5u8GcwvXnAHfcJDTc3iweTViAIAOBM=
+			c1Egnu0aKC1CrIwBuOvXW/CPtGsvIiIurCjYJ9rjPco=
 			</data>
 		</dict>
 		<key>PlugIns/NurseVault Watch Widget.appex/NurseVaultCore_NurseVaultCore.bundle/WatchDrugIndex.txt</key>
@@ -182,11 +182,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			yVEZgaWs91+DeTBpzzeRO4bLZyk=
+			gg8nkyD7KZJtMGpYZ2KEmyQv1cI=
 			</data>
 			<key>hash2</key>
 			<data>
-			lffl1l6JlVblCVYNU2Ysk7f/L/j4wN0YdgRFiq1QKZw=
+			lJ7qrifVrrljTfQ1xehURLLvFff+Ii+QCUbmxiwVVZE=
 			</data>
 		</dict>
 		<key>PlugIns/NurseVault Watch Widget.appex/embedded.mobileprovision</key>
@@ -204,22 +204,22 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			sZ/6lkfDUvqntlkg88YvtHo2ujo=
+			lz28eYYuBK9f1+DXXS0aDhVleRI=
 			</data>
 			<key>hash2</key>
 			<data>
-			HCUTF5LS0ScAkY7TYseihF6CMcbPSWLHsIC6BlD6KvM=
+			EwmGuw9ZinyxImx0nWhCFlg968rf+k4zsZ9WiPGaptQ=
 			</data>
 		</dict>
 		<key>drugs.index</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			ny6N0S6iITzcUWoKB+TVtrOnq4U=
+			2mYjQbnQO/VyrtByF1dBaFaYP6w=
 			</data>
 			<key>hash2</key>
 			<data>
-			C3wbPX5E8h2ff5rVxqhkmdlxPU0tmxfHvwW5Gsr8cI8=
+			YZ7gacHSTXhsz3qDOA8TGafTfONO3ZMX5OcK0HbL100=
 			</data>
 		</dict>
 		<key>embedded.mobileprovision</key>
