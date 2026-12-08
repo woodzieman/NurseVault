@@ -64,7 +64,11 @@ public enum FileSupport {
             if let size, size > Int64(maxFileBytes) {
                 throw VaultImportError.fileTooLarge(maxMB: maxFileBytes / (1024 * 1024))
             }
-            let data = try Data(contentsOf: url)
+            // When the source can't report a size (some providers/pipes), read
+            // in capped chunks instead of slurping an arbitrarily large file
+            // fully into RAM before the post-hoc check could reject it
+            // (audit §5.4).
+            let data = try Self.readCapped(at: url, limit: maxFileBytes)
             guard data.count <= maxFileBytes else {
                 throw VaultImportError.fileTooLarge(maxMB: maxFileBytes / (1024 * 1024))
             }
@@ -72,9 +76,32 @@ public enum FileSupport {
             let title = url.deletingPathExtension().lastPathComponent
             let mimeType = UTType(filenameExtension: url.pathExtension)?.preferredMIMEType
             return ImportedFile(data: data, fileName: name, title: title, mimeType: mimeType)
+        } catch let error as VaultImportError {
+            // Size/limit errors are deliberate outcomes with accurate
+            // user-facing text — don't rewrap them as generic "unreadable"
+            // (audit §5.4).
+            throw error
         } catch {
             throw VaultImportError.unreadable(url.lastPathComponent)
         }
+    }
+
+    /// Reads a file in chunks, throwing `fileTooLarge` as soon as the limit is
+    /// exceeded — so oversized sources never fully enter memory.
+    private static func readCapped(at url: URL, limit: Int) throws -> Data {
+        let handle = try FileHandle(forReadingFrom: url)
+        defer { try? handle.close() }
+        var data = Data()
+        data.reserveCapacity(min(limit, 4 * 1024 * 1024))
+        let chunkSize = 1024 * 1024
+        while true {
+            guard let chunk = try handle.read(upToCount: chunkSize), !chunk.isEmpty else { break }
+            data.append(chunk)
+            if data.count > limit {
+                throw VaultImportError.fileTooLarge(maxMB: limit / (1024 * 1024))
+            }
+        }
+        return data
     }
 
     /// Async wrapper around `importFile(at:)` so the blocking file read runs

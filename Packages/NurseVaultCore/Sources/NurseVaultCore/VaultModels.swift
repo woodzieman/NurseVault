@@ -104,12 +104,6 @@ extension VaultFolder {
         return false
     }
 
-    /// True when this folder is `other`, or lives inside `other`'s subtree
-    /// (i.e. this folder is a descendant of `other`).
-    public func isDescendant(of other: VaultFolder) -> Bool {
-        other.isAncestor(of: self)
-    }
-
     /// The folder's full path from its top-level section, e.g.
     /// "Drugs / Antibiotics / Red labels". Folders at the top level show
     /// just their own name.
@@ -153,13 +147,6 @@ extension VaultFolder {
 }
 
 extension VaultDoc: Identifiable {
-    /// Validates that the document has either noteText OR fileData/fileName.
-    /// Returns true if valid, false if empty or ambiguous.
-    public func isValidDocument() -> Bool {
-        let hasNote = (noteText != nil) && !(noteText?.isEmpty ?? true)
-        let hasFile = !(fileData?.isEmpty ?? true) || ((fileName != nil) && !(fileName?.isEmpty ?? true))
-        return hasNote || hasFile
-    }
 }
 
 

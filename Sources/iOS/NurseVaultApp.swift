@@ -7,23 +7,45 @@ struct NurseVaultApp: App {
     @State private var drugLibrary = DrugLibrary()
     @State private var merckLibrary = MerckTopicLibrary()
     @State private var dsmLibrary = DsmTopicLibrary()
+    /// Versioned professional-use agreement manager. Gates first launch and
+    /// re-prompts when the agreement version changes (HAI-DEF §3.1 flow-down).
+    @State private var agreementManager = AgreementManager()
+    /// Drives the re-acceptance sheet; set on launch if a newer agreement
+    /// version exists than the one last accepted.
+    @State private var showingReAcceptance = false
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environment(library)
-                .environment(drugLibrary)
-                .environment(merckLibrary)
-                .environment(dsmLibrary)
-                .onAppear {
-                    // Ensure default sections exist and write the watch summary
-                    // immediately so the watch app has data as soon as possible.
-                    library.ensureDefaultSections()
-                    library.writeWatchSummaryForced()
-                    drugLibrary.loadIfNeeded()
-                    merckLibrary.loadIfNeeded()
-                    dsmLibrary.loadIfNeeded()
+            Group {
+                if agreementManager.requiresAcceptance() {
+                    // First launch: blocking professional-use gate.
+                    AgreementView()
+                } else {
+                    RootView()
+                        // Re-acceptance prompt when terms changed since last
+                        // acceptance. Non-blocking sheet; re-prompts next launch
+                        // if dismissed without accepting.
+                        .sheet(isPresented: $showingReAcceptance) {
+                            AgreementReAcceptanceView()
+                        }
                 }
+            }
+            .environmentObject(agreementManager)
+            .environment(library)
+            .environment(drugLibrary)
+            .environment(merckLibrary)
+            .environment(dsmLibrary)
+            .onAppear {
+                // Ensure default sections exist and write the watch summary
+                // immediately so the watch app has data as soon as possible.
+                library.ensureDefaultSections()
+                library.writeWatchSummaryForced()
+                drugLibrary.loadIfNeeded()
+                merckLibrary.loadIfNeeded()
+                dsmLibrary.loadIfNeeded()
+                // Queue the re-acceptance prompt if needed (after the gate check).
+                showingReAcceptance = agreementManager.checkForNewVersion()
+            }
         }
         #if os(macOS)
         .defaultSize(width: 1100, height: 720)

@@ -1,8 +1,50 @@
 import Foundation
+import OSLog
+
+/// Pins a file to the strongest Data Protection class (`NSFileProtectionComplete`):
+/// unreadable until the device is fully unlocked. macOS has no Data Protection;
+/// files there are covered by disk encryption.
+///
+/// Used for every file the vault writes that may contain user content — the
+/// Core Data store *and* the App Group summary JSON (which carries document
+/// titles and note text). Keeping one helper means new write paths can't skip
+/// protection by accident (audit §6.1).
+@inline(__always)
+nonisolated func applyCompleteFileProtection(to url: URL) {
+    #if os(iOS) || os(watchOS)
+    guard FileManager.default.fileExists(atPath: url.path) else { return }
+    do {
+        try FileManager.default.setAttributes(
+            [FileAttributeKey.protectionKey: FileProtectionType.complete],
+            ofItemAtPath: url.path
+        )
+    } catch {
+        let logger = Logger(subsystem: "com.josephwoods.nursevault", category: "Security")
+        logger.error("Could not set data protection on \(url.lastPathComponent): \(error.localizedDescription)")
+    }
+    #endif
+}
+
+/// Writes `data` atomically, then pins the result to complete Data Protection.
+/// Logs (never throws) when encoding-independent write steps fail — a failed
+/// summary write leaves the watch/complication stale, so it must be visible
+/// in release logs too (audit §7.7).
+@inline(__always)
+nonisolated func writeProtected(_ data: Data, to url: URL) {
+    do {
+        try data.write(to: url, options: .atomic)
+    } catch {
+        let logger = Logger(subsystem: "com.josephwoods.nursevault", category: "Storage")
+        logger.error("Failed writing \(url.lastPathComponent): \(error.localizedDescription)")
+        return
+    }
+    applyCompleteFileProtection(to: url)
+}
 
 /// Where the vault's on-disk data lives, shared by every process that
 /// reads or writes it (the app, the watch app, the watch widget).
 public enum VaultStoreLocation {
+    nonisolated private static let log = Logger(subsystem: "com.josephwoods.nursevault", category: "Storage")
 
     /// The App Group that the watch app and the watch widget share.
     ///
@@ -20,7 +62,14 @@ public enum VaultStoreLocation {
             .urls(for: .applicationSupportDirectory, in: .userDomainMask)
             .first else {
             // Fallback to documents directory if Application Support is unavailable
-            return FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first?.appendingPathComponent("NurseVault", isDirectory: true) ?? URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("NurseVault")
+            if let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first {
+                return documents.appendingPathComponent("NurseVault", isDirectory: true)
+            }
+            // Last resort only. Temporary storage is OS-purgeable with weaker
+            // guarantees — log loudly so a vault placed here is diagnosable
+            // instead of silently vanishing (audit §6.2).
+            Self.log.error("Neither Application Support nor Documents is available; falling back to the temporary directory for vault storage")
+            return URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("NurseVault")
         }
         let directory = base.appendingPathComponent("NurseVault", isDirectory: true)
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -83,11 +132,16 @@ public enum VaultSummary {
         directory.appendingPathComponent("vault-summary.json")
     }
 
+    nonisolated private static let log = Logger(subsystem: "com.josephwoods.nursevault", category: "Storage")
+
     nonisolated public static func write(_ snapshot: Snapshot) {
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
-        guard let data = try? encoder.encode(snapshot) else { return }
-        try? data.write(to: fileURL, options: .atomic)
+        guard let data = try? encoder.encode(snapshot) else {
+            Self.log.error("Vault summary could not be encoded")
+            return
+        }
+        writeProtected(data, to: fileURL)
     }
 
     /// Reads the summary, or returns nil when it isn't available yet.
@@ -116,6 +170,11 @@ public enum WatchVaultSummary {
         public var addedDateISO: String?
         public var sectionName: String?
         public var sectionIcon: String?
+        /// Persistent objectID URI of the source document, so the watch can
+        /// use a stable unique identity even when two documents share a title
+        /// (audit §5.6). Optional so summaries written by older builds still
+        /// decode.
+        public var persistentURI: String?
 
         public init(
             title: String? = nil,
@@ -124,7 +183,8 @@ public enum WatchVaultSummary {
             noteText: String? = nil,
             addedDateISO: String? = nil,
             sectionName: String? = nil,
-            sectionIcon: String? = nil
+            sectionIcon: String? = nil,
+            persistentURI: String? = nil
         ) {
             self.title = title
             self.fileName = fileName
@@ -133,6 +193,7 @@ public enum WatchVaultSummary {
             self.addedDateISO = addedDateISO
             self.sectionName = sectionName
             self.sectionIcon = sectionIcon
+            self.persistentURI = persistentURI
         }
     }
 
@@ -177,11 +238,16 @@ public enum WatchVaultSummary {
         directory.appendingPathComponent("watch-vault-summary.json")
     }
 
+    nonisolated private static let log = Logger(subsystem: "com.josephwoods.nursevault", category: "Storage")
+
     nonisolated public static func write(_ snapshot: Snapshot) {
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
-        guard let data = try? encoder.encode(snapshot) else { return }
-        try? data.write(to: fileURL, options: .atomic)
+        guard let data = try? encoder.encode(snapshot) else {
+            Self.log.error("Watch vault summary could not be encoded")
+            return
+        }
+        writeProtected(data, to: fileURL)
     }
 
     nonisolated public static func load() -> Snapshot? {

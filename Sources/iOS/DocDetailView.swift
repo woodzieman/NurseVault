@@ -134,11 +134,10 @@ struct DocEditView: View {
     @State private var debounceTimer: Timer? = nil
 
     /// All folders, path-labeled and section-grouped, for the move picker.
-    private var folderOptions: [VaultFolder] {
-        library.folders.sorted {
-            $0.pathLabel.localizedCompare($1.pathLabel) == .orderedAscending
-        }
-    }
+    /// Sorted once on appear instead of per body render / timer callback
+    /// (audit §8.4); folder membership can't change while this sheet is open,
+    /// and caching also keeps the picker's indices stable across renders.
+    @State private var folderOptions: [VaultFolder] = []
 
     var body: some View {
         NavigationStack {
@@ -163,22 +162,22 @@ struct DocEditView: View {
                     }
                 }
                 .onChange(of: selectedFolderIndex) { _, newIndex in
-                    Task { @MainActor in
-                        // Debounce to batch state changes and avoid cascading updates.
-                        debounceTimer?.invalidate()
-                        let timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: false) { _ in
-                            Task { @MainActor in
-                                if let newIndex, let folder = folderOptions[safe: newIndex],
-                                   let folderSection = folder.section {
-                                    selectedSectionIndex = library.sections.firstIndex {
-                                        $0 === folderSection
-                                    }
+                    // Debounce to batch state changes and avoid cascading updates.
+                    // `scheduledTimer` already installs on the main run loop;
+                    // the old extra `RunLoop.main.add` double-registered it, and
+                    // the surrounding Task wrapped pure synchronous code (audit §8.4).
+                    debounceTimer?.invalidate()
+                    let timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: false) { _ in
+                        Task { @MainActor in
+                            if let newIndex, let folder = folderOptions[safe: newIndex],
+                               let folderSection = folder.section {
+                                selectedSectionIndex = library.sections.firstIndex {
+                                    $0 === folderSection
                                 }
                             }
                         }
-                        debounceTimer = timer
-                        RunLoop.main.add(timer, forMode: .common)
                     }
+                    debounceTimer = timer
                 }
             }
             .navigationTitle("Edit Document")
@@ -206,6 +205,9 @@ struct DocEditView: View {
                 }
             }
             .onAppear {
+                folderOptions = library.folders.sorted {
+                    $0.pathLabel.localizedCompare($1.pathLabel) == .orderedAscending
+                }
                 title = doc.title ?? ""
                 note = doc.noteText ?? ""
                 selectedSectionIndex = doc.section.flatMap { saved in

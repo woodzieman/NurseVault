@@ -1,0 +1,100 @@
+import SwiftUI
+import NurseVaultCore
+
+/// The app's settings pane (gear button): watch sync controls, a plain-language
+/// security & privacy summary, and version info. Grew out of the old
+/// watch-sync-only sheet so "Settings" matches what it contains.
+struct VaultSettingsView: View {
+    @Environment(Library.self) private var library
+    @Environment(\.dismiss) private var dismiss
+
+    private var appVersion: String {
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "—"
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "—"
+        return "\(version) (\(build))"
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Watch Sync") {
+                    Text("Choose which sections appear on your Apple Watch.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                Section("Sections") {
+                    ForEach(library.sections, id: \.self) { section in
+                        Toggle(isOn: Binding(
+                            get: { section.syncToWatch },
+                            set: { newValue in
+                                section.syncToWatch = newValue
+                                _ = library.save()
+                                library.writeWatchSummaryForced()
+                            }
+                        )) {
+                            Label(section.name ?? "Untitled", systemImage: section.icon ?? "folder")
+                        }
+                    }
+                }
+
+                Section("Security & Privacy") {
+                    Label("No accounts, no third-party servers. Your data syncs only through your own private iCloud database.",
+                          systemImage: "lock.shield")
+                    Label("Vault files are protected with the strongest iOS Data Protection class (AES-256, keys backed by the Secure Enclave) — unreadable until the device is fully unlocked.",
+                          systemImage: "checkmark.shield")
+                    Label("Camera and text recognition run entirely on-device; nothing is uploaded for processing.",
+                          systemImage: "camera.viewfinder")
+                }
+
+                Section("Post-Quantum Security") {
+                    // The app ships no networking or crypto code of its own, so its
+                    // quantum-safety comes entirely from the platform — stated
+                    // specifically (Apple Platform Security, 2026) rather than
+                    // hand-waved. PQ3 itself is Apple's iMessage-only protocol and
+                    // has no third-party API; claiming it here would be false.
+                    Label("This app contains no networking or encryption code of its own — every byte that leaves the device travels through Apple system services, whose cryptography updates with iOS.",
+                          systemImage: "cpu")
+                    Label("On iOS 26 and later, all Apple network traffic (including iCloud sync) negotiates quantum-secure hybrid TLS key exchange (X25519MLKEM768) automatically. Keeping the device current keeps your sync path post-quantum.",
+                          systemImage: "network")
+                    Label("The iPhone↔Apple Watch link adds ML-KEM post-quantum key exchange in watchOS 26, protecting reference-data sync to the watch.",
+                          systemImage: "applewatch")
+                    Label("Stored data uses AES-256 with Secure Enclave-backed keys — quantum-resistant per NSA CNSA 2.0, which mandates AES-256 at all classification levels.",
+                          systemImage: "lock.shield")
+                }
+
+                Section("Agreement & Compliance") {
+                    NavigationLink {
+                        AgreementSettingsView()
+                    } label: {
+                        Label("Professional Use Agreement", systemImage: "doc.text.badge.plus")
+                    }
+                }
+
+                Section("About") {
+                    LabeledContent("Version", value: appVersion)
+                    LabeledContent("Sync status", value: syncStatusText)
+                }
+            }
+            .navigationTitle("Settings")
+            #if os(macOS)
+            .formStyle(.grouped)
+            .frame(minWidth: 420, minHeight: 380)
+            #endif
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
+        }
+    }
+
+    private var syncStatusText: String {
+        switch library.syncState {
+        case .synced: "Up to date"
+        case .syncing: "Syncing…"
+        case .offline: "Offline — changes will sync later"
+        case .notSignedIn: "Not signed in to iCloud"
+        }
+    }
+}

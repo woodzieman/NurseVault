@@ -29,6 +29,7 @@ enum WatchHomeDestination: Hashable {
     case merckReference
     case dsmReference
     case labs
+    case calculators
 }
 
 #if DEBUG
@@ -43,11 +44,6 @@ struct DebugDetailTarget {
 
 struct WatchHomeView: View {
     @Environment(Library.self) private var library
-    
-    /// Whether the watch has synced data from the main app.
-    private var hasSyncedData: Bool {
-        !library.watchSections.isEmpty || !library.watchDocs.isEmpty
-    }
 
     var body: some View {
         #if DEBUG
@@ -108,6 +104,10 @@ struct WatchHomeView: View {
                     Label("Lab Reference", systemImage: "testtube.2")
                 }
 
+                NavigationLink(value: WatchHomeDestination.calculators) {
+                    Label("Calculators", systemImage: "sum")
+                }
+
                 if !library.watchSections.isEmpty {
                     ForEach(library.watchSections) { watchSection in
                         NavigationLink(value: watchSection) {
@@ -138,6 +138,13 @@ struct WatchHomeView: View {
                     WatchDsmReferenceView()
                 case .labs:
                     WatchLabsView()
+                case .calculators:
+                    WatchCalculatorListView()
+                        // Nested destination: specs are Hashable by id, so the
+                        // detail pushes within the calculators stack.
+                        .navigationDestination(for: WatchCalculatorSpec.self) { spec in
+                            WatchCalculatorDetailView(spec: spec)
+                        }
                 }
             }
         }
@@ -405,95 +412,5 @@ struct WatchDocDetailView: View {
             .padding()
         }
         .navigationTitle(doc.title ?? doc.fileName ?? "Untitled")
-    }
-}
-
-/// Specialized image view for the Apple Watch that supports zooming with the Digital Crown
-/// and panning via drag gestures.
-struct WatchZoomableImageView: View {
-    let data: Data
-    @State private var scale: CGFloat = 1.0
-    @State private var offset: CGSize = .zero
-    @State private var lastOffset: CGSize = .zero
-
-    var body: some View {
-        GeometryReader { proxy in
-            if let uiImage = UIImage(data: data) {
-                Image(uiImage: uiImage)
-                    .resizable()
-                    .scaledToFit()
-                    .scaleEffect(scale)
-                    .offset(offset)
-                    .gesture(
-                        DragGesture()
-                            .onChanged { value in
-                                if scale > 1.0 {
-                                    offset = CGSize(
-                                        width: lastOffset.width + value.translation.width,
-                                        height: lastOffset.height + value.translation.height
-                                    )
-                                }
-                            }
-                            .onEnded { _ in
-                                lastOffset = offset
-                                if scale <= 1.0 {
-                                    offset = .zero
-                                    lastOffset = .zero
-                                }
-                            }
-                    )
-                    .focusable()
-                    // Map crown rotation to scale (1x to 4x)
-                    .digitalCrownRotation($scale, from: 1.0, through: 4.0, by: 0.1)
-            } else {
-                Text("No image preview")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-        }
-        // Keep a reasonable aspect ratio to avoid filling the whole screen vertically in the ScrollView
-        .aspectRatio(1, contentMode: .fit)
-        .clipShape(RoundedRectangle(cornerRadius: 8))
-    }
-}
-
-/// Specialized PDF view for the Apple Watch that supports zooming with the Digital Crown
-/// and panning via drag gestures.
-struct WatchZoomablePDFView: View {
-    let data: Data
-    @State private var scale: CGFloat = 1.0
-    @State private var offset: CGSize = .zero
-    @State private var lastOffset: CGSize = .zero
-
-    var body: some View {
-        GeometryReader { proxy in
-            VaultPDFView(data: data)
-                .scaleEffect(scale)
-                .offset(offset)
-                .gesture(
-                    DragGesture()
-                        .onChanged { value in
-                            if scale > 1.0 {
-                                offset = CGSize(
-                                    width: lastOffset.width + value.translation.width,
-                                    height: lastOffset.height + value.translation.height
-                                )
-                            }
-                        }
-                        .onEnded { _ in
-                            lastOffset = offset
-                            if scale <= 1.0 {
-                                offset = .zero
-                                lastOffset = .zero
-                            }
-                        }
-                )
-                .focusable()
-                // Map crown rotation to scale (1x to 4x)
-                .digitalCrownRotation($scale, from: 1.0, through: 4.0, by: 0.1)
-        }
-        // Set a fixed height to allow the ScrollView to work normally and avoid layout loops
-        .frame(height: 200)
-        .clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }

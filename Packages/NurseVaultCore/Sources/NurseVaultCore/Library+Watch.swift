@@ -44,7 +44,11 @@ extension Library {
         guard let summary = watchSummary else { return [] }
         return summary.documents.enumerated().map { idx, doc in
             WatchDoc(
-                id: doc.title ?? doc.fileName ?? "doc-\(idx)",
+                // Prefer the persisted objectID URI: titles are not unique, and
+                // duplicate ForEach identities break rows/navigation on the watch
+                // (audit §5.6). The composed fallback covers summaries written by
+                // older builds that predate `persistentURI`.
+                id: doc.persistentURI ?? "\(doc.title ?? "")|\(doc.fileName ?? "")|\(doc.addedDateISO ?? "")|\(idx)",
                 title: doc.title,
                 fileName: doc.fileName,
                 mimeType: doc.mimeType,
@@ -129,7 +133,8 @@ extension Library {
                 noteText: doc.noteText,
                 addedDateISO: doc.addedDate.map { iso8601Formatter.string(from: $0) },
                 sectionName: doc.section?.name,
-                sectionIcon: doc.section?.icon
+                sectionIcon: doc.section?.icon,
+                persistentURI: doc.objectID.uriRepresentation().absoluteString
             )
         }
         WatchVaultSummary.write(

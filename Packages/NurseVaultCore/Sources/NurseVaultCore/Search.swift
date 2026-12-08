@@ -1,4 +1,5 @@
 import Foundation
+import OSLog
 #if canImport(PDFKit)
 import PDFKit
 #endif
@@ -82,6 +83,13 @@ public enum VaultSearch {
 }
 
 extension Library {
+    nonisolated private static let log = Logger(subsystem: "com.josephwoods.nursevault", category: "Search")
+
+    /// Upper bound (characters) on the extracted text persisted to a document.
+    /// Bounds the synced `extractedText` attribute so one huge PDF can't grow
+    /// it without limit; content search beyond this window remains available
+    /// through the in-memory cache for the session (audit §5.2/§7.3).
+    static let maxPersistedExtractedTextChars = 2 * 1024 * 1024
 
     /// Keeps the in-memory search cache in sync with `docs`.
     ///
@@ -110,10 +118,15 @@ extension Library {
                 continue
             }
 
+            // Classify without touching `doc.fileData`: it is an external
+            // binary attribute, so even a nil-check would force Core Data to
+            // read up to 48 MB of SQLite blob per stale document on the main
+            // actor (audit §7.4). Imports always set fileName/mimeType; only
+            // notes leave both unset.
             let kind = DocKind.kind(
                 mimeType: doc.mimeType,
                 fileName: doc.fileName,
-                hasFile: doc.fileData != nil
+                hasFile: doc.fileName != nil || doc.mimeType != nil
             )
             switch kind {
             case .text:
@@ -234,9 +247,19 @@ extension Library {
     /// NSException in Core Data.
     private func persistExtractedText(_ text: String, for doc: VaultDoc) {
         guard !doc.isDeleted else { return }
-        guard (doc.extractedText ?? "") != text else { return }
-        doc.extractedText = text
-        _ = save()
+        // Cap the persisted copy so a 500-page extraction can't grow a synced
+        // Core Data attribute without bound (audit §7.3/§5.2): title/name
+        // search uses the cache; content hits beyond this window are rare.
+        let capped = text.count > Self.maxPersistedExtractedTextChars
+            ? String(text.prefix(Self.maxPersistedExtractedTextChars))
+            : text
+        guard (doc.extractedText ?? "") != capped else { return }
+        doc.extractedText = capped
+        if !save() {
+            // The next launch simply re-extracts; the global save-failure UI
+            // (driven by `saveFailureCount`) covers user visibility.
+            Self.log.debug("Extracted-text persistence failed for a document; will retry on next index pass")
+        }
     }
 
     /// Evicts oldest entries from the search cache when it exceeds limits.
@@ -244,7 +267,11 @@ extension Library {
     /// Evicts by `searchCacheKeysOrder` — the earliest-inserted entries —
     /// rather than arbitrary dictionary iteration order.
     private func evictOldestSearchEntries() {
-        guard searchCache.count > AppLimits.maxSearchCacheEntries else { return }
+        // Evict when *either* limit is exceeded. Requiring both (the old
+        // behavior) made the byte ceiling unreachable for any vault under the
+        // entry cap — extracted text then grew without bound on phones
+        // (audit §7.3).
+        guard !searchCache.isEmpty else { return }
         
         // Calculate total size
         var totalSize = 0
@@ -252,7 +279,8 @@ extension Library {
             totalSize += entry.content.utf8.count + entry.fingerprint.utf8.count
         }
         
-        guard totalSize > AppLimits.maxSearchCacheBytes else { return }
+        guard searchCache.count > AppLimits.maxSearchCacheEntries
+                || totalSize > AppLimits.maxSearchCacheBytes else { return }
         
         // Evict oldest entries by insertion order — remove 25% of cache.
         let evictionCount = max(searchCache.count / 4, 10)
@@ -270,9 +298,9 @@ extension Library {
         )
         guard !needle.isEmpty else { return docs(in: nil as VaultSection?) }
 
-        // Snapshot the cache before the search loop (MainActor: no concurrent mutation possible).
-        let snapshot: [URL: String] = searchCache.mapValues { $0.content }
-
+        // No defensive copy: every access here is MainActor-isolated, so the
+        // old per-query `mapValues` snapshot was an O(cache) allocation on the
+        // main thread for no safety benefit (audit §7.6).
         var matches: [VaultDoc] = []
         
         // Optimize by checking title/filename first (most likely matches)
@@ -290,7 +318,7 @@ extension Library {
             // Fall back to normalized search for content
             var haystack = [title, fileName, doc.noteText ?? ""]
             if let id = doc.cacheID,
-               let content = snapshot[id] {
+               let content = searchCache[id]?.content {
                 haystack.append(content)
             }
             let folded = VaultSearch.normalize(haystack.joined(separator: "\n"))

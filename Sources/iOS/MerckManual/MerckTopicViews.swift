@@ -1,4 +1,5 @@
 import SwiftUI
+import NurseVaultCore
 
 // MARK: - Merck Manual Reference View (main entry)
 /// The "Merck Manual" column: browsable by specialty or searchable.
@@ -13,7 +14,6 @@ struct MerckManualView: View {
     @State private var searchText = ""
     @State private var contentHits: [MerckTopicSearchHit] = []
     @State private var isScanning = false
-    @State private var selectedSpecialty: String? = nil
     @State private var path: [MerckTopicEntry] = []
 
     var body: some View {
@@ -188,45 +188,19 @@ struct MerckTopicDetailView: View {
     /// Cached processed body text string (split and joined once per fullText change).
     @State private var cachedBodyString: String? = nil
     
+    /// Header lines are file metadata, not article content. Shared with the DSM
+    /// view via `ArticleHeaderStripper` so both manuals strip identically
+    /// (audit §9.3).
+    private static let headerStripper = ArticleHeaderStripper(
+        headerPrefixes: ["===", "Section:", "Source:", "Retrieved:"]
+    )
+
     /// Recomputes the body string when fullText changes.
     private func ensureCachedBodyString() {
         guard let text = fullText else { cachedBodyString = nil; return }
-        if cachedBodyString == nil || (cachedBodyString?.count ?? 0) != text.count - headerLength(text) {
-            // Recompute: extract body lines and join them
-            let lines = text.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline)
-            var bodyLines: [String] = []
-            var pastHeader = false
-            for line in lines {
-                if !pastHeader {
-                    let trimmed = line.trimmingCharacters(in: .whitespaces)
-                    let isHeader = trimmed.hasPrefix("===")
-                        || trimmed.hasPrefix("Section:")
-                        || trimmed.hasPrefix("Source:")
-                        || trimmed.hasPrefix("Retrieved:")
-                        || trimmed.isEmpty
-                    if isHeader { continue }
-                    pastHeader = true
-                }
-                bodyLines.append(String(line))
-            }
-            cachedBodyString = bodyLines.joined(separator: "\n")
+        if cachedBodyString == nil || (cachedBodyString?.count ?? 0) != text.count - Self.headerStripper.headerLength(of: text) {
+            cachedBodyString = Self.headerStripper.strippingHeaders(from: text)
         }
-    }
-    
-    /// Estimates the header length for cache invalidation.
-    private func headerLength(_ text: String) -> Int {
-        let lines = text.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline)
-        var count = 0
-        for line in lines {
-            let trimmed = line.trimmingCharacters(in: .whitespaces)
-            if !trimmed.hasPrefix("===") && !trimmed.hasPrefix("Section:")
-                && !trimmed.hasPrefix("Source:") && !trimmed.hasPrefix("Retrieved:")
-                && !trimmed.isEmpty {
-                break
-            }
-            count += line.count + 1 // +1 for newline
-        }
-        return count
     }
 
     var body: some View {
@@ -255,13 +229,11 @@ struct MerckTopicDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         #endif
         .task(id: entry) {
-            let entryToLoad = entry
-            let text = await topics.fullText(for: entryToLoad)
-            // `.task(id:)` cancels the previous task run when the destination
-            // changes; don't mutate state from a stale load.
-            if Task.isCancelled { return }
-            fullText = text
-            isLoading = false
+            // Invalidate the body cache explicitly for the new entry — the
+            // character-count heuristic alone can mistake two different articles
+            // of equal length (audit §5.8).
+            cachedBodyString = nil
+            await loadContent()
         }
         .onChange(of: fullText) { _, _ in
             ensureCachedBodyString()
@@ -309,10 +281,13 @@ struct MerckTopicDetailView: View {
     }
 
     // MARK: - Loading
+
+    /// Loads this entry's full text. Called from `.task(id:)`, which cancels the
+    /// previous run when the destination changes; don't mutate state from a
+    /// stale load.
     private func loadContent() async {
-        let text = await topics.fullText(for: entry)
-        // `.task(id:)` cancels the previous task run when the destination
-        // changes; don't mutate state from a stale load.
+        let entryToLoad = entry
+        let text = await topics.fullText(for: entryToLoad)
         if Task.isCancelled { return }
         fullText = text
         isLoading = false

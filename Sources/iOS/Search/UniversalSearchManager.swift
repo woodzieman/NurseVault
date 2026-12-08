@@ -5,7 +5,7 @@ import NurseVaultCore
 @Observable
 class UniversalSearchManager {
     private var searchTask: Task<Void, Never>?
-    
+
     var searchText = "" {
         didSet {
             searchTask?.cancel()
@@ -18,26 +18,33 @@ class UniversalSearchManager {
             }
         }
     }
-    
+
     var results: [SearchResult] = []
     var isSearching = false
-    /// True when the drug or Merck libraries are still loading.
-    var isLoadingLibraries: Bool { drugLibrary.isLoading || merckLibrary.isLoading || dsmLibrary.isLoading }
+    /// True while any bundled reference library is still loading its first pass.
+    var isLoadingLibraries: Bool { references.contains { $0.isLoading } }
 
     private let library: Library
-    private let drugLibrary: DrugLibrary
-    private let merckLibrary: MerckTopicLibrary
-    private let dsmLibrary: DsmTopicLibrary
+    /// Every bundled reference that contributes name hits to search. Adding a
+    /// manual means adding one instance here — no per-dataset code in this
+    /// manager (extensibility path, audit §10).
+    private let references: [any BundledReferenceLibrary]
 
-    init(library: Library, drugLibrary: DrugLibrary, merckLibrary: MerckTopicLibrary, dsmLibrary: DsmTopicLibrary) {
+    init(library: Library, references: [any BundledReferenceLibrary]) {
         self.library = library
-        self.drugLibrary = drugLibrary
-        self.merckLibrary = merckLibrary
-        self.dsmLibrary = dsmLibrary
+        self.references = references
         // Ensure libraries are loaded as soon as search manager is created.
-        drugLibrary.loadIfNeeded()
-        merckLibrary.loadIfNeeded()
-        dsmLibrary.loadIfNeeded()
+        for reference in references {
+            reference.loadIfNeeded()
+        }
+    }
+
+    /// Re-runs the current query without touching `searchText`. Used when a
+    /// reference library finishes loading and results should include it —
+    /// replaces the old clear-and-restore-text hack (audit §8.3).
+    func rerun() {
+        searchTask?.cancel()
+        performSearch(query: searchText)
     }
 
     private func performSearch(query rawQuery: String) {
@@ -48,23 +55,19 @@ class UniversalSearchManager {
         }
 
         isSearching = true
-        
-        // Search in Drug Library (Name)
-        let drugHits = drugLibrary.nameHits(for: query).map { SearchResult.drug($0.entry) }
-        
-        // Search in Merck Topics (Name/Title)
-        let topicHits = merckLibrary.nameHits(for: query).map { SearchResult.topic($0.entry) }
-        
-        // Search in DSM-5-TR Topics (Name/Title/Code)
-        let dsmHits = dsmLibrary.nameHits(for: query).map { SearchResult.dsmTopic($0.entry) }
-        
-        // Search in User Vault Documents (Title/Content/Extracted Text).
-        // `docs(matching:)` uses the cached, diacritic-folded index instead
-        // of re-scanning raw content on the main actor per keystroke.
+
+        // Name/title hits from every registered reference library.
+        var hits: [SearchResult] = []
+        for reference in references {
+            hits.append(contentsOf: reference.nameSearchResults(for: query))
+        }
+
+        // User vault documents (title/content/extracted text). `docs(matching:)`
+        // uses the cached, diacritic-folded index instead of re-scanning raw
+        // content on the main actor per keystroke.
         let docHits = library.docs(matching: query).map { SearchResult.document($0) }
-        
-        results = drugHits + topicHits + dsmHits + docHits
+
+        results = hits + docHits
         isSearching = false
     }
 }
-

@@ -19,8 +19,9 @@ extension Data {
         let size = withUnsafeBytes { $0.loadUnaligned(fromByteOffset: 0, as: UInt64.self) }
         let expected = UInt64(littleEndian: size)
         
-        // Sanity bound: no single reference entry is anywhere near 10 MB.
-        guard expected > 0, expected <= 10 * 1024 * 1024 else { return nil }
+        // Sanity bound: no single reference entry comes close to the cap
+        // (named once in `AppLimits`, audit §2 quick wins).
+        guard expected > 0, expected <= AppLimits.maxEntryDecompressedBytes else { return nil }
         
         // Validate compressed data has reasonable size (at least a few bytes)
         let compressedSize = count - MemoryLayout<UInt64>.size

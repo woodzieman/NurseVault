@@ -22,9 +22,11 @@ struct WatchReferenceEntry: Identifiable, Hashable {
 }
 
 /// The watch's full offline reference: a few hundred KB of in-RAM index plus a
-/// multi-MB on-disk content blob. Only the entry the user selects is ever read
-/// (seek + read of its byte range + inflate), so RAM stays bounded no matter
-/// how large the dataset is — the fix for the watch OOMing after sync floods.
+/// multi-MB on-disk content blob. Only the entry the user selects is inflated;
+/// the whole content file is cached in RAM on first access (bounded by
+/// `AppLimits.watchResourceSizeCap`) and released when the app leaves the
+/// foreground — peak memory stays bounded, which is what fixes the watch OOMing
+/// after sync floods.
 @MainActor
 @Observable
 final class WatchReference {
@@ -194,9 +196,9 @@ final class WatchReference {
         let contentURL = resourceURL(base: name.rawValue, ext: "content")
 
         // Runtime resource verification: on first load, confirm both bundled
-        // files exist with a plausible size (non-zero, below the 50 MB cap) —
-        // a missing or empty file is a reinstall situation, and it gets its
-        // own message and alert rather than a silent empty list.
+        // files exist with a plausible size (non-zero, below the shared watch
+        // cap) — a missing or empty file is a reinstall situation, and it gets
+        // its own message and alert rather than a silent empty list.
         guard let indexURL else {
             return Loaded(entries: [], contentURL: nil, failure: .indexMissing)
         }
@@ -205,10 +207,10 @@ final class WatchReference {
         }
         let indexSize = fileSize(indexURL)
         let contentSize = fileSize(contentURL)
-        guard indexSize > 0, indexSize < 50 * 1024 * 1024 else {
+        guard indexSize > 0, indexSize < UInt64(AppLimits.watchResourceSizeCap) else {
             return Loaded(entries: [], contentURL: contentURL, failure: .indexCorrupt)
         }
-        guard contentSize > 0, contentSize < 50 * 1024 * 1024 else {
+        guard contentSize > 0, contentSize < UInt64(AppLimits.watchResourceSizeCap) else {
             return Loaded(entries: [], contentURL: contentURL, failure: .contentCorrupt)
         }
 
@@ -258,14 +260,15 @@ final class WatchReference {
         return Loaded(entries: sorted, contentURL: contentURL, failure: nil)
     }
 
-    /// Reads *one* entry from the content blob.
-    ///
-    /// Iteration 8 fix: Stream decompression to avoid memory issues on watchOS.
-    /// - Load entire file into memory (memory mapping fails silently)
-    /// - Extract and decompress one entry at a time
-    /// - Validate decompressed data before returning
+    /// The full `.content` blob, loaded once into memory on first entry read.
+    /// Memory-mapping isn't used (its behavior for bundle resources is
+    /// unreliable across watchOS builds); a plain cached copy bounded by
+    /// `AppLimits.watchResourceSizeCap`, released via `releaseContentData()`
+    /// when the app backgrounds, keeps memory predictable.
     private var contentData: Data?
-    
+
+    /// Reads *one* entry from the content blob: extract its byte range,
+    /// inflate just that entry, and validate sizes before returning.
     func text(for entry: WatchReferenceEntry) async -> String? {
         guard let url = contentURL else {
             loadError = EntryErrors.resourceNotFound
@@ -283,8 +286,8 @@ final class WatchReference {
                 NSLog("NurseVault (watch reference): attempting to load \(fileSize) bytes from content file")
                 #endif
                 
-                // Check if file is too large for watch memory
-                guard fileSize > 0 && fileSize < 50 * 1024 * 1024 else { // Cap at 50 MB
+                // Reject files outside the plausible bundle-resource range.
+                guard fileSize > 0, fileSize < UInt64(AppLimits.watchResourceSizeCap) else {
                     loadError = EntryErrors.resourceCorrupt
                     return nil
                 }
@@ -337,8 +340,8 @@ final class WatchReference {
         let expectedSize = chunk.withUnsafeBytes { $0.loadUnaligned(fromByteOffset: 0, as: UInt64.self) }
         let expectedSizeLE = UInt64(littleEndian: expectedSize)
         
-        // Sanity check on expected size (max 10 MB per entry)
-        guard expectedSize > 0 && expectedSizeLE <= 10 * 1024 * 1024 else {
+        // Sanity check on the declared uncompressed size.
+        guard expectedSize > 0, expectedSizeLE <= UInt64(AppLimits.maxEntryDecompressedBytes) else {
             loadError = EntryErrors.entryCorrupt
             #if DEBUG
             NSLog("NurseVault (watch reference): invalid expected size for '\(entry.title)': \(expectedSizeLE)")
@@ -413,82 +416,14 @@ final class WatchReference {
             }
     }
 
-    /// Async version of `search(_:)` that runs off the main thread.
-    /// Use this on watchOS to avoid blocking the UI during typing.
-    func searchAsync(_ query: String) async -> [WatchReferenceEntry] {
-        await Task.detached { [entries = self.entries] in
-            let needle = VaultSearch.normalize(query.trimmingCharacters(in: .whitespacesAndNewlines))
-            guard !needle.isEmpty else { return [] }
-            let titleMatches = { (entry: WatchReferenceEntry) in
-                entry.title.range(of: needle, options: [.caseInsensitive, .diacriticInsensitive]) != nil
-            }
-            return entries
-                .filter { $0.search.contains(needle) }
-                .sorted { a, b in
-                    let aName = titleMatches(a)
-                    let bName = titleMatches(b)
-                    if aName != bName { return aName }
-                    return a.title.localizedCaseInsensitiveCompare(b.title) == .orderedAscending
-                }
-        }.value
-    }
-    
-    /// Releases the memory-mapped content data to free up RAM.
-    /// Call this when the reference is no longer needed or after extended use.
+    /// Releases the cached content blob to free up RAM.
+    /// Called when the app leaves the foreground (see `WatchReferenceScreen`).
     func releaseContentData() {
         if contentData != nil {
             #if DEBUG
-            NSLog("NurseVault (watch reference): releasing \(contentData?.count ?? 0) bytes of mapped content")
+            NSLog("NurseVault (watch reference): releasing \(contentData?.count ?? 0) bytes of cached content")
             #endif
             contentData = nil
         }
-    }
-    
-    /// Nonisolated helper to check if content data exists and release it.
-    /// Used from Sendable contexts like timer closures.
-    @MainActor func evictContentIfNeeded() {
-        #if os(watchOS)
-        if contentData != nil {
-            #if DEBUG
-            NSLog("NurseVault (watch reference): automatic eviction after timeout")
-            #endif
-            releaseContentData()
-        }
-        #endif
-    }
-    
-    /// Sets up automatic cache eviction for watchOS to prevent memory issues.
-    func setupAutomaticEviction() {
-        // Evict after 5 minutes of inactivity on watchOS
-        let timer = Timer.scheduledTimer(withTimeInterval: 300, repeats: false) { [weak self] _ in
-            #if os(watchOS)
-            if let self = self {
-                Task { @MainActor in
-                    self.evictContentIfNeeded()
-                }
-            }
-            #endif
-        }
-        RunLoop.main.add(timer, forMode: .common)
-        
-        // Also evict on memory warnings (using raw notification name for cross-platform compatibility)
-        let memoryWarningName = NSNotification.Name("UIApplication.didReceiveMemoryWarningNotification")
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(self.handleMemoryWarning),
-            name: memoryWarningName,
-            object: nil
-        )
-    }
-    
-    @objc private func handleMemoryWarning() {
-        #if os(watchOS)
-        if contentData != nil {
-            #if DEBUG
-            NSLog("NurseVault (watch reference): evicting cache due to memory warning")
-            #endif
-            releaseContentData()
-        }
-        #endif
     }
 }

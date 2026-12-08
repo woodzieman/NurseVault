@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """Generate the watch-sized Merck Manual index.
 
+.. warning::
+    LEGACY (2026-12). Its output, ``WatchMerckIndex.txt.zlib``, is no longer
+    read or bundled by the app \u2014 the watch now uses the full reference pipeline
+    (``build_watch_reference.py`` -> ``merck.index``/``merck.content`` in
+    ``Sources/Watch/Resources/WatchReference/``). Kept for historical
+    reference; do not wire its output back into shipping code.
+
 Output: a **zlib-compressed** pipe-delimited text file, one topic per line:
 
     <id>|<title>|<specialty>|<subspecialty>|<summary>

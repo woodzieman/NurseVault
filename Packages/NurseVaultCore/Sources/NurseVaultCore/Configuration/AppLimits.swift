@@ -18,9 +18,21 @@ public enum AppLimits {
     /// never callbacks can neither hang the drop nor freeze the UI.
     public static let providerTimeout: TimeInterval = 5
 
-    /// Maximum number of entries in the search cache.
+    /// Maximum number of entries in the search cache. Eviction triggers when
+    /// *either* this count or `maxSearchCacheBytes` is exceeded (see
+    /// `evictOldestSearchEntries`).
     public static let maxSearchCacheEntries: Int = 200
 
-    /// Maximum total size for search cache in bytes (~500 MB).
-    public static let maxSearchCacheBytes: Int = 500 * 1024 * 1024
+    /// Maximum total size for the search cache in bytes. Kept modest on
+    /// purpose: extracted text accumulates as PDFs are indexed, and phones
+    /// jetsam well before hundreds of megabytes of resident strings.
+    public static let maxSearchCacheBytes: Int = 100 * 1024 * 1024
+
+    /// Maximum size (bytes) of a single watch reference resource file
+    /// (`.index` or `.content`). Anything larger is treated as corrupt.
+    public static let watchResourceSizeCap: Int = 50 * 1024 * 1024
+
+    /// Maximum decompressed size (bytes) of a single watch reference entry.
+    /// No legitimate monograph/article comes close to this.
+    public static let maxEntryDecompressedBytes: Int = 10 * 1024 * 1024
 }

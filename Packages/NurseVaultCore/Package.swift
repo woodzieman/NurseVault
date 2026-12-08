@@ -24,21 +24,12 @@ let package = Package(
         ),
         .target(
             name: "NurseVaultCore",
-            dependencies: ["CompressionCompat"],
-            resources: [
-                // Compact, watch-sized drug index (name + brand names + the
-                // auto-generated nursing quick-reference summary) generated
-                // from the iOS app's full DrugInfo dataset. Loaded on every
-                // platform but only surfaced in the watch app's UI. See the
-                // handoff: the full 352 MB prescribing text cannot ship on
-                // the watch, but this ~3 MB summary can.
-                // C5 test: pipe-delimited text file, 29% smaller than JSON
-                .copy("Resources/WatchDrugIndex.txt"),
-                // Compact watch index for Merck Manual topics (title, specialty, short summary)
-                // Keeps watch search fast without bundling the full 2,834 text files.
-                // Compressed pipe-delimited text, zlib decompressed at runtime
-                .copy("Resources/WatchMerckIndex.txt.zlib"),
-            ]
+            dependencies: ["CompressionCompat"]
+            // No bundled resources: the watch's reference data ships in the
+            // watch app target (`Sources/Watch/Resources/WatchReference/`, built
+            // by `scripts/build_watch_reference.py`). The older compact indices
+            // (WatchDrugIndex.txt / WatchMerckIndex.txt.zlib) are no longer read
+            // by any code and are no longer bundled.
         )
     ]
 )

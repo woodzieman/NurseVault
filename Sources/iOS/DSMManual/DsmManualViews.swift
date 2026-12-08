@@ -1,4 +1,5 @@
 import SwiftUI
+import NurseVaultCore
 
 // MARK: - DSM-5-TR Nursing Reference View (main entry)
 /// The "DSM-5-TR" column: browsable by specialty or searchable.
@@ -13,7 +14,6 @@ struct DsmManualView: View {
     @State private var searchText = ""
     @State private var contentHits: [DsmTopicSearchHit] = []
     @State private var isScanning = false
-    @State private var selectedSpecialty: String? = nil
     @State private var path: [DsmTopicEntry] = []
 
     private var visibleHits: [DsmTopicSearchHit] {
@@ -97,13 +97,24 @@ struct DsmManualView: View {
 
     private func runContentSearch() async {
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
-        if query.isEmpty {
+        // Parity with the Drug/Merck views (audit §5.3): a minimum length keeps
+        // single keystrokes from triggering full-content scans, and the debounce
+        // + cancellation guard keep stale scans from overwriting newer results.
+        guard query.count >= 2 else {
             contentHits = []
             isScanning = false
             return
         }
         isScanning = true
-        contentHits = await topics.contentHits(for: query)
+        contentHits = []
+        do {
+            try await Task.sleep(for: .milliseconds(300))
+        } catch {
+            return
+        }
+        let hits = await topics.contentHits(for: query)
+        guard !Task.isCancelled else { return }
+        contentHits = hits
         isScanning = false
     }
 
@@ -175,37 +186,15 @@ struct DsmTopicDetailView: View {
     /// `===` title, `ICD-10-CM:` code (already shown in the header), and the
     /// `DSM-5-TR CONTENT:` generator label (plus the generic Merck-style
     /// header lines, for safety).
-    private static let headerPrefixes = ["===", "ICD-10-CM:", "DSM-5-TR CONTENT:", "Section:", "Source:", "Retrieved:"]
+    private static let headerStripper = ArticleHeaderStripper(
+        headerPrefixes: ["===", "ICD-10-CM:", "DSM-5-TR CONTENT:", "Section:", "Source:", "Retrieved:"]
+    )
 
     private func ensureCachedBodyString() {
         guard let text = fullText else { cachedBodyString = nil; return }
-        if cachedBodyString == nil || (cachedBodyString?.count ?? 0) != text.count - headerLength(text) {
-            let lines = text.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline)
-            var bodyLines: [String] = []
-            var pastHeader = false
-            for line in lines {
-                if !pastHeader {
-                    let trimmed = line.trimmingCharacters(in: .whitespaces)
-                    let isHeader = trimmed.isEmpty || Self.headerPrefixes.contains(where: { trimmed.hasPrefix($0) })
-                    if isHeader { continue }
-                    pastHeader = true
-                }
-                bodyLines.append(String(line))
-            }
-            cachedBodyString = bodyLines.joined(separator: "\n")
+        if cachedBodyString == nil || (cachedBodyString?.count ?? 0) != text.count - Self.headerStripper.headerLength(of: text) {
+            cachedBodyString = Self.headerStripper.strippingHeaders(from: text)
         }
-    }
-
-    private func headerLength(_ text: String) -> Int {
-        let lines = text.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline)
-        var count = 0
-        for line in lines {
-            let trimmed = line.trimmingCharacters(in: .whitespaces)
-            let isHeader = trimmed.isEmpty || Self.headerPrefixes.contains(where: { trimmed.hasPrefix($0) })
-            if !isHeader { break }
-            count += line.count + 1
-        }
-        return count
     }
 
     var body: some View {
@@ -232,6 +221,10 @@ struct DsmTopicDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         #endif
         .task(id: entry) {
+            // Invalidate the body cache explicitly for the new entry — the
+            // character-count heuristic alone can mistake two different articles
+            // of equal length (audit §5.8).
+            cachedBodyString = nil
             await loadContent()
         }
         .onChange(of: fullText) { _, _ in
@@ -262,15 +255,11 @@ struct DsmTopicDetailView: View {
     @ViewBuilder
     private func headerView(_ text: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            let title = text
-                .split(omittingEmptySubsequences: false, whereSeparator: \.isNewline)
-                .map(String.init)
-                .first { $0.trimmingCharacters(in: .whitespaces).hasPrefix("===") }
-            if let title, !title.trimmingCharacters(in: .whitespaces).isEmpty {
+            if let title = Self.headerStripper.firstLine(startingWith: "===", in: text), !title.isEmpty {
                 Button {
                     dismiss()
                 } label: {
-                    Text(title.trimmingCharacters(in: .whitespaces))
+                    Text(title)
                         .font(.headline)
                         .foregroundStyle(.primary)
                 }

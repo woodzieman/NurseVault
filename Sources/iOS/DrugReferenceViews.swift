@@ -184,6 +184,7 @@ struct DrugDetailView: View {
 
     @State private var parsed: DrugInfoParsed?
     @State private var didLoad = false
+    @State private var showAsk = false
 
     var body: some View {
         ScrollView {
@@ -197,12 +198,16 @@ struct DrugDetailView: View {
                                     .font(.headline)
                                     .foregroundStyle(.secondary)
 
-                                ForEach(parsed.summary, id: \.key) { pair in
-                                    HStack(alignment: .top) {
-                                        Text("\(pair.key):")
-                                            .fontWeight(.medium)
-                                            .frame(width: 120, alignment: .leading)
-                                        Text(pair.value)
+                                // Grid instead of a fixed 120-pt column so keys
+                                // and values reflow at accessibility text sizes
+                                // (audit §8.2).
+                                Grid(alignment: .topLeading, horizontalSpacing: 12, verticalSpacing: 6) {
+                                    ForEach(parsed.summary, id: \.key) { pair in
+                                        GridRow {
+                                            Text("\(pair.key):")
+                                                .fontWeight(.medium)
+                                            Text(pair.value)
+                                        }
                                     }
                                 }
                             }
@@ -258,11 +263,28 @@ struct DrugDetailView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .navigationTitle(entry.drugName)
         .toolbar {
-            if let parsed, let summaryText = Self.shareText(from: parsed) {
-                ShareLink(item: summaryText) {
-                    Label("Share", systemImage: "square.and.arrow.up")
+            // Grounded on-device AI Q&A scoped to this monograph. Hidden when
+            // the info file is missing — there would be nothing to retrieve from.
+            if entry.hasInfo {
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        showAsk = true
+                    } label: {
+                        Label("Ask AI", systemImage: "sparkles")
+                    }
+                    .accessibilityLabel("Ask about \(entry.drugName) with on-device AI")
                 }
             }
+            if let parsed, let summaryText = Self.shareText(from: parsed) {
+                ToolbarItem(placement: .primaryAction) {
+                    ShareLink(item: summaryText) {
+                        Label("Share", systemImage: "square.and.arrow.up")
+                    }
+                }
+            }
+        }
+        .sheet(isPresented: $showAsk) {
+            AskAboutDrugSheet(entry: entry)
         }
         .task(id: entry) {
             let entryToLoad = entry

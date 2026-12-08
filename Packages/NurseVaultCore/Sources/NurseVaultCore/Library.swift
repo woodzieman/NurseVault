@@ -40,6 +40,15 @@ public final class Library {
     public private(set) var isReady = false
     /// Last error encountered when saving Core Data changes. Nil if the last save succeeded.
     public private(set) var lastSaveError: Error? = nil
+    /// Increments on every failed save so UI can alert once per failure even
+    /// when consecutive saves fail (an `Optional<Error>` identity check would
+    /// only fire on the first transition; audit §5.2).
+    public private(set) var saveFailureCount = 0
+    /// Set when the persistent store could not be loaded at all (even after
+    /// the reset-and-retry fallback). The vault then stays `isReady == false`
+    /// and the UI shows a recoverable error instead of pretending to be an
+    /// empty vault (audit §5.1).
+    public private(set) var storeLoadFailure: Error? = nil
 
     @ObservationIgnored private let container: NSPersistentCloudKitContainer
     @ObservationIgnored let context: NSManagedObjectContext
@@ -47,6 +56,9 @@ public final class Library {
     @ObservationIgnored private var syncObserver: NSObjectProtocol?
     @ObservationIgnored private var cloudAvailable = false
     @ObservationIgnored private var isOnline = false
+    /// Serializes folder imports so two overlapping drops can't both snapshot
+    /// the same sibling-folder names before either creates its root (audit §5.7).
+    @ObservationIgnored var isFolderImportInFlight = false
     @ObservationIgnored var isStoreLoaded = false
     @ObservationIgnored var searchCache: [URL: SearchEntry] = [:]
     /// Tracks cache entry insertion order so `evictOldestSearchEntries`
@@ -105,15 +117,33 @@ public final class Library {
                 return
             }
             if let error {
+                // Terminal failure (the reset-and-retry above already ran once).
+                // Do NOT mark the store loaded: an empty vault that claims to be
+                // ready hides data loss and invites writes into a broken context.
+                // The UI surfaces `storeLoadFailure` with a retry path instead.
                 #if DEBUG
                 NSLog("NurseVault: could not load the local store: \(error.localizedDescription)")
                 #endif
+                Task { @MainActor in
+                    self?.storeLoadFailure = error
+                }
+                return
             }
             Self.applyDataProtection(to: container.persistentStoreDescriptions.first?.url)
             Task { @MainActor in
                 await self?.markStoreLoaded()
             }
         }
+    }
+
+    /// Retries opening the persistent store after `storeLoadFailure` —
+    /// the user-facing "Try Again" path. Deliberately does **not** re-run the
+    /// destructive delete-and-reset fallback (that already ran once at launch);
+    /// a manual retry only attempts to open the existing store again.
+    public func retryStoreLoad() {
+        guard storeLoadFailure != nil else { return }
+        storeLoadFailure = nil
+        loadStore(container: container, attempt: 1)
     }
 
     /// Removes the on-disk store (and its SQLite sidecars and external blob
@@ -148,29 +178,15 @@ public final class Library {
     /// recreated on each open, so this runs after *every* successful load,
     /// not just at first launch.
     nonisolated private static func applyDataProtection(to url: URL?) {
-        #if os(iOS) || os(watchOS)
         guard let url else { return }
         for file in [url,
                      URL(fileURLWithPath: url.path + "-wal"),
                      URL(fileURLWithPath: url.path + "-shm"),
                      URL(fileURLWithPath: url.path + "-tmp")] where FileManager.default.fileExists(atPath: file.path) {
-            do {
-                try FileManager.default.setAttributes([FileAttributeKey.protectionKey: FileProtectionType.complete], ofItemAtPath: file.path)
-                #if DEBUG
-                let attrs = try FileManager.default.attributesOfItem(atPath: file.path)
-                if (attrs[.protectionKey] as? String) != FileProtectionType.complete.rawValue {
-                    NSLog("NurseVault: data protection not applied to \(file.lastPathComponent): \(String(describing: attrs[.protectionKey]))")
-                }
-                #endif
-            } catch {
-                // Log error persistently for debugging using OSLog
-                let logger = Logger(subsystem: "com.josephwoods.nursevault", category: "Security")
-                logger.error("Could not set data protection on \(file.lastPathComponent): \(error.localizedDescription)")
-            }
+            // Shared with the summary-file write path so every vault file gets
+            // the same protection class through one helper (audit §6.1).
+            applyCompleteFileProtection(to: file)
         }
-        #else
-        _ = url // macOS has no Data Protection; files are covered by disk encryption.
-        #endif
     }
 
     private func markStoreLoaded() async {
@@ -418,6 +434,7 @@ public final class Library {
             NSLog("NurseVault: save failed: \(error.localizedDescription)")
             #endif
             lastSaveError = error
+            saveFailureCount += 1
             return false
         }
     }
@@ -445,7 +462,8 @@ public final class Library {
     }
 
     /// Merck Manual is a **bundled, read-only reference** — presented through
-    /// `MerckManualView` (iPhone/Mac) and `WatchMerckLibrary` (watch) — exactly
+    /// `MerckManualView` (iOS/macOS) and the watch's shared `WatchReferenceScreen`
+    /// (`.merck` dataset) — exactly
     /// like the Drug Reference. By design it is **never** stored in the Core
     /// Data vault, so it is never pushed to iCloud and never imported onto the
     /// watch.
@@ -544,9 +562,10 @@ public final class Library {
     /// folder into itself or one of its own descendants is refused — that
     /// would create a cycle and orphan the subtree.
     public func moveFolder(_ folder: VaultFolder, to parent: VaultFolder? = nil) {
-        // `isAncestor` includes the folder itself, so this single check
-        // refuses both "move into itself" and "move into its own subtree".
-        if let parent, folder.isAncestor(of: parent) {
+        // `canSetParent` walks the proposed parent's ancestry (including the
+        // parent itself), refusing both "move into itself" and "move into its
+        // own subtree" — the single validation path for cycles (audit §9.4).
+        if let parent, !folder.canSetParent(parent) {
             return
         }
         folder.parent = parent
@@ -635,6 +654,31 @@ public final class Library {
         return result.sorted {
             ($0.title ?? "").localizedCompare($1.title ?? "") == .orderedAscending
         }
+    }
+
+    /// Document counts per section, computed in a single pass over `docs`
+    /// keyed by objectID. Sidebar badges should use this instead of calling
+    /// `docs(in:)` per row — that ran a filter *and* a localized sort for
+    /// every visible row on every render (audit §7.5).
+    public func documentCountPerSection() -> [NSManagedObjectID: Int] {
+        var counts: [NSManagedObjectID: Int] = [:]
+        for doc in docs {
+            if let sectionID = doc.section?.objectID {
+                counts[sectionID, default: 0] += 1
+            }
+        }
+        return counts
+    }
+
+    /// Document counts per folder, computed in a single pass (see above).
+    public func documentCountPerFolder() -> [NSManagedObjectID: Int] {
+        var counts: [NSManagedObjectID: Int] = [:]
+        for doc in docs {
+            if let folderID = doc.folder?.objectID {
+                counts[folderID, default: 0] += 1
+            }
+        }
+        return counts
     }
 
     /// Folders directly inside one section (top level of the section's

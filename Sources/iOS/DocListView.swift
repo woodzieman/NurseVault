@@ -99,6 +99,9 @@ struct VaultListView: View {
     @State private var isDropTargeted = false
     @State private var showingImportAlert = false
     @State private var importErrorMessage: String?
+    /// Handle for the in-flight drop-import task so a new drop cancels it
+    /// (audit §8.5).
+    @State private var dropImportTask: Task<Void, Never>?
     @State private var searchText = ""
 
     enum VaultItem: Hashable {
@@ -179,14 +182,17 @@ struct VaultListView: View {
     // MARK: - Body
 
     var body: some View {
-        List {
+        // Folder document counts in one pass instead of a per-row filter+sort
+        // (audit §7.5).
+        let folderCounts = library.documentCountPerFolder()
+        return List {
             ForEach(visibleItems, id: \.self) { item in
                 switch item {
                 case .folder(let folder):
                     NavigationLink {
                         VaultListView(container: .folder(folder))
                     } label: {
-                        FolderRow(folder: folder)
+                        FolderRow(folder: folder, count: folderCounts[folder.objectID] ?? 0)
                     }
                     .contextMenu {
                         folderContextMenu(folder)
@@ -281,8 +287,11 @@ struct VaultListView: View {
         }
         .onDrop(of: [UTType.fileURL, UTType.folder, UTType.directory], isTargeted: $isDropTargeted) { providers in
             // `collectDroppedURLs` is now async; bridge it so the drop handler can
-            // await without blocking the main thread (see §3.1).
-            Task { @MainActor in
+            // await without blocking the main thread (see §3.1). The task handle
+            // is retained so a new drop cancels an in-flight import instead of
+            // racing it, and state writes bail on cancellation (audit §8.5).
+            dropImportTask?.cancel()
+            dropImportTask = Task { @MainActor in
                 let urls = await collectDroppedURLs(from: providers)
                 guard !urls.isEmpty else { return }
                 await importMultiple(urls)
@@ -446,6 +455,9 @@ struct VaultListView: View {
     private func importMultiple(_ urls: [URL]) async {
         var messages: [String] = []
         for url in urls {
+            // A newer drop (or view teardown) cancels this task; stop importing
+            // rather than mutating state after the screen moved on.
+            if Task.isCancelled { return }
             if FileSupport.isDirectory(at: url) {
                 let result = await library.importFolder(at: url, to: currentSection, in: currentFolder)
                 messages.append(result.summary)
@@ -472,8 +484,9 @@ struct VaultListView: View {
 // MARK: - Rows
 
 struct FolderRow: View {
-    @Environment(Library.self) private var library
     let folder: VaultFolder
+    /// Precomputed by the parent list (one pass over all docs) — see audit §7.5.
+    let count: Int
 
     var body: some View {
         HStack(spacing: 10) {
@@ -484,7 +497,6 @@ struct FolderRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(folder.name ?? "Untitled")
                     .lineLimit(2)
-                let count = library.docs(in: folder).count
                 if count > 0 {
                     Text("\(count) document\(count == 1 ? "" : "s")")
                         .font(.caption)

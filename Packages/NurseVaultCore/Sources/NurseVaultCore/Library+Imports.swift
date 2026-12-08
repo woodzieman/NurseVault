@@ -36,19 +36,33 @@ extension Library {
         public var importedCount: Int
         public var skippedNames: [String]
         public var skippedByTotalLimit: Int
+        /// Whether the final Core Data save succeeded. A failed save means the
+        /// documents exist only in memory until a later save lands — the user
+        /// must be told instead of receiving "Imported N documents" (audit §5.2).
+        public var savedSuccessfully: Bool = true
+        /// Set when the import was refused outright (e.g. another import is
+        /// already running); replaces `summary`.
+        public var refusalMessage: String? = nil
 
         public var summary: String {
+            if let refusalMessage { return refusalMessage }
             let skippedDetails = skippedDetails
-            guard importedCount > 0 else {
-                return skippedNames.isEmpty
+            let text: String
+            if importedCount > 0 {
+                let imported = importedCount == 1 ? "1 document" : "\(importedCount) documents"
+                var base = "Imported \(imported) into “\(folderName)”."
+                if !skippedNames.isEmpty { base += "\n" + skippedDetails }
+                if skippedByTotalLimit > 0 {
+                    base += " (folder total limit reached; \(skippedByTotalLimit) additional file\(skippedByTotalLimit == 1 ? " was" : "s were") skipped due to total import limit)"
+                }
+                text = base
+            } else {
+                text = skippedNames.isEmpty
                     ? "“\(folderName)” didn’t contain any importable files."
                     : "Nothing could be imported from “\(folderName)”.\n\(skippedDetails)"
             }
-            let imported = importedCount == 1 ? "1 document" : "\(importedCount) documents"
-            let base = "Imported \(imported) into “\(folderName)”."
-            guard skippedNames.isEmpty else { return base + "\n" + skippedDetails }
-            guard skippedByTotalLimit > 0 else { return base }
-            return base + " (folder total limit reached; \(skippedByTotalLimit) additional file\(skippedByTotalLimit == 1 ? " was" : "s were") skipped due to total import limit)"
+            guard !savedSuccessfully else { return text }
+            return text + "\nWarning: these changes could not be saved to disk permanently (the device may be full). Free up space, then make any change again to retry."
         }
 
         private var skippedDetails: String {
@@ -161,6 +175,21 @@ extension Library {
         to section: VaultSection? = nil,
         in folder: VaultFolder? = nil
     ) async -> FolderImportResult {
+        // Serialize folder imports: a second overlapping import would snapshot
+        // the same sibling-folder names before the first one has created its
+        // root, and both would claim it (audit §5.7).
+        guard !isFolderImportInFlight else {
+            return FolderImportResult(
+                folderName: url.lastPathComponent,
+                importedCount: 0,
+                skippedNames: [],
+                skippedByTotalLimit: 0,
+                refusalMessage: "Another folder import is already in progress. Wait for it to finish, then try again."
+            )
+        }
+        isFolderImportInFlight = true
+        defer { isFolderImportInFlight = false }
+
         let neededScope = url.startAccessingSecurityScopedResource()
         defer {
             if neededScope {
@@ -181,35 +210,47 @@ extension Library {
         )
 
         let rootName = Self.uniqueName(url.lastPathComponent, among: &destinationNames)
-        let tree = await Self.collectImportDirectory(at: url, name: rootName, siblingNames: destinationNames)
+        var tree = await Self.collectImportDirectory(at: url, name: rootName, siblingNames: destinationNames)
 
         let root = VaultFolder(context: context)
         root.name = tree.name
         root.section = folder?.section ?? section
         root.parent = folder
 
-        func apply(_ directory: ImportedDirectory, to vaultFolder: VaultFolder, section: VaultSection?) {
-            for entry in directory.entries {
-                switch entry {
-                case .file(let file):
+        // Apply in batches with periodic saves, and release each file's bytes
+        // as soon as they're assigned to its managed object. One giant pending
+        // change set saved a single time stalls the main actor for the whole
+        // import; batching bounds both the stall granularity and the retained
+        // buffer (audit §7.2 — full streaming collect remains a follow-up).
+        let batchSize = 25
+        var documentsSinceSave = 0
+        func apply(_ directory: inout ImportedDirectory, to vaultFolder: VaultFolder, section: VaultSection?) {
+            for index in directory.entries.indices {
+                switch directory.entries[index] {
+                case .file(var file):
                     let doc = VaultDoc(context: context)
                     doc.title = file.title
                     doc.fileName = file.fileName
                     doc.mimeType = file.mimeType
                     doc.fileData = file.data
-                    doc.addedDate = Date()
-                    doc.section = vaultFolder.section ?? section
-                    doc.folder = vaultFolder
-                case .directory(let sub):
+                    // Core Data now owns the bytes; drop this buffer's copy.
+                    file.data = Data()
+                    directory.entries[index] = .file(file)
+                    documentsSinceSave += 1
+                    if documentsSinceSave >= batchSize {
+                        _ = save()
+                        documentsSinceSave = 0
+                    }
+                case .directory(var sub):
                     let subfolder = VaultFolder(context: context)
                     subfolder.name = sub.name
                     subfolder.section = vaultFolder.section ?? section
                     subfolder.parent = vaultFolder
-                    apply(sub, to: subfolder, section: section)
+                    apply(&sub, to: subfolder, section: section)
                 }
             }
         }
-        apply(tree, to: root, section: section)
+        apply(&tree, to: root, section: section)
 
         let saved = save()
         Task { await reload(suppressIfSaved: saved) }
@@ -217,7 +258,8 @@ extension Library {
             folderName: rootName,
             importedCount: tree.importedCount,
             skippedNames: tree.skippedNames,
-            skippedByTotalLimit: tree.skippedByLimit
+            skippedByTotalLimit: tree.skippedByLimit,
+            savedSuccessfully: saved
         )
     }
 }

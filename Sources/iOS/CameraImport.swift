@@ -253,27 +253,20 @@ enum OCRSupport {
             guard let cgImage = image.cgImage else {
                 throw Error.noImage
             }
-            var performError: Swift.Error?
-            var text: String?
-            let request = VNRecognizeTextRequest { recognition, error in
-                if let error {
-                    performError = error
-                    return
-                }
-                let lines = recognition.results?
-                    .compactMap { ($0 as? VNRecognizedTextObservation)?.topCandidates(1).first?.string } ?? []
-                text = lines.joined(separator: "\n")
-            }
+            // Read results from the request after `perform` returns instead of
+            // mutating captured vars inside the handler closure — the closure can
+            // run on a Vision-internal queue, which made the old pattern an
+            // unsynchronized cross-thread write (audit §3.1).
+            let request = VNRecognizeTextRequest()
             request.recognitionLevel = .accurate
             request.usesLanguageCorrection = true
             request.recognitionLanguages = recognitionLanguages
 
             let handler = VNImageRequestHandler(cgImage: cgImage, options: [:])
             try handler.perform([request])
-            if let performError {
-                throw performError
-            }
-            return text ?? ""
+            return (request.results ?? [])
+                .compactMap { $0.topCandidates(1).first?.string }
+                .joined(separator: "\n")
         }
         return try await task.value
     }

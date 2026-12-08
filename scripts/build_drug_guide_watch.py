@@ -22,8 +22,12 @@ Design notes
 * **Summary = the nursing "Drug Class" line** — the single highest-value
   at-a-glance fact, kept short for a watch face.
 
-Read by ``WatchDrugLibrary`` in NurseVaultCore. Regenerate after any
-``DrugInfo/`` data refresh.
+.. warning::
+    LEGACY (2026-12). Its output, ``WatchDrugIndex.txt``, is no longer read or
+    bundled by the app \u2014 the watch now uses the full reference pipeline
+    (``build_watch_reference.py`` -> ``<name>.index``/``<name>.content`` in
+    ``Sources/Watch/Resources/WatchReference/``). Kept for historical
+    reference; do not wire its output back into shipping code.
 """
 import re
 from pathlib import Path

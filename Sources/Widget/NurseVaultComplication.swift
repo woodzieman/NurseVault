@@ -34,8 +34,8 @@ struct ComplicationEntry: TimelineEntry {
 /// extensions run in their own sandbox, so the watch app and the widget
 /// share the App Group container (`group.com.josephwoods.nursevault`)
 /// instead — that's the only place both are guaranteed to reach. When the
-/// file isn't there yet (fresh install, before the app first runs) the
-/// entry falls back to the plain app name.
+/// file isn't there yet (fresh install, before the app first runs) the entry
+/// shows the app name with an "Open the app" prompt in place of a count.
 struct ComplicationProvider: TimelineProvider {
     func placeholder(in context: TimelineProviderContext) -> ComplicationEntry {
         ComplicationEntry.empty

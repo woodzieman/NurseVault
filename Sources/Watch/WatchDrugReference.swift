@@ -1,20 +1,37 @@
 import SwiftUI
 import NurseVaultCore
 
-/// The watch's Drug Reference: the **full** bundled prescribing data, paged
-/// ~25 rows at a time with a short preview per row. Selecting a drug reads
-/// just that drug's text from the on-watch content blob (see
-/// `WatchReference`), so the watch holds the whole reference without ever
-/// loading it all into RAM.
-struct WatchDrugReferenceView: View {
+/// The watch's reference-dataset screen, shared by Drug Reference, Merck
+/// Manual, and DSM-5-TR. List rendering, search debounce, diagnostics, and
+/// content-cache lifecycle live here once instead of in three copy-pasted
+/// views (audit §9.1). Each dataset only supplies its name + hint strings.
+struct WatchReferenceScreen: View {
+    let name: WatchReference.Name
+    /// Search-field placeholder shown above the list.
+    let placeholder: String
+
     @State private var reference = WatchReference(.drugs)
     @State private var searchText = ""
     @State private var query = ""
-    @State private var visibleCount = 25
-    
-    /// Diagnostic state for testing resource access
+    @State private var visibleCount = Self.pageSize
+
+    /// Diagnostic state for testing resource access (DEBUG toolbar only).
     @State private var diagnosticResult: String? = nil
     @State private var showDiagnosticAlert = false
+
+    #if os(watchOS)
+    @Environment(\.scenePhase) private var scenePhase
+    #endif
+
+    static let pageSize = 25
+
+    init(name: WatchReference.Name, placeholder: String) {
+        self.name = name
+        self.placeholder = placeholder
+        // `_reference` initializes from the passed name so each dataset screen
+        // owns its own store instance.
+        _reference = State(initialValue: WatchReference(name))
+    }
 
     private var all: [WatchReferenceEntry] {
         query.isEmpty ? reference.entries : reference.search(query)
@@ -23,13 +40,13 @@ struct WatchDrugReferenceView: View {
     var body: some View {
         WatchReferenceListView(
             reference: reference,
-            placeholder: "Drug name, brand, or class",
-            browseHint: "Browse or search \(reference.entries.count) drugs",
+            placeholder: placeholder,
+            browseHint: "Browse or search \(reference.entries.count) \(name.browseNoun)",
             searchText: $searchText,
             all: all,
             visibleCount: $visibleCount
         )
-        .navigationTitle(reference.name.label)
+        .navigationTitle(name.label)
         .toolbar {
             #if DEBUG
             Button(action: { runDiagnostics() }) {
@@ -52,33 +69,44 @@ struct WatchDrugReferenceView: View {
                 try? await Task.sleep(for: .milliseconds(150))
                 if !Task.isCancelled && searchText == text {
                     query = text
-                    visibleCount = 25
+                    visibleCount = Self.pageSize
                 }
             }
         }
+        #if os(watchOS)
+        // Release the cached content blob when the app leaves the foreground —
+        // the real memory-pressure moment on watchOS (audit §7.1). The old
+        // timer/notification eviction chain was never wired up and listened for
+        // a UIKit notification watchOS never posts; it has been removed.
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active {
+                reference.releaseContentData()
+            }
+        }
+        #endif
     }
-    
-    /// Run diagnostics to test resource access and decompression
+
+    /// Run diagnostics to test resource access and decompression (DEBUG only).
     private func runDiagnostics() {
         Task { @MainActor in
             var results: [String] = []
-            
+
             // Test 1: Check if index file exists
-            let indexPath = reference.name.rawValue + ".index"
+            let indexPath = name.rawValue + ".index"
             if Bundle.main.url(forResource: indexPath, withExtension: nil) != nil {
                 results.append("✓ Index file found")
             } else {
                 results.append("✗ Index file NOT found")
             }
-            
+
             // Test 2: Check if content file exists
-            let contentPath = reference.name.rawValue + ".content"
+            let contentPath = name.rawValue + ".content"
             if Bundle.main.url(forResource: contentPath, withExtension: nil) != nil {
                 results.append("✓ Content file found")
             } else {
                 results.append("✗ Content file NOT found")
             }
-            
+
             // Test 3: Try to load first entry
             if !reference.entries.isEmpty {
                 let firstEntry = reference.entries[0]
@@ -92,9 +120,20 @@ struct WatchDrugReferenceView: View {
                     }
                 }
             }
-            
+
             diagnosticResult = "Diagnostics:\n" + results.joined(separator: "\n")
             showDiagnosticAlert = true
+        }
+    }
+}
+
+extension WatchReference.Name {
+    /// Noun used in the browse hint ("Browse or search 2,383 drugs").
+    var browseNoun: String {
+        switch self {
+        case .drugs: return "drugs"
+        case .merck: return "topics"
+        case .dsm: return "disorders"
         }
     }
 }
@@ -112,8 +151,6 @@ struct WatchReferenceListView: View {
     /// Local mirror of `reference.shouldShowMissingAlert` for the `.alert`
     /// presentation (the model flag is reset when the alert is dismissed).
     @State private var showLoadAlert = false
-
-    private static let pageSize = 25
 
     private var isSearching: Bool {
         !searchText.trimmingCharacters(in: .whitespaces).isEmpty
@@ -193,9 +230,9 @@ struct WatchReferenceListView: View {
                     }
                     if all.count > visibleCount {
                         Button {
-                            visibleCount += Self.pageSize
+                            visibleCount += WatchReferenceScreen.pageSize
                         } label: {
-                            Text("Show \(min(Self.pageSize, all.count - visibleCount)) more")
+                            Text("Show \(min(WatchReferenceScreen.pageSize, all.count - visibleCount)) more")
                                 .font(.caption)
                                 .frame(maxWidth: .infinity)
                         }
@@ -236,8 +273,14 @@ struct WatchReferenceDetailView: View {
     /// to page.
     private var bodyText: String {
         guard let t = text else { return "" }
-        return Self.bodyText(for: t)
+        return Self.bodyStripper.strippingHeaders(from: t)
     }
+
+    /// Header lines differ per dataset (drug/Merck vs DSM-5-TR); the shared
+    /// stripper covers both (audit §9.3).
+    private static let bodyStripper = ArticleHeaderStripper(
+        headerPrefixes: ["===", "Section:", "Source:", "Retrieved:", "ICD-10-CM:", "DSM-5-TR CONTENT:"]
+    )
 
     /// Finds the linked "(continued)" entry if it exists.
     private var continuedEntry: WatchReferenceEntry? {
@@ -353,7 +396,7 @@ struct WatchReferenceDetailView: View {
         NSLog("NurseVault (watch): Loading detail for '\(entry.title)' at offset \(entry.contentStart)-\(entry.contentEnd)")
         #endif
 
-        Task {
+        Task { @MainActor in
             // Check if reference is ready
             if reference.isMissing {
                 loadError = "Reference data not available. Please reinstall the app."
@@ -367,23 +410,19 @@ struct WatchReferenceDetailView: View {
                 return
             }
 
-            // Load content with timeout protection
-            let deadline = Date.now.addingTimeInterval(30)
-            text = await reference.text(for: entry)
+            // The old "deadline" check compared the clock *after* an unbounded
+            // await, so it never timed anything out and flagged slow-but-
+            // successful loads as errors (audit §5.5). Entry reads are local
+            // file + inflate bounded by `AppLimits.maxEntryDecompressedBytes`,
+            // so a plain await with honest success/error handling is correct.
+            let loaded = await reference.text(for: entry)
 
-            if Date.now > deadline {
-                loadError = "Loading timed out. Please try again."
-                #if DEBUG
-                NSLog("NurseVault (watch): Timeout loading content for '\(entry.title)'")
-                #endif
-            }
-
-            if let t = text {
+            if let t = loaded {
+                text = t
                 #if DEBUG
                 NSLog("NurseVault (watch): Loaded \(t.count) chars for '\(entry.title)'")
                 #endif
             } else {
-                // Check reference error first, then provide helpful default message
                 loadError = reference.loadError ?? "Failed to load content. Please try again or reinstall the app."
                 #if DEBUG
                 NSLog("NurseVault (watch): FAILED to load text for '\(entry.title)' - \(loadError ?? "unknown error")")
@@ -392,25 +431,13 @@ struct WatchReferenceDetailView: View {
             isLoading = false
         }
     }
+}
 
-    /// Drops the leading metadata header so the article starts at real
-    /// content. Covers the drug/Merck header lines (`===` / `Section:` /
-    /// `Source:` / `Retrieved:`) and the DSM-5-TR header lines (`ICD-10-CM:`
-    /// / `DSM-5-TR CONTENT:` — the code is already shown in the row's `extra`
-    /// and the label is a generator artifact). Everything else — including
-    /// the nursing quick-reference summary block — stays.
-    private static func bodyText(for text: String) -> String {
-        let headerPrefixes = ["===", "Section:", "Source:", "Retrieved:", "ICD-10-CM:", "DSM-5-TR CONTENT:"]
-        let lines = text.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
-        var index = 0
-        while index < lines.count {
-            let trimmed = lines[index].trimmingCharacters(in: .whitespaces)
-            if trimmed.isEmpty || headerPrefixes.contains(where: trimmed.hasPrefix) {
-                index += 1
-                continue
-            }
-            break
-        }
-        return lines.dropFirst(index).joined(separator: "\n")
+/// The watch's Drug Reference: the **full** bundled prescribing data, paged
+/// ~25 rows at a time with a short preview per row. Selecting a drug reads
+/// just that drug's text from the on-watch content blob (see `WatchReference`).
+struct WatchDrugReferenceView: View {
+    var body: some View {
+        WatchReferenceScreen(name: .drugs, placeholder: "Drug name, brand, or class")
     }
 }

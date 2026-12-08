@@ -539,7 +539,7 @@ final class DrugLibrary {
             let reactionLines = (content["Adverse Reactions"] ?? [])
                 .map { $0.trimmingCharacters(in: .whitespaces) }
                 .filter { !$0.isEmpty }
-            if let first = reactionLines.first,
+            if !reactionLines.isEmpty,
                let sideEffects = joinedValue(reactionLines, from: 0, limit: 300) {
                 addSummary("Side Effects", snippetValue(sideEffects, 300))
             }
@@ -547,7 +547,7 @@ final class DrugLibrary {
             let overdoseLines = (content["Overdose"] ?? [])
                 .map { $0.trimmingCharacters(in: .whitespaces) }
                 .filter { !$0.isEmpty }
-            if let first = overdoseLines.first,
+            if !overdoseLines.isEmpty,
                let overdose = joinedValue(overdoseLines, from: 0, limit: 300) {
                 addSummary("Overdose", snippetValue(overdose, 300))
             }
