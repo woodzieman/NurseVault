@@ -1,5 +1,6 @@
 import Foundation
 import CryptoKit
+import os
 
 /// A model hosted as GitHub Releases assets, split into pieces because GitHub
 /// caps each individual release asset at 2 GiB. The app downloads the pieces
@@ -75,6 +76,14 @@ public enum ModelDownloaderError: LocalizedError, Sendable {
 @Observable
 @MainActor
 public final class ModelDownloader {
+    private static let log = Logger(subsystem: "com.josephwoods.nursevault", category: "ModelDownloader")
+
+    /// Identifier of the background download session. Transfers run in the
+    /// OS process, so a ~1.7 GiB part survives screen-lock and app suspension
+    /// (a foreground session is killed within seconds of backgrounding —
+    /// the exact failure seen in live-device testing of build ≤107).
+    public static let backgroundSessionIdentifier = "com.josephwoods.nursevault.modeldownload"
+
     public enum State: Equatable {
         case idle
         case downloading(fraction: Double, bytesDownloaded: Int64)
@@ -108,9 +117,12 @@ public final class ModelDownloader {
 
     public private(set) var state: State = .idle
 
-    @ObservationIgnored private var currentDownloadTask: URLSessionDownloadTask?
+    @ObservationIgnored private var currentDownloadTask: URLSessionTask?
     @ObservationIgnored private var session: URLSession?
-    @ObservationIgnored private var progressPoller: Task<Void, Never>?
+    @ObservationIgnored private var downloadDelegate: BackgroundDownloadDelegate?
+    /// Pending part downloads keyed by task identifier; the background
+    /// delegate resolves them when the OS reports completion.
+    @ObservationIgnored private var continuations: [Int: CheckedContinuation<URL, Error>] = [:]
     @ObservationIgnored private var isRunning = false
     @ObservationIgnored private var activeModel: HostedModel = ModelDownloader.hostedModel
     @ObservationIgnored private var bytesBeforeCurrentPart: Int64 = 0
@@ -119,7 +131,7 @@ public final class ModelDownloader {
 
     // MARK: - Paths
 
-    public static var modelsDirectory: URL {
+    public nonisolated static var modelsDirectory: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         return base.appendingPathComponent("Models", isDirectory: true)
     }
@@ -183,12 +195,13 @@ public final class ModelDownloader {
     }
 
     public func cancel() {
+        Self.log.info("cancel requested")
+        // Cancelling a background task delivers didCompleteWithError(.cancelled)
+        // to the delegate, which resumes the continuation; runDownload's defer
+        // then invalidates the session. Do NOT invalidate here — that would
+        // drop the cancellation event before the continuation resumes.
         currentDownloadTask?.cancel()
         currentDownloadTask = nil
-        progressPoller?.cancel()
-        progressPoller = nil
-        session?.finishTasksAndInvalidate()
-        session = nil
         if case .downloading = state { state = .idle }
     }
 
@@ -198,11 +211,13 @@ public final class ModelDownloader {
         activeModel = model
         bytesBeforeCurrentPart = 0
         defer {
-            stopProgressPolling()
             session?.finishTasksAndInvalidate()
             session = nil
             currentDownloadTask = nil
+            downloadDelegate = nil
+            continuations.removeAll()
         }
+        Self.log.info("runDownload start; totalSize=\(model.totalSizeBytes)")
 
         do {
             let fm = FileManager.default
@@ -282,71 +297,72 @@ public final class ModelDownloader {
     }
 
     private func downloadPart(_ url: URL, to destination: URL) async throws -> URL {
-        let config = URLSessionConfiguration.default
+        // BACKGROUND session: the transfer runs in the OS process and survives
+        // screen lock / app suspension. A foreground session stalls the moment
+        // the device locks — unusable for a 1.7 GiB part (build ≤107 failure).
+        let config = URLSessionConfiguration.background(withIdentifier: Self.backgroundSessionIdentifier)
         config.timeoutIntervalForResource = 7200
-        // Large downloads should survive brief app-backgrounding.
+        config.isDiscretionary = false          // user-initiated: never defer on the system's schedule
+        config.sessionSendsLaunchEvents = true  // relaunch the app when a transfer finishes
         if #available(iOS 17.0, macOS 14.0, *) {
             config.allowsExpensiveNetworkAccess = true
             config.allowsConstrainedNetworkAccess = true
         }
-        let newSession = URLSession(configuration: config)
+
+        let delegate = BackgroundDownloadDelegate()
+        delegate.onProgress = { [weak self] written, _ in
+            Task { @MainActor in self?.updatePartProgress(bytesWrittenThisPart: written) }
+        }
+        delegate.onPartFinished = { [weak self] taskID, partURL, error in
+            Task { @MainActor in self?.handlePartFinished(taskID, partURL, error) }
+        }
+        downloadDelegate = delegate
+        let newSession = URLSession(configuration: config, delegate: delegate, delegateQueue: nil)
         session = newSession
 
+        // Cancel tasks left over from a previous launch (app killed mid-download):
+        // they would otherwise race this run's fresh task onto the same part file.
+        let stale = await withCheckedContinuation { (cont: CheckedContinuation<[URLSessionTask], Never>) in
+            newSession.getAllTasks { tasks in cont.resume(returning: tasks) }
+        }
+        for task in stale where task.state == .running || task.state == .suspended {
+            Self.log.info("cancelling stale task \(task.taskIdentifier) from a previous run")
+            task.cancel()
+        }
+
+        let task = newSession.downloadTask(with: url)
+        currentDownloadTask = task
+        Self.log.info("starting background task \(task.taskIdentifier) for \(url.lastPathComponent, privacy: .public)")
         return try await withCheckedThrowingContinuation { continuation in
-            let task = newSession.downloadTask(with: url) { tempURL, response, error in
-                Task { @MainActor in
-                    if let error {
-                        continuation.resume(throwing: error)
-                        return
-                    }
-                    if let http = response as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
-                        continuation.resume(throwing: ModelDownloaderError.httpStatus(http.statusCode))
-                        return
-                    }
-                    guard let tempURL else {
-                        continuation.resume(throwing: ModelDownloaderError.noFile)
-                        return
-                    }
-                    do {
-                        if FileManager.default.fileExists(atPath: destination.path) {
-                            try FileManager.default.removeItem(at: destination)
-                        }
-                        try FileManager.default.moveItem(at: tempURL, to: destination)
-                        continuation.resume(returning: destination)
-                    } catch {
-                        continuation.resume(throwing: error)
-                    }
-                }
-            }
-            currentDownloadTask = task
-            startProgressPolling()
+            continuations[task.taskIdentifier] = continuation
             task.resume()
         }
     }
 
-    // MARK: - Progress
+    // MARK: - Progress / completion (driven by BackgroundDownloadDelegate)
 
-    private func startProgressPolling() {
-        guard progressPoller == nil else { return }
-        progressPoller = Task { [weak self] in
-            while !Task.isCancelled {
-                guard let self, let task = self.currentDownloadTask, task.state == .running else { break }
-                if case .downloading = self.state {
-                    let received = self.bytesBeforeCurrentPart + task.progress.completedUnitCount
-                    self.state = .downloading(
-                        fraction: ModelDownloader.fraction(received, of: self.activeModel),
-                        bytesDownloaded: received
-                    )
-                }
-                try? await Task.sleep(for: .milliseconds(250))
-            }
-            self?.progressPoller = nil
-        }
+    @MainActor private func updatePartProgress(bytesWrittenThisPart written: Int64) {
+        guard case .downloading = state else { return }
+        let received = bytesBeforeCurrentPart + written
+        state = .downloading(
+            fraction: ModelDownloader.fraction(received, of: activeModel),
+            bytesDownloaded: received
+        )
     }
 
-    private func stopProgressPolling() {
-        progressPoller?.cancel()
-        progressPoller = nil
+    @MainActor private func handlePartFinished(_ taskID: Int, _ partURL: URL?, _ error: (any Error)?) {
+        // removeValue makes double-delivery (didFinish + didCompleteWithError)
+        // safe: only the first event resumes the continuation.
+        guard let continuation = continuations.removeValue(forKey: taskID) else { return }
+        if let error {
+            Self.log.error("part task \(taskID) failed: \(error.localizedDescription, privacy: .public)")
+            continuation.resume(throwing: error)
+        } else if let partURL {
+            Self.log.info("part task \(taskID) finished: \(partURL.lastPathComponent, privacy: .public)")
+            continuation.resume(returning: partURL)
+        } else {
+            continuation.resume(throwing: ModelDownloaderError.noFile)
+        }
     }
 
     // MARK: - Pure helpers (testable, no network)
@@ -404,5 +420,77 @@ public final class ModelDownloader {
         if error is CancellationError { return true }
         if let urlError = error as? URLError { return urlError.code == .cancelled }
         return false
+    }
+}
+
+/// Delegate for the background download session. Background sessions deliver
+/// progress and completion here — never via per-task completion handlers —
+/// and the OS keeps transfers alive while the app is suspended or terminated.
+///
+/// All callbacks arrive on the session's delegate queue. The part file exists
+/// only for the duration of `didFinishDownloadingTo`, so it is moved to its
+/// final path there (a rename; same volume). Closures are @Sendable and hop
+/// to the MainActor themselves, keeping ModelDownloader's isolation intact.
+private final class BackgroundDownloadDelegate: NSObject, URLSessionDownloadDelegate {
+    private static let log = Logger(subsystem: "com.josephwoods.nursevault", category: "ModelDownloader")
+
+    var onProgress: (@Sendable (_ bytesWrittenThisPart: Int64, _ totalExpectedThisPart: Int64) -> Void)?
+    var onPartFinished: (@Sendable (_ taskID: Int, _ partURL: URL?, _ error: (any Error & Sendable)?) -> Void)?
+
+    func urlSession(_ session: URLSession,
+                    downloadTask: URLSessionDownloadTask,
+                    didWriteData bytesWritten: Int64,
+                    totalBytesWritten: Int64,
+                    totalBytesExpectedToWrite: Int64) {
+        onProgress?(totalBytesWritten, totalBytesExpectedToWrite)
+    }
+
+    func urlSession(_ session: URLSession,
+                    downloadTask: URLSessionDownloadTask,
+                    didFinishDownloadingTo location: URL) {
+        let taskID = downloadTask.taskIdentifier
+
+        // Reject non-2xx before moving the file into place.
+        if let http = downloadTask.response as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
+            Self.log.error("task \(taskID) got HTTP \(http.statusCode)")
+            try? FileManager.default.removeItem(at: location)
+            onPartFinished?(taskID, nil, ModelDownloaderError.httpStatus(http.statusCode))
+            return
+        }
+
+        // Part path mirrors downloadPart's `destination`: Application Support/Models
+        // under the piece's file name (derived from the original request URL).
+        guard let fileName = downloadTask.originalRequest?.url?.lastPathComponent else {
+            onPartFinished?(taskID, nil, ModelDownloaderError.noFile)
+            return
+        }
+        let destination = ModelDownloader.modelsDirectory.appendingPathComponent(fileName)
+        do {
+            try FileManager.default.createDirectory(
+                at: destination.deletingLastPathComponent(), withIntermediateDirectories: true)
+            if FileManager.default.fileExists(atPath: destination.path) {
+                try FileManager.default.removeItem(at: destination)
+            }
+            try FileManager.default.moveItem(at: location, to: destination)
+            Self.log.info("task \(taskID) wrote \(destination.lastPathComponent, privacy: .public)")
+            onPartFinished?(taskID, destination, nil)
+        } catch {
+            Self.log.error("task \(taskID) move failed: \(error.localizedDescription, privacy: .public)")
+            onPartFinished?(taskID, nil, error as NSError)
+        }
+    }
+
+    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
+        // Successful downloads already finished in didFinishDownloadingTo; the
+        // downloader de-dupes via its continuation map. This path surfaces
+        // failures and cancellations (NSURLErrorCancelled).
+        if let error {
+            Self.log.error("task \(task.taskIdentifier) completed with error: \(error.localizedDescription, privacy: .public)")
+            onPartFinished?(task.taskIdentifier, nil, error as NSError)
+        }
+    }
+
+    func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) {
+        Self.log.info("background session delivered all pending events")
     }
 }
