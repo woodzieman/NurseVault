@@ -1,0 +1,25 @@
+name: LLMSpike
+options:
+  bundleIdPrefix: com.josephwoods
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    GENERATE_INFOPLIST_FILE: YES
+targets:
+  LLMSpike:
+    type: application
+    supportedDestinations: [iOS, macOS]
+    scheme:
+      gatherTestTargets: false
+    sources:
+      - LLMSpike
+    dependencies:
+      - package: NurseVaultLLM
+        product: NurseVaultLLM
+packages:
+  NurseVaultLLM:
+    path: ../Packages/NurseVaultLLM

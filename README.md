@@ -487,40 +487,83 @@ no `Drug:` line (keep the real generic spelling there); the brand bullets
 feed search and the watch index (first two). If names.txt is missing, the
 app falls back to the folder name.
 
-### 4. `WatchDrugIndex.txt` (watch drug list)
+### 4. Watch reference data (`WatchReference/`)
 
-The watch's current drug list (read by `WatchDrugLibrary` in
-NurseVaultCore) is this simple pipe file — it replaced the older
-brotli `drugs.index`/`drugs.content` system described above.
-
-Plain text, one drug per line, pipe-delimited, in
-`Packages/NurseVaultCore/Sources/NurseVaultCore/Resources/`:
+The watch ships the **full** text of every drug, Merck topic, and DSM-5-TR
+entry as two files per dataset in `Sources/Watch/Resources/WatchReference/`:
+`<name>.index` (a tiny pipe-delimited manifest: title | preview |
+startByte | endByte | extra) and `<name>.content` (one brotli-compressed
+blob; the app reads only the selected entry's byte range). These are built —
+never hand-edited — by:
 
 ```
-<generic>|<brand1>|<brand2>|<summary>
+python3 scripts/build_watch_reference.py
 ```
 
-- `|` cannot appear inside any field (the sanitizer rewrites it to `/`).
-- `brand2` may be empty; summary ≤ 500 characters, no pipes/newlines.
-- Davis-derived rows use the drug's class (e.g. `antineoplastics;
-  enzyme inhibitors`); legacy rows use the old Merck one-liner.
-- **After any `DrugInfo/` change, regenerate it:**
-  `python3 scripts/build_drug_guide_watch.py`
-  (the script knows both formats; run it, then diff the result before
-  committing — never hand-edit 2,000+ lines).
+**After any `DrugInfo/`, Merck, or DSM data change, regenerate and diff.**
+The old compact indices (`WatchDrugIndex.txt` via
+`scripts/build_drug_guide_watch.py`, `WatchMerckIndex.txt.zlib` via
+`scripts/build_merck_watch_index.py`) are **legacy** — nothing reads them
+and they are no longer bundled; the scripts are kept for historical
+reference only.
 
 ### 5. Check-list for adding or refreshing drugs
 
 1. One folder per drug in `DrugInfo/`, named `<Generic> and <Brand1> <Brand2>…`.
 2. Put `names.txt` (format above) + `drug-information.txt` (format A or B)
-   in the folder.
-3. `python3 scripts/build_drug_guide_watch.py` → review the diff of
-   `WatchDrugIndex.txt`.
+   in the folder — that's it for iOS; drug cards are discovered at launch,
+   no code changes needed.
+3. If the change should reach the watch: `python3 scripts/build_watch_reference.py`
+   → review the diff before committing.
 4. Build, then verify on a booted simulator:
    `xcrun simctl launch <device> com.josephwoods.nursevault -debugSelect drugs -debugSearch <name> -debugSelectResult <Exact Name>`
    and screenshot — the summary box must have values and no `====` banners.
 5. Bump version/build in `NurseVault.xcodeproj/project.pbxproj`,
    `fastlane ios upload` (see App Store Publishing section above).
+
+---
+
+## Adding a New Manual / Reference Dataset (extensibility)
+
+The app is built so new bundled references are mostly data + small glue, not
+refactors:
+
+**iOS side — searchable manual:**
+1. Add the dataset's library class to `NurseVaultCore` (parse + load pattern:
+   see `DrugLibrary`, `MerckTopicLibrary`, `DsmTopicLibrary`).
+2. Conform it to `BundledReferenceLibrary`
+   (`Sources/iOS/Search/BundledReferenceLibrary.swift`) — implement
+   `isLoading`, `loadIfNeeded()`, and `nameSearchResults(for:)`.
+3. Add the instance to the references array where `RootView` creates the
+   `UniversalSearchManager`. Universal search now picks it up automatically;
+   nothing else in the search path changes.
+4. Build its tab/list UI (follow `DsmManualViews.swift`; reuse
+   `ArticleHeaderStripper` from NurseVaultCore for metadata headers).
+
+**Watch side — on-watch dataset:**
+1. Add a case to `WatchReference.Name` (`Sources/Watch/WatchReferenceStore.swift`).
+2. Generate `<name>.index` / `<name>.content` into
+   `Sources/Watch/Resources/WatchReference/` (extend
+   `scripts/build_watch_reference.py` if the source format is new).
+3. Add a thin wrapper view — one line over the shared screen:
+   `WatchReferenceScreen(name: .yourDataset, placeholder: "…")`. List,
+   search debounce, diagnostics, and content-cache eviction are shared.
+
+**Watch side — native clinical calculators:** watchOS has no WKWebView, so the
+watch cannot render the 174 HTML calculator pages (iPhone keeps those). Instead
+the watch ships a curated **native** set of 15 high-value calculators whose
+formulas were transcribed and verified against their source files in
+`ClinicalCalculators/Data/` (anion gap ± albumin correction, calculated
+osmolality, Katz-corrected sodium, hyponatremia correction rate, sodium
+deficit, TBW weight-only & Watson, Parkland, Cockcroft-Gault SI, measured
+CrCl, FENa, MELD, corrected calcium, Du Bois BSA).
+
+All specs live in `Packages/NurseVaultCore/Sources/NurseVaultCore/WatchCalculators.swift`
+(`WatchCalculatorCatalog`). **Adding a calculator = adding one spec entry**
+(title, category, fields, pure compute closure, source-file attribution) — the
+watch list/detail UI renders from the catalog with no further changes.
+Every result screen shows its formula/source and a verify-per-protocol
+disclaimer; keep both when adding specs.
 
 ---
 
@@ -537,12 +580,74 @@ Nursing app/
 ├── DrugInfo/             # Full drug dataset (2,383 drugs, iPhone only)
 ├── MerckTopics/          # Full Merck Manual topics (iPhone only)
 ├── scripts/              # Build & data processing scripts
-│   ├── build_watch_reference.py      # Full watch reference builder
-│   ├── build_watch_drugs.py          # Filtered watch drug builder
-│   └── build_watch_drugs_truncated.py # Full coverage truncated builder
+│   ├── build_watch_reference.py      # Current: builds all 3 watch datasets
+│   ├── build_watch_drugs.py          # Legacy (historical iterations)
+│   └── build_merck_watch_index.py    # Legacy — compact indices unbundled
 ├── fastlane/             # App Store metadata & automation
 └── NurseVault.xcodeproj  # Xcode project
 ```
+
+---
+
+## On-Device LLM (NurseVaultLLM)
+
+The AI assistant answers grounded questions with **MedGemma 2 E4B Instruct**
+(UD quantization, IQ2_M, ~3.3 GB GGUF) running fully on-device via
+`NurseVaultLLM` (llama.cpp). No prompt or answer ever leaves the device.
+
+### Model distribution — GitHub Releases, split under the 2 GiB asset cap
+
+The model is **not** in the app bundle (that keeps the IPA ~90 MB instead of
+6+ GB). It is hosted on this repo's GitHub Releases — infrastructure we
+control — and split into two 1.65 GiB pieces because GitHub caps each release
+asset at 2 GiB:
+
+- Tag [`models-v1`](https://github.com/woodzieman/NurseVault/releases/tag/models-v1):
+  `medgemma-2-E4B-it-UD-IQ2_M.gguf.001` + `.002` + `SHA256SUMS.txt`
+- SHA-256 of the assembled GGUF:
+  `cde46226c11d6b0b946bfdc8a8d0a730dbbbda3298b379ce838c5a093acefc51`
+
+Manual reassembly (the same thing `ModelDownloader` does automatically):
+
+```bash
+curl -L -O https://github.com/woodzieman/NurseVault/releases/download/models-v1/medgemma-2-E4B-it-UD-IQ2_M.gguf.001
+curl -L -O https://github.com/woodzieman/NurseVault/releases/download/models-v1/medgemma-2-E4B-it-UD-IQ2_M.gguf.002
+cat medgemma-2-E4B-it-UD-IQ2_M.gguf.001 medgemma-2-E4B-it-UD-IQ2_M.gguf.002 > medgemma-2-E4B-it-UD-IQ2_M.gguf
+curl -L -O https://github.com/woodzieman/NurseVault/releases/download/models-v1/SHA256SUMS.txt
+shasum -a 256 -c SHA256SUMS.txt
+```
+
+### App behavior
+
+- On first use the assistant offers a one-time download (user-initiated only).
+- `ModelDownloader` (`Packages/NurseVaultLLM`) fetches missing pieces — pieces
+  already on disk at full size are skipped, so interrupted downloads resume at
+  piece granularity — streams them into `Application Support/Models/`,
+  verifies SHA-256, then loads via `LlamaEngine`. Unit tests for the pure
+  stages live in `ModelDownloaderTests.swift`.
+- Builds that bundle the model inline skip the download:
+  `ModelDownloader.resolvedModelURL()` prefers a copy under `LLMModels/` in the
+  app bundle. The shipped app does **not** bundle it — the model and its
+  `HAI-DEF-NOTICE.txt` live in repo-root `LLMModels/` (git-ignored) as the
+  source of truth for releases, and the notice ships with the release assets.
+- ⚠️ Keep model files out of `Sources/`: those directories are Xcode
+  file-system-synchronized groups that auto-include everything on disk. That
+  is what ballooned the 6.4 GB IPA — the synchronized group *and* a folder
+  reference each copied the 3.3 GB GGUF once. The folder reference is removed
+  from the project; the model's repo-root location is what keeps the
+  synchronized groups from picking it up.
+
+### Publishing a new model version
+
+1. Split the new GGUF under the cap and hash everything:
+   `split -b 1900m new-model.gguf .model_splits/part_` then
+   `shasum -a 256 .model_splits/part_* new-model.gguf`
+2. `gh release create models-vN <pieces> SHA256SUMS.txt --repo woodzieman/NurseVault`
+3. Update `ModelDownloader.hostedModel` in
+   `Packages/NurseVaultLLM/Sources/NurseVaultLLM/ModelDownloader.swift`
+   (fileName, partURLs, partSizes, totalSizeBytes, sha256).
+4. Caveat: the rolling `releases/latest/download/…` URL only resolves when the
+   newest release carries that asset — always re-upload pieces with each tag.
 
 ---
 
@@ -552,6 +657,28 @@ Nursing app/
 - All user content stays in your private iCloud container or on-device.
 - Bundled reference data (drugs, Merck) is read-only and never leaves the device.
 - See [Privacy Policy](https://woodzieman.github.io/NurseVault/privacy.html) for details.
+
+### Post-Quantum Security posture
+
+The app's only networking is the user-initiated on-device LLM model download
+(`URLSession`, straight from this repo's GitHub Releases — no analytics, no
+telemetry, no server of our own), and its only cryptographic code is SHA-256
+integrity verification of that download (CryptoKit — integrity, not
+confidentiality). All user-data confidentiality remains delegated to Apple
+platform services, so quantum-safety tracks the OS rather than app releases:
+
+- **In transit:** on iOS 26+/macOS 26+, all Apple network traffic (including
+  CloudKit sync via system daemons) negotiates quantum-secure hybrid TLS key
+  exchange (`X25519MLKEM768`) by default — per *Apple Platform Security*
+  (2026). The iPhone↔Apple Watch link adds ML-KEM key exchange in watchOS 26.
+- **At rest:** Data Protection with AES-256 and Secure Enclave-backed keys.
+  NSA CNSA 2.0 mandates AES-256 at all classification levels, so stored data
+  is quantum-resistant (Grover's algorithm gives only a quadratic speedup;
+  AES-256 retains a 128-bit effective margin).
+- **PQ3** is Apple's iMessage-only post-quantum protocol with no third-party
+  API; it does not apply to this app, and no custom crypto should be added —
+  the platform-managed path above is the compliant posture. If Nurse Vault ever
+  grows its own server protocol, use CryptoKit's ML-KEM/ML-DSA (iOS 26+).
 
 ---
 

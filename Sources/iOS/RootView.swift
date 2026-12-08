@@ -1,5 +1,6 @@
 import SwiftUI
 import NurseVaultCore
+import NurseVaultLLM
 import OSLog
 
 struct RootView: View {
@@ -44,6 +45,7 @@ struct RootView: View {
         case dsmManual
         case labs
         case codeBlue
+        case aiAssistant
     }
 
     /// Reference tabs the user has visited. Their views are built lazily on
@@ -81,6 +83,8 @@ struct RootView: View {
         /// Built-in resuscitation algorithms (ACLS + PALS).
         case codeBlue
         case clinicalCalculators
+        /// Grounded AI assistant powered by the bundled MedGemma 2 model.
+        case aiAssistant
     }
 
     /// Wrapper so a section can drive a sheet (`item:` requires Identifiable).
@@ -89,12 +93,40 @@ struct RootView: View {
         let section: VaultSection
     }
 
+    @State private var showingSaveFailure = false
+
     var body: some View {
         Group {
             if library.isReady {
                 readyContent
+            } else if let failure = library.storeLoadFailure {
+                // The store could not be opened (even after the automatic
+                // reset-and-retry). Show a recoverable error instead of an
+                // empty vault that pretends to be ready (audit §5.1).
+                ContentUnavailableView {
+                    Label("Vault Unavailable", systemImage: "exclamationmark.triangle")
+                } description: {
+                    Text(failure.localizedDescription)
+                        + Text("\nYour documents are safe on this device and in iCloud; this is a local open failure.")
+                } actions: {
+                    Button("Try Again") {
+                        library.retryStoreLoad()
+                    }
+                }
             } else {
                 loadingView
+            }
+        }
+        .alert("Changes couldn’t be saved", isPresented: $showingSaveFailure) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text((library.lastSaveError?.localizedDescription ?? "An unknown error occurred.")
+                + "\nYour changes are kept in memory and will be saved on the next successful save. Freeing up device space usually fixes this.")
+        }
+        .onChange(of: library.saveFailureCount) { _, count in
+            // Alert once per failed save (audit §5.2).
+            if count > 0 {
+                showingSaveFailure = true
             }
         }
     }
@@ -254,7 +286,7 @@ struct RootView: View {
             }
         }
         .sheet(isPresented: $showingSettings) {
-            WatchSyncSettingsView()
+            VaultSettingsView()
         }
         .sheet(isPresented: $showingNewSection) {
             NewSectionView()
@@ -318,38 +350,23 @@ struct RootView: View {
             #if DEBUG
             maybeApplyDebugSelection()
             #endif
-            // Initialize search manager with environment values
+            // Initialize search manager with the bundled reference libraries.
+            // Adding a new manual means adding its library instance here (and
+            // its tab/view wiring) — nothing else in the search path changes.
             if searchManager == nil {
                 searchManager = UniversalSearchManager(
                     library: library,
-                    drugLibrary: drugLibrary,
-                    merckLibrary: merckLibrary,
-                    dsmLibrary: dsmLibrary
+                    references: [drugLibrary, merckLibrary, dsmLibrary]
                 )
             }
         }
-        .onChange(of: drugLibrary.isLoading) { _, isLoading in
-            // Re-search when drug library finishes loading if user has typed something
-            guard !isLoading, searchManager != nil, !localSearchText.isEmpty else { return }
-            // Trigger re-search by temporarily clearing and restoring the text
-            let query = localSearchText
-            localSearchText = ""
-            localSearchText = query
-        }
-        .onChange(of: merckLibrary.isLoading) { _, isLoading in
-            // Re-search when Merck library finishes loading if user has typed something
-            guard !isLoading, searchManager != nil, !localSearchText.isEmpty else { return }
-            // Trigger re-search by temporarily clearing and restoring the text
-            let query = localSearchText
-            localSearchText = ""
-            localSearchText = query
-        }
-        .onChange(of: dsmLibrary.isLoading) { _, isLoading in
-            // Re-search when the DSM library finishes loading if user has typed something
-            guard !isLoading, searchManager != nil, !localSearchText.isEmpty else { return }
-            let query = localSearchText
-            localSearchText = ""
-            localSearchText = query
+        .onChange(of: searchManager?.isLoadingLibraries ?? false) { _, isLoading in
+            // When the last reference library finishes loading, re-run the
+            // current query so its hits appear. `rerun()` replaces the old
+            // triple clear-and-restore-text hack that blanked results
+            // mid-flight and raced the text sync (audit §8.3).
+            guard !isLoading, let searchManager, !localSearchText.isEmpty else { return }
+            searchManager.rerun()
         }
         .onChange(of: localSearchText) { _, newText in
             // Sync local search text with search manager when available
@@ -398,7 +415,11 @@ struct RootView: View {
 
     /// The sidebar list of vault sections and bundled references.
     private var sidebarList: some View {
-        List(selection: $selection) {
+        // Section document counts computed once per render in a single pass —
+        // the old per-row `docs(in:).count` ran a filter *and* a localized
+        // sort for every visible row (audit §7.5).
+        let sectionCounts = library.documentCountPerSection()
+        return List(selection: $selection) {
             Label("All Documents", systemImage: "books.vertical")
                 .tag(SidebarItem.all)
 
@@ -424,9 +445,12 @@ struct RootView: View {
             Label("Code Blue", systemImage: "cross.vial")
                 .tag(SidebarItem.codeBlue)
 
+            Label("AI Assistant", systemImage: "brain.head.profile")
+                .tag(SidebarItem.aiAssistant)
+
             ForEach(library.sections, id: \.self) { section in
                 Label(section.name ?? "Untitled", systemImage: section.icon ?? "folder")
-                    .badge(library.docs(in: section).count)
+                    .badge(sectionCounts[section.objectID] ?? 0)
                     .tag(SidebarItem.section(section))
                     .contextMenu {
                         Button("Rename…") {
@@ -466,6 +490,7 @@ struct RootView: View {
                 } label: {
                     Image(systemName: "gearshape")
                 }
+                .accessibilityLabel("Settings")
             }
             #endif
             #if os(macOS)
@@ -485,6 +510,7 @@ struct RootView: View {
                 } label: {
                     Image(systemName: "gearshape")
                 }
+                .accessibilityLabel("Settings")
                 .keyboardShortcut(",", modifiers: .command)
             }
             #endif
@@ -543,6 +569,8 @@ struct RootView: View {
             return .labs
         case .codeBlue:
             return .codeBlue
+        case .aiAssistant:
+            return .aiAssistant
         case .all, .section(_), .searchResults, .none:
             return nil
         }
@@ -586,6 +614,8 @@ struct RootView: View {
             CodeBlueView()
         case .clinicalCalculators:
             ClinicalCalculatorListView()
+        case .aiAssistant:
+            AIAssistantView()
         }
     }
 
@@ -602,17 +632,6 @@ struct RootView: View {
     private var pendingDsmTopic: DsmTopicEntry? {
         guard case .dsm(let entry) = pendingItem else { return nil }
         return entry
-    }
-
-    private var currentSection: VaultSection? {
-        switch selection {
-        case .none:
-            return nil
-        case .section(let section):
-            return section
-        default:
-            return nil
-        }
     }
 
     private var currentContainer: VaultContainer? {
@@ -677,45 +696,7 @@ struct NewSectionView: View {
     }
 }
 
-// MARK: - Watch Sync Settings
-
-struct WatchSyncSettingsView: View {
-    @Environment(Library.self) private var library
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        NavigationStack {
-            Form {
-                Section("Watch Sync") {
-                    Text("Choose which sections appear on your Apple Watch.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-
-                Section("Sections") {
-                    ForEach(library.sections, id: \.self) { section in
-                        Toggle(isOn: Binding(
-                            get: { section.syncToWatch },
-                            set: { newValue in
-                                section.syncToWatch = newValue
-                                _ = library.save()
-                                library.writeWatchSummaryForced()
-                            }
-                        )) {
-                            Label(section.name ?? "Untitled", systemImage: section.icon ?? "folder")
-                        }
-                    }
-                }
-            }
-            .navigationTitle("Settings")
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
-                }
-            }
-        }
-    }
-}
+// MARK: - Section management sheets
 
 struct RenameSectionView: View {
     @Environment(Library.self) private var library
@@ -752,5 +733,326 @@ struct RenameSectionView: View {
             .frame(width: 400, height: 180)
             #endif
         }
+    }
+}
+
+// MARK: - AI Assistant (MedGemma 2)
+
+/// Full-screen grounded Q&A assistant. Unlike `AskAboutDrugSheet` (scoped to a
+/// single monograph), this tab answers questions across the *entire* bundled
+/// reference library: 2,383 drug monographs, Merck Manual topics, DSM-5-TR
+/// entries, and lab panels. The model is fetched once on demand from this
+/// repo's GitHub Releases (SHA-256 verified) unless a build bundles it inline.
+struct AIAssistantView: View {
+    @Environment(DrugLibrary.self) private var drugs
+    @ObservationIgnored private let controller = AssistantController.shared
+
+    @State private var items: [AssistantChatItem] = []
+    @State private var input = ""
+    @State private var isBusy = false
+    @State private var errorMessage: String?
+
+    var body: some View {
+        VStack(spacing: 0) {
+            switch controller.modelState {
+            case .notDownloaded, .loading, .failed:
+                modelSetupPanel
+            case .loaded:
+                chatPanel
+            }
+        }
+        .navigationTitle("AI Assistant")
+#if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+#endif
+        .task(id: controller.modelState) {
+            // Auto-load on first appearance when a model file is available
+            // (bundled copy or a previous verified download).
+            if case .notDownloaded = controller.modelState, ModelDownloader.resolvedModelURL() != nil {
+                _ = try? await controller.ensureModelLoaded()
+            }
+        }
+    }
+
+    // MARK: Model setup
+
+    private var modelSetupPanel: some View {
+        VStack(spacing: 16) {
+            switch controller.modelState {
+            case .notDownloaded:
+                modelDownloadSection
+            case .loading:
+                ContentUnavailableView(
+                    "Loading AI Model…",
+                    systemImage: "brain.head.profile",
+                    description: Text("Preparing the ~3.3 GB model for private, on-device answers.")
+                )
+            case .loaded:
+                EmptyView()
+            case .failed(let message):
+                ContentUnavailableView(
+                    "Model Failed to Load",
+                    systemImage: "exclamationmark.triangle",
+                    description: Text(message)
+                )
+                Button("Retry") {
+                    Task { _ = try? await controller.ensureModelLoaded() }
+                }
+                .buttonStyle(.borderedProminent)
+            }
+
+            disclaimer
+        }
+        .padding()
+    }
+
+    /// Shown when no model file is available: offers the one-time, verified
+    /// download and reflects its progress. `controller.downloader` is
+    /// @Observable, so this panel updates as bytes arrive.
+    @ViewBuilder
+    private var modelDownloadSection: some View {
+        VStack(spacing: 12) {
+            ContentUnavailableView(
+                "AI Model Not Downloaded",
+                systemImage: "arrow.down.circle",
+                description: Text("Fetch the on-device model once (~3.3 GB). Answers stay private — inference runs entirely on this device.")
+            )
+            switch controller.downloader.state {
+            case .idle:
+                Button("Download Model (~3.3 GB)") { controller.startModelDownload() }
+                    .buttonStyle(.borderedProminent)
+            case .downloading(let fraction, let bytes):
+                ProgressView(value: fraction) {
+                    Text(String(format: "Downloading… %.0f%%", fraction * 100))
+                }
+                Text(String(format: "%.2f GB received · interrupted downloads resume where they left off", Double(bytes) / 1_073_741_824))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Button("Cancel", role: .destructive) { controller.downloader.cancel() }
+            case .completed:
+                ProgressView("Model verified — loading…")
+            case .failed(let message):
+                Text(message)
+                    .font(.caption)
+                    .foregroundStyle(.red)
+                    .multilineTextAlignment(.center)
+                Button("Retry Download") { controller.startModelDownload() }
+                    .buttonStyle(.borderedProminent)
+            }
+        }
+    }
+
+    // MARK: Chat
+
+    private var chatPanel: some View {
+        VStack(spacing: 0) {
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(spacing: 12) {
+                        if items.isEmpty {
+                            ContentUnavailableView(
+                                "Ask about any drug, condition, or lab value",
+                                systemImage: "sparkles",
+                                description: Text("Questions are answered only from the bundled nursing references, with sources shown.")
+                            )
+                        }
+                        ForEach(items) { item in
+                            messageRow(item).id(item.id)
+                        }
+                    }
+                    .padding()
+                }
+                .onChange(of: items.count) { _, _ in
+                    if let last = items.last { proxy.scrollTo(last.id, anchor: .bottom) }
+                }
+            }
+
+            if let errorMessage {
+                Text(errorMessage).font(.caption).foregroundStyle(.red).padding(.horizontal)
+            }
+
+            Divider()
+            HStack {
+                TextField("e.g. max dose of digoxin in renal impairment?", text: $input, axis: .vertical)
+                    .textFieldStyle(.roundedBorder)
+                    .onSubmit(send)
+                Button("Ask") { send() }
+                    .disabled(isBusy || input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            }
+            .padding()
+            disclaimer
+        }
+    }
+
+    private var disclaimer: some View {
+        Text("Experimental on-device AI. Answers use only the bundled reference text — verify doses and guidance against the full monograph and facility protocol.")
+            .font(.caption2)
+            .foregroundStyle(.secondary)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal)
+            .padding(.bottom, 6)
+    }
+
+    @ViewBuilder
+    private func messageRow(_ item: AssistantChatItem) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(item.role == .user ? "You" : "Assistant")
+                .font(.caption.bold())
+                .foregroundStyle(.secondary)
+            Text(item.text)
+                .textSelection(.enabled)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(10)
+                .background(item.role == .user ? Color.accentColor.opacity(0.15) : Color.gray.opacity(0.12),
+                            in: RoundedRectangle(cornerRadius: 10))
+            if let excerpts = item.excerpts, !excerpts.isEmpty {
+                sourcesDisclosure(excerpts)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func sourcesDisclosure(_ excerpts: [RetrievedExcerpt]) -> some View {
+        DisclosureGroup {
+            VStack(alignment: .leading, spacing: 8) {
+                ForEach(Array(excerpts.enumerated()), id: \.offset) { index, excerpt in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("[\(RetrievedExcerpt.label(for: index))] \(excerpt.documentTitle)"
+                             + (excerpt.sectionTitle.map { " — \($0)" } ?? ""))
+                            .font(.caption.bold())
+                        Text(excerpt.text)
+                            .font(.caption)
+                            .textSelection(.enabled)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .padding(.top, 4)
+        } label: {
+            Label("Sources (\(excerpts.count))", systemImage: "text.book.closed")
+                .font(.caption)
+        }
+    }
+
+    // MARK: Actions
+
+    private func send() {
+        let question = input.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !question.isEmpty, !isBusy else { return }
+        input = ""
+        errorMessage = nil
+        items.append(AssistantChatItem(role: .user, text: question))
+
+        isBusy = true
+        Task {
+            defer { isBusy = false }
+            do {
+                // 1. Retrieve + assemble the grounded prompt across the *entire*
+                //    library (not just one monograph).
+                let provider = LibraryWideProvider(library: drugs)
+                var service = GroundingService(provider: provider)
+                service.disableThinking = controller.disableThinkingForCurrentModel
+                guard let prompt = await service.groundedPrompt(for: question) else {
+                    items.append(AssistantChatItem(
+                        role: .assistant,
+                        text: "The bundled references don't cover this. Try rephrasing, or browse the Drug Reference tab.",
+                        excerpts: nil
+                    ))
+                    return
+                }
+
+                // 2. Attach sources up front so they render while streaming.
+                items.append(AssistantChatItem(role: .assistant, text: "", excerpts: prompt.excerpts))
+                let assistantIndex = items.count - 1
+
+                // 3. Stream the answer.
+                var streamed = ""
+                var sinceFlush = 0
+                for try await event in await controller.engine.generate(
+                    messages: [
+                        ChatMessage(role: "system", content: prompt.systemPrompt),
+                        ChatMessage(role: "user", content: prompt.userPrompt)
+                    ],
+                    maxTokens: GroundingSampling.maxTokens,
+                    temperature: GroundingSampling.temperature
+                ) {
+                    switch event {
+                    case .token(let piece):
+                        streamed += piece
+                        sinceFlush += 1
+                        if sinceFlush >= 6 {
+                            updateAssistant(at: assistantIndex, text: streamed)
+                            sinceFlush = 0
+                        }
+                    case .metrics:
+                        break
+                    }
+                }
+                updateAssistant(at: assistantIndex, text: streamed.isEmpty ? "The bundled references don't cover this." : streamed)
+            } catch {
+                errorMessage = "Generation failed: \(error.localizedDescription)"
+            }
+        }
+    }
+
+    private func updateAssistant(at index: Int, text: String) {
+        guard items.indices.contains(index) else { return }
+        items[index].text = text
+    }
+}
+
+// MARK: - Library-wide provider
+
+/// Bridges the *entire* DrugLibrary into the grounding layer: every monograph
+/// becomes a candidate document, and `SectionRanker` picks the best sections
+/// across all of them. This is the provider for the library-wide AI Assistant
+/// tab (as opposed to `DrugMonographProvider`, which is scoped to one drug).
+@MainActor
+final class LibraryWideProvider: ReferenceProviding {
+    private let library: DrugLibrary
+
+    init(library: DrugLibrary) {
+        self.library = library
+    }
+
+    func candidateDocuments(for query: String, limit: Int) async -> [ReferenceDocument] {
+        // Use the library's name-hit search to find the top candidates, then
+        // parse each one's full monograph. This is cheaper than scanning all
+        // 2,383 entries' content for every question; the ranker downstream
+        // does the fine-grained section selection.
+        let hits = library.nameHits(for: query)
+        guard !hits.isEmpty else {
+            // Fall back to a content scan when no name matches (e.g. "renal
+            // impairment digoxin" when the user omits the drug name).
+            let contentHits = await library.contentHits(for: query)
+            return await buildDocuments(from: contentHits, limit: limit)
+        }
+        return await buildDocuments(from: Array(hits.prefix(limit)), limit: limit)
+    }
+
+    private func buildDocuments(from hits: [DrugSearchHit], limit: Int) async -> [ReferenceDocument] {
+        var documents: [ReferenceDocument] = []
+        for hit in hits.prefix(limit) {
+            guard hit.entry.hasInfo,
+                  let parsed = await library.detailedContent(for: hit.entry) else { continue }
+
+            var sections: [ReferenceSection] = []
+            if !parsed.summary.isEmpty {
+                let text = parsed.summary.map { "\($0.key): \($0.value)" }.joined(separator: "\n")
+                sections.append(ReferenceSection(title: "Nursing Quick-Reference Summary", text: text))
+            }
+            for section in parsed.sections {
+                sections.append(ReferenceSection(title: section.title, text: section.content))
+            }
+            guard !sections.isEmpty else { continue }
+
+            documents.append(ReferenceDocument(
+                id: hit.entry.folderName,
+                title: hit.entry.drugName,
+                alternateNames: [hit.entry.folderName] + hit.entry.brandNames,
+                sections: sections
+            ))
+        }
+        return documents
     }
 }

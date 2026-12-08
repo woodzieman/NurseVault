@@ -39,3 +39,14 @@ fastlane/screenshots/
 .swiftpm/
 .build/
 Packages/*/.build/
+
+# Local GGUF LLM work - large downloaded artifacts, re-fetchable
+LLMSpike/models/
+Packages/NurseVaultLLM/vendor/
+# On-device LLM model source of truth (3.5 GB GGUF + HAI-DEF notice; copied
+# from the local unsloth hub cache, published to GitHub Releases — never commit)
+LLMModels/
+
+# Any GGUF model weights anywhere in the repo (multi-GB; distributed via
+# GitHub Releases tag models-vN, see README "On-Device LLM" section)
+*.gguf
