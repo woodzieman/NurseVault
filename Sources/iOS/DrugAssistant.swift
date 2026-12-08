@@ -127,12 +127,22 @@ struct AssistantChatItem: Identifiable {
     let role: Role
     var text: String
     var excerpts: [RetrievedExcerpt]?
+    /// True while retrieval/generation has not produced the first token yet —
+    /// renders a "Thinking…" indicator instead of an empty bubble.
+    var isThinking = false
+    /// True when no bundled reference matched: the answer came from the model's
+    /// general knowledge. Renders a labeled badge under the message.
+    var isUngrounded = false
+    /// Decode throughput of the finished answer, from GenerationMetrics.
+    var tokensPerSecond: Double?
+    /// Total tokens generated for this answer.
+    var tokenCount: Int?
 }
 
 /// Grounded Q&A scoped to a single drug monograph. Each question is answered
-/// from freshly retrieved sections of *this* drug's bundled reference text —
-/// the model never answers from open knowledge, and if retrieval finds nothing
-/// relevant we say so instead of calling the model at all.
+/// from freshly retrieved sections of *this* drug's bundled reference text.
+/// When retrieval finds nothing relevant, the model still answers — from its
+/// general knowledge — but states that it did so, and the UI badges the message.
 struct AskAboutDrugSheet: View {
     @Environment(DrugLibrary.self) private var drugs
     @ObservationIgnored private let controller = AssistantController.shared
@@ -286,7 +296,7 @@ struct AskAboutDrugSheet: View {
     }
 
     private var disclaimer: some View {
-        Text("Experimental on-device AI. Answers use only the bundled monograph text — verify doses and guidance against the full reference and facility protocol.")
+        Text("Experimental on-device AI. Answers are grounded in the bundled monograph text; when nothing matches, the model answers from general knowledge and says so. Verify doses and guidance against the full reference and facility protocol.")
             .font(.caption2)
             .foregroundStyle(.secondary)
             .multilineTextAlignment(.center)
@@ -300,12 +310,38 @@ struct AskAboutDrugSheet: View {
             Text(item.role == .user ? "You" : "Assistant")
                 .font(.caption.bold())
                 .foregroundStyle(.secondary)
-            Text(item.text)
-                .textSelection(.enabled)
+            if item.role == .assistant && item.text.isEmpty && item.isThinking {
+                HStack(spacing: 8) {
+                    ProgressView().controlSize(.small)
+                    Text("Thinking…")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(10)
-                .background(item.role == .user ? Color.accentColor.opacity(0.15) : Color.gray.opacity(0.12),
-                            in: RoundedRectangle(cornerRadius: 10))
+                .background(Color.gray.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
+            } else {
+                Text(item.text)
+                    .textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(10)
+                    .background(item.role == .user ? Color.accentColor.opacity(0.15) : Color.gray.opacity(0.12),
+                                in: RoundedRectangle(cornerRadius: 10))
+            }
+            if item.role == .assistant {
+                if item.isUngrounded {
+                    Label("Answered from general knowledge — not the app's references. Verify independently.",
+                          systemImage: "exclamationmark.bubble")
+                        .font(.caption2)
+                        .foregroundStyle(.orange)
+                }
+                if let tps = item.tokensPerSecond, tps > 0 {
+                    Text(String(format: "⚡ %.1f tok/s · %d tokens", tps, item.tokenCount ?? 0))
+                        .font(.caption2.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                        .textSelection(.enabled)
+                }
+            }
             if let excerpts = item.excerpts, !excerpts.isEmpty {
                 sourcesDisclosure(excerpts)
             }
@@ -350,23 +386,20 @@ struct AskAboutDrugSheet: View {
         Task {
             defer { isBusy = false }
             do {
-                // 1. Retrieve + assemble the grounded prompt (no model call when
-                //    nothing relevant was found).
+                // 1. Retrieve + assemble the prompt. When nothing relevant is
+                //    found, the result is an ungrounded prompt: the model answers
+                //    from general knowledge and states that it did so.
                 var service = GroundingService(provider: provider)
                 // MedGemma 2 uses native tool calling and does not leak chain-of-thought,
                 // but Qwen3-family models do; keep the flag for future model swaps.
                 service.disableThinking = controller.disableThinkingForCurrentModel
-                guard let prompt = await service.groundedPrompt(for: question) else {
-                    items.append(AssistantChatItem(
-                        role: .assistant,
-                        text: "The bundled references don't cover this. Try rephrasing, or check the full monograph above.",
-                        excerpts: nil
-                    ))
-                    return
-                }
+                let prompt = await service.groundedPrompt(for: question)
 
-                // 2. Attach sources up front so they render while streaming.
-                items.append(AssistantChatItem(role: .assistant, text: "", excerpts: prompt.excerpts))
+                // 2. Attach sources (when any) up front so they render while
+                //    streaming; the thinking indicator shows until first token.
+                items.append(AssistantChatItem(
+                    role: .assistant, text: "", excerpts: prompt.excerpts,
+                    isThinking: true, isUngrounded: prompt.isUngrounded))
                 let assistantIndex = items.count - 1
 
                 // 3. Stream the answer. Single-turn grounding: each question is
@@ -374,6 +407,7 @@ struct AskAboutDrugSheet: View {
                 //    stale context and keeps prompts small on a 2B model).
                 var streamed = ""
                 var sinceFlush = 0
+                var firstToken = true
                 for try await event in await controller.engine.generate(
                     messages: [
                         ChatMessage(role: "system", content: prompt.systemPrompt),
@@ -384,6 +418,10 @@ struct AskAboutDrugSheet: View {
                 ) {
                     switch event {
                     case .token(let piece):
+                        if firstToken {
+                            updateAssistant(at: assistantIndex, thinking: false)
+                            firstToken = false
+                        }
                         streamed += piece
                         sinceFlush += 1
                         // Throttle UI updates (~every 6 tokens) to keep scrolling smooth.
@@ -391,20 +429,32 @@ struct AskAboutDrugSheet: View {
                             updateAssistant(at: assistantIndex, text: streamed)
                             sinceFlush = 0
                         }
-                    case .metrics:
-                        break
+                    case .metrics(let metrics):
+                        updateAssistant(
+                            at: assistantIndex,
+                            tokPerSec: metrics.decodeTokPerSec,
+                            tokenCount: metrics.generatedTokens)
                     }
                 }
-                updateAssistant(at: assistantIndex, text: streamed.isEmpty ? "The bundled references don't cover this." : streamed)
+                updateAssistant(at: assistantIndex, text: streamed)
             } catch {
                 errorMessage = "Generation failed: \(error.localizedDescription)"
             }
         }
     }
 
-    private func updateAssistant(at index: Int, text: String) {
+    private func updateAssistant(
+        at index: Int,
+        text: String? = nil,
+        thinking: Bool? = nil,
+        tokPerSec: Double? = nil,
+        tokenCount: Int? = nil
+    ) {
         guard items.indices.contains(index) else { return }
-        items[index].text = text
+        if let text { items[index].text = text }
+        if let thinking { items[index].isThinking = thinking }
+        if let tokPerSec { items[index].tokensPerSecond = tokPerSec }
+        if let tokenCount { items[index].tokenCount = tokenCount }
     }
 }
 

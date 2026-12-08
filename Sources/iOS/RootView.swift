@@ -885,7 +885,7 @@ struct AIAssistantView: View {
     }
 
     private var disclaimer: some View {
-        Text("Experimental on-device AI. Answers use only the bundled reference text — verify doses and guidance against the full monograph and facility protocol.")
+        Text("Experimental on-device AI. Answers are grounded in the bundled references; when nothing matches, the model answers from general knowledge and says so. Verify doses and guidance against the full reference and facility protocol.")
             .font(.caption2)
             .foregroundStyle(.secondary)
             .multilineTextAlignment(.center)
@@ -899,12 +899,38 @@ struct AIAssistantView: View {
             Text(item.role == .user ? "You" : "Assistant")
                 .font(.caption.bold())
                 .foregroundStyle(.secondary)
-            Text(item.text)
-                .textSelection(.enabled)
+            if item.role == .assistant && item.text.isEmpty && item.isThinking {
+                HStack(spacing: 8) {
+                    ProgressView().controlSize(.small)
+                    Text("Thinking…")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(10)
-                .background(item.role == .user ? Color.accentColor.opacity(0.15) : Color.gray.opacity(0.12),
-                            in: RoundedRectangle(cornerRadius: 10))
+                .background(Color.gray.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
+            } else {
+                Text(item.text)
+                    .textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(10)
+                    .background(item.role == .user ? Color.accentColor.opacity(0.15) : Color.gray.opacity(0.12),
+                                in: RoundedRectangle(cornerRadius: 10))
+            }
+            if item.role == .assistant {
+                if item.isUngrounded {
+                    Label("Answered from general knowledge — not the app's references. Verify independently.",
+                          systemImage: "exclamationmark.bubble")
+                        .font(.caption2)
+                        .foregroundStyle(.orange)
+                }
+                if let tps = item.tokensPerSecond, tps > 0 {
+                    Text(String(format: "⚡ %.1f tok/s · %d tokens", tps, item.tokenCount ?? 0))
+                        .font(.caption2.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                        .textSelection(.enabled)
+                }
+            }
             if let excerpts = item.excerpts, !excerpts.isEmpty {
                 sourcesDisclosure(excerpts)
             }
@@ -947,27 +973,26 @@ struct AIAssistantView: View {
         Task {
             defer { isBusy = false }
             do {
-                // 1. Retrieve + assemble the grounded prompt across the *entire*
-                //    library (not just one monograph).
+                // 1. Retrieve + assemble the prompt across the *entire*
+                //    library (not just one monograph). When nothing relevant
+                //    is found, the result is an ungrounded prompt: the model
+                //    answers from general knowledge and states that it did so.
                 let provider = LibraryWideProvider(library: drugs)
                 var service = GroundingService(provider: provider)
                 service.disableThinking = controller.disableThinkingForCurrentModel
-                guard let prompt = await service.groundedPrompt(for: question) else {
-                    items.append(AssistantChatItem(
-                        role: .assistant,
-                        text: "The bundled references don't cover this. Try rephrasing, or browse the Drug Reference tab.",
-                        excerpts: nil
-                    ))
-                    return
-                }
+                let prompt = await service.groundedPrompt(for: question)
 
-                // 2. Attach sources up front so they render while streaming.
-                items.append(AssistantChatItem(role: .assistant, text: "", excerpts: prompt.excerpts))
+                // 2. Attach sources (when any) up front so they render while
+                //    streaming; the thinking indicator shows until first token.
+                items.append(AssistantChatItem(
+                    role: .assistant, text: "", excerpts: prompt.excerpts,
+                    isThinking: true, isUngrounded: prompt.isUngrounded))
                 let assistantIndex = items.count - 1
 
                 // 3. Stream the answer.
                 var streamed = ""
                 var sinceFlush = 0
+                var firstToken = true
                 for try await event in await controller.engine.generate(
                     messages: [
                         ChatMessage(role: "system", content: prompt.systemPrompt),
@@ -978,26 +1003,42 @@ struct AIAssistantView: View {
                 ) {
                     switch event {
                     case .token(let piece):
+                        if firstToken {
+                            updateAssistant(at: assistantIndex, thinking: false)
+                            firstToken = false
+                        }
                         streamed += piece
                         sinceFlush += 1
                         if sinceFlush >= 6 {
                             updateAssistant(at: assistantIndex, text: streamed)
                             sinceFlush = 0
                         }
-                    case .metrics:
-                        break
+                    case .metrics(let metrics):
+                        updateAssistant(
+                            at: assistantIndex,
+                            tokPerSec: metrics.decodeTokPerSec,
+                            tokenCount: metrics.generatedTokens)
                     }
                 }
-                updateAssistant(at: assistantIndex, text: streamed.isEmpty ? "The bundled references don't cover this." : streamed)
+                updateAssistant(at: assistantIndex, text: streamed)
             } catch {
                 errorMessage = "Generation failed: \(error.localizedDescription)"
             }
         }
     }
 
-    private func updateAssistant(at index: Int, text: String) {
+    private func updateAssistant(
+        at index: Int,
+        text: String? = nil,
+        thinking: Bool? = nil,
+        tokPerSec: Double? = nil,
+        tokenCount: Int? = nil
+    ) {
         guard items.indices.contains(index) else { return }
-        items[index].text = text
+        if let text { items[index].text = text }
+        if let thinking { items[index].isThinking = thinking }
+        if let tokPerSec { items[index].tokensPerSecond = tokPerSec }
+        if let tokenCount { items[index].tokenCount = tokenCount }
     }
 }
 

@@ -111,11 +111,10 @@ do {
                 modelFileName: modelURL.lastPathComponent
             )
         )
-        guard let grounded = await service.groundedPrompt(for: query) else {
-            print("retrieval found nothing relevant — the app would show its fallback message")
+        let grounded = await service.groundedPrompt(for: query)
+        if grounded.isUngrounded {
+            print("retrieval found nothing relevant — answering from general knowledge (labeled)")
             fflush(stdout)
-            await engine.unload()
-            _exit(0)
         }
         print("question: \(query)")
         print("thinking control: \(service.disableThinking ? "disabled (/no_think in prompt: \(grounded.userPrompt.contains(GroundingPromptBuilder.noThinkingSuffix)))" : "not requested")")

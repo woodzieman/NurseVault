@@ -91,7 +91,7 @@ struct RealMonographIntegrationTests {
         let prompt = GroundingPromptBuilder.build(
             question: "warfarin dosage and INR monitoring", excerpts: excerpts
         )
-        #expect(prompt?.userPrompt.contains("[S1]") == true)
+        #expect(prompt.userPrompt.contains("[S1]") == true)
     }
 
     @Test("Brand-name boost survives noisy OCR-sourced monographs",

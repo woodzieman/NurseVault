@@ -206,21 +206,23 @@ struct PromptTests {
     func promptStructure() {
         let excerpts = SectionRanker.retrieve(question: "digoxin dosage", documents: Fixtures.all)
         let prompt = GroundingPromptBuilder.build(question: "digoxin dosage", excerpts: excerpts)
-        #expect(prompt != nil)
-        guard let prompt else { return }
+        #expect(!prompt.isUngrounded)
 
         #expect(prompt.userPrompt.contains("[S1]"))
         #expect(prompt.userPrompt.contains("Source: Digoxin and Digitek — Dosage and Administration"))
         #expect(prompt.userPrompt.contains("Question: digoxin dosage"))
         // Safety rules are present in the system prompt.
-        #expect(prompt.systemPrompt.contains("ONLY"))
-        #expect(prompt.systemPrompt.contains("don't cover this"))
+        #expect(prompt.systemPrompt.contains("general knowledge"))
+        #expect(prompt.systemPrompt.contains("[S1]"))
         #expect(prompt.excerpts.count == excerpts.count)
     }
 
-    @Test("No excerpts means no prompt (caller shows fallback)")
+    @Test("No excerpts yields an ungrounded fallback prompt (model answers from general knowledge, labeled)")
     func emptyExcerpts() {
-        #expect(GroundingPromptBuilder.build(question: "anything", excerpts: []) == nil)
+        let ungrounded = GroundingPromptBuilder.build(question: "anything", excerpts: [])
+        #expect(ungrounded.isUngrounded)
+        #expect(ungrounded.excerpts.isEmpty)
+        #expect(ungrounded.systemPrompt == GroundingPromptBuilder.fallbackSystemPrompt)
     }
 
     @Test("disableThinking appends /no_think to the question; default does not")
@@ -229,12 +231,12 @@ struct PromptTests {
         #expect(!excerpts.isEmpty)
 
         let plain = GroundingPromptBuilder.build(question: "digoxin dosage", excerpts: excerpts)
-        #expect(plain?.userPrompt.contains("/no_think") == false)
+        #expect(plain.userPrompt.contains("/no_think") == false)
 
         let controlled = GroundingPromptBuilder.build(
             question: "digoxin dosage", excerpts: excerpts, disableThinking: true
         )
-        #expect(controlled?.userPrompt.contains("Question: digoxin dosage /no_think") == true)
+        #expect(controlled.userPrompt.contains("Question: digoxin dosage /no_think") == true)
     }
 
     @Test("Model-family detection keys on Qwen3 filenames")
@@ -249,9 +251,10 @@ struct PromptTests {
         let service = GroundingService(provider: StubProvider(documents: Fixtures.all))
         let prompt = await service.groundedPrompt(for: "digoxin dosage renal impairment")
         #expect(prompt != nil)
-        #expect(prompt?.excerpts.first?.documentID == "Digoxin and Digitek")
+        #expect(prompt.excerpts.first?.documentID == "Digoxin and Digitek")
 
         let emptyService = GroundingService(provider: StubProvider(documents: []))
-        #expect(await emptyService.groundedPrompt(for: "digoxin dosage") == nil)
+        let fallback = await emptyService.groundedPrompt(for: "digoxin dosage")
+        #expect(fallback.isUngrounded)
     }
 }

@@ -8,13 +8,18 @@ public struct GroundedPrompt: Sendable {
     public let systemPrompt: String
     public let userPrompt: String
     /// Positionally labeled (S1…Sn), identical order to what appears in
-    /// `userPrompt`.
+    /// `userPrompt`. Empty for ungrounded prompts.
     public let excerpts: [RetrievedExcerpt]
+    /// True when no reference text matched the question: the model answers
+    /// from general knowledge and is instructed to say so in its reply.
+    /// The UI renders a distinct badge from this flag.
+    public let isUngrounded: Bool
 
-    public init(systemPrompt: String, userPrompt: String, excerpts: [RetrievedExcerpt]) {
+    public init(systemPrompt: String, userPrompt: String, excerpts: [RetrievedExcerpt], isUngrounded: Bool = false) {
         self.systemPrompt = systemPrompt
         self.userPrompt = userPrompt
         self.excerpts = excerpts
+        self.isUngrounded = isUngrounded
     }
 }
 
@@ -40,18 +45,42 @@ public enum GroundingPromptBuilder {
     You answer strictly from the reference excerpts provided with each question.
 
     Rules:
-    1. Use ONLY the information in the excerpt blocks. Never add outside knowledge, \
-    drug facts, or dosing guidance that is not present in the excerpts.
-    2. If the excerpts do not contain enough information to answer, reply exactly: \
-    "The bundled references don't cover this." Do not guess or extrapolate.
-    3. Cite the excerpt labels you used (for example [S1]) inline after each \
+    1. Prefer the information in the excerpt blocks. Answer from outside knowledge \
+    only for the parts the excerpts do not cover.
+    2. Cite the excerpt labels you used (for example [S1]) inline after each \
     statement taken from them.
+    3. For any part of your answer NOT supported by the excerpts, begin that part \
+    with the exact phrase "(general knowledge — not in the bundled references)" \
+    and do not attach a citation to it.
     4. Quote doses, rates, intervals, and lab values exactly as written in the \
-    excerpts; never round, convert units, or infer numbers.
+    excerpts; never round, convert units, or infer numbers. Numbers you give from \
+    general knowledge must be flagged as approximate and institution-dependent.
     5. Be concise: short paragraphs or bullets, no preamble, no sign-off.
 
     The reader is a nurse who will verify against the full monograph; your job is \
     to surface the relevant reference text accurately, not to replace clinical judgment.
+    """
+
+    /// System prompt for questions with NO matching reference text. The model \
+    /// answers from general knowledge but must state that it did so — the app's \
+    /// grounding-first contract, with an explicit, labeled fallback.
+    public static let fallbackSystemPrompt = """
+    You are a clinical reference assistant built into a nursing reference app. \
+    The app's bundled references had nothing relevant for this question, so you \
+    are answering from your general medical knowledge.
+
+    Rules:
+    1. Begin your reply with exactly this sentence: \
+    "The bundled references don't cover this — answering from general knowledge."
+    2. After that sentence, answer the question helpfully and accurately from \
+    general knowledge.
+    3. Do not attach excerpt citations — there are no reference sources for \
+    this answer. Flag doses, rates, and values that vary by institution or \
+    protocol as approximate.
+    4. Be concise: short paragraphs or bullets, no sign-off.
+
+    The reader is a nurse who will verify independently; make clear that this \
+    answer is general knowledge rather than reference text.
     """
 
     /// Hybrid-reasoning models (Qwen3 family) otherwise leak chain-of-thought
@@ -67,9 +96,10 @@ public enum GroundingPromptBuilder {
         return lower.contains("qwen3")
     }
 
-    /// Builds the prompt from ranked excerpts. Returns nil when there is nothing
-    /// to ground on — callers should show their "references don't cover this"
-    /// fallback rather than asking the model an ungrounded question.
+    /// Builds the prompt from ranked excerpts. When `excerpts` is empty (or all
+    /// below the relevance threshold) the result is an **ungrounded** prompt:
+    /// the model answers from general knowledge and states that it did so
+    /// (`isUngrounded == true`), instead of refusing.
     ///
     /// - Parameter disableThinking: Appends the `/no_think` control suffix to the
     ///   question for models that leak reasoning otherwise (see
@@ -78,8 +108,17 @@ public enum GroundingPromptBuilder {
         question: String,
         excerpts: [RetrievedExcerpt],
         disableThinking: Bool = false
-    ) -> GroundedPrompt? {
-        guard !excerpts.isEmpty else { return nil }
+    ) -> GroundedPrompt {
+        guard !excerpts.isEmpty else {
+            var fallbackQuestion = question.trimmingCharacters(in: .whitespacesAndNewlines)
+            if disableThinking { fallbackQuestion += " \(noThinkingSuffix)" }
+            return GroundedPrompt(
+                systemPrompt: fallbackSystemPrompt,
+                userPrompt: "Question: \(fallbackQuestion)",
+                excerpts: [],
+                isUngrounded: true
+            )
+        }
 
         var blocks: [String] = []
         for (index, excerpt) in excerpts.enumerated() {
@@ -133,11 +172,16 @@ public struct GroundingService: Sendable {
         self.disableThinking = disableThinking
     }
 
-    /// Returns a grounded prompt for `question`, or nil when no reference text
-    /// clears the relevance threshold.
-    public func groundedPrompt(for question: String) async -> GroundedPrompt? {
+    /// Returns a grounded prompt for `question`. When no reference text clears
+    /// the relevance threshold, the result is an ungrounded prompt
+    /// (`isUngrounded == true`): the model answers from general knowledge and
+    /// says so, rather than refusing.
+    public func groundedPrompt(for question: String) async -> GroundedPrompt {
         let documents = await provider.candidateDocuments(for: question, limit: candidateLimit)
-        guard !documents.isEmpty else { return nil }
+        guard !documents.isEmpty else {
+            return GroundingPromptBuilder.build(
+                question: question, excerpts: [], disableThinking: disableThinking)
+        }
         let excerpts = SectionRanker.retrieve(question: question, documents: documents, config: config)
         return GroundingPromptBuilder.build(
             question: question,
