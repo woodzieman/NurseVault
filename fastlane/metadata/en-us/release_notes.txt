@@ -1,7 +1,5 @@
-• Fixed: the professional-use agreement screen could hang after tapping "I Agree" — the app now proceeds immediately
+• New: AI assistant answers from the app's references first; when nothing matches it answers from general knowledge and clearly says so
+• New: "Thinking…" indicator while the model prepares its answer
+• New: tokens-per-second (⚡ tok/s) shown after each AI response
 • Fixed: AI model download now continues with the screen locked (background transfer); progress updates reliably
-• New: grounded AI assistant — answers come only from the bundled nursing references, with cited sources. Runs fully on-device; a one-time ~3.3 GB model download, verified by checksum, resumable if interrupted
-• New: 174 clinical calculators with tube-color-coded lab references and saved results
-• New: Code Blue resuscitation algorithms (ACLS + PALS)
-• Watch: full drug, Merck, and DSM-5-TR reference now ships on the watch
-• Improved sync reliability
+• Fixed: the professional-use agreement screen could hang after tapping "I Agree"
