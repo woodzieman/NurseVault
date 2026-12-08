@@ -25,7 +25,7 @@ The sidebar ships with fixed read-only reference entries (plus your own user sec
 | Entry | Icon | Typical use |
 |---|---|---|
 | All Documents | books.vertical | Everything in your vault |
-| Drug Reference | cross.case | 2,383 Merck Manual drug monographs, name/brand/content search |
+| Drug Reference | cross.case | 2,556 Merck Manual drug monographs, name/brand/content search |
 | Clinical Calculators | calculator.fill | 174 medical calculators with tube-color-coded lab reference and saved results |
 | Merck Manual | book | 2,834 medical topics by specialty |
 | DSM-5-TR | book.fill | 54 disorders with full diagnostic criteria, searchable |
@@ -49,7 +49,7 @@ User sections can be renamed, reordered (drag), or deleted at any time. All refe
 
 - **Files** — PDFs (in-app viewer), images (pinch-to-zoom viewer), text/RTF, and any other file up to **48 MB** each. Import via **Add → Import Files…**, **Add → Import Photos…**, or drag & drop (Mac/iPad).
 - **Folders** — Drag a folder onto a list to import it as a vault folder: files become documents, subfolders are mirrored as nested vault folders. Oversized/unreadable files are skipped and reported.
-- **Bundled drug reference** — Complete Merck Manual Professional drug dataset (2,383 drugs, ~350 MB in `DrugInfo/`). Lives in the app bundle, not the vault: always present, offline-capable, never synced to iCloud. Search by name, brand name (instant), or full content (few-second scan with snippets).
+- **Bundled drug reference** — Complete Merck Manual Professional drug dataset (2,556 drugs, ~350 MB in `DrugInfo/`). Lives in the app bundle, not the vault: always present, offline-capable, never synced to iCloud. Search by name, brand name (instant), or full content (few-second scan with snippets).
 - **Notes** — Pure text references (**Add → New Note**).
 - **Camera** — Capture from camera and store as a syncing image (iPhone/iPad).
 - **Search** — Find documents by title, file name, notes, or file content (PDFs/text). Available in main app toolbar and watch search pages.
@@ -79,8 +79,18 @@ User sections can be renamed, reordered (drag), or deleted at any time. All refe
 
 - **App Groups:** the shared suite is `group.com.josephwoods.nursevault`. The watch app and widget entitlement files (`Sources/Watch/WatchEntitlements.entitlements`, `Sources/Widget/WatchWidget.entitlements`) already declare it; the iOS target (`Sources/iOS/NurseVault.entitlements`) must declare it too, and **the provisioning profile must include the App Groups capability**.
 - **CloudKit container:** `iCloud.com.josephwoods.nursevault` (both apps).
-- **If the iOS provisioning profile lacks the App Groups capability**, the Release archive fails with: `Provisioning profile "iOS Team Provisioning Profile: com.josephwoods.nursevault" doesn't include the App Groups capability` / `… doesn't support the group.com.josephwoods.nursevault App Group` / `… doesn't include the com.apple.security.application-groups entitlement.`
-- **Release:** bump version + build via `asc xcode version edit`, archive (`--configuration Release`), export, publish (`asc publish appstore`).
+- **Increased memory limit:** `com.apple.developer.kernel.increased-memory-limit` is required for the on-device LLM (8 GB devices). The store profile `nv-store-580` carries it; the development profile was regenerated Dec 8 2026 and also carries it.
+- **If the iOS provisioning profile lacks any of these capabilities**, the Release archive fails with: `Provisioning profile "…" doesn't include the … entitlement.`
+- **Store profile regeneration:** the App Store distribution profile (`nv-store-580`, expires 2027-09-29) is maintained manually via `sigh` + ASC API key. Headless automatic signing cannot regenerate profiles (no Apple ID account visible outside the Xcode GUI). To regenerate:
+  ```bash
+  # Use the /tmp/sighfix pattern (temp Fastfile with sigh lane, API key auth)
+  cd /tmp/sighfix && export HOME=/Users/josephwoods SPACESHIP_CONNECT_API_IN_HOUSE=false
+  fastlane regen  # sigh lane: development:false, adhoc:false, force:true
+  # Installs to ~/Library/Developer/Xcode/UserData/Provisioning Profiles/
+  #         and ~/Library/MobileDevice/Provisioning Profiles/
+  ```
+- **Development vs store profiles:** Xcode cable installs use the development profile (`iOS Team Provisioning Profile: com.josephwoods.nursevault`, 1 provisioned device). TestFlight builds use the store profile (`nv-store-580`, no device limit). A second test device must be registered in the developer portal before a direct Xcode install.
+- **Release:** bump version + build via `asc xcode version edit`, archive (`--configuration Release`), export, publish (`asc publish appstore`). Or use `fastlane upload` (builds + uploads, skips metadata).
 
 ## Building & Running
 
@@ -146,8 +156,11 @@ asc apps view --id 6816576078 --output json
 
 ### Known Issues & Notes
 - The `asc publish appstore` command may report an error about "cannot create a new version" even after successful upload. Check the builds list to confirm the build was uploaded.
-- Build processing on App Store Connect typically takes 5-15 minutes before the build appears in the builds list.
+- Build processing on App Store Connect typically takes 5–15 minutes before the build appears in the builds list.
 - Use `.asc/artifacts/` as the standard location for archives and IPAs.
+- **ASC metadata bug:** `fastlane upload_metadata` (deliver) fails with "already exists. Try updating" because it tries to *create* the existing en-US localization. Workaround: direct spaceship `loc.update(attributes:)` with keys `description`, `whatsNew`, `promotionalText`, `keywords`, `marketingUrl`, `supportUrl` (NOT `release_notes`, `subtitle`, `privacy_url`, or `whatToTest` — those are not attributes of `appStoreVersionLocalizations`). The `locale` key must be **excluded** from UPDATE operations. Keywords are capped at 100 characters.
+- **`whatsNew` lock:** the whatsNew field cannot be edited while a build is still processing. Retry after ASC shows the build as "Ready to Submit" or "Pending Apple Review".
+- **HOME quirk:** tooling shells may resolve `HOME` to the project dir; all build/signing scripts must `export HOME=/Users/josephwoods` before running xcodebuild/fastlane/sigh.
 
 ---
 
@@ -172,7 +185,7 @@ Sources/Watch/Resources/WatchReference/
 
 ### Build Process
 
-**Full drug reference (iPhone):** All 2,383 drugs from `DrugInfo/` are bundled directly into the iOS app. No build script needed.
+**Full drug reference (iPhone):** All 2,556 drugs from `DrugInfo/` are bundled directly into the iOS app. No build script needed.
 
 **Filtered watch drug reference:** A curated subset of ~600 high-priority nursing drugs across 12 therapeutic categories:
 
@@ -186,23 +199,27 @@ python3 scripts/build_watch_drugs.py
 
 Categories included: Cardiac/Emergency, Antibiotics/Antimicrobials, Pain Management/Opioids, Sedation/Anesthesia, Anticoagulants/Antiplatelets, Diabetes/Endocrine, Respiratory, GI/Antiemetics, Electrolytes/IV Fluids, Psychiatric (Common), Neurologic/Seizure, Allergy/Anaphylaxis.
 
-**Full-coverage watch drug reference (truncated):** All 2,383 drugs with 8 KB summary truncation:
+**Full-coverage watch drug reference (truncated):** All 2,556 drugs with 8 KB summary truncation:
 
 ```bash
 python3 scripts/build_watch_drugs_truncated.py --size 8
 ```
 
-**Full reference build (both datasets):**
+**Full reference build (all datasets):**
 ```bash
-python3 scripts/build_watch_reference.py all    # or: drugs | merck
+# Requires brotli Python package. System python3 may not have it;
+# use a venv or install with --break-system-packages:
+python3 -m venv /tmp/wrenv && /tmp/wrenv/bin/pip install brotli
+/tmp/wrenv/bin/python scripts/build_watch_reference.py all    # or: drugs | merck | dsm
 ```
+The script writes to `Sources/Watch/Resources/WatchReference/` and verifies round-trip decompression of sampled entries. **Always diff the output before committing** — the index line count must match the `DrugInfo/` folder count (currently 2,556).
 
 ### Watch Reference Troubleshooting History
 
 The watch drug/Merck reference went through several iterations to resolve a blank-detail-view issue where tapping an entry showed only the title and specialty/brand names with no body content.
 
 #### Iteration 1: Full Drug Dataset on Watch (Builds ≤47)
-- **Approach:** Bundled all 2,383 drugs (~35 MB content file) to the watch
+- **Approach:** Bundled all drugs (~35 MB content file) to the watch
 - **Result:** ❌ Failed — watch OOMed or became unresponsive after sync floods; too much data for watch memory constraints
 
 #### Iteration 2: Filtered Drug Dataset (Build 48)
@@ -577,7 +594,7 @@ Nursing app/
 │   │   └── Resources/WatchReference/  # Bundled watch reference data
 │   └── Widget/           # Watch face complication widget
 ├── Packages/NurseVaultCore/  # Shared Swift package (models, library, views)
-├── DrugInfo/             # Full drug dataset (2,383 drugs, iPhone only)
+├── DrugInfo/             # Full drug dataset (2,556 drugs, iPhone only)
 ├── MerckTopics/          # Full Merck Manual topics (iPhone only)
 ├── scripts/              # Build & data processing scripts
 │   ├── build_watch_reference.py      # Current: builds all 3 watch datasets
