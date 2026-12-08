@@ -30,6 +30,10 @@ let package = Package(
             // by `scripts/build_watch_reference.py`). The older compact indices
             // (WatchDrugIndex.txt / WatchMerckIndex.txt.zlib) are no longer read
             // by any code and are no longer bundled.
+        ),
+        .testTarget(
+            name: "NurseVaultCoreTests",
+            dependencies: ["NurseVaultCore"]
         )
     ]
 )

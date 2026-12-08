@@ -1,0 +1,7 @@
+{
+  "description": "Nurse Vault is a private, offline-capable clinical reference vault for nursing practice — available on iPhone, iPad, Mac, and Apple Watch.\n\n• Zero data collection — we operate no servers\n• Stores in your private iCloud (CloudKit) — only you can access it\n• Offline use — works anywhere, no connection needed\n• Drag-and-drop file import — PDFs, images, text, folders\n• 2,800+ Merck Manual articles bundled (28 specialties, works offline)\n• 2,383 drug profiles with dosing, side effects, and nursing considerations\n• Search across titles, notes, and file content\n• Custom sections with unlimited documents\n\nYour data stays on your devices and your private iCloud. No accounts, no subscriptions, no tracking.",
+  "keywords": "nursing,medical,clinical,drug,reference,offline,healthcare,medication",
+  "marketingUrl": "https://woodzieman.github.io/NurseVault",
+  "promotionalText": "Private. Offline. No accounts.",
+  "supportUrl": "https://woodzieman.github.io/NurseVault"
+}
