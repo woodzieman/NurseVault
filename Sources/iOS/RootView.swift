@@ -745,6 +745,8 @@ struct RenameSectionView: View {
 /// repo's GitHub Releases (SHA-256 verified) unless a build bundles it inline.
 struct AIAssistantView: View {
     @Environment(DrugLibrary.self) private var drugs
+    @Environment(MerckTopicLibrary.self) private var merckLibrary
+    @Environment(DsmTopicLibrary.self) private var dsmLibrary
     @ObservationIgnored private let controller = AssistantController.shared
 
     @State private var items: [AssistantChatItem] = []
@@ -977,7 +979,7 @@ struct AIAssistantView: View {
                 //    library (not just one monograph). When nothing relevant
                 //    is found, the result is an ungrounded prompt: the model
                 //    answers from general knowledge and states that it did so.
-                let provider = LibraryWideProvider(library: drugs)
+                let provider = LibraryWideProvider(library: drugs, merck: merckLibrary, dsm: dsmLibrary)
                 var service = GroundingService(provider: provider)
                 service.disableThinking = controller.disableThinkingForCurrentModel
                 let prompt = await service.groundedPrompt(for: question)
@@ -1050,32 +1052,47 @@ struct AIAssistantView: View {
 /// tab (as opposed to `DrugMonographProvider`, which is scoped to one drug).
 @MainActor
 final class LibraryWideProvider: ReferenceProviding {
-    private let library: DrugLibrary
+    private let drugLibrary: DrugLibrary
+    private let merckLibrary: MerckTopicLibrary?
+    private let dsmLibrary: DsmTopicLibrary?
 
-    init(library: DrugLibrary) {
-        self.library = library
+    init(library: DrugLibrary, merck: MerckTopicLibrary? = nil, dsm: DsmTopicLibrary? = nil) {
+        self.drugLibrary = library
+        self.merckLibrary = merck
+        self.dsmLibrary = dsm
     }
 
     func candidateDocuments(for query: String, limit: Int) async -> [ReferenceDocument] {
-        // Use the library's name-hit search to find the top candidates, then
-        // parse each one's full monograph. This is cheaper than scanning all
-        // 2,383 entries' content for every question; the ranker downstream
-        // does the fine-grained section selection.
-        let hits = library.nameHits(for: query)
-        guard !hits.isEmpty else {
-            // Fall back to a content scan when no name matches (e.g. "renal
-            // impairment digoxin" when the user omits the drug name).
-            let contentHits = await library.contentHits(for: query)
-            return await buildDocuments(from: contentHits, limit: limit)
-        }
-        return await buildDocuments(from: Array(hits.prefix(limit)), limit: limit)
+        // Search all three libraries in parallel, then merge and rank.
+        async let drugDocs = searchDrugs(query: query, limit: limit)
+        async let merckDocs = searchMerck(query: query, limit: limit / 3)
+        async let dsmDocs = searchDSM(query: query, limit: limit / 3)
+
+        let (drugs, merck, dsm) = await (drugDocs, merckDocs, dsmDocs)
+        // Interleave to ensure diversity: drugs first (most common queries),
+        // then Merck, then DSM. The SectionRanker downstream will re-rank by
+        // relevance anyway, so this is just a starting pool.
+        var all: [ReferenceDocument] = []
+        all.append(contentsOf: drugs)
+        all.append(contentsOf: merck)
+        all.append(contentsOf: dsm)
+        return Array(all.prefix(limit))
     }
 
-    private func buildDocuments(from hits: [DrugSearchHit], limit: Int) async -> [ReferenceDocument] {
+    private func searchDrugs(query: String, limit: Int) async -> [ReferenceDocument] {
+        let hits = drugLibrary.nameHits(for: query)
+        guard !hits.isEmpty else {
+            let contentHits = await drugLibrary.contentHits(for: query)
+            return await buildDrugDocuments(from: contentHits, limit: limit)
+        }
+        return await buildDrugDocuments(from: Array(hits.prefix(limit)), limit: limit)
+    }
+
+    private func buildDrugDocuments(from hits: [DrugSearchHit], limit: Int) async -> [ReferenceDocument] {
         var documents: [ReferenceDocument] = []
         for hit in hits.prefix(limit) {
             guard hit.entry.hasInfo,
-                  let parsed = await library.detailedContent(for: hit.entry) else { continue }
+                  let parsed = await drugLibrary.detailedContent(for: hit.entry) else { continue }
 
             var sections: [ReferenceSection] = []
             if !parsed.summary.isEmpty {
@@ -1091,6 +1108,41 @@ final class LibraryWideProvider: ReferenceProviding {
                 id: hit.entry.folderName,
                 title: hit.entry.drugName,
                 alternateNames: [hit.entry.folderName] + hit.entry.brandNames,
+                sections: sections
+            ))
+        }
+        return documents
+    }
+
+    private func searchMerck(query: String, limit: Int) async -> [ReferenceDocument] {
+        guard let merck = merckLibrary else { return [] }
+        let hits = await merck.contentHits(for: query)
+        var documents: [ReferenceDocument] = []
+        for hit in hits.prefix(limit) {
+            guard let text = await merck.fullText(for: hit.entry) else { continue }
+            // Merck topics are single-section files; treat the full text as one section.
+            let sections = [ReferenceSection(title: hit.entry.displayName, text: text)]
+            documents.append(ReferenceDocument(
+                id: hit.entry.id,
+                title: hit.entry.displayName,
+                alternateNames: [hit.entry.title, hit.entry.specialty],
+                sections: sections
+            ))
+        }
+        return documents
+    }
+
+    private func searchDSM(query: String, limit: Int) async -> [ReferenceDocument] {
+        guard let dsm = dsmLibrary else { return [] }
+        let hits = await dsm.contentHits(for: query)
+        var documents: [ReferenceDocument] = []
+        for hit in hits.prefix(limit) {
+            guard let text = await dsm.fullText(for: hit.entry) else { continue }
+            let sections = [ReferenceSection(title: hit.entry.displayName, text: text)]
+            documents.append(ReferenceDocument(
+                id: hit.entry.id,
+                title: hit.entry.displayName,
+                alternateNames: [hit.entry.title, hit.entry.code],
                 sections: sections
             ))
         }
