@@ -70,5 +70,14 @@ struct ModelDownloaderTests {
         #expect(model.partSizes.reduce(0, +) == model.totalSizeBytes)
         #expect(model.sha256.count == 64)
         #expect(model.sha256 == model.sha256.lowercased())
+        // Per-piece hashes (audit F5): one per piece, lowercase 64-hex.
+        #expect(model.partSHA256.count == model.partURLs.count)
+        for hash in model.partSHA256 {
+            #expect(hash.count == 64)
+            #expect(hash == hash.lowercased())
+        }
+        // The piece hashes must be distinct (a copy-paste error would make
+        // per-piece verification useless).
+        #expect(Set(model.partSHA256).count == model.partSHA256.count)
     }
 }

@@ -19,6 +19,11 @@ public struct GenerationMetrics: Sendable {
     public let decodeSeconds: Double
     /// Process physical footprint (phys_footprint) in MB at completion.
     public let footprintMB: Double
+    /// True when generation stopped at the token cap (or the context window)
+    /// *without* emitting an end-of-generation token — the answer very likely
+    /// ends mid-sentence. The UI offers a "Continue" action instead of
+    /// letting truncation look like a complete answer (audit §5 C-12).
+    public let hitTokenLimit: Bool
 
     public var prefillTokPerSec: Double {
         prefillSeconds > 0 ? Double(promptTokens) / prefillSeconds : 0
@@ -222,12 +227,20 @@ public actor LlamaEngine {
         var decodeSeconds = 0.0
         var nextBatch = tokens
         var tLast = CFAbsoluteTimeGetCurrent()
+        // Truncation detection (audit §5 C-12): the loop exits via an
+        // end-of-generation token (clean), the token cap, or the context
+        // window. Only the first is clean; cancellation exits with neither.
+        var sawEndOfGeneration = false
+        var stoppedAtLimit = false
 
         while generated < maxTokens {
             if Task.isCancelled { break }
             // Stop if the batch would overflow the context window.
             let nCtxUsed = Int(llama_memory_seq_pos_max(llama_get_memory(ctx), 0)) + 1
-            if nCtxUsed + nextBatch.count >= Int(contextSize) { break }
+            if nCtxUsed + nextBatch.count >= Int(contextSize) {
+                stoppedAtLimit = true
+                break
+            }
 
             // Process in chunks that fit n_batch — grounded prompts routinely
             // exceed one batch. Positions continue from KV memory per chunk;
@@ -261,7 +274,10 @@ public actor LlamaEngine {
             tLast = now
 
             let token = llama_sampler_sample(smpl, ctx, -1)
-            if llama_vocab_is_eog(vocab, token) { break }
+            if llama_vocab_is_eog(vocab, token) {
+                sawEndOfGeneration = true
+                break
+            }
 
             var buf = [CChar](repeating: 0, count: 512)
             let n = llama_token_to_piece(vocab, token, &buf, Int32(buf.count), 0, true)
@@ -275,12 +291,15 @@ public actor LlamaEngine {
             await Task.yield() // keep the cooperative pool (and UI) alive between tokens
         }
 
+        if !sawEndOfGeneration && generated >= maxTokens { stoppedAtLimit = true }
+
         let metrics = GenerationMetrics(
             promptTokens: nPrompt,
             prefillSeconds: prefillSeconds,
             generatedTokens: generated,
             decodeSeconds: decodeSeconds,
-            footprintMB: VmMetrics.physFootprintMB ?? -1
+            footprintMB: VmMetrics.physFootprintMB ?? -1,
+            hitTokenLimit: stoppedAtLimit
         )
         onEvent(.metrics(metrics))
     }

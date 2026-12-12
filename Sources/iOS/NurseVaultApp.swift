@@ -7,6 +7,9 @@ struct NurseVaultApp: App {
     @State private var drugLibrary = DrugLibrary()
     @State private var merckLibrary = MerckTopicLibrary()
     @State private var dsmLibrary = DsmTopicLibrary()
+    /// Bundled PDF reference books. Empty (and the Books UI stays hidden)
+    /// until a build ships the `Books/` resource — see Sources/iOS/Books/.
+    @State private var bookLibrary = PdfBookLibrary()
     /// Versioned professional-use agreement manager. Gates first launch and
     /// re-prompts when the agreement version changes (HAI-DEF §3.1 flow-down).
     ///
@@ -42,6 +45,7 @@ struct NurseVaultApp: App {
             .environment(drugLibrary)
             .environment(merckLibrary)
             .environment(dsmLibrary)
+            .environment(bookLibrary)
             .onAppear {
                 // Ensure default sections exist and write the watch summary
                 // immediately so the watch app has data as soon as possible.
@@ -50,6 +54,7 @@ struct NurseVaultApp: App {
                 drugLibrary.loadIfNeeded()
                 merckLibrary.loadIfNeeded()
                 dsmLibrary.loadIfNeeded()
+                bookLibrary.loadIfNeeded()
                 // Queue the re-acceptance prompt if needed (after the gate check).
                 showingReAcceptance = agreementManager.checkForNewVersion()
             }

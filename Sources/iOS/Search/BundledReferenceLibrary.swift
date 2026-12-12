@@ -36,3 +36,9 @@ extension DsmTopicLibrary: BundledReferenceLibrary {
         nameHits(for: query).map { SearchResult.dsmTopic($0.entry) }
     }
 }
+
+extension PdfBookLibrary: BundledReferenceLibrary {
+    func nameSearchResults(for query: String) -> [SearchResult] {
+        nameHits(for: query).map { SearchResult.book($0.entry) }
+    }
+}

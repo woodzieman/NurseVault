@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import NurseVaultCore
+import NurseVaultLLM
 
 /// One drug in the reference library bundled with the app.
 ///
@@ -49,6 +50,12 @@ struct DrugSection: Identifiable, Hashable, Sendable {
 struct DrugSearchHit: Identifiable, Hashable, Sendable {
     let entry: DrugEntry
     var snippet: String?
+    /// How many times the query appears in this monograph (0 for name-only
+    /// hits). A cheap relevance signal for ranking content-scan candidates
+    /// (audit F3): a monograph mentioning the term 20 times almost
+    /// certainly beats one mentioning it once when the candidate pool must
+    /// be cut down.
+    var occurrences: Int = 0
 
     var id: String { entry.id }
 }
@@ -74,12 +81,29 @@ final class DrugLibrary {
 
     @ObservationIgnored private let directoryURL: URL?
     @ObservationIgnored private var contentCache: [String: String] = [:]
+    /// Parsed monographs, keyed by entry id (audit F4). The card UI and the
+    /// grounding path both ask for the same drug repeatedly; parsing is pure
+    /// CPU work over ~100 KB of text, so the *result* — not just the raw
+    /// text — is cached. Shares the raw-text LRU below.
+    @ObservationIgnored private var parsedCache: [String: DrugInfoParsed] = [:]
     @ObservationIgnored private var cacheOrder: [String] = []
+    /// Inverted index of name tokens (audit §5 A-2): folded name token →
+    /// entries whose drug/brand/folder names contain it. Built once at load
+    /// (2,556 entries — a few MB) so grounding can find "digoxin toxicity"
+    /// candidates without scanning any files. Tokenized with
+    /// `QueryTokens` — the *same* rules `SectionRanker` scores against — so
+    /// the fast path and the ranker can never disagree.
+    @ObservationIgnored private var nameTokenIndex: [String: [DrugEntry]] = [:]
 
     /// How many decoded drug texts to keep in memory before evicting the
     /// oldest; keeps re-opening a recently viewed drug instant without
     /// holding the whole 350 MB of the reference in RAM.
     private static let contentCacheLimit = AppLimits.contentCacheLimit
+
+    /// The bundle folder holding the raw monograph files (nil when the
+    /// build ships no `DrugInfo` resource). Used by grounding-index
+    /// tooling and diagnostics; reads are already folded/cached above.
+    var bundleDirectory: URL? { directoryURL }
 
     init(bundle: Bundle = .main) {
         // Folder references land in `resourceURL`: the bundle root on
@@ -102,6 +126,7 @@ final class DrugLibrary {
                 isMissing = true
             } else {
                 entries = built
+                nameTokenIndex = Self.buildNameTokenIndex(built)
             }
         }
     }
@@ -192,6 +217,59 @@ final class DrugLibrary {
             .map { DrugSearchHit(entry: $0) }
     }
 
+    /// Token-level name matching for grounding candidates (audit §5 A-2).
+    ///
+    /// `nameHits` requires the *whole* question to appear verbatim in a
+    /// name, so "what is the digoxin toxicity protocol" matched nothing and
+    /// fell through to the (slow, ~339 MB) content scan. Here the question's
+    /// content tokens (≥4 chars — short tokens like "vaso" or "K+" match too
+    /// many unrelated names to be signal) are intersected with the
+    /// pre-built name-token index. Score = distinct name tokens matched;
+    /// ties break alphabetically for deterministic output. No file I/O.
+    func rankedNameHits(for query: String, limit: Int) -> [DrugSearchHit] {
+        let queryTokens = Set(QueryTokens.tokenize(query).filter { $0.count >= 4 })
+        guard !queryTokens.isEmpty, limit > 0 else { return [] }
+        var scores: [String: (entry: DrugEntry, score: Int)] = [:]
+        for token in queryTokens {
+            guard let matches = nameTokenIndex[token] else { continue }
+            // Tokens shared by a huge slice of the reference ("sodium",
+            // "acid", "care") identify nothing — they would flood the
+            // candidate pool with unrelated monographs. Real matches come
+            // from specific generic/brand tokens.
+            guard matches.count <= Self.nameTokenMaxPostings else { continue }
+            for entry in matches {
+                let current = scores[entry.id]?.score ?? 0
+                scores[entry.id] = (entry, current + 1)
+            }
+        }
+        return scores.values
+            .sorted {
+                if $0.score != $1.score { return $0.score > $1.score }
+                return $0.entry.drugName.localizedCaseInsensitiveCompare($1.entry.drugName) == .orderedAscending
+            }
+            .prefix(limit)
+            .map { DrugSearchHit(entry: $0.entry) }
+    }
+
+    /// Postings above this size mark a name token too common to identify a
+    /// drug (see `rankedNameHits`).
+    private static let nameTokenMaxPostings = 64
+
+    /// Builds the folded name-token inverted index (audit §5 A-2). One
+    /// entry per (token, drug) pair — repeated tokens in one name collapse
+    /// via `Set`, so "Amoxicillin and Amoxil" folders stay compact.
+    nonisolated private static func buildNameTokenIndex(_ entries: [DrugEntry]) -> [String: [DrugEntry]] {
+        var index: [String: [DrugEntry]] = [:]
+        for entry in entries {
+            let nameText = ([entry.drugName, entry.folderName] + entry.brandNames)
+                .joined(separator: " ")
+            for token in Set(QueryTokens.tokenize(nameText)) {
+                index[token, default: []].append(entry)
+            }
+        }
+        return index
+    }
+
     /// Drugs whose `drug-information.txt` content matches `query`, each
     /// with a short snippet around the first match.
     ///
@@ -225,11 +303,11 @@ final class DrugLibrary {
                     payload: entry
                 )
             }
-        return await VaultSearch.scanContent(
+        let hits = await VaultSearch.scanContent(
             query: query,
             targets: targets,
             workers: drugScanWorkers
-        ) { target, folded, match in
+        ) { target, folded, match, occurrences in
             // The snippet is built from the folded text, so it may drop
             // accents — a cosmetic difference only.
             DrugSearchHit(
@@ -238,17 +316,31 @@ final class DrugLibrary {
                     in: folded,
                     matchStart: match.lowerBound,
                     matchEnd: match.upperBound
-                )
+                ),
+                occurrences: occurrences
             )
+        }
+        // Scan workers finish in arbitrary order; sort so the grounding
+        // candidate pool (RootView takes a prefix) keeps the strongest
+        // mentions. Name is the tie-breaker for deterministic output.
+        return hits.sorted {
+            if $0.occurrences != $1.occurrences { return $0.occurrences > $1.occurrences }
+            return $0.entry.drugName.localizedCaseInsensitiveCompare($1.entry.drugName) == .orderedAscending
         }
     }
 
     // MARK: - Full text
 
     /// Returns a structured representation of the drug information.
+    ///
+    /// Audit F4: the *parsed* result is cached alongside the raw text, and
+    /// parsing itself runs off the main actor (it is pure CPU work over
+    /// ~100 KB of text). The card UI and the grounding path ask for the
+    /// same drug repeatedly — the second ask now costs zero parse time.
     func detailedContent(for entry: DrugEntry) async -> DrugInfoParsed? {
-        if let cached = contentCache[entry.id] {
-            return parse(cached)
+        if let cached = parsedCache[entry.id] {
+            touchCacheOrder(entry.id)
+            return cached
         }
         guard entry.hasInfo, let directoryURL else { return nil }
         let fileURL = directoryURL
@@ -256,18 +348,35 @@ final class DrugLibrary {
             .appendingPathComponent("drug-information.txt")
 
         let text = await Self.decode(fileURL)
-        if let text {
-            contentCache[entry.id] = text
-            cacheOrder.append(entry.id)
-            while cacheOrder.count > Self.contentCacheLimit, let oldest = cacheOrder.first {
-                cacheOrder.removeFirst()
-                contentCache[oldest] = nil
-            }
+        guard let text else { return nil }
+        // Detached so the (pure, Sendable in/out) parse never runs on the
+        // main actor — a cold grounding question parses ~12 monographs.
+        let parsed = await Task.detached(priority: .userInitiated) {
+            Self.parse(text)
+        }.value
+        contentCache[entry.id] = text
+        parsedCache[entry.id] = parsed
+        touchCacheOrder(entry.id)
+        while cacheOrder.count > Self.contentCacheLimit, let oldest = cacheOrder.first {
+            cacheOrder.removeFirst()
+            contentCache[oldest] = nil
+            parsedCache[oldest] = nil
         }
-        return text.map(parse)
+        return parsed
     }
 
-    private func parse(_ text: String) -> DrugInfoParsed {
+    /// Moves `id` to the most-recently-used end of the shared raw/parsed
+    /// LRU order.
+    private func touchCacheOrder(_ id: String) {
+        if let existing = cacheOrder.firstIndex(of: id) {
+            cacheOrder.remove(at: existing)
+        }
+        cacheOrder.append(id)
+    }
+
+    /// Pure text → structured parse. `nonisolated` so it can run off the
+    /// main actor (audit F4); touches no instance state.
+    nonisolated private static func parse(_ text: String) -> DrugInfoParsed {
         // Preserve blank lines: `omittingEmptySubsequences` defaults to true,
         // which collapses the blank-line delimiters the summary block relies on
         // and (silently) produced an empty summary for every drug.

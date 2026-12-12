@@ -10,6 +10,7 @@ struct RootView: View {
     @Environment(DrugLibrary.self) private var drugLibrary
     @Environment(MerckTopicLibrary.self) private var merckLibrary
     @Environment(DsmTopicLibrary.self) private var dsmLibrary
+    @Environment(PdfBookLibrary.self) private var books
     @Environment(\.scenePhase) private var scenePhase
 
     @State private var selection: SidebarItem?
@@ -43,6 +44,7 @@ struct RootView: View {
         case clinicalCalculators
         case merckManual
         case dsmManual
+        case books
         case labs
         case codeBlue
         case aiAssistant
@@ -63,6 +65,8 @@ struct RootView: View {
         case drug(DrugEntry)
         case merck(MerckTopicEntry)
         case dsm(DsmTopicEntry)
+        /// A bundled PDF reference book chosen from universal search.
+        case book(PdfBookEntry)
         /// Persistent-ID URI of a vault document.
         case document(String)
     }
@@ -76,6 +80,9 @@ struct RootView: View {
         case merckManual
         /// The read-only DSM-5-TR nursing reference bundled with the app.
         case dsmManual
+        /// Bundled PDF reference books (sidebar entry appears only when the
+        /// build actually ships a `Books/` resource).
+        case books
         /// Bundled laboratory reference ranges (tables).
         case labs
         /// Results of the universal search.
@@ -139,7 +146,7 @@ struct RootView: View {
 
     #if DEBUG
     /// DEBUG deep-selection: launch with
-    /// `-debugSelect <all|drugs|merck|dsm|labs>` to jump straight
+    /// `-debugSelect <all|drugs|merck|dsm|books|labs>` to jump straight
     /// into a reference, `-debugSearch <text>` to fill the search field,
     /// `-debugSelectResult <text>` to also tap the first result, and
     /// `-hideSidebar` to pre-collapse the menu column —
@@ -209,6 +216,7 @@ struct RootView: View {
             case "drugs": selection = .drugReference
             case "merck": selection = .merckManual
             case "dsm": selection = .dsmManual
+            case "books": selection = .books
             case "labs": selection = .labs
             case "codeblue": selection = .codeBlue
             case "clinicalcalculators": selection = .clinicalCalculators
@@ -356,7 +364,7 @@ struct RootView: View {
             if searchManager == nil {
                 searchManager = UniversalSearchManager(
                     library: library,
-                    references: [drugLibrary, merckLibrary, dsmLibrary]
+                    references: [drugLibrary, merckLibrary, dsmLibrary, books]
                 )
             }
         }
@@ -438,6 +446,14 @@ struct RootView: View {
             Label("DSM-5-TR", systemImage: "book.fill")
                 .badge(dsmLibrary.entries.count)
                 .tag(SidebarItem.dsmManual)
+
+            // Books stay invisible until the build ships them: the row appears
+            // automatically once `Books/` data (or books_index.json) is bundled.
+            if !books.entries.isEmpty {
+                Label("Books", systemImage: "book.closed")
+                    .badge(books.entries.count)
+                    .tag(SidebarItem.books)
+            }
 
             Label("Labs", systemImage: "testtube.2")
                 .tag(SidebarItem.labs)
@@ -539,6 +555,9 @@ struct RootView: View {
         case .dsmTopic(let entry):
             selection = .dsmManual
             pendingItem = .dsm(entry)
+        case .book(let entry):
+            selection = .books
+            pendingItem = .book(entry)
         case .document(let doc):
             if let section = doc.section {
                 selection = .section(section)
@@ -565,6 +584,8 @@ struct RootView: View {
             return .merckManual
         case .dsmManual:
             return .dsmManual
+        case .books:
+            return .books
         case .labs:
             return .labs
         case .codeBlue:
@@ -608,6 +629,11 @@ struct RootView: View {
                 initialEntry: tab == activeReferenceTab ? pendingDsmTopic : nil,
                 onEntryOpened: { pendingItem = nil }
             )
+        case .books:
+            PdfBookLibraryView(
+                initialEntry: tab == activeReferenceTab ? pendingBook : nil,
+                onEntryOpened: { pendingItem = nil }
+            )
         case .labs:
             LabsView()
         case .codeBlue:
@@ -631,6 +657,11 @@ struct RootView: View {
 
     private var pendingDsmTopic: DsmTopicEntry? {
         guard case .dsm(let entry) = pendingItem else { return nil }
+        return entry
+    }
+
+    private var pendingBook: PdfBookEntry? {
+        guard case .book(let entry) = pendingItem else { return nil }
         return entry
     }
 
@@ -740,13 +771,15 @@ struct RenameSectionView: View {
 
 /// Full-screen grounded Q&A assistant. Unlike `AskAboutDrugSheet` (scoped to a
 /// single monograph), this tab answers questions across the *entire* bundled
-/// reference library: 2,383 drug monographs, Merck Manual topics, DSM-5-TR
-/// entries, and lab panels. The model is fetched once on demand from this
+/// reference library: 2,556 drug monographs, Merck Manual topics, DSM-5-TR
+/// entries, lab reference ranges, and PDF books (when a build ships them).
+/// The model is fetched once on demand from this
 /// repo's GitHub Releases (SHA-256 verified) unless a build bundles it inline.
 struct AIAssistantView: View {
     @Environment(DrugLibrary.self) private var drugs
     @Environment(MerckTopicLibrary.self) private var merckLibrary
     @Environment(DsmTopicLibrary.self) private var dsmLibrary
+    @Environment(PdfBookLibrary.self) private var books
     @ObservationIgnored private let controller = AssistantController.shared
 
     @State private var items: [AssistantChatItem] = []
@@ -823,11 +856,11 @@ struct AIAssistantView: View {
             case .idle:
                 Button("Download Model (~3.3 GB)") { controller.startModelDownload() }
                     .buttonStyle(.borderedProminent)
-            case .downloading(let fraction, let bytes):
+            case .downloading(let fraction, let bytes, let rate, let eta):
                 ProgressView(value: fraction) {
                     Text(String(format: "Downloading… %.0f%%", fraction * 100))
                 }
-                Text(String(format: "%.2f GB received · interrupted downloads resume where they left off", Double(bytes) / 1_073_741_824))
+                Text(modelDownloadStatusLine(bytesReceived: bytes, rateBytesPerSec: rate, etaSeconds: eta))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Button("Cancel", role: .destructive) { controller.downloader.cancel() }
@@ -979,7 +1012,7 @@ struct AIAssistantView: View {
                 //    library (not just one monograph). When nothing relevant
                 //    is found, the result is an ungrounded prompt: the model
                 //    answers from general knowledge and states that it did so.
-                let provider = LibraryWideProvider(library: drugs, merck: merckLibrary, dsm: dsmLibrary)
+                let provider = LibraryWideProvider(library: drugs, merck: merckLibrary, dsm: dsmLibrary, books: books)
                 var service = GroundingService(provider: provider)
                 service.disableThinking = controller.disableThinkingForCurrentModel
                 let prompt = await service.groundedPrompt(for: question)
@@ -1046,46 +1079,75 @@ struct AIAssistantView: View {
 
 // MARK: - Library-wide provider
 
-/// Bridges the *entire* DrugLibrary into the grounding layer: every monograph
-/// becomes a candidate document, and `SectionRanker` picks the best sections
-/// across all of them. This is the provider for the library-wide AI Assistant
-/// tab (as opposed to `DrugMonographProvider`, which is scoped to one drug).
+/// Bridges every bundled reference source into the grounding layer: drug
+/// monographs, Merck topics, DSM-5-TR entries, lab reference ranges, and PDF
+/// books become candidate documents, and `SectionRanker` picks the best
+/// sections across all of them.
+/// This is the provider for the library-wide AI Assistant tab (as opposed to
+/// `DrugMonographProvider`, which is scoped to one drug).
 @MainActor
 final class LibraryWideProvider: ReferenceProviding {
     private let drugLibrary: DrugLibrary
     private let merckLibrary: MerckTopicLibrary?
     private let dsmLibrary: DsmTopicLibrary?
+    private let bookLibrary: PdfBookLibrary?
 
-    init(library: DrugLibrary, merck: MerckTopicLibrary? = nil, dsm: DsmTopicLibrary? = nil) {
+    init(
+        library: DrugLibrary,
+        merck: MerckTopicLibrary? = nil,
+        dsm: DsmTopicLibrary? = nil,
+        books: PdfBookLibrary? = nil
+    ) {
         self.drugLibrary = library
         self.merckLibrary = merck
         self.dsmLibrary = dsm
+        self.bookLibrary = books
     }
 
     func candidateDocuments(for query: String, limit: Int) async -> [ReferenceDocument] {
-        // Search all three libraries in parallel, then merge and rank.
+        // Search every source in parallel, then merge.
         async let drugDocs = searchDrugs(query: query, limit: limit)
-        async let merckDocs = searchMerck(query: query, limit: limit / 3)
-        async let dsmDocs = searchDSM(query: query, limit: limit / 3)
+        async let merckDocs = searchMerck(query: query, limit: limit / 2)
+        async let dsmDocs = searchDSM(query: query, limit: limit / 2)
+        async let bookDocs = searchBooks(query: query, limit: limit / 2)
+        // Labs are in-memory code, not files — no I/O to overlap, so this
+        // runs synchronously alongside the async library searches.
+        let labDocs = searchLabs(query: query, limit: limit / 2)
 
-        let (drugs, merck, dsm) = await (drugDocs, merckDocs, dsmDocs)
-        // Interleave to ensure diversity: drugs first (most common queries),
-        // then Merck, then DSM. The SectionRanker downstream will re-rank by
-        // relevance anyway, so this is just a starting pool.
-        var all: [ReferenceDocument] = []
-        all.append(contentsOf: drugs)
-        all.append(contentsOf: merck)
-        all.append(contentsOf: dsm)
-        return Array(all.prefix(limit))
+        let (drugs, merck, dsm, bookList) = await (drugDocs, merckDocs, dsmDocs, bookDocs)
+
+        // Round-robin interleave so no source starves the others. The old
+        // drugs-first + `prefix(limit)` cut silently dropped *every* Merck/DSM
+        // candidate whenever six drug hits existed (audit 2026-12-09 F2) —
+        // the pool is deliberately larger than `limit` now: SectionRanker is
+        // the relevance oracle and picks the final excerpts from all of it.
+        let sources = [drugs, merck, dsm, bookList, labDocs]
+        var pool: [ReferenceDocument] = []
+        var next = [Int](repeating: 0, count: sources.count)
+        let poolLimit = limit * 2
+        while pool.count < poolLimit {
+            var addedThisRound = false
+            for index in sources.indices where next[index] < sources[index].count {
+                pool.append(sources[index][next[index]])
+                next[index] += 1
+                addedThisRound = true
+                if pool.count >= poolLimit { break }
+            }
+            if !addedThisRound { break }
+        }
+        return pool
     }
 
     private func searchDrugs(query: String, limit: Int) async -> [ReferenceDocument] {
-        let hits = drugLibrary.nameHits(for: query)
-        guard !hits.isEmpty else {
-            let contentHits = await drugLibrary.contentHits(for: query)
-            return await buildDrugDocuments(from: contentHits, limit: limit)
+        // Fast path: token-level name index (audit A-2) — no file I/O.
+        // "digoxin toxicity protocol" now surfaces the digoxin monograph
+        // instead of falling through to the full-corpus scan.
+        let named = drugLibrary.rankedNameHits(for: query, limit: limit)
+        if !named.isEmpty {
+            return await buildDrugDocuments(from: named, limit: limit)
         }
-        return await buildDrugDocuments(from: Array(hits.prefix(limit)), limit: limit)
+        let contentHits = await drugLibrary.contentHits(for: query)
+        return await buildDrugDocuments(from: contentHits, limit: limit)
     }
 
     private func buildDrugDocuments(from hits: [DrugSearchHit], limit: Int) async -> [ReferenceDocument] {
@@ -1147,5 +1209,25 @@ final class LibraryWideProvider: ReferenceProviding {
             ))
         }
         return documents
+    }
+
+    private func searchLabs(query: String, limit: Int) -> [ReferenceDocument] {
+        // In-memory tables — no I/O, no scan (audit F12/C-14). The lexical
+        // pre-filter keeps only the tables whose *name surface* (test names,
+        // TDM drug names, panel abbreviations) has a hook in the question, so
+        // non-lab questions contribute nothing to the pool and lab questions
+        // arrive pre-targeted: "normal range for potassium" → the electrolytes
+        // row, "vancomycin trough level" → the TDM table. See LabGrounding.
+        LabGrounding.documents(from: LabReferences.all, matching: query, limit: max(2, limit))
+    }
+
+    private func searchBooks(query: String, limit: Int) async -> [ReferenceDocument] {
+        guard let bookLibrary else { return [] }
+        // The book provider is page-aware: it returns one document per book
+        // whose *matching pages* became ranked sections (see
+        // `PdfBookReferenceProvider`). Title-only matches contribute nothing —
+        // an honest ungrounded fallback beats title-page padding.
+        let provider = PdfBookReferenceProvider(library: bookLibrary)
+        return await provider.candidateDocuments(for: query, limit: max(2, limit))
     }
 }

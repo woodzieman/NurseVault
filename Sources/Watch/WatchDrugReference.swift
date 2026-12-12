@@ -128,7 +128,7 @@ struct WatchReferenceScreen: View {
 }
 
 extension WatchReference.Name {
-    /// Noun used in the browse hint ("Browse or search 2,383 drugs").
+    /// Noun used in the browse hint ("Browse or search 2,556 drugs").
     var browseNoun: String {
         switch self {
         case .drugs: return "drugs"

@@ -39,7 +39,11 @@ public struct RetrievalConfig: Sendable {
 
 /// Lexical helpers shared by the ranker and prompt builder. Folding matches
 /// the app's reference search (`VaultSearch.normalize`: case + diacritics).
-enum QueryTokens {
+///
+/// Public because the app target's name-token index (`DrugLibrary.rankedNameHits`)
+/// tokenizes with the *same* rules the ranker scores against — divergent
+/// tokenizers would make name-hit fast paths and ranking disagree.
+public enum QueryTokens {
     /// Common English question words carrying no clinical signal. Kept small
     /// and conservative — dropping a meaningful token hurts more than keeping
     /// a stopword (it can only add noise proportional to its rarity).
@@ -61,7 +65,7 @@ enum QueryTokens {
     ]
 
     /// Folds and splits into meaningful tokens (letters/digits, length ≥ 2).
-    static func tokenize(_ text: String) -> [String] {
+    public static func tokenize(_ text: String) -> [String] {
         let folded = VaultSearch.normalize(text).lowercased()
         var tokens: [String] = []
         folded.split(whereSeparator: { !($0.isLetter || $0.isNumber) }).forEach { word in
@@ -73,7 +77,7 @@ enum QueryTokens {
     }
 
     /// The folded, whitespace-collapsed query used for whole-phrase matching.
-    static func normalizedPhrase(_ text: String) -> String {
+    public static func normalizedPhrase(_ text: String) -> String {
         VaultSearch.normalize(text).lowercased()
             .split(whereSeparator: \.isWhitespace)
             .joined(separator: " ")
@@ -108,17 +112,21 @@ public enum SectionRanker {
         // echoes, split-page duplicates); identical text is only worth one slot.
         var seenTexts = Set<String>()
         for document in documents {
-            // Documents whose title or brand names appear in the question get a
-            // boost across all their sections ("digoxin toxicity" should prefer
-            // digoxin over a warfarin mention of "toxicity").
-            let foldedTitle = VaultSearch.normalize(document.title).lowercased()
-            let namedInQuestion = !phrase.isEmpty && (
-                phrase.contains(foldedTitle)
-                    || document.alternateNames.contains { name in
-                        let folded = QueryTokens.normalizedPhrase(name)
-                        return !folded.isEmpty && phrase.contains(folded)
-                    }
+            // Name boost (audit F9): intersect the document's *name tokens* —
+            // title plus brand/alternate names — with the question's content
+            // tokens. Token-level matching fires for the generic name
+            // ("digoxin toxicity" prefers the digoxin monograph), which the
+            // old whole-title containment check could never do: generic names
+            // are not in `alternateNames`, so that check only fired for
+            // brand-name queries. One overlapping name token is worth 0.75,
+            // capped at 1.5 so two strong name hits can't drown the section
+            // scores.
+            let nameTokens = Set(
+                QueryTokens.tokenize(
+                    document.title + " " + document.alternateNames.joined(separator: " ")
+                )
             )
+            let nameOverlap = nameTokens.intersection(queryTokens).count
 
             for section in document.sections {
                 let dedupKey = QueryTokens.normalizedPhrase(section.text)
@@ -136,7 +144,7 @@ public enum SectionRanker {
                     let foldedSection = VaultSearch.normalize(section.text).lowercased()
                     if foldedSection.contains(phrase) { score += 1.0 }
                 }
-                if namedInQuestion { score += 0.75 }
+                if nameOverlap > 0 { score += min(1.5, 0.75 * Double(nameOverlap)) }
 
                 guard score >= config.minimumScore else { continue }
 

@@ -35,4 +35,16 @@ public enum AppLimits {
     /// Maximum decompressed size (bytes) of a single watch reference entry.
     /// No legitimate monograph/article comes close to this.
     public static let maxEntryDecompressedBytes: Int = 10 * 1024 * 1024
+
+    /// Maximum number of pages extracted from a bundled PDF book when
+    /// building its on-device text cache. Reference books are indexed up to
+    /// the cap; anything longer is truncated rather than risking minutes of
+    /// extraction on first search.
+    public static let maxBookPagesToExtract: Int = 3_000
+
+    /// Total in-memory budget (bytes) for bundled-book page text — raw plus
+    /// folded — managed as a byte-budgeted LRU. Over-budget entries evict
+    /// least-recently-used books; a single book whose text exceeds the whole
+    /// budget is still used for its query but never cached in memory.
+    public static let maxBookTextCacheBytes: Int = 64 * 1024 * 1024
 }

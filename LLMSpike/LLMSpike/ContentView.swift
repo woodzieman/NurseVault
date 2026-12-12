@@ -32,7 +32,7 @@ struct ContentView: View {
                 Button("Download MedGemma 2 E4B (~3.3 GB)") {
                     downloader.startDownload()
                 }
-            case .downloading(let fraction, let bytes):
+            case .downloading(let fraction, let bytes, _, _):
                 ProgressView(value: fraction) {
                     Text(String(format: "Downloading… %.0f%% (%.0f MB)",
                                 fraction * 100, Double(bytes) / 1_048_576))

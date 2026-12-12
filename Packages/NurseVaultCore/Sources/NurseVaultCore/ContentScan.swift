@@ -23,6 +23,12 @@ extension VaultSearch {
     /// the first match via `makeHit` (runs in the same worker that holds the
     /// text in memory, so the folded string is never copied out).
     ///
+    /// `makeHit` receives the folded text, the first match's integer offsets,
+    /// and the *occurrence count* of the query in the file (capped at 999) —
+    /// a cheap relevance signal for ranking scan hits (audit F3): a monograph
+    /// mentioning the query term 20 times is almost certainly a better
+    /// candidate than one mentioning it once.
+    ///
     /// Integer character offsets — not `String.Index` values — cross the
     /// worker boundary: indices are only valid for the exact string instance
     /// they were created on, and under concurrent load (COW buffer aliasing,
@@ -32,7 +38,7 @@ extension VaultSearch {
         query: String,
         targets: [ContentScanTarget<Payload>],
         workers: Int,
-        makeHit: @Sendable @escaping (ContentScanTarget<Payload>, String, ClosedRange<Int>) -> H?
+        makeHit: @Sendable @escaping (ContentScanTarget<Payload>, String, ClosedRange<Int>, Int) -> H?
     ) async -> [H] {
         let needle = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard needle.count >= AppLimits.minContentSearchLength else { return [] }
@@ -55,7 +61,8 @@ extension VaultSearch {
                         guard let match = folded.range(of: foldedNeedle) else { continue }
                         let matchStart = folded.distance(from: folded.startIndex, to: match.lowerBound)
                         let matchEnd = folded.distance(from: folded.startIndex, to: match.upperBound)
-                        if let hit = makeHit(target, folded, matchStart...matchEnd) {
+                        let occurrences = countOccurrences(of: foldedNeedle, in: folded)
+                        if let hit = makeHit(target, folded, matchStart...matchEnd, occurrences) {
                             workerHits.append(hit)
                         }
                     }
@@ -67,6 +74,21 @@ extension VaultSearch {
             }
         }
         return hits
+    }
+
+    /// Counts non-overlapping occurrences of `needle` in already-folded
+    /// `text` (capped at 999 — relevance ranking only needs the rough shape).
+    /// Only ever runs for files that already matched, so the extra pass is
+    /// bounded by the hit count, not the corpus size.
+    public static func countOccurrences(of needle: String, in folded: String, cap: Int = 999) -> Int {
+        guard !needle.isEmpty else { return 0 }
+        var count = 0
+        var rest = Substring(folded)
+        while count < cap, let range = rest.range(of: needle) {
+            count += 1
+            rest = rest[range.upperBound...]
+        }
+        return count
     }
 
     /// A single-line window of `text` around a match (±`context` characters),

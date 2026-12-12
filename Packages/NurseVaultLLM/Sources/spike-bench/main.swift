@@ -20,6 +20,8 @@ if args.contains("--list-templates") {
     exit(0)
 }
 
+if args.contains("--retrieval-eval") { _exit(runRetrievalEval(args: args) == 0 ? 0 : 1) }
+
 guard let firstArg = args.first, !firstArg.hasPrefix("--") else {
     print("usage: spike-bench <model.gguf> [--prompt text] [--max-tokens N]")
     exit(2)

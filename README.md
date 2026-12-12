@@ -30,18 +30,32 @@ The sidebar ships with fixed read-only reference entries (plus your own user sec
 | Merck Manual | book | 2,834 medical topics by specialty |
 | DSM-5-TR | book.fill | 54 disorders with full diagnostic criteria, searchable |
 | Labs | testtube.2 | Normal lab values (~70 tests in 15 categories, each described), standardized panels, therapeutic drug monitoring |
+| Books | book.closed | Bundled PDF reference books with page-aware search and an AI-groundable text layer (scaffolded — the entry appears automatically when `Books/` data ships) |
+| AI Assistant | brain.head.profile | On-device grounded Q&A (MedGemma 2) over the bundled references — drug monographs, Merck topics, DSM-5-TR, lab ranges; the model downloads once (~3.3 GB, SHA-256 verified) |
 
 User sections can be renamed, reordered (drag), or deleted at any time. All reference entries are bundled with the app — read-only, offline-capable, never synced to iCloud.
 
 ---
 
-## Changes (v5.4.6)
+## Changes (v5.8.1)
+
+- **Added:** AI Assistant tab — on-device Q&A (MedGemma 2, ~3.3 GB, downloaded once from the app's GitHub Releases and SHA-256 verified) grounded in the bundled references: drug monographs, Merck Manual topics, DSM-5-TR entries, and lab reference ranges. Grounding-first: answers cite labeled `[S#]` excerpts and fall back to clearly-labeled general knowledge when the library has nothing relevant.
+- **Added:** Model downloads survive interruptions — background session with resume, live speed/ETA, and disk-peak-safe assembly.
+- **Added:** "Show reasoning steps" toggle (Settings → AI Assistant).
+- **Fixed:** First-launch agreement gate never flipping to the app (`@State` → `@StateObject` on the ObservableObject).
+- **Fixed:** LLM download stalling on device (background `URLSession` + delegate progress).
+- **Reference data:** 2,556 drug monographs (173 added in 5.8.0); watch drug reference rebuilt in sync.
+
+<details>
+<summary>Earlier (v5.4.6)</summary>
 
 - **Added:** Clinical Calculators section (174 medical calculators with offline HTML views)
 - **Added:** Collection tube color indicators on all lab values (Gold, Lavender, Blue, Gray, Red, Green)
 - **Added:** Code Blue resuscitation algorithms (ACLS + PALS)
 - **Fixed:** Clinical Calculators manifest loading path
 - **Fixed:** Sidebar visibility for Clinical Calculators and Code Blue sections
+
+</details>
 
 ---
 
@@ -603,6 +617,59 @@ Nursing app/
 ├── fastlane/             # App Store metadata & automation
 └── NurseVault.xcodeproj  # Xcode project
 ```
+
+---
+
+## Bundled PDF Books (scaffold in place)
+
+The app is wired for bundled PDF reference books end to end; the feature stays
+**invisible until data ships** (no `Books/` resource → no sidebar entry, no
+assistant grounding, no search contribution). Nothing more needs to be built
+when the books arrive — drop the data in and package.
+
+### Data layout & packaging
+
+```
+Books/                          # classic folder reference, like DrugInfo/
+├── books_index.json            # produced by scripts/build_books_index.py
+├── Critical Care/
+│   ├── The Code Blue Handbook.pdf
+│   ├── The Code Blue Handbook.meta.json     # optional: title/author/subject/edition/year
+│   └── The Code Blue Handbook.pages.txt     # optional precomputed page text (form-feed separated)
+└── ...                          # or flat PDFs (title = file stem)
+```
+
+```bash
+python3 scripts/build_books_index.py Books/ --with-text   # --with-text needs: pip3 install pypdf
+```
+
+The index (`version: 1`) carries id (SHA-1 prefix — also the app's text-cache
+key, so re-packaging a book invalidates stale caches automatically), title,
+author, subject, edition, year, relative paths, page count, and file size.
+Without pypdf the index still builds (page counts 0); the app learns page
+counts from its first on-device extraction.
+
+### App behavior (Sources/iOS/Books/)
+
+- **Browse & search** — `PdfBookLibrary` (index or directory-scan fallback),
+  title/author/subject name hits, and **page-aware content hits** with
+  snippets; the sidebar "Books" entry appears only when books exist.
+- **Reader** — PDFKit display, go-to-page bar, and a "Find in book" finder
+  that jumps straight to the matching page.
+- **Text resolution order** — precomputed `.pages.txt` → disk cache
+  (Application Support/BookTextCache, keyed by book id) → PDFKit extraction
+  (capped at `AppLimits.maxBookPagesToExtract`, cached to disk).
+- **AI assistant grounding** — `PdfBookReferenceProvider` turns *matching
+  pages* into ranked sections ("Page N" / "Pages N–M"), merged into the
+  library-wide grounding pool alongside drugs, Merck, and DSM. Books whose
+  text never matches contribute nothing (honest ungrounded fallback).
+- **Memory discipline** — page text is folded once per book and cached under
+  a byte budget (`AppLimits.maxBookTextCacheBytes`); queries never re-read or
+  re-fold bundled text (the lesson of the 2026-12-09 audit, §4.2 F1).
+
+**Curation note:** books without a text layer (pure image scans) are
+readable but not searchable/groundable. Prefer text-layer PDFs, or run the
+packaging script with `--with-text` on a machine that has the originals.
 
 ---
 

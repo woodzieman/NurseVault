@@ -18,6 +18,10 @@ public struct HostedModel: Sendable {
     public let totalSizeBytes: Int64
     /// Expected SHA-256 of the assembled GGUF (hex, lowercase).
     public let sha256: String
+    /// Expected SHA-256 (hex, lowercase) of each piece, in `partURLs` order.
+    /// Empty (or short) disables per-piece verification — older catalogs and
+    /// test models omit it (audit F5).
+    public let partSHA256: [String]
     /// Human-facing release page, for support/error copy.
     public let releasePageURL: URL?
 
@@ -27,6 +31,7 @@ public struct HostedModel: Sendable {
         partSizes: [Int64],
         totalSizeBytes: Int64,
         sha256: String,
+        partSHA256: [String] = [],
         releasePageURL: URL? = nil
     ) {
         self.fileName = fileName
@@ -34,6 +39,7 @@ public struct HostedModel: Sendable {
         self.partSizes = partSizes
         self.totalSizeBytes = totalSizeBytes
         self.sha256 = sha256
+        self.partSHA256 = partSHA256
         self.releasePageURL = releasePageURL
     }
 }
@@ -45,6 +51,10 @@ public enum ModelDownloaderError: LocalizedError, Sendable {
     case noFile
     case sizeMismatch(expected: Int64, actual: Int64)
     case checksumMismatch(expected: String, actual: String)
+    /// A piece failed its per-piece SHA-256 check twice (audit F5).
+    case pieceChecksumMismatch(piece: Int)
+    /// The volume can't hold the model plus its download working set (F7).
+    case insufficientDiskSpace(requiredBytes: Int64)
 
     public var errorDescription: String? {
         switch self {
@@ -58,6 +68,11 @@ public enum ModelDownloaderError: LocalizedError, Sendable {
             return "Assembled model is \(actual) bytes; expected \(expected)."
         case .checksumMismatch(let expected, let actual):
             return "Model failed its integrity check (SHA-256 mismatch). Expected \(expected), got \(actual). Completed pieces were kept, so retrying resumes."
+        case .pieceChecksumMismatch(let piece):
+            return "Download piece \(piece) failed its integrity check twice. The server may have served a corrupt file — tap Retry to re-download that piece."
+        case .insufficientDiskSpace(let requiredBytes):
+            let gb = Double(requiredBytes) / 1_073_741_824
+            return String(format: "Not enough free space — the model needs about %.1f GB free. Free up space, then try again.", gb)
         }
     }
 }
@@ -86,7 +101,10 @@ public final class ModelDownloader {
 
     public enum State: Equatable {
         case idle
-        case downloading(fraction: Double, bytesDownloaded: Int64)
+        /// `rateBytesPerSec` is an exponentially smoothed transfer speed
+        /// (0 until ~2 s of samples exist); `etaSeconds` is the estimated
+        /// time to finish at that rate (-1 when unknown). Audit §5 D-19.
+        case downloading(fraction: Double, bytesDownloaded: Int64, rateBytesPerSec: Double, etaSeconds: Double)
         case completed(URL)
         case failed(String)
     }
@@ -104,6 +122,14 @@ public final class ModelDownloader {
         partSizes: [1_772_539_504, 1_772_539_504],
         totalSizeBytes: 3_545_079_008,
         sha256: "cde46226c11d6b0b946bfdc8a8d0a730dbbbda3298b379ce838c5a093acefc51",
+        // Per-piece hashes (audit F5): computed from the canonical split of
+        // the assembled GGUF — the same bytes the release's SHA256SUMS.txt
+        // publishes. A piece that is wrong-at-full-size is detected and
+        // re-downloaded instead of trapping the user in a retry loop.
+        partSHA256: [
+            "1205d2237ad8427e6b6bb6a65dcb232648da9232f2a5fd3017402e209fb99463",
+            "d1e4cd82ea0415cb00f2f80a2d55f914be84292ad5c8f2913e8a2d05aee1b0c1",
+        ],
         releasePageURL: URL(string: "https://github.com/woodzieman/NurseVault/releases/tag/models-v1")
     )
 
@@ -126,6 +152,10 @@ public final class ModelDownloader {
     @ObservationIgnored private var isRunning = false
     @ObservationIgnored private var activeModel: HostedModel = ModelDownloader.hostedModel
     @ObservationIgnored private var bytesBeforeCurrentPart: Int64 = 0
+    /// Speed/ETA estimation state (audit §5 D-19), reset per piece.
+    @ObservationIgnored private var rateSampleDate: Date?
+    @ObservationIgnored private var rateSampleBytes: Int64 = 0
+    @ObservationIgnored private var smoothedRate: Double = 0
 
     public init() {}
 
@@ -175,7 +205,15 @@ public final class ModelDownloader {
     public func startDownload(model: HostedModel = ModelDownloader.hostedModel) {
         guard !isRunning else { return }
         isRunning = true
-        state = .downloading(fraction: 0, bytesDownloaded: 0)
+        // Start the progress readout at whatever is already on disk so a
+        // resumed download doesn't appear to restart from zero (audit F6d).
+        let resume = resumableDownload(model: model)
+        state = .downloading(
+            fraction: resume?.fraction ?? 0,
+            bytesDownloaded: resume?.bytesOnDisk ?? 0,
+            rateBytesPerSec: 0,
+            etaSeconds: -1
+        )
         Task { [weak self] in
             guard let self else { return }
             _ = try? await self.runDownload(of: model)
@@ -190,8 +228,85 @@ public final class ModelDownloader {
         guard !isRunning else { throw ModelDownloaderError.alreadyRunning }
         isRunning = true
         defer { isRunning = false }
-        state = .downloading(fraction: 0, bytesDownloaded: 0)
+        let resume = resumableDownload(model: model)
+        state = .downloading(
+            fraction: resume?.fraction ?? 0,
+            bytesDownloaded: resume?.bytesOnDisk ?? 0,
+            rateBytesPerSec: 0,
+            etaSeconds: -1
+        )
         return try await runDownload(of: model)
+    }
+
+    // MARK: Resume / storage introspection
+
+    /// A download that can resume from pieces already on disk (audit F6 /
+    /// §5 D-18). The setup panel shows this instead of the cold idle state.
+    public struct ResumableDownload: Equatable, Sendable {
+        public let bytesOnDisk: Int64
+        public let completedParts: Int
+        public let totalParts: Int
+        public let totalSizeBytes: Int64
+        /// Fraction of the whole model already on disk.
+        public var fraction: Double {
+            totalSizeBytes > 0 ? min(1, Double(bytesOnDisk) / Double(totalSizeBytes)) : 0
+        }
+    }
+
+    /// Pieces of `model` already on disk at full size. Nil when nothing is
+    /// resumable. Counts only whole-size pieces — a background transfer
+    /// either completed its piece or left nothing behind, and a wrong-size
+    /// leftover is corrupt, not progress.
+    public func resumableDownload(model: HostedModel = ModelDownloader.hostedModel) -> ResumableDownload? {
+        var bytesOnDisk: Int64 = 0
+        var completed = 0
+        for (index, partURL) in model.partURLs.enumerated() {
+            let local = Self.modelsDirectory.appendingPathComponent(partURL.lastPathComponent)
+            guard let size = Self.fileSize(at: local), size == model.partSizes[index] else { continue }
+            bytesOnDisk += size
+            completed += 1
+        }
+        guard completed > 0 else { return nil }
+        return ResumableDownload(
+            bytesOnDisk: bytesOnDisk,
+            completedParts: completed,
+            totalParts: model.partURLs.count,
+            totalSizeBytes: model.totalSizeBytes
+        )
+    }
+
+    /// Every file this model occupies on disk (assembled GGUF, leftover
+    /// pieces, persisted resume data) — for the Settings "Delete AI model"
+    /// action (audit §5 D-21).
+    public static func storedFileURLs(model: HostedModel = hostedModel) -> [URL] {
+        var urls = [modelsDirectory.appendingPathComponent(model.fileName)]
+        for partURL in model.partURLs {
+            let local = modelsDirectory.appendingPathComponent(partURL.lastPathComponent)
+            urls.append(local)
+            urls.append(local.appendingPathExtension("resume"))
+        }
+        return urls
+    }
+
+    /// Free-space check for the download (audit F7 / §5 D-20). A volume that
+    /// can't report capacity is treated as "proceed" — the OS surfaces a
+    /// real failure if space actually runs out mid-write.
+    nonisolated static func hasEnoughFreeSpace(for requiredBytes: Int64, at url: URL = modelsDirectory) -> Bool {
+        guard let values = try? url.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]),
+              let available = values.volumeAvailableCapacityForImportantUsage else { return true }
+        return Int64(available) >= requiredBytes
+    }
+
+    /// Checks one piece against the catalog's per-piece SHA-256 (audit F5).
+    /// Pieces without a catalog hash pass through (older catalogs, test
+    /// models). Hashing 1.65 GiB takes seconds — runs detached, off-main.
+    private func verifyPiece(at url: URL, index: Int, of model: HostedModel) async -> Bool {
+        guard index < model.partSHA256.count, !model.partSHA256[index].isEmpty else { return true }
+        let expected = model.partSHA256[index].lowercased()
+        let digest = await Task.detached(priority: .utility) {
+            try? ModelDownloader.sha256(of: url)
+        }.value
+        return digest?.lowercased() == expected
     }
 
     public func cancel() {
@@ -224,10 +339,27 @@ public final class ModelDownloader {
             try fm.createDirectory(at: Self.modelsDirectory, withIntermediateDirectories: true)
             let destination = Self.modelsDirectory.appendingPathComponent(model.fileName)
 
-            // Fully assembled file from a previous run: done, no re-download.
+            // Disk-space precheck (audit F7 / §5 D-20): assembly streams each
+            // piece into the destination and deletes it once consumed, so the
+            // working set stays near totalSize + the largest piece in flight.
+            let requiredBytes = model.totalSizeBytes + (model.partSizes.max() ?? 0)
+            guard Self.hasEnoughFreeSpace(for: requiredBytes) else {
+                throw ModelDownloaderError.insufficientDiskSpace(requiredBytes: requiredBytes)
+            }
+
+            // Fully assembled file from a previous run: verify its hash before
+            // trusting it (audit F5) — a same-size-but-corrupt assembly would
+            // otherwise load and fail at inference time.
             if let size = Self.fileSize(at: destination), size == model.totalSizeBytes {
-                state = .completed(destination)
-                return destination
+                let existingHash = await Task.detached(priority: .utility) {
+                    try? ModelDownloader.sha256(of: destination)
+                }.value
+                if existingHash?.lowercased() == model.sha256.lowercased() {
+                    state = .completed(destination)
+                    return destination
+                }
+                Self.log.error("pre-existing assembled file failed its hash; rebuilding from pieces")
+                try fm.removeItem(at: destination)
             }
             // Stale or partial assembly: remove it. Existing pieces still
             // allow the download to resume.
@@ -242,23 +374,60 @@ public final class ModelDownloader {
                 let expectedPartSize = model.partSizes[index]
                 let localPart = Self.modelsDirectory.appendingPathComponent(partURL.lastPathComponent)
 
-                // Resume: skip a piece that is already on disk at full size.
+                // Resume: skip a piece already on disk at full size — but
+                // verify its per-piece hash first (audit F5). A piece that is
+                // wrong-at-full-size is corrupt; deleting it (and its stale
+                // resume data) ends the infinite-retry loop.
                 if let size = Self.fileSize(at: localPart), size == expectedPartSize {
-                    bytesDone += size
-                    state = .downloading(
-                        fraction: Self.fraction(bytesDone, of: model),
-                        bytesDownloaded: bytesDone
-                    )
-                    assembledParts.append(localPart)
-                    continue
+                    if await verifyPiece(at: localPart, index: index, of: model) {
+                        bytesDone += size
+                        state = .downloading(
+                            fraction: Self.fraction(bytesDone, of: model),
+                            bytesDownloaded: bytesDone,
+                            rateBytesPerSec: 0,
+                            etaSeconds: -1
+                        )
+                        assembledParts.append(localPart)
+                        continue
+                    }
+                    Self.log.error("on-disk piece \(index + 1) failed its hash; re-downloading")
+                    try? fm.removeItem(at: localPart)
+                    try? fm.removeItem(at: localPart.appendingPathExtension("resume"))
                 }
 
                 bytesBeforeCurrentPart = bytesDone
-                let downloadedPart = try await downloadPart(partURL, to: localPart)
+                rateSampleDate = nil
+                rateSampleBytes = 0
+                smoothedRate = 0
+                var downloadedPart: URL
+                do {
+                    downloadedPart = try await downloadPart(partURL, to: localPart)
+                } catch {
+                    // A stale resume-data file can make the resumed task fail
+                    // immediately; drop it and retry once from scratch unless
+                    // the user cancelled.
+                    if Self.isCancellation(error) { throw error }
+                    Self.log.error("part \(index + 1) failed (\(error.localizedDescription, privacy: .public)); retrying without resume data")
+                    try? fm.removeItem(at: localPart.appendingPathExtension("resume"))
+                    downloadedPart = try await downloadPart(partURL, to: localPart)
+                }
+                // Per-piece integrity (audit F5): verify; on mismatch delete +
+                // re-download exactly once before failing loudly.
+                if !(await verifyPiece(at: downloadedPart, index: index, of: model)) {
+                    Self.log.error("piece \(index + 1) failed verification; re-downloading once")
+                    try? fm.removeItem(at: downloadedPart)
+                    try? fm.removeItem(at: downloadedPart.appendingPathExtension("resume"))
+                    downloadedPart = try await downloadPart(partURL, to: localPart)
+                    guard await verifyPiece(at: downloadedPart, index: index, of: model) else {
+                        throw ModelDownloaderError.pieceChecksumMismatch(piece: index + 1)
+                    }
+                }
                 bytesDone += expectedPartSize
                 state = .downloading(
                     fraction: Self.fraction(bytesDone, of: model),
-                    bytesDownloaded: bytesDone
+                    bytesDownloaded: bytesDone,
+                    rateBytesPerSec: 0,
+                    etaSeconds: -1
                 )
                 assembledParts.append(downloadedPart)
             }
@@ -272,7 +441,11 @@ public final class ModelDownloader {
             let total = model.totalSizeBytes
             let parts = assembledParts
             try await Task.detached(priority: .utility) {
-                try ModelDownloader.assemble(parts: parts, into: dest, expectedSize: total)
+                // deleteAfterCopy keeps the disk working set near the model
+                // size instead of pieces+destination coexisting (audit F7:
+                // the old ~6.6 GB peak). A later failure simply re-downloads
+                // the consumed pieces on retry.
+                try ModelDownloader.assemble(parts: parts, into: dest, expectedSize: total, deleteAfterCopy: true)
                 let digest = try ModelDownloader.sha256(of: dest)
                 guard digest == expectedHash else {
                     try? FileManager.default.removeItem(at: dest)
@@ -309,28 +482,57 @@ public final class ModelDownloader {
             config.allowsConstrainedNetworkAccess = true
         }
 
-        let delegate = BackgroundDownloadDelegate()
-        delegate.onProgress = { [weak self] written, _ in
-            Task { @MainActor in self?.updatePartProgress(bytesWrittenThisPart: written) }
-        }
-        delegate.onPartFinished = { [weak self] taskID, partURL, error in
-            Task { @MainActor in self?.handlePartFinished(taskID, partURL, error) }
-        }
+        let delegate = BackgroundDownloadDelegate(
+            onProgress: { [weak self] written, _ in
+                Task { @MainActor in self?.updatePartProgress(bytesWrittenThisPart: written) }
+            },
+            onPartFinished: { [weak self] taskID, partURL, error in
+                Task { @MainActor in self?.handlePartFinished(taskID, partURL, error) }
+            }
+        )
         downloadDelegate = delegate
         let newSession = URLSession(configuration: config, delegate: delegate, delegateQueue: nil)
         session = newSession
 
-        // Cancel tasks left over from a previous launch (app killed mid-download):
-        // they would otherwise race this run's fresh task onto the same part file.
+        // Background sessions with the same identifier re-attach to transfers
+        // the OS kept running after the app was killed (audit F6). Handle
+        // re-attached tasks *before* deciding anything is stale:
+        //   1. A live task for THIS piece is adopted — the old cleanup
+        //      cancelled it, discarding up to 1.65 GiB of progress (F6b).
+        //   2. Live tasks for OTHER pieces of this model are left running;
+        //      they complete into their final paths and the verified resume
+        //      check picks them up when their turn comes.
+        //   3. Only genuinely foreign tasks (different model) are cancelled.
         let stale = await withCheckedContinuation { (cont: CheckedContinuation<[URLSessionTask], Never>) in
             newSession.getAllTasks { tasks in cont.resume(returning: tasks) }
         }
-        for task in stale where task.state == .running || task.state == .suspended {
-            Self.log.info("cancelling stale task \(task.taskIdentifier) from a previous run")
+        let liveTasks = stale.filter { $0.state == .running || $0.state == .suspended }
+        if let adopted = liveTasks.first(where: { $0.originalRequest?.url == url }) {
+            Self.log.info("adopting re-attached task \(adopted.taskIdentifier) for \(url.lastPathComponent, privacy: .public)")
+            currentDownloadTask = adopted
+            return try await withCheckedThrowingContinuation { continuation in
+                continuations[adopted.taskIdentifier] = continuation
+            }
+        }
+        let wantedPartURLs = Set(activeModel.partURLs)
+        for task in liveTasks {
+            if let taskURL = task.originalRequest?.url, wantedPartURLs.contains(taskURL) { continue }
+            Self.log.info("cancelling foreign stale task \(task.taskIdentifier)")
             task.cancel()
         }
 
-        let task = newSession.downloadTask(with: url)
+        // Intra-piece resume (audit F6c / §5 D-18): a cancelled or interrupted
+        // transfer persisted its resumeData blob (the delegate writes
+        // `<part>.resume`); use it when present so a 1.65 GiB piece continues
+        // instead of restarting from byte 0.
+        let resumeFile = url.appendingPathExtension("resume")
+        let task: URLSessionDownloadTask
+        if let resumeData = try? Data(contentsOf: resumeFile), !resumeData.isEmpty {
+            task = newSession.downloadTask(withResumeData: resumeData)
+            Self.log.info("resuming \(url.lastPathComponent, privacy: .public) from persisted resume data")
+        } else {
+            task = newSession.downloadTask(with: url)
+        }
         currentDownloadTask = task
         Self.log.info("starting background task \(task.taskIdentifier) for \(url.lastPathComponent, privacy: .public)")
         return try await withCheckedThrowingContinuation { continuation in
@@ -344,9 +546,29 @@ public final class ModelDownloader {
     @MainActor private func updatePartProgress(bytesWrittenThisPart written: Int64) {
         guard case .downloading = state else { return }
         let received = bytesBeforeCurrentPart + written
+
+        // Speed + ETA (audit §5 D-19): exponential moving average over ~2 s
+        // samples so the readout doesn't jitter with each delegate callback.
+        let now = Date()
+        if let lastDate = rateSampleDate {
+            let elapsed = now.timeIntervalSince(lastDate)
+            if elapsed >= 2 {
+                let instant = Double(written - rateSampleBytes) / elapsed
+                smoothedRate = smoothedRate == 0 ? instant : smoothedRate * 0.6 + instant * 0.4
+                rateSampleDate = now
+                rateSampleBytes = written
+            }
+        } else {
+            rateSampleDate = now
+            rateSampleBytes = written
+        }
+        let remaining = max(0, activeModel.totalSizeBytes - received)
+        let eta = smoothedRate > 1_024 ? Double(remaining) / smoothedRate : -1
         state = .downloading(
             fraction: ModelDownloader.fraction(received, of: activeModel),
-            bytesDownloaded: received
+            bytesDownloaded: received,
+            rateBytesPerSec: smoothedRate,
+            etaSeconds: eta
         )
     }
 
@@ -369,7 +591,14 @@ public final class ModelDownloader {
 
     /// Concatenates `parts` into `destination` with streaming I/O (memory stays
     /// flat regardless of model size) and enforces the expected total size.
-    public nonisolated static func assemble(parts: [URL], into destination: URL, expectedSize: Int64) throws {
+    ///
+    /// - Parameter deleteAfterCopy: removes each piece right after its bytes
+    ///   are consumed — keeps the disk working set near the model size instead
+    ///   of pieces+destination coexisting (audit F7). Default false preserves
+    ///   the old behavior for tests and other callers.
+    public nonisolated static func assemble(
+        parts: [URL], into destination: URL, expectedSize: Int64, deleteAfterCopy: Bool = false
+    ) throws {
         let fm = FileManager.default
         if fm.fileExists(atPath: destination.path) {
             try fm.removeItem(at: destination)
@@ -388,6 +617,9 @@ public final class ModelDownloader {
                 total += Int64(chunk.count)
             }
             try input.close()
+            if deleteAfterCopy {
+                try? fm.removeItem(at: part)
+            }
         }
         guard total == expectedSize else {
             try? fm.removeItem(at: destination)
@@ -434,8 +666,19 @@ public final class ModelDownloader {
 private final class BackgroundDownloadDelegate: NSObject, URLSessionDownloadDelegate {
     private static let log = Logger(subsystem: "com.josephwoods.nursevault", category: "ModelDownloader")
 
-    var onProgress: (@Sendable (_ bytesWrittenThisPart: Int64, _ totalExpectedThisPart: Int64) -> Void)?
-    var onPartFinished: (@Sendable (_ taskID: Int, _ partURL: URL?, _ error: (any Error & Sendable)?) -> Void)?
+    // Set once at creation, never mutated afterwards — `let` keeps the
+    // class free of mutable stored state for Swift 6's Sendable checking.
+    private let onProgress: (@Sendable (_ bytesWrittenThisPart: Int64, _ totalExpectedThisPart: Int64) -> Void)?
+    private let onPartFinished: (@Sendable (_ taskID: Int, _ partURL: URL?, _ error: (any Error & Sendable)?) -> Void)?
+
+    init(
+        onProgress: (@Sendable (_ bytesWrittenThisPart: Int64, _ totalExpectedThisPart: Int64) -> Void)?,
+        onPartFinished: (@Sendable (_ taskID: Int, _ partURL: URL?, _ error: (any Error & Sendable)?) -> Void)?
+    ) {
+        self.onProgress = onProgress
+        self.onPartFinished = onPartFinished
+        super.init()
+    }
 
     func urlSession(_ session: URLSession,
                     downloadTask: URLSessionDownloadTask,
@@ -473,6 +716,8 @@ private final class BackgroundDownloadDelegate: NSObject, URLSessionDownloadDele
             }
             try FileManager.default.moveItem(at: location, to: destination)
             Self.log.info("task \(taskID) wrote \(destination.lastPathComponent, privacy: .public)")
+            // A completed piece makes any persisted resume data obsolete.
+            try? FileManager.default.removeItem(at: destination.appendingPathExtension("resume"))
             onPartFinished?(taskID, destination, nil)
         } catch {
             Self.log.error("task \(taskID) move failed: \(error.localizedDescription, privacy: .public)")
@@ -485,6 +730,20 @@ private final class BackgroundDownloadDelegate: NSObject, URLSessionDownloadDele
         // downloader de-dupes via its continuation map. This path surfaces
         // failures and cancellations (NSURLErrorCancelled).
         if let error {
+            // Persist intra-piece resume data (audit F6c / §5 D-18): the OS
+            // hands back a `resumeData` blob on cancellation/interruption
+            // that lets the next run continue this piece instead of
+            // restarting a 1.65 GiB transfer from byte 0.
+            if let resumeData = (error as NSError).userInfo["NSURLSessionDownloadTaskResumeData"] as? Data,
+               let fileName = task.originalRequest?.url?.lastPathComponent {
+                let target = ModelDownloader.modelsDirectory.appendingPathComponent(fileName + ".resume")
+                do {
+                    try resumeData.write(to: target)
+                    Self.log.info("persisted resume data for \(fileName, privacy: .public)")
+                } catch {
+                    Self.log.error("resume-data persist failed: \(error.localizedDescription, privacy: .public)")
+                }
+            }
             Self.log.error("task \(task.taskIdentifier) completed with error: \(error.localizedDescription, privacy: .public)")
             onPartFinished?(task.taskIdentifier, nil, error as NSError)
         }

@@ -236,11 +236,11 @@ struct AskAboutDrugSheet: View {
             case .idle:
                 Button("Download Model (\(Self.modelSizeText))") { controller.startModelDownload() }
                     .buttonStyle(.borderedProminent)
-            case .downloading(let fraction, let bytes):
+            case .downloading(let fraction, let bytes, let rate, let eta):
                 ProgressView(value: fraction) {
                     Text(String(format: "Downloading… %.0f%%", fraction * 100))
                 }
-                Text(String(format: "%.2f GB received · interrupted downloads resume where they left off", Double(bytes) / 1_073_741_824))
+                Text(modelDownloadStatusLine(bytesReceived: bytes, rateBytesPerSec: rate, etaSeconds: eta))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Button("Cancel", role: .destructive) { controller.downloader.cancel() }
@@ -460,5 +460,23 @@ struct AskAboutDrugSheet: View {
         if let tokPerSec { items[index].tokensPerSecond = tokPerSec }
         if let tokenCount { items[index].tokenCount = tokenCount }
     }
+}
+
+/// One-line model-download status: bytes received, current smoothed speed,
+/// and estimated time remaining once ~2 s of samples exist (audit §5 D-19).
+/// Shared by both assistant surfaces until the chat UI is extracted (F13).
+func modelDownloadStatusLine(bytesReceived: Int64, rateBytesPerSec: Double, etaSeconds: Double) -> String {
+    var text = String(format: "%.2f GB received", Double(bytesReceived) / 1_073_741_824)
+    if rateBytesPerSec > 0 {
+        text += String(format: " · %.1f MB/s", rateBytesPerSec / 1_048_576)
+    }
+    if etaSeconds >= 0 {
+        let total = Int(etaSeconds.rounded())
+        text += total >= 60
+            ? String(format: " · ~%d min left", total / 60)
+            : " · ~\(total) s left"
+    }
+    text += " · resumes where it left off"
+    return text
 }
 

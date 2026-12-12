@@ -40,6 +40,9 @@ struct MerckTopicEntry: Identifiable, Hashable, Sendable {
 struct MerckTopicSearchHit: Identifiable, Hashable, Sendable {
     let entry: MerckTopicEntry
     var snippet: String?
+    /// Query occurrence count in the topic file (0 for name-only hits) —
+    /// relevance signal for ranking scan candidates (audit F3).
+    var occurrences: Int = 0
 
     var id: String { entry.id }
 }
@@ -237,19 +240,25 @@ final class MerckTopicLibrary {
                 payload: $0
             )
         }
-        return await VaultSearch.scanContent(
+        let hits = await VaultSearch.scanContent(
             query: query,
             targets: targets,
             workers: merckScanWorkers
-        ) { target, folded, match in
+        ) { target, folded, match, occurrences in
             MerckTopicSearchHit(
                 entry: target.payload,
                 snippet: VaultSearch.snippet(
                     in: folded,
                     matchStart: match.lowerBound,
                     matchEnd: match.upperBound
-                )
+                ),
+                occurrences: occurrences
             )
+        }
+        // Deterministic, relevance-first order (see DrugLibrary.contentScan).
+        return hits.sorted {
+            if $0.occurrences != $1.occurrences { return $0.occurrences > $1.occurrences }
+            return $0.entry.title.localizedCaseInsensitiveCompare($1.entry.title) == .orderedAscending
         }
     }
 
