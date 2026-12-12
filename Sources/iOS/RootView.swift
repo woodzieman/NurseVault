@@ -890,7 +890,11 @@ final class LibraryWideProvider: ReferenceProviding {
 
     private func searchMerck(query: String, limit: Int) async -> [ReferenceDocument] {
         guard let merck = merckLibrary else { return [] }
-        let hits = await merck.contentHits(for: query)
+        // Name fast path (audit 2026-12-12 N-2 sibling fix): queries that name
+        // a topic skip the 35 MB content scan entirely; anything else falls
+        // through to it. Same document shape either way (full text below).
+        let named = merck.rankedTitleHits(for: query, limit: limit)
+        let hits = named.isEmpty ? await merck.contentHits(for: query) : named
         var documents: [ReferenceDocument] = []
         for hit in hits.prefix(limit) {
             guard let text = await merck.fullText(for: hit.entry) else { continue }

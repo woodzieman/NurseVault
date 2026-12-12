@@ -105,6 +105,9 @@ public enum SectionRanker {
         struct Candidate {
             let excerpt: RetrievedExcerpt
             let charCount: Int
+            /// True when the excerpt's document name tokens overlap the query
+            /// — eligible for the name-match slot reservation below.
+            let nameMatched: Bool
         }
 
         var candidates: [Candidate] = []
@@ -172,7 +175,8 @@ public enum SectionRanker {
                         wasTruncated: truncated,
                         score: score
                     ),
-                    charCount: text.count
+                    charCount: text.count,
+                    nameMatched: nameOverlap > 0
                 ))
             }
         }
@@ -186,14 +190,43 @@ public enum SectionRanker {
                 return lhs.offset < rhs.offset
             }
 
+        // Slot reservation for name-matched documents (audit 2026-12-12 N-6
+        // follow-up): the monograph a question names by its generic/brand name
+        // must not be crowded out of the prompt by incidental matches. On the
+        // eval corpus, "digoxin dosage" filled all four slots with sections of
+        // other monographs that merely mention digoxin or dosage — the digoxin
+        // monograph itself never reached the answer, because its OCR-corrupted
+        // text contains "dose" 85× but "dosage" 0×, capping its literal
+        // coverage below the incidental matches. Pass 1 reserves each
+        // name-matched document's best section (documents in rank order);
+        // pass 2 fills remaining slots by score. Output stays score-desc.
         var selected: [RetrievedExcerpt] = []
         var usedChars = 0
-        for candidate in ranked {
-            guard selected.count < config.maxExcerpts else { break }
-            if usedChars + candidate.element.charCount > config.totalCharBudget { continue }
-            selected.append(candidate.element.excerpt)
-            usedChars += candidate.element.charCount
+        var selectedOffsets = Set<Int>()
+        func take(_ candidate: Candidate, at offset: Int) {
+            selected.append(candidate.excerpt)
+            usedChars += candidate.charCount
+            selectedOffsets.insert(offset)
         }
-        return selected
+
+        var reservedDocuments = Set<String>()
+        for entry in ranked where entry.element.nameMatched {
+            guard selected.count < config.maxExcerpts else { break }
+            guard !reservedDocuments.contains(entry.element.excerpt.documentID) else { continue }
+            guard usedChars + entry.element.charCount <= config.totalCharBudget else { continue }
+            take(entry.element, at: entry.offset)
+            reservedDocuments.insert(entry.element.excerpt.documentID)
+        }
+        for entry in ranked {
+            guard selected.count < config.maxExcerpts else { break }
+            guard !selectedOffsets.contains(entry.offset) else { continue }
+            guard usedChars + entry.element.charCount <= config.totalCharBudget else { continue }
+            take(entry.element, at: entry.offset)
+        }
+
+        // Score-desc output order regardless of which pass selected each.
+        return ranked
+            .filter { selectedOffsets.contains($0.offset) }
+            .map { $0.element.excerpt }
     }
 }

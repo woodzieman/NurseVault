@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import NurseVaultCore
+import NurseVaultLLM
 #if canImport(CommonCrypto)
 import CommonCrypto
 #endif
@@ -68,6 +69,9 @@ final class MerckTopicLibrary {
     @ObservationIgnored private let directoryURL: URL?
     @ObservationIgnored private var contentCache: [String: String] = [:]
     @ObservationIgnored private var cacheOrder: [String] = []
+    /// Folded title-token inverted index, built when entries load (audit
+    /// 2026-12-12 N-2 sibling fix — mirrors `DrugLibrary.nameTokenIndex`).
+    @ObservationIgnored private var titleTokenIndex: [String: [MerckTopicEntry]] = [:]
     private static let contentCacheLimit = AppLimits.contentCacheLimit
 
     init(bundle: Bundle = .main) {
@@ -87,6 +91,7 @@ final class MerckTopicLibrary {
                 isMissing = true
             } else {
                 entries = built
+                titleTokenIndex = Self.buildTitleTokenIndex(built)
             }
         }
     }
@@ -216,6 +221,49 @@ final class MerckTopicLibrary {
         return entries
             .filter { $0.searchName.contains(needle) }
             .map { MerckTopicSearchHit(entry: $0) }
+    }
+
+    /// Topics whose folded title/specialty tokens overlap the query's
+    /// name-bearing tokens, scored by distinct overlap (audit 2026-12-12
+    /// N-2 sibling fix — mirrors `DrugLibrary.rankedNameHits`). Lets short
+    /// clinical queries ("sepsis", "warfarin reversal") skip the 35 MB
+    /// content scan entirely. Returns [] when the query has no specific
+    /// tokens; callers then fall back to the full scan. No file I/O.
+    func rankedTitleHits(for query: String, limit: Int) -> [MerckTopicSearchHit] {
+        let queryTokens = Set(QueryTokens.tokenize(query).filter { $0.count >= 4 })
+        guard !queryTokens.isEmpty, limit > 0, !titleTokenIndex.isEmpty else { return [] }
+        var scores: [String: (entry: MerckTopicEntry, score: Int)] = [:]
+        for token in queryTokens {
+            guard let matches = titleTokenIndex[token],
+                  matches.count <= Self.titleTokenMaxPostings else { continue }
+            for entry in matches {
+                let current = scores[entry.id]?.score ?? 0
+                scores[entry.id] = (entry, current + 1)
+            }
+        }
+        return scores.values
+            .sorted {
+                if $0.score != $1.score { return $0.score > $1.score }
+                return $0.entry.title.localizedCaseInsensitiveCompare($1.entry.title) == .orderedAscending
+            }
+            .prefix(limit)
+            .map { MerckTopicSearchHit(entry: $0.entry) }
+    }
+
+    /// Title tokens shared by more than this many topics identify no specific
+    /// subject ("care", "disorders", "manual") — skipped at query time.
+    private static let titleTokenMaxPostings = 128
+
+    /// Builds the folded title-token inverted index. Tokens shorter than the
+    /// query-side floor (4) can never match, so they are not stored.
+    nonisolated private static func buildTitleTokenIndex(_ entries: [MerckTopicEntry]) -> [String: [MerckTopicEntry]] {
+        var index: [String: [MerckTopicEntry]] = [:]
+        for entry in entries {
+            for token in Set(QueryTokens.tokenize(entry.searchName)) where token.count >= 4 {
+                index[token, default: []].append(entry)
+            }
+        }
+        return index
     }
 
     /// Topics whose .txt content matches `query`, each with a short
