@@ -10,6 +10,7 @@ struct VaultSettingsView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var showDeleteModelConfirm = false
+    @AppStorage("assistant.metrics.enabled") private var showPerformanceStats = false
     @State private var aiModelPresent = false
 
     private var appVersion: String {
