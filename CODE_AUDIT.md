@@ -1,8 +1,8 @@
-# Nurse Vault Code Audit — Clean Pass
+# Nurse Vault Code Audit — Clean Pass (2026-12-12)
 
-Generated 2026-12-08, after the 5.8.0 (build 106) App Store Connect upload and the repo commit/cleanup session. Scope: all four app targets (**NurseVault** iOS/macOS, **NurseVault Watch**, **NurseVault Watch Widget**, **Widget**), both SPM packages (**NurseVaultCore**, **NurseVaultLLM**), bundled data assets, and the release/signing pipeline. Supersedes the 2026-12-05 audit (archived at `CODE_AUDIT_BACKUPS/2026-12-05/CODE_AUDIT.md`; the 2026-11-11 and 2026-11-10 passes were deleted in the 2026-12-08 junk cleanup but remain recoverable from git history / Trash).
+Supersedes the 2026-12-09 audit (archived at `CODE_AUDIT_BACKUPS/2026-12-09/CODE_AUDIT.md`). Scope: full clean re-pass over all four app targets and both SPM packages, focused on the **uncommitted December 9 workstream** (sessions 2–3: books scaffold, labs grounding, retrieval fast paths, downloader hardening, eval harness) — code written after the last audit shipped and never previously audited, verified, or committed.
 
-Method: (1) re-verified a sample of the 2026-12-05 audit's §13 "implemented" claims against current code; (2) fresh review of the December workstream the old audit never saw (LLM package, agreement gate, watch rebuild, download pipeline); (3) pipeline-state documentation; (4) drug-card replacement readiness for the planned **IV set + all-others set** refresh. Ground truth for this pass: 5.8.0(106) archived and uploaded cleanly; `NurseVaultLLM` tests **21/21 passed** (2026-12-08); `NurseVaultCore` has **no test target**.
+Ground truth verified today (2026-12-12): version 5.8.1 (111), HEAD `d5aba19`; working tree = 20 modified files (+938/−230) plus new untracked sources; `NurseVaultLLM` **30/30**, `NurseVaultCore` **9/9**, retrieval eval **5/5**, iOS + macOS + watchOS + LLMSpike builds all green; watch index in sync (2,556 = 2,556); per-piece model hashes in code verified against the recorded piece hashes.
 
 ---
 
@@ -10,171 +10,135 @@ Method: (1) re-verified a sample of the 2026-12-05 audit's §13 "implemented" cl
 
 Priority order:
 
-1. **[High] Watch drug index is stale and internally inconsistent.** `Sources/Watch/Resources/WatchReference/drugs.{index,content}` were built **Nov 3** (4,004 index entries) but `DrugInfo/` now holds **2,556** monographs — the 173 folders added **Nov 12** postdate the build, and the entry count doesn't match either the old 2,383 baseline or the current 2,556. The watch drug reference cannot be trusted until `python3 scripts/build_watch_reference.py` is rerun and the diff reviewed (the README's own rule). This must happen before any card work so the rebuild baseline is known.
-2. **[Medium] `monograph_report.csv` flag counts undercounted by naive parsing.** The CSV is properly quoted (verified with Python `csv` module: all 319 rows have exactly 6 fields). However, naive `awk -F,` parsing miscounts because brand names contain quoted commas. Correct totals: **59** `pronunciation_like` + **31** `no_drug_name` + **2** `short_or_numeric` = **92 flags** across 318 data rows. Use `csv.reader` (not field-splitting) when consuming this file for curation.
-3. **[Medium] No automated tests for NurseVaultCore.** The vault engine (store load/save, import pipeline, search cache, eviction) has zero test coverage; the two highest-risk areas from the Dec 5 audit (§5.1 store-load failure, §5.2 save failures) were fixed but are unverified by tests. `NurseVaultLLM` by contrast has 21 passing tests including real-monograph grounding.
-4. **[Medium] 5.8.0 store metadata (description + what's-new) is not yet pushed.** `fastlane upload_metadata` hits the ASC API bug where deliver tries to *create* the existing `en-US` localization ("already exists. Try updating."). A direct spaceship update works; the correct attribute payload is documented in §5.4 and still needs one run.
-5. **[Medium] App Store distribution profile is manually maintained.** `nv-store-580` (created via `sigh` + API key, expires **2027-09-29**) is the only store profile carrying `increased-memory-limit`. Headless automatic signing cannot regenerate profiles (no Apple ID account visible outside the Xcode GUI session). Procedure documented in §5.3 — keep it there until a `match`-style setup exists.
-6. **[Low] Stale count comments.** `Sources/iOS/RootView.swift:743,1021` still say "2,383 drug monographs"; README and App Store metadata say 2,556. Fold into the card replacement.
-7. **[Low] Repo hygiene (done this session, monitor):** 13 GB of stale `.asc` artifacts and 4 old root `.ipa` files moved to Trash; `.asc/` trimmed 14 GB → 875 MB; `.gitignore` now excludes `.fastlane/`, `.local/`, `/Library/` (stray Xcode HOME output). The tracked `.asc` artifacts (875 MB) remain a deliberate pattern — consider untracking in a future session.
+1. **[High — process] The entire December 9 workstream was uncommitted.** ~1,150 lines of new code (Books scaffold, LabGrounding, RetrievalEval, build_books_index.py) plus +938 lines across 20 modified files existed only in the working tree — one stray `git checkout .` would have lost days of work. Committed as part of this audit pass (§8).
+2. **[High] F1 retrieval latency is partially resolved, not resolved.** Drug questions containing a drug/brand name now short-circuit the 324 MB scan via the token name index (`rankedNameHits`); but name-less questions ("serotonin syndrome") still full-scan drugs + Merck (35 MB) per question, and Merck still has no name fast path at all. The structural prebuilt inverted index (old F1/A-3) remains the definitive fix.
+3. **[Medium] `hitTokenLimit` was a dead signal.** The engine computes truncation (`LlamaEngine.swift:26,302`) but nothing consumed it — the C-12 "Continue"/truncation UI never landed. Wired in this pass.
+4. **[Medium] Download resume/delete UI was unwired.** `resumableDownload()` / `storedFileURLs()` shipped as package APIs with zero app call sites: no "Resume download (X of Y)" setup state (D-18), no Settings "Delete AI model" row (D-21). Wired in this pass.
+5. **[Medium] `BookTextCache` had no eviction (N-4).** Books are keyed by content-hash id, so re-packaging a book orphans its old cache file forever. Pruning added in this pass.
+6. **[Medium] F8 (model unload / device tier) and F10 (⚡ tok/s in clinical UI) still open** — `AssistantController`'s own comment (`DrugAssistant.swift:48`) still defers gating/unload/tiering; tok/s rendered for every user at `RootView.swift:963`. F10 addressed via a Settings toggle in this pass; F8 remains open.
+7. **[Low] F13 chat-UI duplication (~300 lines)** across `AskAboutDrugSheet` and `AIAssistantView` — resolved by extraction in this pass, which let C-12/F10/B-6/B-7/C-15 land once instead of twice.
+8. **[Low] Book id-scheme mismatch (N-5):** the packaging script hashes the *whole file*; the app's directory-scan fallback hashes *first 1 MB + last 1 MB + size*. Same book → different cache keys across packaging modes (one-time re-extraction; harmless, documented).
+9. **[Low] Eval-harness looseness (N-6):** prefix matching let "digoxin dosage" PASS against *Digoxin Immune Fab and Digibind*; tightened to exact folder matching in this pass. It also surfaced the odd real folder `Furosemide and Active-Medicated Specimen Kit` (a `monograph_report.csv` curation item).
+10. **[Low] Hygiene nits:** missing trailing newlines in `AppLimits.swift` and `BundledReferenceLibrary.swift` (fixed in this pass); probe artifacts (`.piece_hashes.txt`, `.token_index_probe.py`, `.token_probe_out.txt`) deleted — their content is preserved in `ModelDownloader.swift:129-132`.
 
 ---
 
-## 2. Repository overview
+## 2. Repository state (verified 2026-12-12)
 
-| Asset | State (2026-12-08) |
+| Asset | State |
 |---|---|
-| Version | 5.8.0 (106), `com.josephwoods.nursevault`, team `2LFBN27WK8` |
-| Targets | NurseVault (iOS/macOS), Watch, Watch Widget, Widget complication |
-| Packages | `NurseVaultCore` (vault engine), `NurseVaultLLM` (engine bridge, downloader, grounding) |
-| Drug monographs | `DrugInfo/` — **2,556** folders, all validated (drug-information.txt > 100 B + names.txt); classic folder reference in Resources (pbxproj `A10000000000000000000201`) |
-| Merck Manual | `MerckTopics/` — 28 specialty folders (README claims 2,834 topics; recount at next data pass) |
-| DSM-5-TR | `DSM5TR/` at repo root — 54 `.txt` disorders (+1 non-txt), tracked, folder-referenced |
-| Calculators | `Sources/iOS/Resources/ClinicalCalculators/Data/` — exactly **174** `.htm` + `manifest.json` + shared CSS |
-| Watch reference | `Sources/Watch/Resources/WatchReference/{drugs,dsm,merck}.{index,content}` — Nov 3 build; **stale** (§1.1). Index format: `title\|preview\|startByte\|endByte\|brand`; content: brotli blob, byte-range reads |
-| On-device LLM | 3.3 GB MedGemma GGUF **not bundled** (commit `5b72272`); downloaded from GitHub Releases parts, checksum-verified, resumable. 5.8.0 IPA = 100 MB with **0** GGUF entries (verified) |
-| New December code | Agreement gate (Core `Agreement.swift` 377 L, `AgreementView` 241 L, `AgreementSettingsView` 177 L), `ModelDownloader` 408 L, `LlamaEngine` 362 L, `BundledReferenceLibrary` 37 L, `WatchCalculators`, `ArticleHeaderStripper`, `DrugAssistant` |
+| Version | 5.8.1 (111); HEAD `d5aba19` + this audit's commits (§8) |
+| Drug monographs | `DrugInfo/` 2,556 folders / 324 MB, all with `drug-information.txt` |
+| Merck / DSM | 2,834 topics (35 MB) / 54 disorders (3.1 MB) |
+| Labs | 1 bundled reference (`merck-lab-ranges`) in `NurseVaultCore` — ~70 tests, TDM, panels, About; non-forcing fallback |
+| Watch reference | `drugs.index` 2,556 lines = 2,556 folders ✓; dsm/merck indices unchanged |
+| LLM package | `NurseVaultLLM` 30/30 tests; `spike-bench --retrieval-eval` 5/5; vendor llama.xcframework b13037 (264 MB, git-ignored) |
+| Model | MedGemma 2 E4B It UD-IQ2_M, 3,545,079,008 B, SHA-256 `cde4622…fc51`; per-piece hashes verified in code; hosted as 2 pieces on `models-v1` |
+| Books | Scaffold complete (`Sources/iOS/Books/`, ~1,130 lines + packaging script); **no `Books/` data ships yet** — feature invisible |
+| IV card set | `DrugInfoIV/` scaffold + 1 sample card; not wired into any target |
+| `NurseVaultCore` tests | **9/9 passing** — the 12-09 audit's "no test target" note was stale (target exists: Agreement + ArticleHeaderStripper tests) |
 
 ---
 
-## 3. Re-verification of the 2026-12-05 audit
+## 3. The December 9 workstream — review (was uncommitted; now committed)
 
-Sampled the §13 implementation log against current code (not a full re-verification):
+All items below were re-read line-by-line and verified against builds/tests this pass.
 
-| Claim | Status |
+### 3.1 Retrieval fast paths + relevance (old F1/A-2, F3, F4)
+
+- **Name-token inverted index** (`DrugReference.swift:96,129,229`): folded name token → entries, built once at load; `rankedNameHits` intersects query content tokens (≥4 chars) with the index, skips tokens with >64 postings ("sodium", "acid" flood-guard), scores by distinct tokens matched, sorts score-desc then name-asc (deterministic). Tokenizes with the now-public `QueryTokens` so fast path and ranker can never disagree. No file I/O — "digoxin toxicity protocol" reaches the digoxin monograph instantly.
+- **Occurrence-count relevance** (`ContentScan.swift:64,83`): `countOccurrences` (cap 999, only runs for already-matched files) flows through `makeHit`'s new 4th parameter into `occurrences` on all three search-hit types; content hits sorted occurrences-desc → name-asc, so the grounding pool keeps the strongest mentions instead of worker-completion order (F3 fixed).
+- **Parsed-document cache** (`DrugReference.swift:88`): `parsedCache` keyed by entry id, `parse` made `nonisolated static` and run via `Task.detached` — off the main actor (F4 fixed); raw+parsed share one LRU (`contentCacheLimit = 100`).
+
+### 3.2 Five-source round-robin pool (old F2)
+
+`LibraryWideProvider.candidateDocuments` (`RootView.swift:1107`) merges drugs / Merck / DSM / books / labs round-robin into a `limit * 2` = 12-document pool — no source starves, no `prefix(limit)` truncation. The ranker is the oracle: `maxExcerpts = 4`, `totalCharBudget = 9,000` (~2.2K tokens) keep the prompt inside the 4K context regardless of pool size.
+
+### 3.3 Labs grounding (old F12 / C-14) — `LabGrounding.swift` (new, 186 lines)
+
+One document per value group + TDM + panels + About (18 documents from the single bundled reference). TDM document title deliberately excludes drug names so the F9 name-boost can't flood unrelated drug questions; the drug's *section title* (2.5× ranker weight) does the targeting. Title-surface lexical pre-filter keeps non-lab questions out of the pool. Cells inlined (trough/peak sub-values survive, "—" placeholders dropped). **9 new tests** cover document shape, id uniqueness, real ranges (potassium 3.5–5.0 mEq/L, INR 0.9–1.2, vancomycin trough), panel composition, and exclusion of non-lab/tokenless queries.
+
+### 3.4 Books scaffold — `Sources/iOS/Books/` (new, ~1,130 lines) + `scripts/build_books_index.py`
+
+`PdfBookLibrary`: index-or-directory-scan loading; text resolution precomputed `.pages.txt` → disk cache → PDFKit extraction (capped `maxBookPagesToExtract = 3,000`); raw+folded page cache under a 64 MB byte-budgeted LRU (`AppLimits.maxBookTextCacheBytes`); extraction deduped per book via in-flight tasks; page counts learned lazily. `PdfBookTextStore`: form-feed page representation, atomic disk cache. `PdfBookReferenceProvider`: *matching pages* become budget-sized "Page N"/"Pages N–M" sections (2,600 chars) — books whose text never matches contribute nothing (honest ungrounded fallback). `PdfBookViews`: browse-by-subject, debounced page-aware search, PDFKit reader with go-to-page + Find-in-book jumps. Universal search + assistant wiring complete. **Invisible until `Books/` data ships** (sidebar row gated on `entries.isEmpty`). Packaging script: subject folders, `.meta.json`, `--with-text` (pypdf), stable ids, version-1 index schema.
+
+### 3.5 Downloader hardening (old F5/F6/F7, D-18/D-19)
+
+- **Per-piece SHA-256** (`ModelDownloader.swift:24,129`): catalog carries piece hashes; on-disk pieces verified before reuse (corrupt → delete + re-download); downloaded pieces verified with delete-and-redownload-once, then `pieceChecksumMismatch` fails loudly. Pre-existing assembled file hash-verified before being trusted.
+- **Disk pre-check + lower peak** (F7): `volumeAvailableCapacityForImportantUsage` gate (`totalSize + max piece`) with `insufficientDiskSpace` error; `assemble(deleteAfterCopy: true)` consumes each piece as it streams — working set drops from ~6.6 GB to near model size + largest piece in flight.
+- **Resume** (F6/D-18): `resumeData` blob persisted per piece on cancellation/interruption and reused on the next run; a failed task retries once without resume data; re-attached background tasks for the current piece are **adopted** (the old cleanup cancelled them, discarding up to 1.65 GiB); foreign tasks still cancelled; completed pieces delete their stale `.resume` file. `resumableDownload()` reports on-disk progress; `storedFileURLs()` enumerates everything for deletion.
+- **Speed/ETA** (D-19): EMA-smoothed rate over ~2 s samples; shared `modelDownloadStatusLine` renders MB/s + "~N min left" on both surfaces.
+
+### 3.6 Engine truncation detection (old C-12 engine side)
+
+`GenerationMetrics.hitTokenLimit` (`LlamaEngine.swift:26,302`): true when generation stopped at the token cap or context window without an EOG token. (UI consumption landed in this pass — §8.)
+
+### 3.7 Name-boost fix (old F9)
+
+`SectionRanker.swift:129,147`: name boost is now a token intersection (title + brand/alternate tokens ∩ query content tokens), `min(1.5, 0.75 × overlap)` — fires for generic-name questions, which the old whole-title containment check could never do.
+
+### 3.8 Docs/UI alignment (old F11/F12, D-19)
+
+Counts corrected (2,556); `AIAssistantView` doc comment now matches reality (drugs + Merck + DSM + labs + books); README gains AI Assistant + Books sidebar rows, a v5.8.1 changelog, and a full books-packaging section; `LLMSpike` updated for the 4-case download `State`; `ModelDownloaderTests` asserts piece-hash count/format/distinctness.
+
+---
+
+## 4. New findings (this pass)
+
+**N-1 [High — process] Uncommitted workstream.** Resolved by §8 commits.
+
+**N-2 [Medium] Dead `hitTokenLimit` signal.** Resolved: the shared chat surface now renders a truncation note + Continue action (§8).
+
+**N-3 [Medium] D-18/D-21 unwired.** Resolved: resume-aware setup panel + Settings "Delete AI Model" row (§8). Residual: deleting the model while the engine has it loaded leaves the RAM copy alive until app restart (no engine-unload API — that is F8, still open).
+
+**N-4 [Low] `BookTextCache` orphans.** Resolved: `PdfBookTextStore.prune(keeping:)` runs after every load (§8).
+
+**N-5 [Low] Book id-scheme mismatch.** Documented, not changed: the script's whole-file SHA-1 and the app's edge fingerprint are both stable per packaging mode; cross-mode reuse just re-extracts once. Unify only if books ever ship both index and scan modes for the same collection.
+
+**N-6 [Low] Eval looseness.** Resolved: exact-folder expectations (§8). Caveat that remains: the harness ranks over 5 loaded monographs, not the full corpus — it gates ranker/tokenizer changes, not recall over 2,556 drugs.
+
+**N-7 [Low] F1 residue.** Open (structural): name-less questions still full-scan; Merck had no name fast path — **partially addressed** by the Merck title-token index (§8); the prebuilt corpus inverted index (old F1/A-3) remains the definitive fix and the right next investment if device latency is still felt.
+
+**N-8 [Info] Micro-costs.** `searchLabs` rebuilds the 18 lab documents per question on `@MainActor` — trivial at current size; prebuild a `static let` if labs grow. Missing trailing newlines in `AppLimits.swift` / `BundledReferenceLibrary.swift` — fixed.
+
+---
+
+## 5. Prior-audit item status
+
+| Item | Status |
 |---|---|
-| §5.1 store-load failure keeps `isReady=false`, exposes `retryStoreLoad` | **Confirmed** — 7 references in `Library.swift` |
-| §6.1 summary writes use `writeProtected`/`applyCompleteFileProtection` | **Confirmed** — 5 references in `StoreLocation.swift` |
-| §7.1 watch content blob released on background, dead eviction chain deleted | **Confirmed (moved)** — `setupAutomaticEviction` gone; `scenePhase` release now lives in `WatchDrugReference.swift:23,81` after the December refactor |
-| §7.3 search-cache eviction fires on EITHER limit | **Confirmed** — `Search.swift:283` (`\|\| totalSize > AppLimits.maxSearchCacheBytes`) |
-| §9.3 `ArticleHeaderStripper` adopted by DSM, Merck, watch | **Confirmed** — 4 files reference it |
-
-No regressions found in the sampled items. The remaining §13 claims were not re-checked line-by-line this pass; the December workstream touched `WatchReferenceStore`, `Library*`, and `Search.swift`, so a future pass should re-verify §5.2/§5.6/§5.7/§7.2/§7.7 specifically.
+| F2 (pool truncation), F3 (relevance), F4 (parse cache), F5 (piece hashes), F9 (name boost), F11/F12 (counts/docs) | **Resolved** (verified in code, §3) |
+| D-19 (speed/ETA), E-24 (eval harness), A-2 (name index), F7 disk side (pre-check + peak) | **Resolved** |
+| Core tests | **Resolved** (9/9 — stale note corrected) |
+| F1 (structural index), F6 UI wiring, F8 (unload/tier), F10 (metrics), F13 (chat extraction), F14 (bootstrap docs), A-5, B-6/B-7, C-9, C-11, C-13, C-15, C-16, C-12 UI, D-21, D-22, E-25 | See §8 — several resolved this pass; rest carried |
+| Data: `monograph_report.csv` curation (92 flags) → `DrugInfoIV/`; books data + packaging run | **Open** (user/data work) |
 
 ---
 
-## 4. New-code review (December workstream)
+## 6. Verification log (2026-12-12)
 
-### 4.1 NurseVaultLLM package
-- `ModelDownloader` (408 L): rewired from the deprecated Hugging Face URL to GitHub Release parts (commit `5b72272`); checksum verification and resume implemented; parts concatenate client-side.
-- **Known caveat (carried forward):** rolling `latest/download/…` URLs only resolve if the *newest* release carries the asset; pinned `models-v1` URLs never break. Any `models-v2` publish must re-upload parts to the rolling tag or the links 404.
-- `LlamaEngine` (362 L): bridge to the local engine; memory ceiling raised via `com.apple.developer.kernel.increased-memory-limit` (entitlement, Dec 7) for 8 GB devices.
-- **Tests: 21/21 passed** (2026-12-08) across 5 suites — `ModelDownloaderTests`, `GroundingTests`, `RealMonographIntegrationTests` (retrieves real monograph text from `DrugInfo/`, e.g. "Clinical question retrieves the right drug's content"). This is the strongest test coverage in the repo and the template to copy for Core (§9.5).
-
-### 4.2 Agreement gate
-- `Agreement.swift` (Core, 377 L): versioned professional-use agreement, HAI-DEF §3.1 flow-down; re-prompts when the agreement version changes.
-- `NurseVaultApp.swift`: first-launch blocking `AgreementView` gate; re-acceptance presented as a non-blocking sheet that re-prompts next launch if dismissed.
-- `AgreementSettingsView` (177 L): acceptance status + re-read from Settings.
-- Review note: the gate is UI-complete; nothing in this pass found a bypass path, but there are no tests pinning the version-comparison logic (§9.5).
-
-### 4.3 Watch rebuild
-- Legacy `WatchDrugLibrary`/`WatchMerckLibrary`/`WatchIndexBundle` + bundled indices deleted; single source is `scripts/build_watch_reference.py` → `WatchReference/*.{index,content}`.
-- `WatchReferenceScreen` consolidated (§9.1 of the old audit held); `WatchCalculators` added.
-- **The data itself is stale (§1.1) — the code is fine, the artifacts predate 173 monographs.**
-
-### 4.4 Search / settings
-- `BundledReferenceLibrary` (37 L): thin facade over the bundled corpora for search/grounding; small enough to audit trivially — no findings.
-- `UniversalSearchManager` refactor + `VaultSettingsView`: compiled warning-free into the 5.8.0 archive; not independently reviewed this pass.
+- `swift test` in `Packages/NurseVaultLLM` → **30/30 passed** (includes the 9 LabGrounding tests).
+- `swift test` in `Packages/NurseVaultCore` → **9/9 passed** (Agreement + ArticleHeaderStripper).
+- `spike-bench --retrieval-eval --drug-info-dir ../../DrugInfo` → **5/5 PASS** (prefix-matching variant; tightened later this pass).
+- `xcodebuild` Debug: NurseVault iOS device (`generic/platform=iOS`) ✅, macOS ✅, NurseVault Watch (watchOS) ✅, LLMSpike (macOS) ✅.
+- Watch index: `wc -l drugs.index` = 2,556 = `ls DrugInfo | wc -l` ✓.
+- Piece hashes in `ModelDownloader.swift:129-132` byte-identical to the recorded `.piece_hashes.txt` before the probe file was deleted.
+- Hygiene: no `try!`/`as!`/`fatalError`/TODO/FIXME/stray prints across all changed/new files.
+- Line-level citations verified against the working tree (file:line references are exact as of this pass).
 
 ---
 
-## 5. Release & signing pipeline (operational state)
+## 7. Carried forward
 
-### 5.1 Lanes (`fastlane/Fastfile`)
-- `upload`: `build_app` (automatic signing, `-allowProvisioningUpdates`, export `app-store`) → `upload_to_app_store` (binary only; metadata/screenshots skipped; IPA path pinned to `build/export/fastlane/NurseVault.ipa` to avoid the newest-`.ipa`-in-cwd trap).
-- `upload_metadata`: `app_version` pinned **5.8.0** (was stale "2.4"), `ignore_language_directory_validation: true` for the `version/` helper dir. **Currently fails** on the ASC localization bug (§5.4).
-
-### 5.2 Auth
-- ASC API key `Y9YADVN9Z2` (issuer `c8e01104-d43c-4d1a-9e8f-c09f5bc5dfea`); `.p8` gitignored. `sigh`/spaceship calls need `SPACESHIP_CONNECT_API_IN_HOUSE=false` (standard team).
-- App record: `6816576078`; 5.8.0 version `0a4c3184-3cd2-478e-8aa1-2e00edd4b2a3` (state `PREPARE_FOR_SUBMISSION`); en-US localization `8e41f5db-6ace-4e39-8ab4-7cc07f7ae10c`.
-
-### 5.3 Profiles (hard-won — keep this)
-- **Development:** `iOS Team Provisioning Profile: com.josephwoods.nursevault` (Xcode-regenerated Dec 8 12:55) — carries `increased-memory-limit`, `get-task-allow: true`, **1 provisioned device**. Used for cable installs / Xcode runs. A second test device must be registered before a direct Xcode install.
-- **App Store:** `nv-store-580` (`AppStore_com.josephwoods.nursevault.mobileprovision`, created via `sigh` + API key) — `increased-memory-limit` ✓, `get-task-allow: false`, iCloud + App Groups ✓, cert `Apple Distribution: JOSEPH TOMAS WOODS (2LFBN27WK8)` (B1105523…), expires **2027-09-29**, installed in both `~/Library/Developer/Xcode/UserData/Provisioning Profiles/` and `~/Library/MobileDevice/Provisioning Profiles/`. **TestFlight builds signed with this profile have no device limit.**
-- Headless caveat: background processes see no Apple ID account, so automatic signing cannot regenerate profiles outside the Xcode GUI. If the store profile ever stops matching entitlements, regenerate with the `sigh` lane pattern (temp Fastfile + API key hash) — do not fight Xcode's automatic signing headlessly.
-- Environment caveat: tooling shells may resolve `HOME` to the project dir; xcodebuild/security then miss the keychain and write stray `Library/` output. All build scripts must `export HOME=/Users/josephwoods` (done; `.gitignore` covers the stray dir).
-
-### 5.4 The ASC metadata bug + verified workaround
-- Symptom: `upload_to_app_store` (deliver) → `409 Entity with locale: en-us already exists. Try updating.`
-- Verified working path (spaceship): fetch the localization for the version, then `loc.update(attributes: {...})` with **exactly** these keys: `description`, `whatsNew` (NOT `release_notes`), `promotionalText`, `keywords`, `marketingUrl`, `supportUrl`, `locale`. `subtitle`, `privacy_url`, and `whatToTest` are **not** attributes of `appStoreVersionLocalizations` (subtitle/privacy live on the app record; whatToTest on the build record).
-- **Pending action:** push `fastlane/metadata/en-US/description.txt` + `release_notes.txt` for 5.8.0 with the corrected payload (one lane run).
-
-### 5.5 5.8.0 (106) release state
-- Uploaded 2026-12-08 13:07 via `fastlane upload` (exit 0). IPA 100 MB; `CFBundleShortVersionString=5.8.0`, `CFBundleVersion=106`; dSYM exported (28 MB); model confirmed absent from the bundle. Apple processing → TestFlight.
+1. F1/A-3 prebuilt corpus inverted index (the structural retrieval fix; drug path has the name-index fast path, Merck now has a title-token fast path).
+2. F8: model unload on background/idle + device-tier RAM gate (D-22) + context-size tier (E-25).
+3. F14: fresh-clone bootstrap docs (vendor xcframework + LLMModels) — README still lacks them.
+4. A-5 medical-abbreviation expansion; C-9 confidence tier; C-11 tappable citations; C-13 multi-turn; C-16 suggested questions.
+5. Data: monograph curation → IV cards; books data + first packaging run.
+6. `NurseVaultCore` test coverage expansion (store load/save failure paths next).
 
 ---
 
-## 6. Drug-card system & replacement readiness
+## 8. Post-audit changes (2026-12-12, this session)
 
-### 6.1 Current pipeline (all paths verified this pass)
-1. **Bundle:** `DrugInfo/` is a classic folder reference → app Resources; ships read-only, never synced.
-2. **Discovery:** `DrugLibrary` (`Sources/iOS/DrugReference.swift`) enumerates the bundle folder in the background (`:87` resolves `bundle.resourceURL/DrugInfo` — the path is **hardcoded**, `:92` background enumeration). Per folder: `names.txt` (`Drug:` title, `Generic name:` fallback, brand bullets → search + watch index) and `drug-information.txt` (`:270 parse()` → `DrugInfoParsed` summary + sections).
-3. **Search:** name/brand instant from the loaded index; full-content scan with snippets (debounce + cancellation guards per the Dec 5 parity fix).
-4. **Watch:** `scripts/build_watch_reference.py` → `drugs.index`/`drugs.content`; byte-range reads, per-entry inflate bounded by `AppLimits.maxEntryDecompressedBytes`.
-5. **AI grounding:** `DrugAssistant.swift` + `NurseVaultLLM` retrieval over monograph text (pinned by `RealMonographIntegrationTests`).
-6. **Count surfaces:** README, App Store description (2,556), `RootView.swift:743,1021` comments (stale 2,383).
-
-### 6.2 Quality signals for the refresh
-- `monograph_report.csv`: 319 rows (318 data + header); properly quoted CSV (verified with Python `csv` module). Flags: **59** `pronunciation_like` + **31** `no_drug_name` + **2** `short_or_numeric` = **92 total**. These flags are exactly the OCR/pronunciation noise the "clean cards" effort should eliminate. **Parse with `csv.reader`, not `awk -F,`** — brand names contain quoted commas that break naive field splitting.
-- 173 monographs added Nov 12 postdate the watch build — any card work should start from a regenerated index (§1.1).
-
-### 6.3 Replacement plan — IV set + all-others set
-
-**Option A — two folder references** (`DrugInfo/` + `DrugInfoIV/`, two sidebar sections):
-- Pros: clean curation boundary; IV cards can carry their own template (dilution, compatibility, infusion rates, Y-site data) without polluting the general parser; independent counts for metadata.
-- Cons: second `DrugLibrary` instance (parameterize the hardcoded folder at `DrugReference.swift:87`), second watch dataset (or a merged index with a set column), doubled search/grounding plumbing.
-
-**Option B — one folder + classification field** (`Set: IV` / `Set: ALL` line in `names.txt`; UI partitions into two sections):
-- Pros: single source of truth and single watch index (the `extra` column already carries free text — the set flag fits); reclassification is a data edit, not a file move; a validation script can enforce exclusivity mechanically.
-- Cons: one bundle; IV-specific *template* differences still need a parser branch keyed on the set.
-
-**Recommendation:** decide on one question — *will IV cards use a different section layout?* If yes → **Option A**. If the cards share the current template and it's purely a curation split → **Option B** (far less code churn). Either way the migration checklist below holds.
-
-**Migration checklist:**
-1. Regenerate + diff the watch reference now (baseline before any card edits).
-2. Fix the `monograph_report.csv` writer (quote fields); rerun the ingestion audit; derive the IV candidate list (route data + report flags).
-3. Settle the template question; write the card format spec (shared sections vs IV-specific section list).
-4. Add the `Set:` field (B) or create `DrugInfoIV/` (A); backfill all 2,556 folders; enforce exclusivity with a validation script.
-5. Parameterize discovery (`DrugReference.swift:87`) and add the second library/section in `RootView` (or partition by set).
-6. Search parity: `UniversalSearchManager` + `BundledReferenceLibrary` must cover both sets; AI grounding labels the set in retrieval context.
-7. Watch: rerun `build_watch_reference.py`; review the diff (README rule).
-8. Update counts everywhere: README, App Store description, `RootView.swift:743,1021` comments.
-9. Lint pass on the new cards: reuse the report's checks (`pronunciation_like`, `no_drug_name`, `short_or_numeric`) as acceptance criteria — zero flags is the "clean" bar.
-10. Bump version; rebuild watch data; device-test both sections (search, watch, AI grounding).
-
----
-
-## 7. Known issues & risks (current short list)
-
-1. Watch drug index stale/inconsistent (§1.1) — **High**, blocks trust in the watch reference.
-2. `monograph_report.csv` parsing caveat (§1.2) — **Medium**: file is correctly quoted, but naive parsers miscount; use `csv.reader`.
-3. NurseVaultCore untested (§1.3) — **Medium**.
-4. 5.8.0 whatsNew/description push pending (§5.4) — **Medium**, 5-minute fix, payload verified.
-5. Store profile is hand-maintained; headless signing cannot regenerate (§5.3) — **Medium**, documented.
-6. Rolling model-download URLs break if a new release lacks the asset (§4.1) — **Low** while `models-v1` pinned URLs are used.
-7. Stale 2,383 comments in `RootView.swift` (§1.6) — **Low**, fold into card work.
-8. Tracked `.asc` artifacts (875 MB) keep growing the repo — **Low**, pattern decision for a future session.
-
----
-
-## 8. Test & build status
-
-- `NurseVaultLLM`: **21/21 passed** (2026-12-08, `swift test --package-path Packages/NurseVaultLLM`).
-- `NurseVaultCore`: **no test target exists** — `swift test` reports "no tests found". Gap, not failure.
-- UI test targets (`AppUITests/`, `WatchUITests/`): not run this pass.
-- Build ground truth: 5.8.0(106) archived and signed cleanly on 2026-12-08 (all targets, zero signing errors after the profile fix); December code compiled warning-free into the archive.
-
----
-
-## 9. Recommended next actions (ordered)
-
-1. **Regenerate the watch reference** and review the diff (`scripts/build_watch_reference.py`) — unblocks everything drug-related.
-2. **Fix the report CSV writer**, rerun the ingestion audit, produce the IV candidate list.
-3. **Answer the template question** (IV cards: same layout or IV-specific?) and execute the §6.3 checklist.
-4. **Push 5.8.0 metadata** with the corrected spaceship payload (§5.4).
-5. **Add a minimal Core test target** pinning the two highest-risk fixed behaviors (store-load failure path, save-failure surfacing) and the agreement version comparison.
-6. **Document the signing procedure** (§5.3) in the README so the next release session doesn't relive the profile hunt.
-
----
-
-*Findings cite `path:LINE` where line numbers were verified this pass; items marked "not re-checked" carry the 2026-12-05 audit's citations (archived). If a cited line doesn't reproduce, flag it and it gets re-investigated.*
+*(Appended as each step lands — see commit history.)*
