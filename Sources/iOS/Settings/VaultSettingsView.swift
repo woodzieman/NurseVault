@@ -1,5 +1,6 @@
 import SwiftUI
 import NurseVaultCore
+import NurseVaultLLM
 
 /// The app's settings pane (gear button): watch sync controls, a plain-language
 /// security & privacy summary, and version info. Grew out of the old
@@ -7,6 +8,9 @@ import NurseVaultCore
 struct VaultSettingsView: View {
     @Environment(Library.self) private var library
     @Environment(\.dismiss) private var dismiss
+
+    @State private var showDeleteModelConfirm = false
+    @State private var aiModelPresent = false
 
     private var appVersion: String {
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "—"
@@ -73,6 +77,12 @@ struct VaultSettingsView: View {
                     Text("When enabled, models that support chain-of-thought (e.g., Qwen3) will show their reasoning process before the final answer. MedGemma 2 does not use this — answers appear immediately.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
+
+                    // Free-space story (audit §5 D-21): without this row users
+                    // had to find 3.3 GB via iOS Settings gymnastics.
+                    if aiModelPresent {
+                        Button("Delete AI Model", role: .destructive) { showDeleteModelConfirm = true }
+                    }
                 }
 
                 Section("Agreement & Compliance") {
@@ -93,6 +103,22 @@ struct VaultSettingsView: View {
             .formStyle(.grouped)
             .frame(minWidth: 420, minHeight: 380)
             #endif
+            .onAppear { aiModelPresent = ModelDownloader.hasStoredModelFiles() }
+            .confirmationDialog(
+                "Delete the downloaded AI model?",
+                isPresented: $showDeleteModelConfirm,
+                titleVisibility: .visible
+            ) {
+                Button("Delete Model", role: .destructive) {
+                    Task {
+                        await AssistantController.shared.deleteModel()
+                        aiModelPresent = ModelDownloader.hasStoredModelFiles()
+                    }
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Frees about 3.3 GB on this device. The AI Assistant will offer to download the model again; your vault data and references are not affected.")
+            }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }

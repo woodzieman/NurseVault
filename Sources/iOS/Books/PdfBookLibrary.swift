@@ -110,6 +110,10 @@ final class PdfBookLibrary {
                 #endif
             } else {
                 entries = built
+                // Drop extracted-text caches for books that no longer ship
+                // (audit 2026-12-12 N-4). Only on a successful load — a
+                // transient scan failure must not wipe good caches.
+                PdfBookTextStore.prune(keeping: Set(built.map(\.id)))
                 #if DEBUG
                 NSLog("NurseVault (books): loaded \(built.count) PDF books.")
                 #endif

@@ -43,6 +43,26 @@ enum PdfBookTextStore {
         return try? String(contentsOf: url, encoding: .utf8)
     }
 
+    /// Deletes cached page text for books that no longer ship (audit
+    /// 2026-12-12 N-4). Cache files are keyed by content-hash id, so
+    /// re-packaging or removing a book would otherwise orphan its extraction
+    /// forever. Called after every library load with the current id set.
+    static func prune(keeping bookIDs: Set<String>) {
+        guard let directory = cacheDirectory(),
+              let files = try? FileManager.default.contentsOfDirectory(
+                  at: directory,
+                  includingPropertiesForKeys: nil,
+                  options: [.skipsHiddenFiles]
+              )
+        else { return }
+        for file in files where file.pathExtension.lowercased() == "txt" {
+            let fileBookID = file.deletingPathExtension().lastPathComponent
+            if !bookIDs.contains(fileBookID) {
+                try? FileManager.default.removeItem(at: file)
+            }
+        }
+    }
+
     /// Persists extracted page text atomically. Failures are non-fatal: the
     /// text is still usable for the current query, just not cached.
     static func saveText(_ text: String, bookID: String) {

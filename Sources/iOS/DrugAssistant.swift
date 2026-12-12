@@ -103,6 +103,20 @@ final class AssistantController {
         }
     }
 
+    /// Deletes the downloaded model from disk (audit §5 D-21, Settings row).
+    /// A session that already has the model loaded keeps its in-memory copy
+    /// until the app restarts — there is no engine-unload API yet (audit F8) —
+    /// but the UI returns to the download offer either way.
+    func deleteModel() async {
+        await downloader.deleteStoredModel()
+        switch modelState {
+        case .loaded, .failed:
+            modelState = .notDownloaded
+        case .notDownloaded, .loading:
+            break
+        }
+    }
+
     enum ModelStateError: Error { case notDownloaded }
 
     /// Whether the active model needs explicit `/no_think` prompting. Qwen3-family

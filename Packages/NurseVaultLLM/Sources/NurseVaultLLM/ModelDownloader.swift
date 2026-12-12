@@ -288,6 +288,32 @@ public final class ModelDownloader {
         return urls
     }
 
+    /// True when any part of the model (assembled file, piece, resume data)
+    /// exists on disk — the Settings "Delete AI model" row only makes sense
+    /// then (audit §5 D-21).
+    public static func hasStoredModelFiles(model: HostedModel = hostedModel) -> Bool {
+        storedFileURLs(model: model).contains { FileManager.default.fileExists(atPath: $0.path) }
+    }
+
+    /// Deletes everything the model occupies on disk (audit §5 D-21): the
+    /// assembled GGUF, leftover pieces, and persisted resume data. A running
+    /// download is cancelled first; removal runs off the main actor because
+    /// freeing ~3.3 GB can take a moment. After this returns, `resumableDownload`
+    /// is nil and the setup panel offers a cold start.
+    public func deleteStoredModel(model: HostedModel = ModelDownloader.hostedModel) async {
+        if isRunning { cancel() }
+        let urls = Self.storedFileURLs(model: model)
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            Task.detached(priority: .utility) {
+                let fm = FileManager.default
+                for url in urls { try? fm.removeItem(at: url) }
+                continuation.resume()
+            }
+        }
+        state = .idle
+        Self.log.info("stored model files deleted")
+    }
+
     /// Free-space check for the download (audit F7 / §5 D-20). A volume that
     /// can't report capacity is treated as "proceed" — the OS surfaces a
     /// real failure if space actually runs out mid-write.
