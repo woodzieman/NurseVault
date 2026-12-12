@@ -139,6 +139,108 @@ Counts corrected (2,556); `AIAssistantView` doc comment now matches reality (dru
 
 ---
 
-## 8. Post-audit changes (2026-12-12, this session)
+## 8. Post-audit changes (2026-12-12, session 4)
 
-*(Appended as each step lands — see commit history.)*
+All recommended next steps from §7 were executed this session, in three
+commits on top of the workstream commit `df2c7fb` and this document
+(`9285377`). Verification after each phase: `swift test` (NurseVaultLLM),
+the retrieval eval, and iOS + macOS Debug builds.
+
+### 8.1 `4d7f1af` — Settings delete-model row + book text-cache pruning
+
+- **D-21 closed**: `ModelDownloader.deleteStoredModel()` (cancels a running
+  download, removes assembled file + pieces + resume data off the main
+  actor) and `hasStoredModelFiles()`; `AssistantController.deleteModel()`
+  resets model state; Settings → AI Assistant gains a destructive
+  "Delete AI Model" row behind a confirmation dialog, shown only when model
+  files exist. A loaded session keeps its in-memory copy until restart
+  (no engine-unload API — F8 still open).
+- **N-4 closed**: `PdfBookTextStore.prune(keeping:)` deletes extracted-text
+  caches for books that no longer ship; `PdfBookLibrary.loadIfNeeded` calls
+  it after every successful load (a transient scan failure never wipes good
+  caches).
+
+### 8.2 `09b24ac` — Shared chat UI extraction + assistant UX
+
+- **F13 closed**: `Sources/iOS/Assistant/AssistantChatView.swift` is now the
+  single implementation for both surfaces (scope `.libraryWide` / `.drug`,
+  per-scope presentation copy). `AIAssistantView` and `AskAboutDrugSheet`
+  are thin wrappers; ~300 duplicated lines are gone. Any future assistant
+  behavior change lands once.
+- Riding on the single implementation, all now live for **both** surfaces:
+  - **B-6**: phase-labeled progress ("Searching references…" → "Writing
+    answer…").
+  - **B-7**: Stop button during generation; partial answer kept and marked
+    "Stopped" (engine's between-token cancellation check lands it quickly).
+  - **C-12**: `GenerationMetrics.hitTokenLimit` is finally consumed —
+    truncated answers are labeled and a **Continue** action replays the
+    grounded prompt statelessly (partial answer as an assistant turn +
+    resume instruction; single-turn design and KV-clearing preserved).
+  - **C-15**: friendly failure copy ("Your question wasn't lost") with the
+    technical string kept small/selectable and a Retry action.
+  - **D-18**: resume-aware download panel — when pieces are already on disk
+    it offers "Resume Download" naming the completed fraction instead of a
+    cold-start button.
+  - **F10**: tok/s readout gated behind Settings → "Show performance stats"
+    (default off).
+- **Compiler note**: nested `if let` shorthand bindings inside the large
+  chatPanel ViewBuilder trip a Swift 6.4.2 type-checker assertion
+  (TypeCheckDecl.cpp:2766, "Querying VarDecl's type before type-checking
+  parent stmt" — a compiler crash, not a code error). The error banner is
+  an explicit-binding `@ViewBuilder` property with a comment marking the
+  workaround.
+
+### 8.3 `5074964` — Retrieval: Merck fast path, slot reservation, strict eval
+
+- **N-2 (partial) — Merck name fast path**: `MerckTopicLibrary` builds a
+  folded title-token inverted index at load and exposes
+  `rankedTitleHits(for:limit:)` (mirror of `DrugLibrary.rankedNameHits`,
+  posting cap 128). `searchMerck` tries it first — queries that name a
+  topic skip the 35 MB content scan; everything else falls through.
+- **N-6 closed — eval strictness**: `RetrievalEval` now matches exact
+  folder names (prefix matching had let "digoxin dosage" pass on
+  "Digoxin Immune Fab and Digibind" — a different monograph), reports
+  per-question top-1 vs presence gates, and dumps failure diagnostics
+  (expected monograph's score + runners-up). Exit-code clean: a usable gate.
+- **New fix — name-match slot reservation in `SectionRanker.retrieve`**:
+  strict eval immediately exposed that "digoxin dosage" returned **zero**
+  digoxin excerpts. Cause: `maxExcerpts = 4` slots were all taken by
+  warfarin/amiodarone/lisinopril sections that merely mention digoxin or
+  dosage — the digoxin monograph's OCR-corrupted text contains "dose" 85×
+  but "dosage" 0×, capping its literal coverage below incidental matches.
+  Pass 1 now reserves each name-matched document's best section; pass 2
+  fills by score; output stays score-desc. The monograph you asked about by
+  name is never crowded out of the prompt. 30/30 tests still pass,
+  including the pre-existing OCR-noise brand-boost test.
+- **N-8 quantified — corpus OCR corruption is widespread**: survey flagged
+  dozens of monographs with interleaved two-column text ("Wading tration",
+  "digi ythmics") and folder names that are mid-sentence OCR fragments
+  ("Breath and dominal pain", "Bances and EvaluationDesired Outcomes",
+  "Als and Profession"). The ranker now degrades gracefully around it
+  (reservation + presence gate), but the data itself needs re-curation —
+  this is the highest-value remaining work and is user-side (needs clean
+  source texts).
+
+### 8.4 Verification log (session 4)
+
+| Check | Result |
+|---|---|
+| `swift test` (NurseVaultLLM) | 30/30 pass (7 suites) |
+| `spike-bench --retrieval-eval` | 5/5 pass, exit 0 (gate-ready) |
+| iOS Debug build (`generic/platform=iOS`) | SUCCEEDED |
+| macOS Debug build (`generic/platform=macOS`) | SUCCEEDED |
+
+### 8.5 Remaining work after session 4
+
+1. **Data curation (N-8) — now the top priority**: re-source/re-OCR the
+   corrupted DrugInfo monographs (the survey pattern in 8.3 finds them);
+   then re-assert `requireTop1 = true` for digoxin in the eval. Books data
+   + first packaging run likewise.
+2. F1/A-3 prebuilt corpus inverted index (the structural retrieval fix;
+   drugs have the name-index fast path, Merck now has the title-token one).
+3. F8: model unload on background/idle + device-tier RAM gate (D-22) +
+   context-size tier (E-25). Also unlocks true delete-while-loaded.
+4. F14: fresh-clone bootstrap docs (vendor xcframework + LLMModels).
+5. A-5 medical-abbreviation expansion; C-9 confidence tier; C-11 tappable
+   citations; C-13 multi-turn; C-16 suggested questions.
+6. `NurseVaultCore` test coverage expansion (store load/save failure paths).
