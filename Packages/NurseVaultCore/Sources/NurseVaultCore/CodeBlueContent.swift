@@ -23,17 +23,21 @@ public struct CodeBlueAlgorithm: Identifiable, Hashable, Sendable {
     public let summary: String
     public let steps: [String]
     public let drugs: [CodeBlueDrugDose]
+    /// Guideline citation shown at the bottom of the seeded vault document.
+    public let source: String
 
     public init(
         id: String,
         title: String,
         summary: String,
+        source: String = "American Heart Association. Guidelines for CPR and ECC (2025).",
         steps: [String],
         drugs: [CodeBlueDrugDose]
     ) {
         self.id = id
         self.title = title
         self.summary = summary
+        self.source = source
         self.steps = steps
         self.drugs = drugs
     }
@@ -55,10 +59,14 @@ public struct CodeBlueAlgorithm: Identifiable, Hashable, Sendable {
             lines.append(line)
         }
         lines.append("")
-        lines.append("Source: American Heart Association. Guidelines for CPR and ECC (2025).")
+        lines.append("Source: \(source)")
         return lines.joined(separator: "\n")
     }
 }
+
+/// Citation used by the pediatric and neonatal algorithms, which follow the
+/// 2025 AHA/AAP joint guidelines for CPR and ECC (PALS, BLS, and NRP).
+private let pedsSource = "American Heart Association & American Academy of Pediatrics. Guidelines for CPR and ECC (2025)."
 
 /// The built-in Code Blue resuscitation content: the ACLS and PALS algorithms
 /// with the drug dosing used during those algorithms.
@@ -423,4 +431,337 @@ public enum CodeBlueContent {
             )
         ]
     )
+
+    // MARK: - Pediatric & Neonatal
+
+    /// Neonatal Resuscitation Program (NRP) algorithm for the newborn at birth.
+    public static let neonatalResuscitation = CodeBlueAlgorithm(
+        id: "nrp-neonatal",
+        title: "NRP Algorithm — Neonatal Resuscitation",
+        summary: "2025 AHA/AAP Neonatal Resuscitation Program: rapid evaluation at birth, positive-pressure ventilation as the priority intervention, chest compressions and epinephrine for persistent bradycardia, and volume for blood loss or hypovolemia.",
+        source: pedsSource,
+        steps: [
+            "Before delivery: anticipate risk factors (preterm, meconium, anticipated apnea), warm the room and equipment, and prepare personnel. For most preterm newborns, defer cord clamping for at least 60 seconds.",
+            "Initial stabilization: provide warmth, position the airway open, dry and stimulate, and clear secretions only if they obstruct the airway. Assess breathing or crying and heart rate.",
+            "If apnea, gasping, or heart rate < 100/min: start positive-pressure ventilation (mask or T-piece) — air at 21% for ≥ 35 weeks, lower for preterm. Apply ECG to monitor heart rate and preductal pulse oximetry, and confirm chest rise with each breath.",
+            "Reassess heart rate and oxygen saturation; titrate FiO2 to target preductal SpO2 (about 60-65% at 1 minute, rising to 85-95% by 10 minutes of life).",
+            "If heart rate < 60/min despite 30 seconds of effective positive-pressure ventilation: start chest compressions with 100% oxygen — 3 compressions with each breath (3:1, about 120 events/min), depth one-third the anterior-posterior chest diameter. Obtain umbilical venous catheter (UVC) access.",
+            "If heart rate remains < 60/min after 60 seconds of coordinated compressions and adequate ventilation: give epinephrine 0.02 mg/kg IV/IO via the UVC. Repeat every 3 to 5 minutes based on heart rate.",
+            "Suspected blood loss: give O-negative packed red cells or whole blood 10 mL/kg via UVC. Suspected hypovolemia without blood loss: normal saline 10 mL/kg over 5 to 10 minutes.",
+            "After return of spontaneous circulation: monitor blood glucose and temperature, maintain normoglycemia and normothermia, and transfer to the NICU for ongoing care."
+        ],
+        drugs: [
+            CodeBlueDrugDose(
+                name: "Epinephrine",
+                dose: "0.02 mg/kg (0.2 mL/kg of 1:10,000); range 0.01-0.03 mg/kg",
+                route: "IV/IO via UVC",
+                note: "When heart rate stays < 60 despite 60 seconds of compressions plus adequate ventilation; repeat every 3-5 minutes per heart rate. Endotracheal dose 0.05-0.1 mg/kg while awaiting vascular access. Use only epinephrine labeled 0.1 mg/mL (1:10,000)."
+            ),
+            CodeBlueDrugDose(
+                name: "O-negative packed red cells or whole blood",
+                dose: "10 mL/kg over 5-10 min",
+                route: "IV via UVC",
+                note: "For suspected blood loss (pallor, weak pulses, poor response to resuscitation). May repeat based on response."
+            ),
+            CodeBlueDrugDose(
+                name: "Normal saline",
+                dose: "10 mL/kg over 5-10 min",
+                route: "IV via UVC",
+                note: "For suspected hypovolemia without blood loss."
+            ),
+            CodeBlueDrugDose(
+                name: "Dextrose 10%",
+                dose: "2 mL/kg (0.2 g/kg) IV bolus",
+                route: "IV via UVC",
+                note: "For symptomatic or persistent neonatal hypoglycemia; follow with a glucose infusion per unit protocol and recheck glucose."
+            )
+        ]
+    )
+
+    /// Respiratory distress evaluation and management for infants and children.
+    public static let pediatricRespiratoryDistress = CodeBlueAlgorithm(
+        id: "peds-respiratory-distress",
+        title: "Respiratory Distress — Pediatric & Infant",
+        summary: "Approach to respiratory distress in infants and children: assess work of breathing and oxygenation first, then condition-specific care — croup (steroid plus nebulized epinephrine), asthma (bronchodilators, steroid, magnesium), bronchiolitis (supportive care), anaphylaxis (IM epinephrine), and escalation to noninvasive ventilation or intubation.",
+        source: pedsSource,
+        steps: [
+            "Rapid assessment: work of breathing (retractions, nasal flaring, grunting), stridor vs wheeze, speech or feeding, SpO2, and mental status. Hypoxia is the most common cause of pediatric deterioration — treat it early.",
+            "Place in a position of comfort and give oxygen to keep SpO2 at or above 92-94%. Apply continuous monitoring; obtain IV access if moderate or severe.",
+            "Croup: dexamethasone 0.6 mg/kg PO/IM/IV as a single dose. For moderate-severe disease (stridor at rest), add nebulized epinephrine — racemic epinephrine 0.5 mL of 2.25% in 3 mL saline, or L-epinephrine 0.5 mL/kg of 1:1000 (max 5 mL). Observe for rebound after epinephrine.",
+            "Asthma exacerbation: albuterol 2.5-5 mg nebulized (or 6-8 puffs of MDI with spacer) every 20 minutes × 3; add ipratropium 250-500 mcg for moderate-severe disease; give a systemic corticosteroid to all. Magnesium sulfate 25-75 mg/kg (max 2 g) IV over 20 minutes for severe or refractory cases.",
+            "Bronchiolitis: supportive care — nasal suctioning, hydration, and oxygen as needed. Routine bronchodilators and steroids are not recommended.",
+            "Anaphylaxis: IM epinephrine 0.01 mg/kg of 1 mg/mL (max 0.5 mg) into the anterolateral thigh, repeat every 5-15 minutes as needed; isotonic fluid bolus 20 mL/kg for hypotension.",
+            "Impending failure (fatigue, worsening hypoxia, altered mental status): escalate to CPAP/BiPAP and prepare for intubation; use bag-mask ventilation with PEEP in infants while preparing."
+        ],
+        drugs: [
+            CodeBlueDrugDose(
+                name: "Oxygen",
+                dose: "Titrate to keep SpO2 ≥ 92-94%",
+                route: "Various",
+                note: "Blow-by oxygen is often accepted by children with upper-airway obstruction."
+            ),
+            CodeBlueDrugDose(
+                name: "Dexamethasone",
+                dose: "0.6 mg/kg PO/IM/IV once",
+                route: "PO/IM/IV",
+                note: "First-line for croup, including mild disease. IM/IV if the child cannot take PO."
+            ),
+            CodeBlueDrugDose(
+                name: "Racemic epinephrine",
+                dose: "0.5 mL of 2.25% in 3 mL saline",
+                route: "Nebulized",
+                note: "Moderate-severe croup with stridor at rest. Observe 2-4 hours for rebound."
+            ),
+            CodeBlueDrugDose(
+                name: "L-epinephrine (nebulized)",
+                dose: "0.5 mL/kg of 1:1000 (max 5 mL)",
+                route: "Nebulized",
+                note: "Alternative to racemic epinephrine for croup."
+            ),
+            CodeBlueDrugDose(
+                name: "Albuterol",
+                dose: "2.5-5 mg nebulized, or 6-8 puffs of 90 mcg MDI with spacer",
+                route: "Inhaled",
+                note: "Every 20 minutes × 3 for asthma; continuous nebulization for severe exacerbations."
+            ),
+            CodeBlueDrugDose(
+                name: "Ipratropium",
+                dose: "250 mcg (< 20 kg) or 500 mcg (≥ 20 kg)",
+                route: "Nebulized",
+                note: "Add to albuterol for moderate-severe asthma exacerbations."
+            ),
+            CodeBlueDrugDose(
+                name: "Magnesium sulfate",
+                dose: "25-75 mg/kg (max 2 g) over 20 min",
+                route: "IV",
+                note: "Severe asthma unresponsive to initial bronchodilator therapy. Monitor for hypotension."
+            ),
+            CodeBlueDrugDose(
+                name: "Epinephrine (IM)",
+                dose: "0.01 mg/kg of 1 mg/mL (max 0.5 mg)",
+                route: "IM",
+                note: "Anterolateral thigh for anaphylaxis. Repeat every 5-15 minutes as needed; do not delay for other treatments."
+            )
+        ]
+    )
+
+    /// Pediatric bradycardia with a pulse algorithm.
+    public static let pediatricBradycardia = CodeBlueAlgorithm(
+        id: "peds-bradycardia",
+        title: "Bradycardia with Pulse — Pediatric",
+        summary: "2025 AHA/AAP pediatric bradycardia algorithm: identify and treat the cause — hypoxia is the most common — support airway, breathing, and circulation, and start CPR when the heart rate is < 60/min with poor perfusion despite oxygenation.",
+        source: pedsSource,
+        steps: [
+            "Identify and treat the cause: hypoxia and inadequate ventilation are the most common causes in children. Also consider increased vagal tone, AV block, hypothermia, increased intracranial pressure, shock, and toxins or medications.",
+            "Maintain a patent airway; give oxygen and assisted ventilation as needed. Attach monitor, blood pressure cuff, and pulse oximeter; obtain IV or IO access.",
+            "If heart rate < 60/min with poor perfusion (shock, hypotension, altered mental status) despite adequate oxygenation and ventilation: start CPR — compressions 100-120/min, depth at least one-third the AP diameter, 15:2 with two rescuers.",
+            "Give epinephrine 0.01 mg/kg IV/IO (0.1 mL/kg of 1:10,000) every 3 to 5 minutes if bradycardia persists after CPR is started.",
+            "Give atropine 0.02 mg/kg IV/IO (minimum 0.1 mg, maximum single dose 0.5 mg) for bradycardia due to increased vagal tone or second- or third-degree AV block; may repeat once.",
+            "Consider transcutaneous or transvenous pacing for persistent hemodynamically significant bradycardia or block unresponsive to medication.",
+            "Once resolved, observe and continue treating the underlying cause; consult cardiology or critical care as needed."
+        ],
+        drugs: [
+            CodeBlueDrugDose(
+                name: "Epinephrine",
+                dose: "0.01 mg/kg (0.1 mL/kg of 1:10,000)",
+                route: "IV/IO",
+                note: "Every 3-5 minutes if bradycardia with poor perfusion persists despite oxygenation and CPR."
+            ),
+            CodeBlueDrugDose(
+                name: "Atropine",
+                dose: "0.02 mg/kg (min 0.1 mg, max single dose 0.5 mg)",
+                route: "IV/IO",
+                note: "For increased vagal tone or second/third-degree AV block. May repeat once."
+            ),
+            CodeBlueDrugDose(
+                name: "Dopamine",
+                dose: "5-20 mcg/kg/min infusion",
+                route: "IV infusion",
+                note: "Post-resuscitation support for persistent bradycardia or hypotension; titrate to response."
+            )
+        ]
+    )
+
+    /// Pediatric tachycardia algorithm (stable vs unstable, narrow vs wide complex).
+    public static let pediatricTachycardia = CodeBlueAlgorithm(
+        id: "peds-tachycardia",
+        title: "Tachycardia — Pediatric",
+        summary: "Stable vs unstable pediatric tachycardia: treat the cause of sinus tachycardia, use vagal maneuvers and adenosine for stable SVT, and synchronized cardioversion at 0.5-1 J/kg for unstable tachycardia.",
+        source: pedsSource,
+        steps: [
+            "Assess perfusion: hypotension, altered mental status, shock, or heart failure means unstable — proceed to immediate synchronized cardioversion with sedation when tolerated.",
+            "Sinus tachycardia is common and usually secondary to fever, pain, dehydration, anemia, hypoxia, sepsis, or stress: treat the underlying cause. Do not give AV-nodal blocking drugs.",
+            "Stable SVT (regular, narrow complex): try vagal maneuvers — ice to the face in infants, Valsalva maneuver in cooperative older children.",
+            "If vagal maneuvers fail: adenosine 0.1 mg/kg IV rapid push (max 6 mg) with a saline flush; if there is no response and the rhythm is regular, 0.2 mg/kg (max 12 mg), which may be repeated once.",
+            "If adenosine fails, the rhythm is irregular, or SVT recurs: consider synchronized cardioversion (0.5-1 J/kg, then 2 J/kg) or an expert-guided antiarrhythmic infusion; consult cardiology.",
+            "Wide-complex tachycardia: assume ventricular tachycardia. Unstable → synchronized cardioversion; stable → amiodarone 5 mg/kg IV with expert consultation."
+        ],
+        drugs: [
+            CodeBlueDrugDose(
+                name: "Adenosine",
+                dose: "0.1 mg/kg rapid IV push (max 6 mg), then 0.2 mg/kg (max 12 mg)",
+                route: "IV (follow with saline flush)",
+                note: "For stable regular narrow-complex SVT. May repeat the second dose once. Transient side effects (crying, flushing, brief pauses) are common."
+            ),
+            CodeBlueDrugDose(
+                name: "Synchronized cardioversion",
+                dose: "0.5-1 J/kg, then 2 J/kg",
+                route: "Synchronized",
+                note: "For unstable SVT or VT with a pulse. Sedate when tolerated. Do not synchronize for cardiac arrest — use defibrillation."
+            ),
+            CodeBlueDrugDose(
+                name: "Amiodarone",
+                dose: "5 mg/kg IV",
+                route: "IV",
+                note: "Stable wide-complex tachycardia (VT) with expert consultation; also used in refractory arrest rhythms."
+            )
+        ]
+    )
+
+    /// Pediatric seizure and status epilepticus algorithm.
+    public static let pediatricStatusEpilepticus = CodeBlueAlgorithm(
+        id: "peds-status-epilepticus",
+        title: "Seizure & Status Epilepticus — Pediatric",
+        summary: "Seizure activity lasting more than 5 minutes or recurrent seizures without recovery: airway, oxygen, and glucose first; a benzodiazepine as first-line therapy; second-line anti-seizure medication if needed; and treatment of the underlying cause.",
+        source: pedsSource,
+        steps: [
+            "Time the seizure. A seizure lasting more than 5 minutes, or recurrent seizures without recovery between them, is status epilepticus — start treatment. Position on the side, protect the airway, give oxygen, and apply monitoring.",
+            "Check blood glucose and treat hypoglycemia with D10W 5 mL/kg IV. Check temperature; consider naloxone if opioid ingestion is suspected.",
+            "First-line benzodiazepine: lorazepam 0.1 mg/kg IV (max 4 mg per dose) is preferred. If no IV: midazolam 0.2 mg/kg IM or intranasal/buccal (max 10 mg); diazepam rectal gel 0.5 mg/kg (max 20 mg) if neither is available.",
+            "If the seizure continues 5 minutes after the first benzodiazepine: repeat the benzodiazepine once, then give a second-line agent — levetiracetam 20-60 mg/kg IV, fosphenytoin 20 mg PE/kg IV, or valproic acid 20-40 mg/kg IV.",
+            "Refractory status epilepticus: secure the airway, obtain continuous EEG if available, start anesthetic infusion (midazolam, pentobarbital, or ketamine) in the PICU, and involve neurology.",
+            "Identify and treat the cause: CNS infection (consider empiric antibiotics/acyclovir for meningitis or encephalitis), electrolyte abnormalities (hyponatremia, hypocalcemia), toxins or withdrawal, head trauma, intracranial pathology, inborn errors of metabolism, and anticonvulsant nonadherence."
+        ],
+        drugs: [
+            CodeBlueDrugDose(
+                name: "Lorazepam",
+                dose: "0.1 mg/kg IV (max 4 mg per dose)",
+                route: "IV",
+                note: "First-line benzodiazepine when IV access is available. May repeat once after 5 minutes."
+            ),
+            CodeBlueDrugDose(
+                name: "Midazolam",
+                dose: "0.2 mg/kg (max 10 mg)",
+                route: "IM or intranasal/buccal",
+                note: "Preferred when IV access is not yet established."
+            ),
+            CodeBlueDrugDose(
+                name: "Diazepam rectal gel",
+                dose: "0.5 mg/kg (max 20 mg)",
+                route: "Rectal",
+                note: "Alternative when no IV and no IM/IN option is available."
+            ),
+            CodeBlueDrugDose(
+                name: "Levetiracetam",
+                dose: "20-60 mg/kg IV",
+                route: "IV",
+                note: "Second-line agent after benzodiazepines; favorable hemodynamic profile."
+            ),
+            CodeBlueDrugDose(
+                name: "Fosphenytoin",
+                dose: "20 mg PE/kg IV",
+                route: "IV",
+                note: "Second-line alternative. Monitor blood pressure and cardiac rhythm during infusion."
+            ),
+            CodeBlueDrugDose(
+                name: "Valproic acid",
+                dose: "20-40 mg/kg IV",
+                route: "IV",
+                note: "Second-line alternative; avoid in suspected metabolic disease or hepatic dysfunction."
+            ),
+            CodeBlueDrugDose(
+                name: "Dextrose 10%",
+                dose: "5 mL/kg (0.5 g/kg) IV",
+                route: "IV",
+                note: "For hypoglycemia (< 60 mg/dL); confirm with point-of-care glucose and recheck after treatment."
+            )
+        ]
+    )
+
+    /// Pediatric shock recognition and fluid resuscitation.
+    public static let pediatricShock = CodeBlueAlgorithm(
+        id: "peds-shock",
+        title: "Shock & Fluid Resuscitation — Pediatric",
+        summary: "Recognizing and treating compensated and decompensated pediatric shock: isotonic crystalloid boluses of 20 mL/kg with reassessment after each, early blood for hemorrhage, IO access when IV is delayed, and vasopressors for fluid-refractory shock.",
+        source: pedsSource,
+        steps: [
+            "Recognize shock: tachycardia, delayed capillary refill > 2 seconds, weak or absent pulses, cool extremities, altered mental status, and oliguria. Hypotension is a late finding in children — never wait for it.",
+            "Support airway and give oxygen; monitor ECG, blood pressure, and SpO2. Obtain IV access — if it cannot be established within two attempts or 90 seconds, place intraosseous (IO) access.",
+            "Give an isotonic crystalloid bolus of 20 mL/kg over 5-20 minutes (10 mL/kg for neonates). Reassess perfusion after each bolus; stop and reassess for hepatomegaly, crackles, or increased work of breathing (fluid overload).",
+            "Hemorrhagic shock: control external bleeding, then give blood early — packed red cells or whole blood 10-20 mL/kg. Avoid over-reliance on crystalloid.",
+            "Septic shock: obtain cultures and give early antibiotics; for fluid-refractory shock, start a vasoactive infusion (norepinephrine, epinephrine, or dopamine per pediatric protocol) while continuing fluid boluses as tolerated.",
+            "Anaphylactic shock: IM epinephrine 0.01 mg/kg (max 0.5 mg) immediately; lay the child flat, give fluid boluses, and be prepared to repeat epinephrine or start an IV epinephrine infusion.",
+            "Reassess after every intervention — heart rate, blood pressure, capillary refill, mental status, urine output — and alert critical care or the transport team early."
+        ],
+        drugs: [
+            CodeBlueDrugDose(
+                name: "Isotonic crystalloid (NS or LR)",
+                dose: "20 mL/kg bolus over 5-20 min (neonate: 10 mL/kg)",
+                route: "IV/IO",
+                note: "Reassess after each bolus; repeat as needed while watching for fluid overload."
+            ),
+            CodeBlueDrugDose(
+                name: "Packed red cells or whole blood",
+                dose: "10-20 mL/kg",
+                route: "IV/IO",
+                note: "For hemorrhagic shock; give early rather than repeated large crystalloid boluses."
+            ),
+            CodeBlueDrugDose(
+                name: "Epinephrine (IM)",
+                dose: "0.01 mg/kg of 1 mg/mL (max 0.5 mg)",
+                route: "IM",
+                note: "First-line for anaphylactic shock; repeat every 5-15 minutes as needed."
+            ),
+            CodeBlueDrugDose(
+                name: "Norepinephrine",
+                dose: "Start 0.05-0.1 mcg/kg/min, titrate to perfusion",
+                route: "IV infusion",
+                note: "Vasoactive support for fluid-refractory septic shock; epinephrine or dopamine are alternatives per pediatric protocol."
+            ),
+            CodeBlueDrugDose(
+                name: "Dextrose 10%",
+                dose: "5 mL/kg (0.5 g/kg) IV",
+                route: "IV",
+                note: "Hypoglycemia can mimic or accompany shock in infants and children — always check glucose."
+            )
+        ]
+    )
+
+    /// Key numbers for infant and child emergencies — a quick-reference card.
+    public static let pediatricQuickReference = CodeBlueAlgorithm(
+        id: "peds-quick-reference",
+        title: "Pediatric & Neonatal Quick Reference",
+        summary: "Key numbers for infant and child emergencies from the 2025 AHA/AAP PALS and NRP guidelines: heart-rate thresholds, defibrillation and cardioversion energies, drug doses, fluid boluses, and glucose targets.",
+        source: pedsSource,
+        steps: [
+            "Respiratory causes dominate pediatric arrest: hypoxia comes first. Support airway, breathing, and circulation — oxygenate and ventilate before shocking or giving drugs.",
+            "Heart-rate thresholds — newborn: assist ventilation if apnea/gasping or HR < 100/min; start compressions if HR < 60 despite 30 seconds of effective ventilation. Infant/child: start CPR if HR < 60/min with poor perfusion despite adequate oxygenation.",
+            "Defibrillation (VF/pVT): 2 J/kg first shock, then 4 J/kg, not exceeding 10 J/kg or the adult dose. Cardioversion (SVT/VT with pulse): 0.5-1 J/kg, then 2 J/kg.",
+            "CPR: compressions 100-120/min; depth at least one-third the AP diameter (about 1.5 in / 4 cm for infants, 2 in / 5 cm for children); 15:2 with two rescuers (3:1 for newborns with a UVC in place).",
+            "Arrest drugs: epinephrine 0.01 mg/kg IV/IO (0.1 mL/kg of 1:10,000) every 3-5 minutes, max 1 mg per dose; amiodarone 5 mg/kg (max 300 mg) or lidocaine 1 mg/kg for refractory shockable rhythms.",
+            "Fluids: isotonic crystalloid 20 mL/kg bolus (neonate: 10 mL/kg), reassess after each; blood 10-20 mL/kg for hemorrhage.",
+            "Glucose: treat < 60 mg/dL — child: D10W 5 mL/kg (0.5 g/kg); newborn: D10W 2 mL/kg (0.2 g/kg). Recheck after treatment.",
+            "IO access: place it if IV access fails after two attempts or 90 seconds; the proximal tibia is the most common site. Normal awake heart rates (approximate): newborn 120-160, infant 100-160, toddler 90-140, preschool 80-120, school-age 60-100, adolescent 55-100."
+        ],
+        drugs: []
+    )
+
+    /// Every built-in Code Blue algorithm, in display order. Used for vault
+    /// seeding and by the Code Blue tab.
+    public static let allAlgorithms: [CodeBlueAlgorithm] = [
+        adultACLS,
+        pediatricPALS,
+        neonatalResuscitation,
+        respiratoryDistress,
+        pediatricRespiratoryDistress,
+        tachycardia,
+        pediatricTachycardia,
+        bradycardia,
+        pediatricBradycardia,
+        acuteStroke,
+        pediatricStatusEpilepticus,
+        sepsis,
+        pediatricShock,
+        pediatricQuickReference
+    ]
 }

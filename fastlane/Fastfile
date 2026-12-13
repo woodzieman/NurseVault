@@ -54,7 +54,7 @@ platform :ios do
       # Pin the version explicitly: with no ipa passed, deliver's dynamic :ipa
       # default (newest *.ipa in cwd) would make it infer the version from a
       # stale repo-root .ipa. Keep in sync with MARKETING_VERSION.
-      app_version: "5.8.0",
+      app_version: "5.9.0",
       skip_binary_upload: true,
       force: true,
       precheck_include_in_app_purchases: false,

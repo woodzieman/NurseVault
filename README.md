@@ -37,6 +37,11 @@ User sections can be renamed, reordered (drag), or deleted at any time. All refe
 
 ---
 
+## Changes (v5.9.0)
+
+- **Added:** Code Blue pediatric & neonatal content (2025 AHA/AAP guidelines): NRP neonatal resuscitation, pediatric respiratory distress, pediatric bradycardia, pediatric tachycardia, pediatric seizure/status epilepticus, pediatric shock & fluid resuscitation, and a pediatric/neonatal quick-reference card — 14 built-in algorithms total.
+- **Changed:** Code Blue tab groups pediatric entries alongside their adult counterparts; all built-in algorithms now seed into the vault's Code Blue section.
+
 ## Changes (v5.8.1)
 
 - **Added:** AI Assistant tab — on-device Q&A (MedGemma 2, ~3.3 GB, downloaded once from the app's GitHub Releases and SHA-256 verified) grounded in the bundled references: drug monographs, Merck Manual topics, DSM-5-TR entries, and lab reference ranges. Grounding-first: answers cite labeled `[S#]` excerpts and fall back to clearly-labeled general knowledge when the library has nothing relevant.

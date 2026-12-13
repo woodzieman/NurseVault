@@ -2,15 +2,17 @@ import SwiftUI
 import NurseVaultCore
 
 /// Dedicated sidebar tab for the built-in resuscitation algorithms and
-/// emergency reference. Shows all 7 algorithms organized by clinical scenario.
+/// emergency reference. Shows all algorithms — adult, pediatric, and neonatal —
+/// organized by clinical scenario.
 struct CodeBlueView: View {
     /// All Code Blue algorithms, organized into categories.
     private let categories = [
-        Category(title: "Cardiac Arrest", algorithms: [CodeBlueContent.adultACLS, CodeBlueContent.pediatricPALS]),
-        Category(title: "Airway & Breathing", algorithms: [CodeBlueContent.respiratoryDistress]),
-        Category(title: "Arrhythmias", algorithms: [CodeBlueContent.tachycardia, CodeBlueContent.bradycardia]),
-        Category(title: "Neurologic Emergencies", algorithms: [CodeBlueContent.acuteStroke]),
-        Category(title: "Medical Emergencies", algorithms: [CodeBlueContent.sepsis])
+        Category(title: "Cardiac Arrest", algorithms: [CodeBlueContent.adultACLS, CodeBlueContent.pediatricPALS, CodeBlueContent.neonatalResuscitation]),
+        Category(title: "Airway & Breathing", algorithms: [CodeBlueContent.respiratoryDistress, CodeBlueContent.pediatricRespiratoryDistress]),
+        Category(title: "Arrhythmias", algorithms: [CodeBlueContent.tachycardia, CodeBlueContent.pediatricTachycardia, CodeBlueContent.bradycardia, CodeBlueContent.pediatricBradycardia]),
+        Category(title: "Neurologic Emergencies", algorithms: [CodeBlueContent.acuteStroke, CodeBlueContent.pediatricStatusEpilepticus]),
+        Category(title: "Medical Emergencies", algorithms: [CodeBlueContent.sepsis, CodeBlueContent.pediatricShock]),
+        Category(title: "Quick Reference", algorithms: [CodeBlueContent.pediatricQuickReference])
     ]
     
     var body: some View {
@@ -104,11 +106,3 @@ private struct AlgorithmDetail: View {
     }
 }
 
-// MARK: - Extension on CodeBlueContent to expose the algorithms
-
-private extension CodeBlueContent {
-    /// Returns the built-in algorithms for display.
-    static var algorithms: [CodeBlueAlgorithm] {
-        [adultACLS, pediatricPALS]
-    }
-}
