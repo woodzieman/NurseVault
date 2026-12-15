@@ -114,6 +114,19 @@ struct AssistantChatView: View {
                 _ = try? await controller.ensureModelLoaded()
             }
         }
+        .onDisappear {
+            // Lifecycle corrective action (LIFECYCLE_FMEA F-PR-2): a dismissed
+            // Ask sheet or navigated-away surface must not leave the shared
+            // engine decoding an answer nobody can see — it burns battery and
+            // keeps the actor busy. Worse, if another surface starts its own
+            // generation meanwhile, the two decode loops interleave
+            // `llama_memory_clear`/decode calls on the one shared context
+            // (the engine awaits between tokens, so it is reentrant) and
+            // corrupt both answers. Cancelling here makes the teardown
+            // deterministic; the task's cancellation path marks any partial
+            // answer as stopped.
+            generationTask?.cancel()
+        }
     }
 
     private var config: AssistantSurfaceConfig {

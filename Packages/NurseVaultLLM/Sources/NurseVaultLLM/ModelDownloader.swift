@@ -157,6 +157,15 @@ public final class ModelDownloader {
     @ObservationIgnored private var rateSampleBytes: Int64 = 0
     @ObservationIgnored private var smoothedRate: Double = 0
 
+    // MARK: - Cold-relaunch event drain (pause/terminate → resume)
+
+    /// Session created by `handleBackgroundSessionRelaunch` to receive the
+    /// events the OS buffered while the app was terminated. Held until the
+    /// events are fully delivered.
+    private static var drainSession: URLSession?
+    /// The system completion handler, stored for the duration of the drain.
+    private static var drainCompletion: (() -> Void)?
+
     public init() {}
 
     // MARK: - Paths
@@ -567,6 +576,41 @@ public final class ModelDownloader {
         }
     }
 
+    /// Satisfies the iOS background-URLSession contract when the OS relaunches
+    /// a terminated app to deliver events buffered by
+    /// `backgroundSessionIdentifier` (`sessionSendsLaunchEvents = true`).
+    ///
+    /// Recreates a session with the same identifier so the OS redelivers the
+    /// events: the delegate moves any completed part files into their final
+    /// paths (the next download start verifies and skips them), and
+    /// `completionHandler` is called once everything has been delivered.
+    /// Without this, a relaunch-triggered completion delivers nothing and the
+    /// OS may suppress future event delivery for the session — the exact
+    /// "app paused mid-download, resumed after being killed" failure.
+    public static func handleBackgroundSessionRelaunch(completionHandler: @escaping () -> Void) {
+        drainCompletion = completionHandler
+        let config = URLSessionConfiguration.background(withIdentifier: backgroundSessionIdentifier)
+        let delegate = BackgroundDownloadDelegate(
+            onProgress: nil,
+            onPartFinished: nil,
+            onEventsFinished: {
+                Task { @MainActor in finishBackgroundSessionDrain() }
+            }
+        )
+        drainSession = URLSession(configuration: config, delegate: delegate, delegateQueue: nil)
+        log.info("recreated background session to drain relaunch events")
+    }
+
+    @MainActor
+    private static func finishBackgroundSessionDrain() {
+        let completion = drainCompletion
+        drainCompletion = nil
+        drainSession?.finishTasksAndInvalidate()
+        drainSession = nil
+        completion?()
+        log.info("background session drain complete")
+    }
+
     // MARK: - Progress / completion (driven by BackgroundDownloadDelegate)
 
     @MainActor private func updatePartProgress(bytesWrittenThisPart written: Int64) {
@@ -696,13 +740,18 @@ private final class BackgroundDownloadDelegate: NSObject, URLSessionDownloadDele
     // class free of mutable stored state for Swift 6's Sendable checking.
     private let onProgress: (@Sendable (_ bytesWrittenThisPart: Int64, _ totalExpectedThisPart: Int64) -> Void)?
     private let onPartFinished: (@Sendable (_ taskID: Int, _ partURL: URL?, _ error: (any Error & Sendable)?) -> Void)?
+    /// Fired once the OS has delivered every buffered event for a
+    /// cold-relaunch drain session (see `handleBackgroundSessionRelaunch`).
+    private let onEventsFinished: (@Sendable () -> Void)?
 
     init(
         onProgress: (@Sendable (_ bytesWrittenThisPart: Int64, _ totalExpectedThisPart: Int64) -> Void)?,
-        onPartFinished: (@Sendable (_ taskID: Int, _ partURL: URL?, _ error: (any Error & Sendable)?) -> Void)?
+        onPartFinished: (@Sendable (_ taskID: Int, _ partURL: URL?, _ error: (any Error & Sendable)?) -> Void)?,
+        onEventsFinished: (@Sendable () -> Void)? = nil
     ) {
         self.onProgress = onProgress
         self.onPartFinished = onPartFinished
+        self.onEventsFinished = onEventsFinished
         super.init()
     }
 
@@ -777,5 +826,6 @@ private final class BackgroundDownloadDelegate: NSObject, URLSessionDownloadDele
 
     func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) {
         Self.log.info("background session delivered all pending events")
+        onEventsFinished?()
     }
 }

@@ -3,6 +3,13 @@ import NurseVaultCore
 
 @main
 struct NurseVaultApp: App {
+    #if os(iOS)
+    /// Delivers background-URLSession events when the OS relaunches the app
+    /// after a model download finished following termination (pause/resume
+    /// corrective action — see LIFECYCLE_FMEA.md F-PR-1).
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    #endif
+
     @State private var library = Library()
     @State private var drugLibrary = DrugLibrary()
     @State private var merckLibrary = MerckTopicLibrary()
