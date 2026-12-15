@@ -41,7 +41,7 @@ func runRetrievalEval(args: [String]) -> Int {
         ("digoxin dosage", "Digoxin and Digitek", false),
         ("warfarin overdose vitamin K reversal", "Warfarin and Coumadin", true),
         ("amiodarone interactions", "Amiodarone and Cordarone", true),
-        ("furosemide nursing considerations", "Furosemide and Active-Medicated Specimen Kit", true),
+        ("furosemide nursing considerations", "Furosemide and Lasix", true),
         ("lisinopril for hypertension", "Lisinopril and Prinivil", true),
     ]
 
