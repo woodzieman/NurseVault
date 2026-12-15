@@ -37,6 +37,16 @@ User sections can be renamed, reordered (drag), or deleted at any time. All refe
 
 ---
 
+## Changes (v5.10.0)
+
+- **Added:** Assistant design system — semantic typography scale, match-strength/alert/message-role color tokens, canonical collection-tube color mapping, and reusable badge/chip components shared across the assistant surfaces.
+- **Added:** Confidence tier badge (strong/related/weak) under every grounded answer, derived from the top retrieval score.
+- **Added:** Tappable citations — a source row opens the full, untruncated cited text (drug monograph section, Merck/DSM topic, or book page range).
+- **Added:** One-tap follow-up suggestions under the latest answer, built from the cited documents.
+- **Added:** Per-scope transcript persistence and a single-generation lock; the Stop button cancels mid-generation and keeps the partial answer.
+- **Changed:** Multi-turn context is on by default — the assistant sees the 3 most recent messages (each truncated to 800 characters), so follow-ups like "and its side effects?" work; the Settings toggle remains as the off-switch.
+- **Fixed:** Background-session event drain and deterministic generation teardown (lifecycle FMEA).
+
 ## Changes (v5.9.0)
 
 - **Added:** Code Blue pediatric & neonatal content (2025 AHA/AAP guidelines): NRP neonatal resuscitation, pediatric respiratory distress, pediatric bradycardia, pediatric tachycardia, pediatric seizure/status epilepticus, pediatric shock & fluid resuscitation, and a pediatric/neonatal quick-reference card — 14 built-in algorithms total.
