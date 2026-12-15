@@ -79,16 +79,15 @@ struct VaultSettingsView: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
 
-                    // C-13: multi-turn context is opt-in — the default stays
-                    // single-turn (each question retrieved fresh) so the
-                    // on-device prompt stays small.
+                    // C-13: multi-turn context is on by default — the toggle
+                    // turns it off for strictly single-turn answers.
                     Toggle(isOn: Binding(
-                        get: { UserDefaults.standard.bool(forKey: "assistant.conversationContext.enabled") },
+                        get: { UserDefaults.standard.object(forKey: "assistant.conversationContext.enabled") as? Bool ?? true },
                         set: { UserDefaults.standard.set($0, forKey: "assistant.conversationContext.enabled") }
                     )) {
                         Label("Carry conversation context", systemImage: "bubble.left.and.bubble.right")
                     }
-                    Text("When on, the assistant sees the 3 most recent messages of the conversation, so follow-ups like \"and its side effects?\" work. Each message is truncated to keep the prompt small on the on-device model.")
+                    Text("On by default: the assistant sees the 3 most recent messages of the conversation, so follow-ups like \"and its side effects?\" work. Each message is truncated to keep the prompt small on the on-device model.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
 

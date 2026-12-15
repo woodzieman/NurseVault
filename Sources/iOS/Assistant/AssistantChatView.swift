@@ -72,7 +72,7 @@ private struct AssistantSurfaceConfig {
 /// - **C-11** tappable citations: a source row opens the full, untruncated text
 /// - **C-12** truncation detection via `GenerationMetrics.hitTokenLimit`, with a
 ///   "Continue" action that replays the grounded prompt statelessly
-/// - **C-13** opt-in multi-turn context (Settings → "Carry conversation context")
+/// - **C-13** multi-turn context (Settings → "Carry conversation context")
 /// - **C-15** friendly failure copy with the technical detail kept visible and
 ///   a Retry action that reuses the question
 /// - **C-16** one-tap follow-up suggestions under the latest answer
@@ -94,10 +94,10 @@ struct AssistantChatView: View {
     /// F10: decode stats are a tuning signal, not clinical information.
     /// Settings → AI Assistant → "Show performance stats" (default off).
     @AppStorage("assistant.metrics.enabled") private var showPerformanceStats = false
-    /// C-13: multi-turn context is opt-in (default off) — each question is
-    /// retrieved fresh, and the turns before it are only fed back when the
-    /// user has asked for it (Settings → AI Assistant).
-    @AppStorage("assistant.conversationContext.enabled") private var carryContext = false
+    /// C-13: multi-turn context is on by default — the turns before the
+    /// question are fed back with it unless the user turned this off
+    /// (Settings → AI Assistant).
+    @AppStorage("assistant.conversationContext.enabled") private var carryContext = true
 
     @State private var items: [AssistantChatItem] = []
     @State private var input = ""
@@ -552,7 +552,7 @@ struct AssistantChatView: View {
 
     /// Asks `question` (or re-asks the last one on retry). Retrieval is
     /// per-question either way; when "Carry conversation context" is on
-    /// (default off), the turns before the question are fed back with it
+    /// (on by default), the turns before the question are fed back with it
     /// (C-13).
     private func send(retry: Bool = false) {
         guard !isBusy else { return }
@@ -619,9 +619,9 @@ struct AssistantChatView: View {
                     ChatMessage(role: "system", content: prompt.systemPrompt)
                 ]
                 if carryContext {
-                    // C-13: opt-in multi-turn context — the turns before the
-                    // question being asked, each side truncated and capped so
-                    // the prompt stays small on a 2B model.
+                    // C-13: multi-turn context (on by default) — the turns
+                    // before the question being asked, each side truncated and
+                    // capped so the prompt stays small on a 2B model.
                     messages.append(contentsOf: conversationHistory())
                 }
                 messages.append(ChatMessage(role: "user", content: prompt.userPrompt))
