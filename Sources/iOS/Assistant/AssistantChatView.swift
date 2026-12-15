@@ -68,14 +68,22 @@ private struct AssistantSurfaceConfig {
 ///
 /// - **B-6** phase-labeled progress ("Searching references…" → "Writing answer…")
 /// - **B-7** Stop button during generation; the partial answer is kept and marked
+/// - **C-9** confidence tier badge (strong/related/weak) under every grounded answer
+/// - **C-11** tappable citations: a source row opens the full, untruncated text
 /// - **C-12** truncation detection via `GenerationMetrics.hitTokenLimit`, with a
 ///   "Continue" action that replays the grounded prompt statelessly
+/// - **C-13** opt-in multi-turn context (Settings → "Carry conversation context")
 /// - **C-15** friendly failure copy with the technical detail kept visible and
 ///   a Retry action that reuses the question
+/// - **C-16** one-tap follow-up suggestions under the latest answer
 /// - **D-18** resume-aware download panel (pieces already on disk are named)
 /// - **F10** the developer tok/s readout is gated behind a Settings toggle
 struct AssistantChatView: View {
     let scope: AssistantScope
+
+    /// GUI 5: the id of the zero-height sentinel below the transcript, so
+    /// "scroll to bottom" also reveals the follow-up chips.
+    private static let bottomAnchorID = "transcript-bottom"
 
     @Environment(DrugLibrary.self) private var drugs
     @Environment(MerckTopicLibrary.self) private var merckLibrary
@@ -86,6 +94,10 @@ struct AssistantChatView: View {
     /// F10: decode stats are a tuning signal, not clinical information.
     /// Settings → AI Assistant → "Show performance stats" (default off).
     @AppStorage("assistant.metrics.enabled") private var showPerformanceStats = false
+    /// C-13: multi-turn context is opt-in (default off) — each question is
+    /// retrieved fresh, and the turns before it are only fed back when the
+    /// user has asked for it (Settings → AI Assistant).
+    @AppStorage("assistant.conversationContext.enabled") private var carryContext = false
 
     @State private var items: [AssistantChatItem] = []
     @State private var input = ""
@@ -97,6 +109,10 @@ struct AssistantChatView: View {
     /// C-12: the grounded prompt of the latest answer, for stateless continuation.
     @State private var lastPrompt: GroundedPrompt?
     @State private var lastQuestion = ""
+    /// C-11: the cited excerpt whose full text the source viewer is showing.
+    @State private var sourceTarget: AssistantSource?
+    /// "New chat" confirmation — clearing a transcript is destructive.
+    @State private var showClearConfirm = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -261,6 +277,13 @@ struct AssistantChatView: View {
 
     private var chatPanel: some View {
         VStack(spacing: 0) {
+            // C-13 / GUI 5: the conversation's control strip — context status
+            // and the transcript controls. Collapses to nothing when there is
+            // no conversation yet and context is off.
+            if carryContext || !items.isEmpty {
+                chatHeader
+            }
+
             ScrollViewReader { proxy in
                 ScrollView {
                     VStack(spacing: 12) {
@@ -274,11 +297,47 @@ struct AssistantChatView: View {
                         ForEach(items) { item in
                             messageRow(item).id(item.id)
                         }
+                        // C-16: one-tap follow-ups under the latest answer.
+                        if !isBusy {
+                            suggestionChips(followUpSuggestions)
+                        }
+                        // GUI 5: the scroll target sits below the chips, so
+                        // "to bottom" reveals the whole latest turn.
+                        Color.clear
+                            .frame(height: 1)
+                            .id(Self.bottomAnchorID)
                     }
                     .padding()
                 }
+                .overlay(alignment: .bottomTrailing) {
+                    // GUI 5: jump-to-bottom when the user has scrolled up.
+                    // (Yielding to the user's scroll — an auto-follow that
+                    // stops when they scroll away — needs iOS 18
+                    // onScrollPhaseChange; on iOS 17 the follow is
+                    // unconditional while generating.)
+                    if items.count > 2 && !isBusy {
+                        Button {
+                            withAnimation { scrollToBottom(proxy) }
+                        } label: {
+                            Image(systemName: "chevron.down")
+                                .font(.subheadline.bold())
+                                .frame(width: 30, height: 30)
+                                .background(.thinMaterial, in: Circle())
+                        }
+                        .buttonStyle(.plain)
+                        .padding(.trailing, 12)
+                        .padding(.bottom, 8)
+                        .accessibilityLabel("Scroll to bottom")
+                    }
+                }
                 .onChange(of: items.count) { _, _ in
-                    if let last = items.last { proxy.scrollTo(last.id, anchor: .bottom) }
+                    scrollToBottom(proxy)
+                }
+                .onChange(of: items.last?.text) { _, _ in
+                    // GUI 5: the message count doesn't change during
+                    // streaming, so follow the answer on text changes instead.
+                    guard isBusy else { return }
+                    scrollToBottom(proxy)
                 }
             }
 
@@ -301,6 +360,46 @@ struct AssistantChatView: View {
             .padding()
             disclaimer
         }
+        .sheet(item: $sourceTarget) { source in
+            AssistantSourceView(source: source)
+        }
+        .confirmationDialog(
+            "Start a new chat?",
+            isPresented: $showClearConfirm,
+            titleVisibility: .visible
+        ) {
+            Button("Clear Transcript", role: .destructive) { startNewChat() }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("The current transcript will be removed from this device. Your references, the model, and vault data are not affected.")
+        }
+    }
+
+    /// C-13 / GUI 5: the context indicator tells the user that earlier turns
+    /// are feeding the model; "New chat" clears the transcript through the
+    /// existing persistence path.
+    private var chatHeader: some View {
+        HStack(spacing: 8) {
+            if carryContext {
+                Label("Following last 3 turns", systemImage: "bubble.left.and.bubble.right")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 8)
+            if !items.isEmpty {
+                Button {
+                    showClearConfirm = true
+                } label: {
+                    Label("New chat", systemImage: "square.and.pencil")
+                        .font(.caption)
+                }
+                .buttonStyle(.plain)
+                .disabled(isBusy)
+            }
+        }
+        .padding(.horizontal)
+        .padding(.vertical, 6)
     }
 
     /// C-15: human copy first, technical detail kept (for support), Retry
@@ -374,6 +473,12 @@ struct AssistantChatView: View {
                         .font(.caption2)
                         .foregroundStyle(.orange)
                 }
+                // C-9: name the match strength in words and a tint, derived
+                // from the top retrieval score — the badge is a property of
+                // the answer, never a UI decoration.
+                if let excerpts = item.excerpts, !excerpts.isEmpty {
+                    tierBadge(for: excerpts)
+                }
                 if item.wasStopped {
                     Label("Stopped — the answer above is partial.", systemImage: "stop.circle")
                         .font(.caption2)
@@ -410,9 +515,25 @@ struct AssistantChatView: View {
             VStack(alignment: .leading, spacing: 8) {
                 ForEach(Array(excerpts.enumerated()), id: \.offset) { index, excerpt in
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("[\(RetrievedExcerpt.label(for: index))] \(excerpt.documentTitle)"
-                             + (excerpt.sectionTitle.map { " — \($0)" } ?? ""))
-                            .font(.caption.bold())
+                        // C-11: the header row is the tap target — one tap
+                        // opens the full, untruncated text. The excerpt below
+                        // stays selectable, so copying and opening never
+                        // fight over the same gesture.
+                        Button {
+                            sourceTarget = AssistantSource(excerpt: excerpt, position: index)
+                        } label: {
+                            HStack(spacing: 4) {
+                                Text("[\(RetrievedExcerpt.label(for: index))] \(excerpt.documentTitle)"
+                                     + (excerpt.sectionTitle.map { " — \($0)" } ?? ""))
+                                    .font(.caption.bold())
+                                Spacer(minLength: 0)
+                                Image(systemName: "arrow.up.right.square")
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
                         Text(excerpt.text)
                             .font(.caption)
                             .textSelection(.enabled)
@@ -429,9 +550,10 @@ struct AssistantChatView: View {
 
     // MARK: Actions
 
-    /// Asks `question` (or re-asks the last one on retry). Single-turn
-    /// grounding: each question is retrieved fresh; earlier turns are not fed
-    /// back (avoids stale context and keeps prompts small on a 2B model).
+    /// Asks `question` (or re-asks the last one on retry). Retrieval is
+    /// per-question either way; when "Carry conversation context" is on
+    /// (default off), the turns before the question are fed back with it
+    /// (C-13).
     private func send(retry: Bool = false) {
         guard !isBusy else { return }
         let question = retry
@@ -493,15 +615,23 @@ struct AssistantChatView: View {
                 lastPrompt = prompt
 
                 // 3. Stream the answer.
+                var messages: [ChatMessage] = [
+                    ChatMessage(role: "system", content: prompt.systemPrompt)
+                ]
+                if carryContext {
+                    // C-13: opt-in multi-turn context — the turns before the
+                    // question being asked, each side truncated and capped so
+                    // the prompt stays small on a 2B model.
+                    messages.append(contentsOf: conversationHistory())
+                }
+                messages.append(ChatMessage(role: "user", content: prompt.userPrompt))
+
                 var streamed = ""
                 var sinceFlush = 0
                 var sincePersist = 0
                 var firstToken = true
                 for try await event in await controller.engine.generate(
-                    messages: [
-                        ChatMessage(role: "system", content: prompt.systemPrompt),
-                        ChatMessage(role: "user", content: prompt.userPrompt)
-                    ],
+                    messages: messages,
                     maxTokens: GroundingSampling.maxTokens,
                     temperature: GroundingSampling.temperature
                 ) {
@@ -667,6 +797,74 @@ struct AssistantChatView: View {
         if let tokPerSec { items[index].tokensPerSecond = tokPerSec }
         if let tokenCount { items[index].tokenCount = tokenCount }
         if let hitTokenLimit { items[index].hitTokenLimit = hitTokenLimit }
+    }
+
+    /// C-13: the conversation turns fed back with a new question when
+    /// "Carry conversation context" is on: everything before the current
+    /// question (the last user item), each side truncated to 800 characters
+    /// and capped at the 3 most recent messages, so the prompt stays small
+    /// on a 2B model.
+    private func conversationHistory() -> [ChatMessage] {
+        let currentIndex = items.lastIndex(where: { $0.role == .user }) ?? items.endIndex
+        return items[..<currentIndex]
+            .filter { !$0.text.isEmpty }
+            .suffix(3)
+            .map { item in
+                ChatMessage(
+                    role: item.role == .user ? "user" : "assistant",
+                    content: String(item.text.prefix(800))
+                )
+            }
+    }
+
+    /// C-16: the follow-up questions for the latest answer — built from the
+    /// documents it actually cited, so a chip can never lead outside the
+    /// grounding.
+    private var followUpSuggestions: [String] {
+        guard let last = items.last, last.role == .assistant else { return [] }
+        return FollowUpSuggestions.forAnswer(excerpts: last.excerpts, asked: lastQuestion)
+    }
+
+    @ViewBuilder
+    private func suggestionChips(_ suggestions: [String]) -> some View {
+        if !suggestions.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(suggestions, id: \.self) { suggestion in
+                    VaultChip(label: suggestion, icon: "questionmark.bubble") {
+                        input = suggestion
+                        send()
+                    }
+                }
+            }
+        }
+    }
+
+    /// C-9: the tier badge for one answer's excerpts.
+    private func tierBadge(for excerpts: [RetrievedExcerpt]) -> some View {
+        let tier = GroundingConfidence.tier(
+            topScore: excerpts.map(\.score).max() ?? 0,
+            hasExcerpts: true)
+        return VaultBadge(icon: tier.icon, label: tier.label, tint: tier.tint)
+            .accessibilityLabel("\(tier.label). \(tier.explanation)")
+    }
+
+    /// GUI 5: scroll the transcript to the sentinel below the chips, so one
+    /// tap (or one auto-follow) reveals the whole latest turn.
+    private func scrollToBottom(_ proxy: ScrollViewProxy) {
+        proxy.scrollTo(Self.bottomAnchorID, anchor: .bottom)
+    }
+
+    /// "New chat": clears the transcript through the existing persistence
+    /// path — an empty snapshot overwrites the saved file, so a relaunch
+    /// also starts empty.
+    private func startNewChat() {
+        guard !isBusy else { return }
+        items = []
+        lastQuestion = ""
+        lastPrompt = nil
+        errorMessage = nil
+        errorDetail = nil
+        persistTranscript()
     }
 }
 
