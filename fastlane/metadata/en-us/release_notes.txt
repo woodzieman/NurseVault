@@ -1,6 +1,2 @@
-• New: AI assistant answers from the app's references first; when nothing matches it answers from general knowledge and clearly says so
-• New: "Thinking…" indicator while the model prepares its answer
-• New: tokens-per-second shown after each AI response
-• New: Settings toggle to show or suppress model reasoning steps
-• Fixed: AI model download now continues with the screen locked (background transfer); progress updates reliably
-• Fixed: the professional-use agreement screen could hang after tapping "I Agree"
+• Improved: drug reference data quality — removed 10 corrupted duplicate monographs and cleaned up brand lists, so searches like Abraxane, Levophed, and Lasix land on the right drug every time
+• Improved: Apple Watch drug reference rebuilt with the cleaned data

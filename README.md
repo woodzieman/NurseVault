@@ -37,6 +37,12 @@ User sections can be renamed, reordered (drag), or deleted at any time. All refe
 
 ---
 
+## Changes (v5.10.1)
+
+- **Fixed:** Drug library data curation — removed 10 corrupted duplicate monographs whose folder names were mid-sentence OCR fragments ("Als", "Bances", "Breath", "Cles", "Spertuzumab") or pronunciation respellings ("Nor-Ep-I-Nef-Rin", "Par-Ox-E-Teen" and siblings); each drug keeps its full healthy monograph.
+- **Fixed:** The furosemide card is now "Furosemide and Lasix" — specimen-kit artifacts and unverifiable brand entries dropped from its brand list.
+- **Changed:** Apple Watch drug reference rebuilt: 2,546 entries (was 2,556), round-trip verified; Abraxane/Pantoloc brand queries preserved on their paclitaxel/pantoprazole cards.
+
 ## Changes (v5.10.0)
 
 - **Added:** Assistant design system — semantic typography scale, match-strength/alert/message-role color tokens, canonical collection-tube color mapping, and reusable badge/chip components shared across the assistant surfaces.
