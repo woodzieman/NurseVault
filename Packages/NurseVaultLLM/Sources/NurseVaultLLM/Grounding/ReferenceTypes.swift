@@ -48,6 +48,22 @@ public struct RetrievedExcerpt: Sendable, Hashable {
     public let wasTruncated: Bool
     public let score: Double
 
+    public init(
+        documentID: String,
+        documentTitle: String,
+        sectionTitle: String?,
+        text: String,
+        wasTruncated: Bool,
+        score: Double
+    ) {
+        self.documentID = documentID
+        self.documentTitle = documentTitle
+        self.sectionTitle = sectionTitle
+        self.text = text
+        self.wasTruncated = wasTruncated
+        self.score = score
+    }
+
     public static func label(for index: Int) -> String { "S\(index + 1)" }
 }
 

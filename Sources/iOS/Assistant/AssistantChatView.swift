@@ -107,6 +107,12 @@ struct AssistantChatView: View {
                 chatPanel
             }
         }
+        .task {
+            // F-PR-3: restore the persisted transcript on appear — chat state
+            // is @State-only, so a termination while backgrounded would
+            // otherwise lose it.
+            items = AssistantTranscriptStore.load(scope: scope)
+        }
         .task(id: controller.modelState) {
             // Auto-load on first appearance when a model file is available
             // (bundled copy or a previous verified download).
@@ -126,6 +132,11 @@ struct AssistantChatView: View {
             // deterministic; the task's cancellation path marks any partial
             // answer as stopped.
             generationTask?.cancel()
+            // F-PR-3: snapshot the transcript while the State storage is
+            // still alive — the task's own teardown runs after this callback,
+            // once the storage may be released.
+            persistTranscript(
+                inFlightID: isBusy ? items.last(where: { $0.role == .assistant })?.id : nil)
         }
     }
 
@@ -434,12 +445,34 @@ struct AssistantChatView: View {
             items.append(AssistantChatItem(role: .user, text: question))
         }
         lastQuestion = question
+        // F-PR-3: the question must survive a termination before the first
+        // token, so snapshot the transcript as it is handed to the engine.
+        persistTranscript()
 
         isBusy = true
-        generationTask = Task { @MainActor in
+        // Single-generation lock (lifecycle FMEA F-PR-2): take the engine
+        // from the previous owner — cancel its task and wait for its actual
+        // exit before the first token, so the two decode loops never share
+        // the reentrant context (the engine awaits between tokens, so it is
+        // reentrant and interleaved calls corrupt both answers).
+        let previous = controller.claimGeneration()
+        let task = Task { @MainActor in
             defer {
                 isBusy = false
                 generationTask = nil
+                // A cancelled task's snapshot is already on disk (onDisappear
+                // persists while the State storage is still alive, and the
+                // throttled saves cover termination mid-answer), so only a
+                // clean finish re-snapshots.
+                if !Task.isCancelled {
+                    persistTranscript()
+                }
+            }
+            if let previous {
+                _ = await previous.value
+                // The takeover wait is itself cancellable: if this surface was
+                // torn down while waiting, stop before the first token.
+                guard !Task.isCancelled else { return }
             }
             do {
                 // 1. Retrieve + assemble the prompt (phase: searching). When
@@ -462,6 +495,7 @@ struct AssistantChatView: View {
                 // 3. Stream the answer.
                 var streamed = ""
                 var sinceFlush = 0
+                var sincePersist = 0
                 var firstToken = true
                 for try await event in await controller.engine.generate(
                     messages: [
@@ -484,6 +518,15 @@ struct AssistantChatView: View {
                         if sinceFlush >= 6 {
                             updateAssistant(at: assistantIndex, text: streamed)
                             sinceFlush = 0
+                        }
+                        // F-PR-3: snapshot the partial answer on a coarser
+                        // cadence (~every 24 tokens) so a termination
+                        // mid-generation restores the question and the answer
+                        // so far, marked as stopped.
+                        sincePersist += 1
+                        if sincePersist >= 24 {
+                            persistTranscript(inFlightID: items[assistantIndex].id)
+                            sincePersist = 0
                         }
                     case .metrics(let metrics):
                         updateAssistant(
@@ -510,6 +553,8 @@ struct AssistantChatView: View {
                 }
             }
         }
+        controller.setActiveGeneration(task)
+        generationTask = task
     }
 
     /// Continues an answer that hit the token limit (C-12). The engine is
@@ -523,14 +568,25 @@ struct AssistantChatView: View {
         let partial = items[index].text
 
         isBusy = true
-        generationTask = Task { @MainActor in
+        // Single-generation lock (lifecycle FMEA F-PR-2): take the engine
+        // from the previous owner before the first token (see send()).
+        let previous = controller.claimGeneration()
+        let task = Task { @MainActor in
             defer {
                 isBusy = false
                 generationTask = nil
+                if !Task.isCancelled {
+                    persistTranscript()
+                }
+            }
+            if let previous {
+                _ = await previous.value
+                guard !Task.isCancelled else { return }
             }
             do {
                 var streamed = ""
                 var sinceFlush = 0
+                var sincePersist = 0
                 for try await event in await controller.engine.generate(
                     messages: [
                         ChatMessage(role: "system", content: prompt.systemPrompt),
@@ -549,6 +605,11 @@ struct AssistantChatView: View {
                         if sinceFlush >= 6 {
                             updateAssistant(at: index, text: partial + streamed)
                             sinceFlush = 0
+                        }
+                        sincePersist += 1
+                        if sincePersist >= 24 {
+                            persistTranscript(inFlightID: items[index].id)
+                            sincePersist = 0
                         }
                     case .metrics(let metrics):
                         updateAssistant(
@@ -571,6 +632,16 @@ struct AssistantChatView: View {
                 }
             }
         }
+        controller.setActiveGeneration(task)
+        generationTask = task
+    }
+
+    /// Persists a transcript snapshot (lifecycle FMEA F-PR-3). An item whose
+    /// id is passed as `inFlightID` is the one still being generated into:
+    /// it is stored without a completion marker, so a restore re-marks it as
+    /// stopped (the app died or the surface was torn down mid-answer).
+    private func persistTranscript(inFlightID: UUID? = nil) {
+        AssistantTranscriptStore.save(scope: scope, items: items, inFlightID: inFlightID)
     }
 
     /// B-7 fallback marker for cancellations that land before (or during) the

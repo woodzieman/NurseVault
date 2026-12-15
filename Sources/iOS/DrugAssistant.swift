@@ -132,6 +132,35 @@ final class AssistantController {
         // Chat is only reachable once loaded; fall back to the bundled model's needs.
         return GroundingPromptBuilder.modelRequiresNoThinking(modelFileName: ModelDownloader.bundledModelName)
     }
+
+    // MARK: - Single-generation lock (lifecycle FMEA F-PR-2)
+
+    /// The one in-flight generation owner across all surfaces. The engine is
+    /// a single shared, reentrant context: two both-alive surfaces would
+    /// interleave `llama_memory_clear`/decode calls on the one context and
+    /// corrupt both answers (lifecycle FMEA F-PR-2 residual risk — the
+    /// onDisappear cancel only covers teardown, not a second surface
+    /// starting its own generation while the first is still alive).
+    @ObservationIgnored private var ownerTask: Task<Void, Never>?
+
+    /// Takes over the generation slot: removes the previous owner (if any),
+    /// cancels it, and returns it, so the caller can await its actual exit
+    /// before its first decode call. A finished task completes immediately,
+    /// so a stale slot is harmless — the next claimant's await returns at
+    /// once, and at most one decode loop is ever alive on the engine.
+    func claimGeneration() -> Task<Void, Never>? {
+        let previous = ownerTask
+        ownerTask = nil
+        previous?.cancel()
+        return previous
+    }
+
+    /// Registers the new owner. Called after the caller creates its task, so
+    /// the slot always names the latest claimant; the claimant's own body
+    /// then waits for the previous owner to exit before its first token.
+    func setActiveGeneration(_ task: Task<Void, Never>) {
+        ownerTask = task
+    }
 }
 
 // MARK: - Ask sheet

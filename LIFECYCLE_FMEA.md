@@ -55,26 +55,47 @@ reentrant — a second generation started from another surface could interleave
 `llama_memory_clear`/decode calls on the one shared context, corrupting both
 answers (KV-cache trampling).
 
-**Corrective action (landed):** `AssistantChatView` cancels `generationTask`
-in `.onDisappear`; the existing cancellation path marks any partial answer
-"Stopped — the answer above is partial." (B-7).
+**Corrective action (landed):**
+- `AssistantChatView` cancels `generationTask` in `.onDisappear`; the existing
+  cancellation path marks any partial answer "Stopped — the answer above is
+  partial." (B-7).
+- Single-generation lock on `AssistantController`: the controller holds one
+  `ownerTask` slot. `claimGeneration()` evicts and cancels the previous owner
+  and returns it; the new owner then awaits the previous owner's actual exit
+  (`previous.value`) before its first decode call, so two decode loops never
+  share the reentrant context. `setActiveGeneration(_:)` registers the new
+  task after creation, so the slot always names the latest claimant. Two
+  *both-alive* surfaces (iPad split view) can no longer generate concurrently:
+  the second takes the engine and the first is torn down.
 
-**Residual risk / follow-up:** two *both-alive* surfaces (iPad split view)
-could still generate concurrently. Recommended next step: a
-single-generation lock on `AssistantController` (new generation cancels the
-previous one).
+### F-PR-3 — Conversation loss on pause → terminate → resume (RPN 32) — FIXED
 
-### F-PR-3 — Conversation loss on pause → terminate → resume (RPN 32) — DOCUMENTED
-
-Chat state (`items`, `lastPrompt`, `lastQuestion`) is `@State`-only; a
-termination while backgrounded loses the transcript, and resume shows an
+Chat state (`items`, `lastPrompt`, `lastQuestion`) was `@State`-only; a
+termination while backgrounded lost the transcript, and resume showed an
 empty chat. Model state self-heals (singleton resets; `.task(id:)`
 auto-reload reloads from disk).
 
-**Recommendation (follow-up, not landed):** persist a per-scope transcript
-(JSON in Application Support) and restore on appear, marking the last
-partial answer as stopped. Optionally unload the engine on `.background`
-(audit F8 / the C3 note) to reduce jetsam likelihood in the first place.
+**Corrective action (landed):**
+- New `AssistantTranscriptStore` persists a per-scope transcript as JSON under
+  `Application Support/AssistantTranscripts` (`library.json` for the
+  library-wide surface, one defensively-sanitized file per drug folder).
+  Atomic writes; failures are non-fatal — an uncached transcript on next
+  launch is an acceptable degradation, mirroring `PdfBookTextStore`'s
+  failure semantics.
+- Snapshots are taken on send, on `.onDisappear` (while the State storage is
+  still alive), on the generation's clean-finish path, and on a coarser
+  cadence (~every 24 tokens) during a long generation.
+- The view restores on appear (unkeyed `.task`). Transient state
+  (`isThinking`/`phase`) is deliberately not persisted — a restored answer
+  always renders as finished text. An item still being generated at the last
+  save is stored without a completion marker (`inFlightID`), and the restore
+  re-marks it as stopped, so a partial answer is never shown as finished.
+- `RetrievedExcerpt` gets a public memberwise initializer so citations
+  survive a restore.
+
+**Residual risk / follow-up:** optionally unload the engine on `.background`
+(audit F8 / the C3 note) to reduce jetsam likelihood in the first place —
+still an open option, not landed.
 
 ### F-PR-4 — Vault staleness after a long pause (RPN 18) — MITIGATED, no action
 
@@ -95,8 +116,9 @@ terminated instead of suspended, F-PR-3 applies.
 
 ## Verification
 
-- `swift build` (NurseVaultLLM) — see commit for result.
-- `xcodebuild` generic/iOS device build — see commit for result.
+- `swift build` + `swift test` (NurseVaultLLM) — 30/30 tests passing.
+- `xcodebuild` generic builds — iOS (NurseVault), macOS (NurseVault),
+  watchOS (NurseVault Watch, NurseVault Watch Widget): all succeeded.
   (Simulator builds fail on the vendored `llama.xcframework` lacking a
   simulator slice — pre-existing, unrelated to this change.)
 - Device test script for F-PR-1: start a model download → force-quit the app
@@ -105,4 +127,10 @@ terminated instead of suspended, F-PR-3 applies.
   names the completed piece(s).
 - Device test script for F-PR-2: start generating → dismiss the Ask sheet →
   confirm CPU/GPU activity stops within ~1 s and a re-opened sheet starts
-  clean.
+  clean. Open two surfaces (iPad split view) and generate from both: the
+  second takes the engine, the first is torn down, and neither answer is
+  corrupted.
+- Device test script for F-PR-3: start generating → terminate the app
+  mid-answer → relaunch → the question and the partial answer are restored,
+  marked "Stopped — the answer above is partial." A finished transcript
+  survives a background → terminate cycle unchanged.
