@@ -37,6 +37,13 @@ User sections can be renamed, reordered (drag), or deleted at any time. All refe
 
 ---
 
+## Changes (v5.11.0)
+
+- **Added:** "Thinking" and "Use app data" pill toggles in the assistant's control strip (always visible above the transcript). Thinking shares its key with Settings → AI Assistant; "Use app data" (on by default) can be turned off to answer purely from the model's general knowledge — no retrieval, no citations, every answer badged ungrounded — via a dedicated `GroundingPromptBuilder.buildGeneralKnowledge` prompt. Mirrored by a "Use bundled references" row in Settings.
+- **Changed:** the AI Assistant tab hides the sidebar's universal search field; the chat's own text field is the only input on that surface (a lingering query is cleared on tab switch, so the chat can never strand behind invisible results).
+- **Changed:** the chat keyboard can be minimized — drag the transcript down (interactive scroll-dismiss) or tap anywhere in it; in-transcript buttons (sources, Continue, follow-ups) keep their taps.
+- **Changed:** the disclaimer below the input drops once the first message exists (the setup panel still shows it before first use), and the control strip no longer collapses on empty chats.
+
 ## Changes (v5.10.1)
 
 - **Fixed:** Drug library data curation — removed 10 corrupted duplicate monographs whose folder names were mid-sentence OCR fragments ("Als", "Bances", "Breath", "Cles", "Spertuzumab") or pronunciation respellings ("Nor-Ep-I-Nef-Rin", "Par-Ox-E-Teen" and siblings); each drug keeps its full healthy monograph.

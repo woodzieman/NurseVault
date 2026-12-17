@@ -1,2 +1,4 @@
-• Improved: drug reference data quality — removed 10 corrupted duplicate monographs and cleaned up brand lists, so searches like Abraxane, Levophed, and Lasix land on the right drug every time
-• Improved: Apple Watch drug reference rebuilt with the cleaned data
+• Added: two toggles above the AI chat — "Thinking" lets reasoning-capable models show their reasoning, and "Use app data" switches answers between the bundled references and general knowledge
+• Changed: the AI tab is now search-bar-free — just the conversation field, for a cleaner chat
+• Changed: the keyboard can be minimized in the chat — drag the conversation down or tap it to hide the keyboard
+• Improved: the experimental-AI note steps aside after your first message, giving the conversation more reading space
