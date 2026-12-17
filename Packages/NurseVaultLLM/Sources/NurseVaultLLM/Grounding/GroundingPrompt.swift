@@ -83,6 +83,29 @@ public enum GroundingPromptBuilder {
     answer is general knowledge rather than reference text.
     """
 
+    /// System prompt for general-knowledge-only mode: the user has turned the
+    /// app's references off (chat header / Settings → AI Assistant), so no
+    /// retrieval ran and no excerpts exist. Unlike `fallbackSystemPrompt`
+    /// (retrieval found nothing), this mode must not claim the bundled
+    /// references were consulted or came up empty — they were never used.
+    public static let generalKnowledgeSystemPrompt = """
+    You are a clinical reference assistant built into a nursing reference app. \
+    The user has turned the app's bundled references off, so you are answering \
+    purely from your general medical knowledge.
+
+    Rules:
+    1. Answer the question helpfully and accurately from general knowledge.
+    2. Do not cite or claim to consult any reference sources — none were \
+    provided with this question.
+    3. Flag doses, rates, intervals, and lab values that vary by institution \
+    or protocol as approximate, and remind the reader to verify against the \
+    full reference and facility protocol.
+    4. Be concise: short paragraphs or bullets, no sign-off.
+
+    The reader is a nurse who will verify independently; make clear that this \
+    answer is general knowledge rather than reference text.
+    """
+
     /// Hybrid-reasoning models (Qwen3 family) otherwise leak chain-of-thought
     /// into the answer — "1. Analyze the Request…" can consume the entire token
     /// budget before any content is produced. Appending this suffix to a user
@@ -145,6 +168,28 @@ public enum GroundingPromptBuilder {
         """
 
         return GroundedPrompt(systemPrompt: systemPrompt, userPrompt: userPrompt, excerpts: excerpts)
+    }
+
+    /// Builds a prompt for general-knowledge-only mode (the "use app data"
+    /// toggle is off): no retrieval runs, no excerpts exist, and the result
+    /// carries `isUngrounded == true` so the UI badges the answer as general
+    /// knowledge with no sources.
+    ///
+    /// - Parameter disableThinking: Appends the `/no_think` control suffix to
+    ///   the question for models that leak reasoning otherwise (see
+    ///   `modelRequiresNoThinking(modelFileName:)`).
+    public static func buildGeneralKnowledge(
+        question: String,
+        disableThinking: Bool = false
+    ) -> GroundedPrompt {
+        var effectiveQuestion = question.trimmingCharacters(in: .whitespacesAndNewlines)
+        if disableThinking { effectiveQuestion += " \(noThinkingSuffix)" }
+        return GroundedPrompt(
+            systemPrompt: generalKnowledgeSystemPrompt,
+            userPrompt: "Question: \(effectiveQuestion)",
+            excerpts: [],
+            isUngrounded: true
+        )
     }
 }
 

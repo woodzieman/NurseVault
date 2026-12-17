@@ -75,7 +75,19 @@ struct VaultSettingsView: View {
                     )) {
                         Label("Show reasoning steps", systemImage: "brain")
                     }
-                    Text("When enabled, models that support chain-of-thought (e.g., Qwen3) will show their reasoning process before the final answer. MedGemma 2 does not use this — answers appear immediately.")
+                    Text("When enabled, models that support chain-of-thought (e.g., Qwen3) will show their reasoning process before the final answer. MedGemma 2 does not use this — answers appear immediately. Also available as a pill toggle above the chat.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+
+                    // Answer-mode toggle shared with the chat header's "Use app
+                    // data" pill: grounding against the bundled references on/off.
+                    Toggle(isOn: Binding(
+                        get: { UserDefaults.standard.object(forKey: "assistant.useAppData.enabled") as? Bool ?? true },
+                        set: { UserDefaults.standard.set($0, forKey: "assistant.useAppData.enabled") }
+                    )) {
+                        Label("Use bundled references", systemImage: "books.vertical")
+                    }
+                    Text("On by default: answers are grounded in the bundled drug monographs, Merck Manual, DSM-5-TR, lab ranges, and books, with sources shown. When off, the assistant answers purely from the model's general knowledge — no retrieval, no citations — and badges every answer accordingly. Also available as a pill toggle above the chat.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
 

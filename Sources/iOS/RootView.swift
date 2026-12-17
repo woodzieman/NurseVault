@@ -237,8 +237,16 @@ struct RootView: View {
             // the rows (list text shows through the glass). A pinned field
             // also pairs with the results screen's own field, so typing
             // continues where the keyboard is once results take over.
+            //
+            // The AI Assistant tab hides it: that surface is a focused chat,
+            // so only its own conversation text field stays on screen. (The
+            // `selection` onChange below already clears any lingering query,
+            // so the detail column shows the chat — never stale results with
+            // no visible field left to clear them.)
             VStack(spacing: 10) {
-                VaultSearchField(text: $localSearchText)
+                if selection != .aiAssistant {
+                    VaultSearchField(text: $localSearchText)
+                }
                 sidebarList
             }
             #else

@@ -98,6 +98,18 @@ struct AssistantChatView: View {
     /// question are fed back with it unless the user turned this off
     /// (Settings → AI Assistant).
     @AppStorage("assistant.conversationContext.enabled") private var carryContext = true
+    /// Thinking control, shared with Settings → AI Assistant ("Show reasoning
+    /// steps"): when on, models that support chain-of-thought (Qwen3 family)
+    /// may reason before answering. Read per question in `send()` via
+    /// `AssistantController.disableThinkingForCurrentModel`.
+    @AppStorage("assistant.thinking.enabled") private var thinkingEnabled = false
+    /// Whether answers are grounded in the app's bundled references. Off →
+    /// general-knowledge-only mode: no retrieval runs, no citations, and every
+    /// answer is badged ungrounded. Shared with Settings → AI Assistant.
+    @AppStorage("assistant.useAppData.enabled") private var useAppData = true
+    /// Focus of the conversation field — drives keyboard visibility so the
+    /// transcript can minimize it (drag-to-dismiss + tap-to-dismiss).
+    @FocusState private var inputFocused: Bool
 
     @State private var items: [AssistantChatItem] = []
     @State private var input = ""
@@ -277,12 +289,11 @@ struct AssistantChatView: View {
 
     private var chatPanel: some View {
         VStack(spacing: 0) {
-            // C-13 / GUI 5: the conversation's control strip — context status
-            // and the transcript controls. Collapses to nothing when there is
-            // no conversation yet and context is off.
-            if carryContext || !items.isEmpty {
-                chatHeader
-            }
+            // C-13 / GUI 5: the conversation's control strip — context status,
+            // the thinking / app-data toggles, and the transcript controls.
+            // Always visible: it now owns the two answer-mode toggles, which
+            // must stay reachable even in an empty conversation.
+            chatHeader
 
             ScrollViewReader { proxy in
                 ScrollView {
@@ -309,6 +320,13 @@ struct AssistantChatView: View {
                     }
                     .padding()
                 }
+                // Keyboard control: dragging the transcript down minimizes the
+                // keyboard interactively (Messages-style), and tapping anywhere
+                // in the transcript dismisses it outright, so the conversation
+                // can be read full-screen. Buttons inside the transcript (sources,
+                // Continue, chips) keep their own taps — a child gesture wins.
+                .scrollDismissesKeyboard(.interactively)
+                .onTapGesture { inputFocused = false }
                 .overlay(alignment: .bottomTrailing) {
                     // GUI 5: jump-to-bottom when the user has scrolled up.
                     // (Yielding to the user's scroll — an auto-follow that
@@ -347,6 +365,7 @@ struct AssistantChatView: View {
             HStack {
                 TextField(config.placeholder, text: $input, axis: .vertical)
                     .textFieldStyle(.roundedBorder)
+                    .focused($inputFocused)
                     .onSubmit { send() }
                 if isBusy {
                     // B-7: the engine checks Task.isCancelled between tokens and
@@ -358,7 +377,13 @@ struct AssistantChatView: View {
                 }
             }
             .padding()
-            disclaimer
+            // The disclaimer stays until the first message, then drops so the
+            // transcript gets the reading space (its terms are still shown on
+            // the setup panel before the chat is ever used, and per-answer
+            // badges keep the "verify independently" message where it counts).
+            if items.isEmpty {
+                disclaimer
+            }
         }
         .sheet(item: $sourceTarget) { source in
             AssistantSourceView(source: source)
@@ -378,6 +403,11 @@ struct AssistantChatView: View {
     /// C-13 / GUI 5: the context indicator tells the user that earlier turns
     /// are feeding the model; "New chat" clears the transcript through the
     /// existing persistence path.
+    ///
+    /// The two pill toggles set the answer mode for the *next* question:
+    /// "Thinking" (shared key with Settings → AI Assistant) and "Use app data"
+    /// (grounding against the bundled references on/off — off answers purely
+    /// from general knowledge and badges every answer accordingly).
     private var chatHeader: some View {
         HStack(spacing: 8) {
             if carryContext {
@@ -387,6 +417,18 @@ struct AssistantChatView: View {
                     .lineLimit(1)
             }
             Spacer(minLength: 8)
+            Toggle(isOn: $thinkingEnabled) {
+                Label("Thinking", systemImage: "brain")
+            }
+            .toggleStyle(.button)
+            .controlSize(.small)
+            .font(.caption2)
+            Toggle(isOn: $useAppData) {
+                Label("Use app data", systemImage: "books.vertical")
+            }
+            .toggleStyle(.button)
+            .controlSize(.small)
+            .font(.caption2)
             if !items.isEmpty {
                 Button {
                     showClearConfirm = true
@@ -600,10 +642,19 @@ struct AssistantChatView: View {
                 // 1. Retrieve + assemble the prompt (phase: searching). When
                 //    nothing relevant is found, the result is an ungrounded
                 //    prompt: the model answers from general knowledge and says
-                //    so.
-                var service = GroundingService(provider: makeProvider())
-                service.disableThinking = controller.disableThinkingForCurrentModel
-                let prompt = await service.groundedPrompt(for: question)
+                //    so. With "Use app data" off, retrieval is skipped
+                //    entirely: the question goes straight to the model as a
+                //    general-knowledge prompt (badged ungrounded, no sources).
+                let prompt: GroundedPrompt
+                if useAppData {
+                    var service = GroundingService(provider: makeProvider())
+                    service.disableThinking = controller.disableThinkingForCurrentModel
+                    prompt = await service.groundedPrompt(for: question)
+                } else {
+                    prompt = GroundingPromptBuilder.buildGeneralKnowledge(
+                        question: question,
+                        disableThinking: controller.disableThinkingForCurrentModel)
+                }
                 try Task.checkCancellation()
 
                 // 2. Attach sources (when any) up front so they render while
