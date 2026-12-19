@@ -117,3 +117,21 @@ See `.davis16_plan.json` for per-card provenance.
 3. Resolve the xcframework fresh-clone gap (finding 3).
 4. Delete remaining fragment folders (finding 4).
 5. Add `DrugReferenceTests` (finding 5), then macOS + UI-test gates.
+
+## Resolution (2026-12-19, same day)
+
+All findings fixed and committed (`dc8f797`):
+
+1. Working tree committed; `.gitignore` now covers `*.pdf`, import
+   artifacts, and `.asc/artifacts/`.
+2. Watch drug reference rebuilt — 2,543 entries, round-trip verified.
+3. `llama` is now a checksummed remote SwiftPM binary target (b13037);
+   verified by deleting local artifacts and rebuilding.
+4. All 14 fragment folders deleted after twin verification.
+5. `DrugInfoParser` extracted to NurseVaultCore with 5 unit tests
+   (Core suite now 14/14).
+6. `PrivacyInfo.xcprivacy` added for app/watch/widget; verified in the
+   built bundle. (Still confirm required-reason declarations at
+   submission if new APIs are added.)
+7. Sidebar toggle labeled; remaining accessibility work is a manual
+   VoiceOver pass, which cannot be automated here.
