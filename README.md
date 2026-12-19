@@ -39,9 +39,11 @@ User sections can be renamed, reordered (drag), or deleted at any time. All refe
 
 ## Changes (v5.12.0)
 
-- **Added:** Davis's Drug Guide for Nurses, 16th ed., hybrid import — 165 Davis-sourced cards refreshed, 11 new cards, 360 newer Merck cards kept untouched (2,544 cards total); watch drug reference rebuilt.
+- **Added:** Davis's Drug Guide for Nurses, 16th ed., hybrid import — 165 Davis-sourced cards refreshed, 11 new cards, 360 newer Merck cards kept untouched; a Magnesium Sulfate card was added.
+- **Fixed:** Drug-library curation — 35 pronunciation-respelling duplicate monographs removed (each drug keeps one full healthy card), OCR name artifacts corrected, and the orphaned `DrugInfoIV` dataset deleted. The library stands at 2,509 cards, and the watch drug reference was rebuilt to match (round-trip verified, cross-checked 1:1 against `DrugInfo/`).
 - **Changed:** `DrugInfoParser` moved into NurseVaultCore with unit tests; Davis Pharmacokinetics/Interactions/Evaluation sections now parse as their own sections.
-- **Fixed:** LLM template application freed its C strings correctly (`free`, not `unlink`); calculator WebView blocks non-file navigation; in-flight drug parse deduplication.
+- **Changed:** Clinical Calculators rewritten as native Swift — 36 specs (was 15) transcribed from the Merck sources (CHADS2-VASc, Apgar, Glasgow, BISAP, PERC, Centor/McIsaac, Wells DVT/PE, qSOFA, cell counts, gradients, and more). iPhone routes native-first with the HTML WebView only for unported calculators; watch and iPhone share one catalog and detail view.
+- **Fixed:** LLM template application freed its C strings correctly (`free`, not `unlink`); calculator WebView blocks non-file navigation; in-flight drug parse deduplication; second-pass audit findings (download-URL handling, VoiceOver labels on decorative icons, path-safe build scripts).
 - **Added:** `PrivacyInfo.xcprivacy` for app/watch/widget; llama.cpp xcframework is now a checksummed remote SwiftPM binary target.
 
 ## Changes (v5.11.0)
@@ -613,16 +615,21 @@ refactors:
    search debounce, diagnostics, and content-cache eviction are shared.
 
 **Watch side — native clinical calculators:** watchOS has no WKWebView, so the
-watch cannot render the 174 HTML calculator pages (iPhone keeps those). Instead
-the watch ships a curated **native** set of 15 high-value calculators whose
-formulas were transcribed and verified against their source files in
-`ClinicalCalculators/Data/` (anion gap ± albumin correction, calculated
-osmolality, Katz-corrected sodium, hyponatremia correction rate, sodium
-deficit, TBW weight-only & Watson, Parkland, Cockcroft-Gault SI, measured
-CrCl, FENa, MELD, corrected calcium, Du Bois BSA).
+watch cannot render the 174 HTML calculator pages. Instead the watch — and,
+native-first, the iPhone — ships a curated **native** set of 36 calculators
+whose formulas were transcribed and verified against their source files in
+`ClinicalCalculators/Data/`. Batch 1: anion gap ± albumin correction,
+calculated osmolality, Katz-corrected sodium, hyponatremia correction rate,
+sodium deficit, TBW weight-only & Watson, Parkland, Cockcroft-Gault SI,
+measured CrCl, FENa, MELD, corrected calcium, Du Bois BSA. Batch 2:
+CHADS2-VASc, Apgar, Glasgow, BISAP, PERC, Centor/McIsaac, Wells DVT/PE,
+qSOFA, absolute cell counts, SAAG, A-a & delta-delta gradients, water
+deficit, IBW, BMI, MAP, shock index.
 
-All specs live in `Packages/NurseVaultCore/Sources/NurseVaultCore/WatchCalculators.swift`
-(`WatchCalculatorCatalog`). **Adding a calculator = adding one spec entry**
+All specs live in `Packages/NurseVaultCore/Sources/NurseVaultCore/`
+(`WatchCalculatorCatalog` in `WatchCalculators.swift`, batch 2 in
+`CalculatorSpecs2.swift`); the shared `NativeCalculatorDetailView` renders
+results on both platforms. **Adding a calculator = adding one spec entry**
 (title, category, fields, pure compute closure, source-file attribution) — the
 watch list/detail UI renders from the catalog with no further changes.
 Every result screen shows its formula/source and a verify-per-protocol

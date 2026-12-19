@@ -1,5 +1,30 @@
 # Changes Summary — Nurse Vault (Nov 3, 2026)
 
+## v5.12.0 (build 116): Davis 16th ed. + card curation + native calculators (Dec 19, 2026)
+
+Release prep after the Davis import (section below) and the second-pass clean
+audit:
+
+1. **Drug-card curation** (`a7e70ba`, `93987bf`) — 35 pronunciation-respelling
+   duplicate folders merged away per `.dedupe_plan.json` (all 35 pairs verified
+   applied: respelling folder gone, healthy card kept), Magnesium Sulfate card
+   added, OCR name artifacts fixed (Daclatasvir/Daklinza and siblings), orphan
+   `DrugInfoIV` dataset deleted. Library: **2,509 cards**; watch
+   `drugs.index`/`drugs.content` rebuilt and cross-checked 1:1 against
+   `DrugInfo/` (the two "Smallpox" rows are JYNNEOS and ACAM2000 — distinct
+   vaccines, brands carried in the index `extra` field).
+2. **Native calculators** (`258e45c`) — 21 new specs transcribed from the
+   Merck HTML sources (36 native total, was 15); shared
+   `NativeCalculatorDetailView` in NurseVaultCore; iPhone routes native-first,
+   WebView only for unported calculators; 17 new tests (Core 47/47).
+3. **Second-pass audit fixes** (`4a0dd8b`, `484a50f`) — findings 1, 3–6:
+   `.asc/` release archives untracked (3.5 GB, kept locally), build scripts
+   derive ROOT from `__file__`, ModelDownloader release URLs hardened, watch
+   calculator footnotes, 28 decorative icons hidden from VoiceOver. UI-test
+   target verified in pbxproj; scheme wiring left as a GUI step.
+4. **Version** — 5.12.0 (116) across app/watch/widget (`93987bf`); TestFlight
+   build uploaded via `fastlane upload`.
+
 ## Davis's Drug Guide 16th ed. hybrid import + clean-audit fixes (Dec 19, 2026)
 
 The new `Davis drug guide.pdf` (16th ed., 2019) was imported into the drug
