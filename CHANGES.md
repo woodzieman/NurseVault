@@ -1,5 +1,45 @@
 # Changes Summary — Nurse Vault (Nov 3, 2026)
 
+## Davis's Drug Guide 16th ed. hybrid import + clean-audit fixes (Dec 19, 2026)
+
+The new `Davis drug guide.pdf` (16th ed., 2019) was imported into the drug
+reference with a hybrid rule — newer Merck/Elsevier cards were kept, only
+Davis-sourced/thin cards were replaced, and 11 drugs with no card were
+created (2,543 cards after also deleting 14 OCR-fragment duplicate folders):
+
+1. **Import** — `scripts/import_davis16.py` segments monographs on title
+   lines (the PDF's running headers are unreliable), matches generics by
+   exact/fuzzy/brand, and gates replacements on section completeness.
+   165 cards replaced, 11 created, 360 kept, 5 skipped (ambiguous).
+2. **Parser** — `DrugInfoParser` extracted from `DrugReference.swift` into
+   NurseVaultCore with unit tests (Merck, Davis 19th/16th, malformed);
+   Davis `Pharmacokinetics`, `Interactions`, and `Evaluation / Desired
+   Outcomes` now render as their own sections.
+3. **Watch** — `drugs.index`/`drugs.content` rebuilt (2,543 entries,
+   round-trip verified); `build_watch_reference.py` no longer relies on
+   `Path.read_bytes` (broken in some Python sandboxes).
+4. **Fresh clones** — the llama.cpp xcframework is now a checksummed remote
+   SwiftPM binary target (b13037) instead of a gitignored local copy.
+5. **Privacy/accessibility** — `PrivacyInfo.xcprivacy` added for app, watch,
+   and widget (no tracking, no data collected); one unlabeled macOS
+   sidebar toggle labeled. See `CLEAN_CODE_AUDIT.md`.
+
+
+## DSM-5-TR: F41.8 / F41.9 anxiety entries added (Dec 18, 2026)
+
+The last two gaps in the bundled DSM-5-TR dataset are closed:
+
+1. **F41.8 Other Specified Anxiety Disorder** and **F41.9 Unspecified
+   Anxiety Disorder** — new entries in `DSM5TR/` (verbatim slices of the
+   canonical source text at repo root, same format as every other entry).
+2. **Index** — `dsm5tr_index.json` now lists 56 entries (was 54), book order
+   after F06.4, specialty "Anxiety Disorders".
+3. **Watch parity** — `scripts/build_watch_reference.py dsm` regenerated
+   `dsm.index`/`dsm.content` (56 rows, brotli round-trip verified); the watch
+   DSM-5-TR list and detail now include both entries like Merck/drugs.
+4. iOS universal search picks them up automatically (index + folder bundle).
+
+
 ## Code Blue tab: built-in ACLS + PALS algorithm content with drug dosing
 
 The existing **Code Blue** vault section now ships with new built-in

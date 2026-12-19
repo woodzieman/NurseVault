@@ -19,6 +19,22 @@
       "specialty": "Anxiety Disorders"
     },
     {
+      "id": "other_specified_anxiety_disorder",
+      "title": "Other Specified Anxiety Disorder",
+      "code": "F41.8",
+      "relative_path": "Other_Specified_Anxiety_Disorder.txt",
+      "searchName": "other specified anxiety disorder f41.8",
+      "specialty": "Anxiety Disorders"
+    },
+    {
+      "id": "unspecified_anxiety_disorder",
+      "title": "Unspecified Anxiety Disorder",
+      "code": "F41.9",
+      "relative_path": "Unspecified_Anxiety_Disorder.txt",
+      "searchName": "unspecified anxiety disorder f41.9",
+      "specialty": "Anxiety Disorders"
+    },
+    {
       "id": "generalized_anxiety_disorder",
       "title": "Generalized Anxiety Disorder",
       "code": "F41.1",

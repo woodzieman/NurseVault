@@ -8,8 +8,12 @@ Session goal (user):
 3. Finish all remaining TODO items.
 4. Verify on virtual devices (Xcode/simctl) where possible.
 
-Source of truth for DSM content: https://archive.org/stream/dsm-5-tr_202412/DSM-5-TR_djvu.txt
-(local copy: /tmp/DSM-5-TR_djvu.txt, 3.69 MB — re-download if gone).
+Source of truth for DSM content: **`DSM-5-TR_source_text.txt` at repo root** (3.69 MB,
+94,788 lines; full DSM-5-TR text verified complete through the back index; F41.8/F41.9 at
+lines 27274/27305). Gitignored — never `git clean -fdx`. Provenance: extracted from the
+archive.org djvu (stream dsm-5-tr_202412); that link died and the old /tmp copy was lost,
+so this is now the canonical local source. Ephemeral original:
+~/.lmstudio/scratchpads/vg9/dsm5tr.txt.
 
 ---
 
@@ -127,8 +131,9 @@ Audit findings (this session, host python3):
       - [x] ship: **DONE Oct 29** — v4.11 build 71 uploaded to App Store
         Connect, **VALID** (build ID 9b46d419-7d1e-4ce3-baac-0987418ad015).
         TestFlight distribution + review submission NOT done (needs go-ahead).
-      - [ ] delete `DSM5TR_full/` (201 empty stubs)? — still open, user decision
-      - [ ] add F41.8/F41.9 entries? — still open, user decision
+      - [x] delete `DSM5TR_full/` (201 empty stubs) — **DONE Dec 18** (confirmed
+            absent on disk; was removed in an earlier session)
+      - [x] add F41.8/F41.9 entries — **DONE Dec 18**, see Phase G
 
 ---
 
@@ -162,6 +167,31 @@ the *detail* column was a dead "Select a Document" `ContentUnavailableView`
       **macOS now builds** (was broken at the last commit).
 
 ---
+
+## Phase G — F41.8 / F41.9 extraction (user-approved Dec 18; DONE)
+
+Source: repo-root `DSM-5-TR_source_text.txt` (canonical local copy of the archive.org
+djvu text; the old /tmp copy is gone and the archive link is dead — this file IS the
+source of truth). Lines 27273–27330, extracted verbatim with the established
+conventions (header block + `DSM-5-TR CONTENT:` label; each slice ends at the next
+heading inclusive; page-number artifacts kept source-faithful like all other files).
+
+### Tasks
+- [x] **G1** Write `DSM5TR/Other_Specified_Anxiety_Disorder.txt` (F41.8, source
+      lines 27273–27302) + `DSM5TR/Unspecified_Anxiety_Disorder.txt` (F41.9, source
+      lines 27302–27330; ends at the OCD chapter heading).
+- [x] **G2** Update `DSM5TR/dsm5tr_index.json`: 2 new entries inserted in book order
+      after F06.4 (id/title/code/relative_path/searchName/specialty="Anxiety
+      Disorders") → **56 entries**, no duplicate ids.
+- [x] **G3** Regenerate watch resources: `PYTHONPATH= python3 scripts/build_watch_reference.py dsm`
+      → `dsm.index` 56 rows, `dsm.content` 0.7 MB brotli, round-trip verified
+      (note: system python3 must run with PYTHONPATH cleared — the studio's
+      sitecustomize patch breaks pathlib `read_bytes` otherwise).
+- [x] **G4** iOS universal search needs no build step for data (DsmTopicLibrary
+      bundles DSM5TR/ at build time; index load → dir-scan fallback picks up both
+      new files automatically).
+- [x] **G5** Sim verification: watch list shows 56 entries + F41.8/F41.9 details;
+      iOS `-debugSelect dsm` list shows the two rows (see build notes below).
 
 ## Already done (verified this session, carried from prior agent)
 

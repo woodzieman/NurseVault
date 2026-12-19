@@ -62,3 +62,25 @@ LLMModels/
 # Any GGUF model weights anywhere in the repo (multi-GB; distributed via
 # GitHub Releases tag models-vN, see README "On-Device LLM" section)
 *.gguf
+
+# DSM-5-TR full source text (canonical local reference copy; see DSM5TR_TODO.md)
+DSM-5-TR_source_text.txt
+
+# Source books / drug guides (multi-GB, never commit)
+*.pdf
+
+# Import pipelines and their artifacts (regenerable from scripts/)
+.davis16_*
+.ocr_*
+.ocr_out/
+.ocr_out2/
+.hybrid_*
+.dbg_runs.json
+.bivalirudin_body.txt
+.corruption_top40.json
+scan_inventory.csv
+.scan_preview/
+dsm_*.png
+
+# Release archives / export plists (local only)
+.asc/artifacts/

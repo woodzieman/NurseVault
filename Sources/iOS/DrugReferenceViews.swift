@@ -1,4 +1,5 @@
 import SwiftUI
+import NurseVaultCore
 import OSLog
 
 /// The "Drug Reference" column: a searchable list of the bundled drugs,

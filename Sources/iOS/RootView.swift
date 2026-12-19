@@ -524,6 +524,7 @@ struct RootView: View {
                 } label: {
                     Image(systemName: "sidebar.leading")
                 }
+                .accessibilityLabel("Toggle Sidebar")
                 .keyboardShortcut("0", modifiers: .command)
             }
             #endif

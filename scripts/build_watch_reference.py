@@ -125,7 +125,9 @@ def drug_brands(folder: Path) -> str:
         return ""
     brands = []
     in_brands = False
-    for line in names_file.read_text(encoding="utf-8", errors="ignore").splitlines():
+    with open(names_file, encoding="utf-8", errors="ignore") as fh:
+        names_lines = fh.read().splitlines()
+    for line in names_lines:
         t = line.strip()
         if t.lower().startswith("trade/brand"):
             in_brands = True
@@ -143,7 +145,8 @@ def drug_brands(folder: Path) -> str:
 def collect_merck():
     """Yield (title, preview, extra, raw_bytes) for every Merck topic."""
     for file in sorted((ROOT / "MerckTopics").rglob("*.txt")):
-        raw = file.read_bytes()
+        with open(file, "rb") as fh:
+            raw = fh.read()
         text = raw.decode("utf-8", errors="ignore")
         yield (
             clean_one_line(file.stem),
@@ -163,7 +166,8 @@ def collect_drugs():
         content = folder / "drug-information.txt"
         if not content.is_file():
             continue
-        raw = content.read_bytes()
+        with open(content, "rb") as fh:
+            raw = fh.read()
         text = raw.decode("utf-8", errors="ignore")
         generic = folder.name.split(" and ")[0].strip()
         yield (
@@ -184,10 +188,12 @@ def collect_dsm():
     """
     import json
 
-    index = json.loads((ROOT / "DSM5TR" / "dsm5tr_index.json").read_text(encoding="utf-8"))
+    with open(ROOT / "DSM5TR" / "dsm5tr_index.json", encoding="utf-8") as fh:
+        index = json.load(fh)
     for item in index["entries"]:
         path = ROOT / "DSM5TR" / item["relative_path"]
-        raw = path.read_bytes()
+        with open(path, "rb") as fh:
+            raw = fh.read()
         text = raw.decode("utf-8", errors="ignore")
         yield (
             clean_one_line(item["title"]),
@@ -217,9 +223,11 @@ def build(dataset: str) -> None:
             raw,
         ))
 
-    content_path.write_bytes(bytes(blob))
+    with open(content_path, "wb") as fh:
+        fh.write(bytes(blob))
     index_plain = ("\n".join(r[0] for r in records) + "\n").encode("utf-8")
-    index_path.write_bytes(index_plain)  # plain text: no runtime inflate needed
+    with open(index_path, "wb") as fh:
+        fh.write(index_plain)  # plain text: no runtime inflate needed
 
     # Round-trip verification: seek back into the blob a handful of times
     # (first, middle, last, plus a few random) and confirm the size prefix +

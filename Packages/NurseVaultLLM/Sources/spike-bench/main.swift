@@ -107,7 +107,7 @@ do {
         print("== grounded pipeline | doc: \(document.id) | sections: \(document.sections.count)")
 
         // Mirror the app: enable /no_think when the model family needs it.
-        var service = GroundingService(
+        let service = GroundingService(
             provider: FileDocProvider(docs: [document]),
             disableThinking: GroundingPromptBuilder.modelRequiresNoThinking(
                 modelFileName: modelURL.lastPathComponent
