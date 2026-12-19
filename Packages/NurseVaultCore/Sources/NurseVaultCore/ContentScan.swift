@@ -99,10 +99,19 @@ extension VaultSearch {
         let endOffset = min(text.count, matchEnd + context)
         let startIndex = text.index(text.startIndex, offsetBy: startOffset, limitedBy: text.endIndex) ?? text.startIndex
         let endIndex = text.index(text.startIndex, offsetBy: endOffset, limitedBy: text.endIndex) ?? text.endIndex
-        var snippet = String(text[startIndex..<endIndex]).replacingOccurrences(of: "\n", with: " ")
-        snippet = snippet.replacingOccurrences(of: "\t", with: " ")
-        while snippet.contains("  ") {
-            snippet = snippet.replacingOccurrences(of: "  ", with: " ")
+        // Single pass: collapse any run of whitespace (newlines, tabs,
+        // spaces) to one space, instead of rescanning per replacement.
+        var snippet = ""
+        snippet.reserveCapacity(endOffset - startOffset)
+        var pendingSpace = false
+        for ch in text[startIndex..<endIndex] {
+            if ch.isWhitespace {
+                pendingSpace = true
+            } else {
+                if pendingSpace, !snippet.isEmpty { snippet.append(" ") }
+                pendingSpace = false
+                snippet.append(ch)
+            }
         }
         if startIndex != text.startIndex { snippet = "…" + snippet }
         if endIndex != text.endIndex { snippet += "…" }

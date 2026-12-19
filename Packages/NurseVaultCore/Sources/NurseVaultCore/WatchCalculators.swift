@@ -98,7 +98,19 @@ public struct WatchCalculatorSpec: Identifiable, Hashable, Sendable {
 /// Parses a field value; tolerates surrounding whitespace, rejects junk.
 func calcNumber(_ inputs: [String: String], _ key: String) -> Double? {
     guard let raw = inputs[key]?.trimmingCharacters(in: .whitespaces), !raw.isEmpty else { return nil }
-    return Double(raw.replacingOccurrences(of: " ", with: ""))
+    // Reject "inf"/"nan" spellings: Double() parses them, and they would
+    // propagate into results like "inf mL/hr" or "nan m²".
+    guard let value = Double(raw.replacingOccurrences(of: " ", with: "")),
+          value.isFinite else { return nil }
+    return value
+}
+
+/// Like `calcNumber`, but requires a strictly positive value (weights,
+/// heights, areas). Negative inputs would otherwise produce nonsense
+/// results (e.g. `pow(-1, 0.725)` is NaN, not a BSA).
+func calcPositive(_ inputs: [String: String], _ key: String) -> Double? {
+    guard let value = calcNumber(inputs, key), value > 0 else { return nil }
+    return value
 }
 
 /// Fixed-decimal formatting used across all specs.
@@ -240,8 +252,8 @@ public enum WatchCalculatorCatalog {
         ],
         compute: { inputs in
             guard let na = calcNumber(inputs, "na"),
-                  let deltaNa = calcNumber(inputs, "deltaNa"),
-                  let weight = calcNumber(inputs, "weight") else { return nil }
+                  let deltaNa = calcPositive(inputs, "deltaNa"),
+                  let weight = calcPositive(inputs, "weight") else { return nil }
 
             // Option → value mappings verified against the source radios.
             let waterFract: Double
@@ -313,7 +325,7 @@ public enum WatchCalculatorCatalog {
             CalcField("weight", "Weight", .number(unit: "kg"), placeholder: "70"),
         ],
         compute: { inputs in
-            guard let weight = calcNumber(inputs, "weight") else { return nil }
+            guard let weight = calcPositive(inputs, "weight") else { return nil }
             return [WatchCalcRow("Total body water", "\(calcFixed(weight * 0.58)) L")]
         }
     )
@@ -356,8 +368,8 @@ public enum WatchCalculatorCatalog {
             CalcField("tbSA", "% TBSA (partial thickness)", .number(unit: "%"), placeholder: "20"),
         ],
         compute: { inputs in
-            guard let weight = calcNumber(inputs, "weight"),
-                  let tbSa = calcNumber(inputs, "tbSA") else { return nil }
+            guard let weight = calcPositive(inputs, "weight"),
+                  let tbSa = calcPositive(inputs, "tbSA") else { return nil }
             let total = 4 * weight * tbSa
             return [
                 WatchCalcRow("First 24 h total", "\(calcFixed(total)) mL"),
@@ -494,8 +506,8 @@ public enum WatchCalculatorCatalog {
             CalcField("weight", "Weight", .number(unit: "kg"), placeholder: "70"),
         ],
         compute: { inputs in
-            guard let height = calcNumber(inputs, "height"),
-                  let weight = calcNumber(inputs, "weight") else { return nil }
+            guard let height = calcPositive(inputs, "height"),
+                  let weight = calcPositive(inputs, "weight") else { return nil }
             let bsa = 0.007184 * pow(height, 0.725) * pow(weight, 0.425)
             return [WatchCalcRow("BSA", "\(calcFixed(bsa, 2)) m²")]
         }

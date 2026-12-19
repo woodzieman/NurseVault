@@ -71,6 +71,9 @@ final class DrugLibrary {
     /// text — is cached. Shares the raw-text LRU below.
     @ObservationIgnored private var parsedCache: [String: DrugInfoParsed] = [:]
     @ObservationIgnored private var cacheOrder: [String] = []
+    /// In-flight parses keyed by entry id, so concurrent requests for the
+    /// same drug (card + grounding) decode and parse only once.
+    @ObservationIgnored private var inflightParses: [String: Task<DrugInfoParsed?, Never>] = [:]
     /// Inverted index of name tokens (audit §5 A-2): folded name token →
     /// entries whose drug/brand/folder names contain it. Built once at load
     /// (2,556 entries — a few MB) so grounding can find "digoxin toxicity"
@@ -152,8 +155,11 @@ final class DrugLibrary {
                 )
             )
         }
+        // Folder-name tie-break keeps entry order deterministic when two
+        // cards share a drug name (e.g. salt variants).
         entries.sort {
-            $0.drugName.localizedCaseInsensitiveCompare($1.drugName) == .orderedAscending
+            let byName = $0.drugName.localizedCaseInsensitiveCompare($1.drugName)
+            return byName != .orderedSame ? byName == .orderedAscending : $0.folderName < $1.folderName
         }
         return entries
     }
@@ -180,8 +186,10 @@ final class DrugLibrary {
                 let generic = trimmed.dropFirst("Generic name:".count).trimmingCharacters(in: .whitespaces)
                 if drugName == nil { drugName = generic }
             } else if trimmed.hasPrefix("- ") {
-                let brand = trimmed.dropFirst(2).trimmingCharacters(in: .whitespaces)
-                if !brand.isEmpty { brands.append(brand) }
+                let brand = trimmed.dropFirst(2)
+                    .trimmingCharacters(in: .whitespaces)
+                    .trimmingCharacters(in: CharacterSet(charactersIn: ","))
+                if !brand.isEmpty, !brands.contains(brand) { brands.append(brand) }
             }
         }
         if drugName?.isEmpty == true { drugName = nil }
@@ -326,26 +334,33 @@ final class DrugLibrary {
             touchCacheOrder(entry.id)
             return cached
         }
+        if let inflight = inflightParses[entry.id] {
+            return await inflight.value
+        }
         guard entry.hasInfo, let directoryURL else { return nil }
         let fileURL = directoryURL
             .appendingPathComponent(entry.folderName)
             .appendingPathComponent("drug-information.txt")
-
-        let text = await Self.decode(fileURL)
-        guard let text else { return nil }
-        // Detached so the (pure, Sendable in/out) parse never runs on the
-        // main actor — a cold grounding question parses ~12 monographs.
-        let parsed = await Task.detached(priority: .userInitiated) {
-            DrugInfoParser.parse(text)
-        }.value
-        contentCache[entry.id] = text
-        parsedCache[entry.id] = parsed
-        touchCacheOrder(entry.id)
-        while cacheOrder.count > Self.contentCacheLimit, let oldest = cacheOrder.first {
-            cacheOrder.removeFirst()
-            contentCache[oldest] = nil
-            parsedCache[oldest] = nil
+        let task = Task<DrugInfoParsed?, Never> {
+            guard let text = await Self.decode(fileURL) else { return nil }
+            // Detached so the (pure, Sendable in/out) parse never runs on
+            // the main actor — a cold grounding question parses ~12 monographs.
+            let parsed = await Task.detached(priority: .userInitiated) {
+                DrugInfoParser.parse(text)
+            }.value
+            contentCache[entry.id] = text
+            parsedCache[entry.id] = parsed
+            touchCacheOrder(entry.id)
+            while cacheOrder.count > Self.contentCacheLimit, let oldest = cacheOrder.first {
+                cacheOrder.removeFirst()
+                contentCache[oldest] = nil
+                parsedCache[oldest] = nil
+            }
+            return parsed
         }
+        inflightParses[entry.id] = task
+        let parsed = await task.value
+        inflightParses[entry.id] = nil
         return parsed
     }
 
@@ -361,8 +376,6 @@ final class DrugLibrary {
     /// Pure text → structured parse. `nonisolated` so it can run off the
     /// main actor (audit F4); touches no instance state.
     nonisolated private static func decode(_ url: URL) async -> String? {
-        // Assume FileSupport is provided by NurseVaultCore or similar.
-        // Since I don't have its definition, I'll use a standard fallback if it fails.
-        return try? String(contentsOf: url, encoding: .utf8)
+        try? String(contentsOf: url, encoding: .utf8)
     }
 }

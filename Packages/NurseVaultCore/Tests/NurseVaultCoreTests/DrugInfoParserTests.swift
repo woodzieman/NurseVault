@@ -153,3 +153,21 @@ final class DrugInfoParserTests: XCTestCase {
         XCTAssertFalse(parsed.sections.map(\.title).contains("Indications"))
     }
 }
+
+extension DrugInfoParserTests {
+    func testDavisSectionOrderIsPreservedAsWritten() {
+        // Sections display in document order, not canonical-table order.
+        let text = """
+            === Updated with Davis's Drug Guide for Nurses (16th ed.) ===
+
+            Pharmacokinetics
+            Half-life: 5 hr.
+            Classification
+            Therapeutic: test agents
+            Action
+            Does things. Therapeutic Effects: Things done.
+            """
+        let titles = DrugInfoParser.parse(text).sections.map(\.title)
+        XCTAssertEqual(Array(titles.prefix(3)), ["Pharmacokinetics", "Classification", "Action"])
+    }
+}

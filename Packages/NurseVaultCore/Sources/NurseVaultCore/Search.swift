@@ -309,8 +309,9 @@ extension Library {
             let fileName = doc.fileName ?? ""
             
             // Quick check on title and filename without normalization
-            if title.localizedCaseInsensitiveContains(query) ||
-               fileName.localizedCaseInsensitiveContains(query) {
+            let trimmedQuery = query.trimmingCharacters(in: .whitespacesAndNewlines)
+            if title.localizedCaseInsensitiveContains(trimmedQuery) ||
+               fileName.localizedCaseInsensitiveContains(trimmedQuery) {
                 matches.append(doc)
                 continue
             }

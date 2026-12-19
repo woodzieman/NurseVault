@@ -90,6 +90,7 @@ enum PdfBookTextStore {
         var pages: [String] = []
         pages.reserveCapacity(pageCount)
         for index in 0..<pageCount {
+            if Task.isCancelled { break }
             // Empty pages stay in the sequence as empty strings so page
             // numbers stay aligned with the printed book.
             let text = document.page(at: index)?.string ?? ""

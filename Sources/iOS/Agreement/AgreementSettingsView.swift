@@ -91,8 +91,10 @@ struct AgreementSettingsView: View {
                     Label("View Current Agreement", systemImage: "doc.text")
                 }
                 
-                Link(destination: URL(string: "https://developers.google.com/health-ai-developer-foundations/terms")!) {
-                    Label("Google HAI-DEF Terms", systemImage: "link")
+                if let termsURL = URL(string: "https://developers.google.com/health-ai-developer-foundations/terms") {
+                    Link(destination: termsURL) {
+                        Label("Google HAI-DEF Terms", systemImage: "link")
+                    }
                 }
             }
         }

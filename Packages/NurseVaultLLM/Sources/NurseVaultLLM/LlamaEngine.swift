@@ -126,6 +126,9 @@ public actor LlamaEngine {
         let cores = ProcessInfo.processInfo.activeProcessorCount
         ctxParams.n_threads = Int32(max(1, cores - 2))
         guard let c = llama_init_from_model(m, ctxParams) else {
+            // Free the just-loaded model: dropping the pointer without
+            // freeing leaks the whole GGUF until process exit.
+            llama_model_free(m)
             self.model = nil
             throw LlamaError.contextInitFailed
         }
@@ -190,6 +193,11 @@ public actor LlamaEngine {
     ) async throws {
         guard let model = self.model, let ctx = self.ctx else { throw LlamaError.notLoaded }
         guard let vocab = llama_model_get_vocab(model) else { throw LlamaError.tokenizeFailed }
+        guard !messages.isEmpty else { throw LlamaError.noChatTemplate }
+        // Clamp caller inputs so a bad maxTokens/temperature can never drive
+        // the decode loop into a zero-iteration or NaN-sampler state.
+        let maxTokens = max(1, maxTokens)
+        let temperature = temperature.isFinite ? min(max(temperature, 0), 2) : 0.7
 
         // 1. Format messages through the model's chat template.
         let prompt = try formatPrompt(model: model, messages: messages)
@@ -319,7 +327,7 @@ public actor LlamaEngine {
     private func applyTemplate(_ template: String, messages: [ChatMessage]) -> String? {
         // strdup'd C strings stay valid for the whole call (and are freed after).
         var owned: [UnsafeMutablePointer<CChar>] = []
-        defer { for ptr in owned { unlink(ptr) } }
+        defer { for ptr in owned { free(ptr) } }
         let tmplPtr = strdup(template)
         guard let tmplPtr else { return nil }
         owned.append(tmplPtr)

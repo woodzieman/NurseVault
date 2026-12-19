@@ -84,3 +84,6 @@ dsm_*.png
 
 # Release archives / export plists (local only)
 .asc/artifacts/
+
+# Test fixture (tracked, despite the *.pdf rule above)
+!AppUITests/Support/*.pdf

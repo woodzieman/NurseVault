@@ -37,6 +37,13 @@ User sections can be renamed, reordered (drag), or deleted at any time. All refe
 
 ---
 
+## Changes (v5.12.0)
+
+- **Added:** Davis's Drug Guide for Nurses, 16th ed., hybrid import — 165 Davis-sourced cards refreshed, 11 new cards, 360 newer Merck cards kept untouched (2,544 cards total); watch drug reference rebuilt.
+- **Changed:** `DrugInfoParser` moved into NurseVaultCore with unit tests; Davis Pharmacokinetics/Interactions/Evaluation sections now parse as their own sections.
+- **Fixed:** LLM template application freed its C strings correctly (`free`, not `unlink`); calculator WebView blocks non-file navigation; in-flight drug parse deduplication.
+- **Added:** `PrivacyInfo.xcprivacy` for app/watch/widget; llama.cpp xcframework is now a checksummed remote SwiftPM binary target.
+
 ## Changes (v5.11.0)
 
 - **Added:** "Thinking" and "Use app data" pill toggles in the assistant's control strip (always visible above the transcript). Thinking shares its key with Settings → AI Assistant; "Use app data" (on by default) can be turned off to answer purely from the model's general knowledge — no retrieval, no citations, every answer badged ungrounded — via a dedicated `GroundingPromptBuilder.buildGeneralKnowledge` prompt. Mirrored by a "Use bundled references" row in Settings.
