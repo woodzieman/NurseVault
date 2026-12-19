@@ -1,5 +1,39 @@
 # Changes Summary — Nurse Vault (Nov 3, 2026)
 
+## Unreleased: Siri / App Intents integration (Part A, Phases 0–1)
+
+Voice + Shortcuts entry points into the bundled references (plan:
+`SIRI_AND_NATIVE_CALCULATORS_PLAN.md`):
+
+1. **Route bus** — `AppRouter` in NurseVaultCore (`@MainActor @Observable`,
+   `AppRouter.shared`, injected via `.environment`): intents enqueue
+   value-typed `ReferenceRoute`s with identity-string payloads; RootView /
+   ClinicalCalculatorListView / AssistantChatView consume them on appear or
+   `routeID` change, so cold launches (the intent runs before any view
+   exists) and warm apps both work. Drug routes arriving mid-library-load
+   retry when the last reference finishes loading.
+2. **Five intents** (`Sources/iOS/Intents/`): `OpenDrugCardIntent`
+   (queryable drug entity over all 2,509 cards — generic + brand names via
+   a standalone `DrugNameIndex` bundle scan, no @MainActor dependency),
+   `SearchReferenceIntent`, `OpenReferenceSectionIntent`,
+   `OpenCalculatorIntent` (native specs; spec-id → manifest-row mapping in
+   Core's `CalculatorManifestMapping`, incl. the PERC / MeanVascPres /
+   TBW_Watson remaps and the native-only ShockIndex), `AskAssistantIntent`
+   (prefills + sends in the library-wide chat only — the drug-card chat
+   never hijacks a global route). All `openAppWhenRun`; voice output stays
+   navigational — Siri never speaks clinical values.
+3. **Shortcuts gallery** — `NurseVaultShortcuts` (AppShortcutsProvider).
+   Free-text String parameters can't be phrase-interpolated (the metadata
+   processor allows AppEntity/AppEnum only), so search/ask use static
+   phrases and Siri prompts for the text after launch.
+4. **Tests** — Core 69/69 (was 47): AppRouter contract, drug-name ranking
+   (exact > prefix > word-prefix > contains, folded), calculator mapping.
+   Device build verified (`BUILD SUCCEEDED`, AppIntents metadata exported).
+
+Deferred per plan: `CalculateWithIntent` + donations (Part B dependency),
+watchOS companion (Phase 3), search-scope parameter (UniversalSearchManager
+has no scopes yet).
+
 ## v5.12.0 (build 116): Davis 16th ed. + card curation + native calculators (Dec 19, 2026)
 
 Release prep after the Davis import (section below) and the second-pass clean

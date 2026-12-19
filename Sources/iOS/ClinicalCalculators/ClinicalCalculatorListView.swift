@@ -4,6 +4,11 @@ import NurseVaultCore
 
 public struct ClinicalCalculatorListView: View {
     @State private var catalog = ClinicalCalculatorCatalog.shared
+    /// Siri/Shortcuts route bus (same instance App Intents enqueue onto).
+    @Environment(AppRouter.self) private var router
+    /// A calculator route that arrived while the manifest was still loading;
+    /// opened when the catalog arrives (cold-launch case).
+    @State private var pendingCalculatorRetry: String?
     /// Navigation path for the calculator list; also lets the DEBUG
     /// `-debugCalcOpen <name>` launch argument deep-open a specific
     /// calculator (see `applyDebugOpen`).
@@ -39,11 +44,52 @@ public struct ClinicalCalculatorListView: View {
             }
             .onAppear {
                 catalog.load()
+                // A Siri route may have been enqueued before this view
+                // existed (cold launch straight into the intent).
+                consumeCalculatorRoute()
                 #if DEBUG
                 applyDebugOpen()
                 #endif
             }
+            .onChange(of: router.routeID) { _, _ in
+                consumeCalculatorRoute()
+            }
+            .onChange(of: catalog.calculators.count) { _, count in
+                // Manifest finished loading: open the stashed route.
+                guard count > 0, let retry = pendingCalculatorRetry else { return }
+                pendingCalculatorRetry = nil
+                openCalculator(specID: retry)
+            }
         }
+    }
+
+    // MARK: - Siri route consumption
+
+    /// Opens the calculator a Siri/Shortcuts intent named. The router's
+    /// calculator side channel survives RootView's route consumption —
+    /// only this view can map a spec id to a manifest row and push the
+    /// stack (mapping lives in NurseVaultCore's `CalculatorManifestMapping`).
+    private func consumeCalculatorRoute() {
+        guard let specID = router.consumeCalculatorSpecID() else { return }
+        if catalog.calculators.isEmpty {
+            // Manifest still loading (cold launch): retry when it arrives.
+            pendingCalculatorRetry = specID
+            return
+        }
+        openCalculator(specID: specID)
+    }
+
+    private func openCalculator(specID: String) {
+        let fileNames = catalog.calculators.map(\.fileName)
+        guard let fileName = CalculatorManifestMapping.matchingFileName(forSpecID: specID, fileNames: fileNames),
+              let calculator = catalog.calculators.first(where: { $0.fileName == fileName })
+        else {
+            // Native-only extras (e.g. ShockIndex) have no manifest row —
+            // stay at the list root rather than dead-end.
+            Self.log.debug("Siri calculator route: no manifest row for spec '\(specID)'")
+            return
+        }
+        navPath.append(calculator)
     }
 
     #if DEBUG

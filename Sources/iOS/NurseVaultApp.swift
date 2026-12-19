@@ -53,6 +53,10 @@ struct NurseVaultApp: App {
             .environment(merckLibrary)
             .environment(dsmLibrary)
             .environment(bookLibrary)
+            // Siri/Shortcuts route bus: the same instance App Intents
+            // enqueue onto (AppRouter.shared), so a voice request can
+            // navigate the UI that is already on screen.
+            .environment(AppRouter.shared)
             .onAppear {
                 // Ensure default sections exist and write the watch summary
                 // immediately so the watch app has data as soon as possible.

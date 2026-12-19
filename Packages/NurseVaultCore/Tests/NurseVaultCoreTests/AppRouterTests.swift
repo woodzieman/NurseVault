@@ -1,0 +1,62 @@
+import XCTest
+import NurseVaultCore
+
+/// AppRouter is the Siri→UI route bus; its contract (enqueue sets state,
+/// consume clears exactly one channel) is what the intent layer and the
+/// three consuming views all rely on.
+final class AppRouterTests: XCTestCase {
+
+    @MainActor
+    func testEnqueueSetsRouteAndIncrementsID() {
+        let router = AppRouter()
+        let before = router.routeID
+        router.enqueue(.search(query: "potassium"))
+        XCTAssertEqual(router.routeID, before + 1)
+        XCTAssertEqual(router.pendingRoute, .search(query: "potassium"))
+    }
+
+    @MainActor
+    func testConsumeRouteClearsPendingButKeepsSideChannels() {
+        let router = AppRouter()
+        router.enqueue(.calculator(specID: "MELD"))
+        XCTAssertEqual(router.consumeRoute(), .calculator(specID: "MELD"))
+        XCTAssertNil(router.pendingRoute)
+        // The calculator channel belongs to ClinicalCalculatorListView.
+        XCTAssertEqual(router.pendingCalculatorSpecID, "MELD")
+        XCTAssertEqual(router.consumeCalculatorSpecID(), "MELD")
+        XCTAssertNil(router.pendingCalculatorSpecID)
+        // Second consume is a no-op.
+        XCTAssertNil(router.consumeRoute())
+        XCTAssertNil(router.consumeCalculatorSpecID())
+    }
+
+    @MainActor
+    func testAssistantSideChannel() {
+        let router = AppRouter()
+        router.enqueue(.assistant(question: "warfarin reversal?"))
+        XCTAssertEqual(router.pendingRoute, .assistant(question: "warfarin reversal?"))
+        XCTAssertEqual(router.pendingAssistantQuestion, "warfarin reversal?")
+        _ = router.consumeRoute()
+        XCTAssertEqual(router.pendingAssistantQuestion, "warfarin reversal?")
+        XCTAssertEqual(router.consumeAssistantQuestion(), "warfarin reversal?")
+        XCTAssertNil(router.pendingAssistantQuestion)
+    }
+
+    @MainActor
+    func testDrugAndSectionRoutesLeaveSideChannelsEmpty() {
+        let router = AppRouter()
+        router.enqueue(.drug(folderName: "Metoprolol and Lopressor"))
+        router.enqueue(.section(.codeBlue))
+        XCTAssertEqual(router.pendingRoute, .section(.codeBlue)) // last wins
+        XCTAssertNil(router.pendingCalculatorSpecID)
+        XCTAssertNil(router.pendingAssistantQuestion)
+        XCTAssertEqual(router.routeID, 2)
+    }
+
+    @MainActor
+    func testSharedInstanceExists() {
+        // Intents and the view environment must resolve to one bus; the
+        // instance itself is trivially constructible for tests.
+        XCTAssertNotNil(AppRouter.shared)
+    }
+}

@@ -637,6 +637,21 @@ disclaimer; keep both when adding specs.
 
 ---
 
+## Siri & Shortcuts
+
+Nurse Vault ships five **App Intents** (`Sources/iOS/Intents/`): "Open
+{drug} in Nurse Vault" (queryable over every card's generic + brand names),
+universal search, open-a-reference-section, open-calculator, and
+ask-the-AI-Assistant. They enqueue routes on `AppRouter` (NurseVaultCore),
+the same navigation machinery universal search uses, so cold and warm
+launches both land on the right screen. Clinical values are never spoken by
+Siri — every destination renders its own verify-per-protocol disclaimer.
+Adding an intent = one `AppIntent` struct + a `ReferenceRoute` case + a
+consumer branch; adding a phrase = one `AppShortcut` entry in
+`NurseVaultShortcuts`.
+
+---
+
 ## Project Structure
 
 ```

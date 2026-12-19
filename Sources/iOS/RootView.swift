@@ -12,6 +12,8 @@ struct RootView: View {
     @Environment(DsmTopicLibrary.self) private var dsmLibrary
     @Environment(PdfBookLibrary.self) private var books
     @Environment(\.scenePhase) private var scenePhase
+    /// Siri/Shortcuts route bus (same instance App Intents enqueue onto).
+    @Environment(AppRouter.self) private var router
 
     @State private var selection: SidebarItem?
     @State private var searchManager: UniversalSearchManager? = nil
@@ -58,6 +60,9 @@ struct RootView: View {
     /// The last document chosen from universal search. Fallback resolution
     /// for OS versions whose SDK can't map a URI back to a managed object.
     @State private var pendingDoc: VaultDoc?
+    /// A Siri route that arrived while the reference libraries were still
+    /// loading; applied when the last library finishes (cold-launch case).
+    @State private var pendingRouteRetry: ReferenceRoute?
 
     /// A specific item chosen from universal search, to be opened by its
     /// reference view when that view appears.
@@ -375,14 +380,30 @@ struct RootView: View {
                     references: [drugLibrary, merckLibrary, dsmLibrary, books]
                 )
             }
+            // A Siri route may have been enqueued before this view existed
+            // (cold launch straight into an intent); apply it now that the
+            // search manager exists.
+            consumeRouterRoute()
+        }
+        .onChange(of: router.routeID) { _, _ in
+            // Warm app: the intent enqueued a route while the UI was up.
+            consumeRouterRoute()
         }
         .onChange(of: searchManager?.isLoadingLibraries ?? false) { _, isLoading in
             // When the last reference library finishes loading, re-run the
             // current query so its hits appear. `rerun()` replaces the old
             // triple clear-and-restore-text hack that blanked results
             // mid-flight and raced the text sync (audit §8.3).
-            guard !isLoading, let searchManager, !localSearchText.isEmpty else { return }
-            searchManager.rerun()
+            guard !isLoading else { return }
+            // A Siri drug route stashed while the libraries loaded resolves
+            // now (cold launch: intent ran before entries existed).
+            if let retry = pendingRouteRetry {
+                pendingRouteRetry = nil
+                applyRoute(retry)
+            }
+            if let searchManager, !localSearchText.isEmpty {
+                searchManager.rerun()
+            }
         }
         .onChange(of: localSearchText) { _, newText in
             // Sync local search text with search manager when available
@@ -580,6 +601,58 @@ struct RootView: View {
         }
         // Dismiss search UI so the detail view switches to the selected content
         localSearchText = ""
+    }
+
+    // MARK: - Siri / Shortcuts route consumption
+
+    /// Applies the route an App Intent enqueued, if any. Called on appear
+    /// (cold launch) and on every routeID change (warm app).
+    private func consumeRouterRoute() {
+        guard let route = router.consumeRoute() else { return }
+        applyRoute(route)
+    }
+
+    private func applyRoute(_ route: ReferenceRoute) {
+        switch route {
+        case .drug(let folderName):
+            if let entry = drugLibrary.entries.first(where: { $0.folderName == folderName }) {
+                handleSearchResultSelection(.drug(entry))
+            } else if drugLibrary.isLoading || drugLibrary.entries.isEmpty {
+                // Libraries still loading (cold launch): retry when the
+                // last one finishes — piggybacks on isLoadingLibraries.
+                pendingRouteRetry = route
+            } else {
+                // Unresolvable folder name: fall back to a text search.
+                localSearchText = folderName
+            }
+        case .search(let query):
+            // Mirrors typing into the search field: at 2+ characters the
+            // results view takes over the detail column (onChange above).
+            localSearchText = query
+        case .section(let section):
+            selection = sidebarItem(for: section)
+        case .calculator:
+            // ClinicalCalculatorListView consumes the spec-id side channel
+            // and pushes its own stack; RootView only switches the tab.
+            selection = .clinicalCalculators
+        case .assistant:
+            // The question rides the router's side channel; the library-
+            // wide chat view consumes it when this tab appears.
+            selection = .aiAssistant
+        }
+    }
+
+    private func sidebarItem(for section: ReferenceRouteSection) -> SidebarItem {
+        switch section {
+        case .drugReference: .drugReference
+        case .clinicalCalculators: .clinicalCalculators
+        case .merckManual: .merckManual
+        case .dsmManual: .dsmManual
+        case .books: .books
+        case .labs: .labs
+        case .codeBlue: .codeBlue
+        case .aiAssistant: .aiAssistant
+        }
     }
 
     /// The reference tab matching the current sidebar selection, if any.

@@ -1,4 +1,5 @@
 import SwiftUI
+import NurseVaultCore
 import NurseVaultLLM
 
 // MARK: - Scope
@@ -86,6 +87,8 @@ struct AssistantChatView: View {
     private static let bottomAnchorID = "transcript-bottom"
 
     @Environment(DrugLibrary.self) private var drugs
+    /// Siri/Shortcuts route bus (same instance App Intents enqueue onto).
+    @Environment(AppRouter.self) private var router
     @Environment(MerckTopicLibrary.self) private var merckLibrary
     @Environment(DsmTopicLibrary.self) private var dsmLibrary
     @Environment(PdfBookLibrary.self) private var books
@@ -166,6 +169,8 @@ struct AssistantChatView: View {
             persistTranscript(
                 inFlightID: isBusy ? items.last(where: { $0.role == .assistant })?.id : nil)
         }
+        .onAppear { consumeRoutedQuestion() }
+        .onChange(of: router.routeID) { _, _ in consumeRoutedQuestion() }
     }
 
     private var config: AssistantSurfaceConfig {
@@ -597,6 +602,23 @@ struct AssistantChatView: View {
     /// per-question either way; when "Carry conversation context" is on
     /// (on by default), the turns before the question are fed back with it
     /// (C-13).
+    /// Consumes a question enqueued by AskAssistantIntent (Siri/Shortcuts).
+    /// Only the library-wide chat accepts routed questions — the drug-card
+    /// assistant (`.drug` scope) must never hijack a global route.
+    private func consumeRoutedQuestion() {
+        guard case .libraryWide = scope else { return }
+        guard let question = router.consumeAssistantQuestion() else { return }
+        guard !isBusy else {
+            // Mid-generation: prefill and let the user send manually
+            // rather than dropping the question.
+            input = question
+            return
+        }
+        input = question
+        send()
+    }
+
+
     private func send(retry: Bool = false) {
         guard !isBusy else { return }
         let question = retry
