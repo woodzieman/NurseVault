@@ -236,23 +236,20 @@ Sources/Watch/Resources/WatchReference/
 
 **Full drug reference (iPhone):** All 2,556 drugs from `DrugInfo/` are bundled directly into the iOS app. No build script needed.
 
-**Filtered watch drug reference:** A curated subset of ~600 high-priority nursing drugs across 12 therapeutic categories:
+**Watch drug reference:** All `DrugInfo/` drugs are bundled into the watch app
+as a brotli-compressed per-entry content blob plus a small plain-text index
+(`Sources/Watch/Resources/WatchReference/`). Rebuild after any `DrugInfo/`
+change:
 
 ```bash
-# Preview which drugs would be selected
-python3 scripts/build_watch_drugs.py --list
-
-# Build the filtered watch drug reference
-python3 scripts/build_watch_drugs.py
+python3 scripts/build_watch_reference.py drugs   # or: merck | dsm | all
 ```
 
-Categories included: Cardiac/Emergency, Antibiotics/Antimicrobials, Pain Management/Opioids, Sedation/Anesthesia, Anticoagulants/Antiplatelets, Diabetes/Endocrine, Respiratory, GI/Antiemetics, Electrolytes/IV Fluids, Psychiatric (Common), Neurologic/Seizure, Allergy/Anaphylaxis.
-
-**Full-coverage watch drug reference (truncated):** All 2,556 drugs with 8 KB summary truncation:
-
-```bash
-python3 scripts/build_watch_drugs_truncated.py --size 8
-```
+The script verifies brotli round-trip decompression of sampled entries.
+**Always diff the output before committing** — the index line count must
+match the `DrugInfo/` folder count. (The older filtered/truncated builders,
+`build_watch_drugs.py` and `build_watch_drugs_truncated.py`, are deprecated
+and kept for reference only.)
 
 **Full reference build (all datasets):**
 ```bash
@@ -261,7 +258,7 @@ python3 scripts/build_watch_drugs_truncated.py --size 8
 python3 -m venv /tmp/wrenv && /tmp/wrenv/bin/pip install brotli
 /tmp/wrenv/bin/python scripts/build_watch_reference.py all    # or: drugs | merck | dsm
 ```
-The script writes to `Sources/Watch/Resources/WatchReference/` and verifies round-trip decompression of sampled entries. **Always diff the output before committing** — the index line count must match the `DrugInfo/` folder count (currently 2,556).
+The script writes to `Sources/Watch/Resources/WatchReference/` and verifies round-trip decompression of sampled entries. **Always diff the output before committing** — the index line count must match the `DrugInfo/` folder count.
 
 ### Watch Reference Troubleshooting History
 

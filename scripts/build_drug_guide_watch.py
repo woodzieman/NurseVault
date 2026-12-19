@@ -32,10 +32,10 @@ Design notes
 import re
 from pathlib import Path
 
-drug_root = Path("/Users/josephwoods/Documents/Nursing app/DrugInfo")
+drug_root = Path(__file__).resolve().parent.parent / "DrugInfo"
 # SPM bundles resources from the target source root (Sources/NurseVaultCore/),
 # which is what Package.swift's `.copy("Resources/WatchDrugIndex.txt")` reads.
-out_txt = Path("/Users/josephwoods/Documents/Nursing app/Packages/NurseVaultCore/Sources/NurseVaultCore/Resources/WatchDrugIndex.txt")
+out_txt = Path(__file__).resolve().parent.parent / "Packages/NurseVaultCore/Sources/NurseVaultCore/Resources/WatchDrugIndex.txt"
 
 MAX_BRANDS = 2
 MAX_SUMMARY_CHARS = 500

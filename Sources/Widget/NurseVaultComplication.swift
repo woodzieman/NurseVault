@@ -97,8 +97,9 @@ struct ComplicationEntryView: View {
 
     let entry: ComplicationEntry
 
-    private var icon: Image {
+    private var icon: some View {
         Image(systemName: "cross.case.fill")
+            .accessibilityHidden(true)
     }
 
     private var subtitle: String {

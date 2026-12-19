@@ -712,6 +712,7 @@ struct NewSectionView: View {
                 Picker("Icon", selection: $icon) {
                     ForEach(iconChoices, id: \.self) { symbol in
                         Image(systemName: symbol).tag(symbol)
+                        .accessibilityHidden(true)
                     }
                 }
                 Button("Create Section") {

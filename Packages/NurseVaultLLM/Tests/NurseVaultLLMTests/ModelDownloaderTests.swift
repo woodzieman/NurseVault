@@ -67,6 +67,12 @@ struct ModelDownloaderTests {
     func hostedModelCatalogConsistent() {
         let model = ModelDownloader.hostedModel
         #expect(model.partURLs.count == model.partSizes.count)
+        // Release URLs must be real https URLs (guards the no-force-unwrap
+        // fallback in releaseURL).
+        for url in model.partURLs {
+            #expect(url.scheme == "https")
+            #expect(url.host == "github.com")
+        }
         #expect(model.partSizes.reduce(0, +) == model.totalSizeBytes)
         #expect(model.sha256.count == 64)
         #expect(model.sha256 == model.sha256.lowercased())

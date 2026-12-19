@@ -147,6 +147,7 @@ struct DrugRow: View {
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: "pills")
+            .accessibilityHidden(true)
                 .font(.title3)
                 .foregroundStyle(.tint)
                 .frame(width: 28)

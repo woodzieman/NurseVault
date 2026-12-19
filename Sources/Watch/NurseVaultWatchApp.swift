@@ -67,10 +67,11 @@ struct WatchHomeView: View {
                 // Sync status indicator
                 Section {
                     HStack {
-                        Image(systemName: library.syncState == .synced ? "icloud.checkmark" : 
-                              library.syncState == .offline ? "icloud.slash" : 
+                        Image(systemName: library.syncState == .synced ? "icloud.checkmark" :
+                              library.syncState == .offline ? "icloud.slash" :
                               "icloud")
-                            .foregroundStyle(library.syncState == .synced ? .green : 
+                            .accessibilityHidden(true)
+                            .foregroundStyle(library.syncState == .synced ? .green :
                                            library.syncState == .offline ? .orange : .blue)
                         Text(syncStatusText)
                     }
@@ -326,6 +327,7 @@ struct WatchDocDetailView: View {
                     // For text files, we can't show content without the actual file data
                     VStack(spacing: 4) {
                         Image(systemName: "doc.text")
+                        .accessibilityHidden(true)
                             .font(.largeTitle)
                             .foregroundStyle(.secondary)
                         Text("Text File")
@@ -341,6 +343,7 @@ struct WatchDocDetailView: View {
                 } else if let mimeType = doc.mimeType, mimeType.hasPrefix("image/") {
                     VStack(spacing: 4) {
                         Image(systemName: "photo")
+                        .accessibilityHidden(true)
                             .font(.largeTitle)
                             .foregroundStyle(.secondary)
                         Text("Image File")
@@ -356,6 +359,7 @@ struct WatchDocDetailView: View {
                 } else if let mimeType = doc.mimeType, mimeType == "application/pdf" {
                     VStack(spacing: 4) {
                         Image(systemName: "doc.richtext")
+                        .accessibilityHidden(true)
                             .font(.largeTitle)
                             .foregroundStyle(.secondary)
                         Text("PDF File")
@@ -372,6 +376,7 @@ struct WatchDocDetailView: View {
                     // For other file types
                     VStack(spacing: 4) {
                         Image(systemName: "doc")
+                        .accessibilityHidden(true)
                             .font(.largeTitle)
                             .foregroundStyle(.secondary)
                         Text("Document")

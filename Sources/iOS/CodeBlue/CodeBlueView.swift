@@ -86,6 +86,7 @@ private struct AlgorithmDetail: View {
                     VStack(alignment: .leading, spacing: 2) {
                         HStack(spacing: 6) {
                             Image(systemName: "pills")
+                            .accessibilityHidden(true)
                                 .font(.caption)
                             Text(drug.name)
                                 .fontWeight(.semibold)

@@ -78,10 +78,15 @@ struct SearchResultRow: View {
     private var icon: some View {
         switch result {
         case .drug: return Image(systemName: "pills")
+        .accessibilityHidden(true)
         case .topic: return Image(systemName: "book")
+        .accessibilityHidden(true)
         case .dsmTopic: return Image(systemName: "cross.case")
+        .accessibilityHidden(true)
         case .book: return Image(systemName: "book.closed")
+        .accessibilityHidden(true)
         case .document: return Image(systemName: "doc.text")
+        .accessibilityHidden(true)
         }
     }
 

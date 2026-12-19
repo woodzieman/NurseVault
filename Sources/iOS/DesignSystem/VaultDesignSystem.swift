@@ -109,6 +109,7 @@ struct VaultBadge: View {
     var body: some View {
         HStack(spacing: 4) {
             Image(systemName: icon)
+            .accessibilityHidden(true)
             Text(label)
         }
         .font(compact ? VaultTypography.caption2 : VaultTypography.caption)
@@ -133,6 +134,7 @@ struct VaultChip: View {
             HStack(spacing: 5) {
                 if let icon {
                     Image(systemName: icon)
+                    .accessibilityHidden(true)
                         .font(VaultTypography.caption2)
                 }
                 Text(label)

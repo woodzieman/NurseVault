@@ -77,6 +77,15 @@ public enum ModelDownloaderError: LocalizedError, Sendable {
     }
 }
 
+
+/// Builds a release URL without force-unwrapping: a malformed constant
+/// would surface as a download failure, never a crash at startup.
+func nurseVaultReleaseURL(_ path: String, isFullURL: Bool = false) -> URL {
+    let string = isFullURL ? path
+        : "https://github.com/woodzieman/NurseVault/releases/download/models-v1/\(path)"
+    return URL(string: string) ?? URL(fileURLWithPath: "/")
+}
+
 /// Downloads a GGUF model into Application Support/Models with progress
 /// reporting, verifies it with SHA-256, then hands the file to `LlamaEngine`.
 ///
@@ -116,8 +125,8 @@ public final class ModelDownloader {
     public static let hostedModel = HostedModel(
         fileName: "medgemma-2-E4B-it-UD-IQ2_M.gguf",
         partURLs: [
-            URL(string: "https://github.com/woodzieman/NurseVault/releases/download/models-v1/medgemma-2-E4B-it-UD-IQ2_M.gguf.001")!,
-            URL(string: "https://github.com/woodzieman/NurseVault/releases/download/models-v1/medgemma-2-E4B-it-UD-IQ2_M.gguf.002")!,
+            nurseVaultReleaseURL("medgemma-2-E4B-it-UD-IQ2_M.gguf.001"),
+            nurseVaultReleaseURL("medgemma-2-E4B-it-UD-IQ2_M.gguf.002"),
         ],
         partSizes: [1_772_539_504, 1_772_539_504],
         totalSizeBytes: 3_545_079_008,
@@ -130,7 +139,7 @@ public final class ModelDownloader {
             "1205d2237ad8427e6b6bb6a65dcb232648da9232f2a5fd3017402e209fb99463",
             "d1e4cd82ea0415cb00f2f80a2d55f914be84292ad5c8f2913e8a2d05aee1b0c1",
         ],
-        releasePageURL: URL(string: "https://github.com/woodzieman/NurseVault/releases/tag/models-v1")
+        releasePageURL: nurseVaultReleaseURL("https://github.com/woodzieman/NurseVault/releases/tag/models-v1", isFullURL: true)
     )
 
     /// Model file name, whether bundled inline or downloaded.

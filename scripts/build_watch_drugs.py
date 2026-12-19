@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# DEPRECATED: superseded by scripts/build_watch_reference.py (see README).
+# Kept only for reference; do not run against the shipping tree.
 """Build a filtered on-watch Drug Reference containing only high-priority nursing drugs.
 
 Instead of bundling all 2,383 drugs (~35 MB), this selects ~500-600 drugs across
@@ -18,7 +20,7 @@ import random
 import sys
 from pathlib import Path
 
-ROOT = Path("/Users/josephwoods/Documents/Nursing app")
+ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "Sources" / "Watch" / "Resources" / "WatchReference"
 DRUG_INFO = ROOT / "DrugInfo"
 

@@ -104,6 +104,7 @@ struct DocDetailView: View {
         case .other:
             VStack(spacing: 8) {
                 Image(systemName: "doc.zipper")
+                .accessibilityHidden(true)
                     .font(.largeTitle)
                     .foregroundStyle(.secondary)
                 Text("No preview for \(doc.fileName ?? "this file").")

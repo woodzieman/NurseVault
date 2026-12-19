@@ -491,6 +491,7 @@ struct FolderRow: View {
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: "folder")
+            .accessibilityHidden(true)
                 .font(.title3)
                 .foregroundStyle(.tint)
                 .frame(width: 28)
@@ -518,6 +519,7 @@ struct DocRow: View {
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: kind.systemImage)
+            .accessibilityHidden(true)
                 .font(.title3)
                 .foregroundStyle(.tint)
                 .frame(width: 28)
@@ -674,6 +676,7 @@ struct VaultListEmptyStateView: View {
         VStack(spacing: 12) {
             if searchText.trimmingCharacters(in: .whitespaces).isEmpty {
                 Image(systemName: "tray")
+                .accessibilityHidden(true)
                     .font(.largeTitle)
                     .foregroundStyle(.secondary)
                 Text("Nothing here yet")

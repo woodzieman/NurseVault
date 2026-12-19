@@ -50,6 +50,14 @@ struct WatchCalculatorListView: View {
         }
         .navigationTitle("Calculators")
         .searchable(text: $searchText, prompt: "Calculator")
+        .safeAreaInset(edge: .bottom) {
+            Text("\(WatchCalculatorCatalog.all.count) native calculators — the full 174-calculator collection is on iPhone.")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .padding(.vertical, 4)
+                .frame(maxWidth: .infinity)
+                .background(.regularMaterial)
+        }
     }
 }
 

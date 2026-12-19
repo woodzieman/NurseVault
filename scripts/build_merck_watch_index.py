@@ -24,10 +24,8 @@ Regenerate after any `MerckTopics/` data refresh.
 import zlib
 from pathlib import Path
 
-merck_root = Path("/Users/josephwoods/Documents/Nursing app/MerckTopics")
-out_zlib = Path(
-    "/Users/josephwoods/Documents/Nursing app/Packages/NurseVaultCore/Sources/NurseVaultCore/Resources/WatchMerckIndex.txt.zlib"
-)
+merck_root = Path(__file__).resolve().parent.parent / "MerckTopics"
+out_zlib = Path(__file__).resolve().parent.parent / "Packages/NurseVaultCore/Sources/NurseVaultCore/Resources/WatchMerckIndex.txt.zlib"
 
 MAX_SUMMARY_CHARS = 600
 

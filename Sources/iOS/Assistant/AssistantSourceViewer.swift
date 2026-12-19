@@ -109,6 +109,7 @@ struct AssistantSourceView: View {
             }
             HStack(spacing: 6) {
                 Image(systemName: "text.book.closed")
+                .accessibilityHidden(true)
                 Text("Cited as [\(source.label)] in the answer")
             }
             .font(VaultTypography.caption)

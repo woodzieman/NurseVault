@@ -169,6 +169,7 @@ private struct LabPanelsView: View {
                                 Group {
                                     if included {
                                         Image(systemName: "checkmark")
+                                        .accessibilityHidden(true)
                                             .font(.caption.weight(.semibold))
                                             .foregroundStyle(.green)
                                     }

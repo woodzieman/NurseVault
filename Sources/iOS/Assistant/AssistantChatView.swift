@@ -570,6 +570,7 @@ struct AssistantChatView: View {
                                     .font(.caption.bold())
                                 Spacer(minLength: 0)
                                 Image(systemName: "arrow.up.right.square")
+                                .accessibilityHidden(true)
                                     .font(.caption2)
                                     .foregroundStyle(.secondary)
                             }

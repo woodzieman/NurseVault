@@ -18,6 +18,7 @@ struct VaultSearchField: View {
     var body: some View {
         HStack(spacing: 6) {
             Image(systemName: "magnifyingglass")
+            .accessibilityHidden(true)
                 .foregroundStyle(.secondary)
             TextField("Search", text: $text)
                 .focused($focused)

@@ -85,7 +85,7 @@
 		A10000000000000000000210 /* Sources/iOS/Resources/ClinicalCalculators */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Sources/iOS/Resources/ClinicalCalculators; sourceTree = "<group>"; };
 		AF9F3BB63069E5DB00E8A97A /* TestPlan.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = TestPlan.xctestplan; sourceTree = "<group>"; };
 
-		A1000000000000000000220 /* NurseVaultUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NurseVaultUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1000000000000000000220 /* NurseVaultUITests.xctest */ = {isa = PBXFileReference; lastKnownFileType = wrapper.cfbundle; path = NurseVaultUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1000000000000000000221 /* NurseVaultUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NurseVaultUITests.swift; sourceTree = "<group>"; };
 		A1000000000000000000222 /* Amiodarone Dosing.pdf */ = {isa = PBXFileReference; lastKnownFileType = application/pdf; path = "Amiodarone Dosing.pdf"; sourceTree = "<group>"; };
 		A1000000000000000000223 /* push-fixture.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = push-fixture.sh; sourceTree = "<group>"; };

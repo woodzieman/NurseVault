@@ -41,7 +41,7 @@ import sys
 import zlib  # only used for round-trip verification of the brotli stream
 from pathlib import Path
 
-ROOT = Path("/Users/josephwoods/Documents/Nursing app")
+ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "Sources" / "Watch" / "Resources" / "WatchReference"
 
 # How long the per-row preview snippet is (kept short so it fits a watch row).

@@ -29,7 +29,7 @@ project_backup/
 /Library/
 
 # Old root-level IPAs are the deliver "newest *.ipa in cwd" trap — never regenerate;
-# release IPAs belong in build/export/fastlane/ (ignored above) or .asc/ (tracked).
+# release IPAs belong in build/export/fastlane/ (ignored above) or .asc/ (local only, untracked).
 project_backup_*.tar.gz
 nursevault 2.0/
 test 3 on fast lane or whatever/

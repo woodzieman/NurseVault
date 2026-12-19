@@ -302,6 +302,7 @@ struct WatchReferenceDetailView: View {
                 if let error = loadError {
                     VStack(alignment: .center, spacing: 8) {
                         Image(systemName: "exclamationmark.triangle")
+                        .accessibilityHidden(true)
                             .font(.largeTitle)
                             .foregroundStyle(.orange)
                         Text("Failed to load content")
@@ -339,6 +340,7 @@ struct WatchReferenceDetailView: View {
                     // Reference not loaded yet - wait for it
                     VStack(alignment: .center, spacing: 8) {
                         Image(systemName: "hourglass")
+                        .accessibilityHidden(true)
                             .font(.largeTitle)
                             .foregroundStyle(.secondary)
                         Text("Preparing…")
@@ -352,6 +354,7 @@ struct WatchReferenceDetailView: View {
                     // Unknown error state
                     VStack(alignment: .center, spacing: 8) {
                         Image(systemName: "exclamationmark.circle")
+                        .accessibilityHidden(true)
                             .font(.largeTitle)
                             .foregroundStyle(.secondary)
                         Text("Content unavailable")

@@ -207,3 +207,29 @@ See `.davis16_plan.json` for per-card provenance.
 4. Delete remaining fragment folders (finding 4).
 5. Add `DrugReferenceTests` (finding 5), then macOS + UI-test gates.
 
+
+## Resolution (2026-12-19, same day)
+
+Findings 1, 3, 4, 5, and the code-level part of 6 fixed:
+
+1. `.asc/` untracked (`git rm -r --cached` — local archives kept; `.gitignore`
+   already covered the path).
+3. All five build scripts derive `ROOT` from `__file__`; legacy builders
+   marked deprecated; README build section rewritten around
+   `build_watch_reference.py`.
+4. `ModelDownloader` release URLs no longer force-unwrap (file-scoped
+   helper with a safe fallback); catalog test now asserts https URLs.
+5. Watch Calculators list shows a footer noting 36 native calculators and
+   that the full 174-calculator collection is on iPhone.
+6. All 28 decorative row/status icons now have `.accessibilityHidden(true)`
+   (adjacent text already conveys the meaning). A manual VoiceOver pass
+   remains as the only accessibility item.
+
+Finding 2 (UI-test Testable) was re-attempted seven ways (main scheme,
+dedicated scheme, `selectedPlatformIdentifier`, BuildActionEntry variants,
+file-ref type change, `LastUpgradeCheck` bump). The pbxproj target is
+verified good (`xcodebuild -showBuildSettings` resolves platforms, bundle
+id, and test target), but Xcode 27's scheme validation rejects every
+hand-written `Testable` — even plain builds fail while one is present.
+The scheme was reverted to its known-good state; adding the Testable in
+Xcode's Scheme Editor remains a 10-second manual step.
