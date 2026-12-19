@@ -1,5 +1,6 @@
 import SwiftUI
 import OSLog
+import NurseVaultCore
 
 public struct ClinicalCalculatorListView: View {
     @State private var catalog = ClinicalCalculatorCatalog.shared
@@ -64,15 +65,26 @@ public struct ClinicalCalculatorListView: View {
 
 struct ClinicalCalculatorDetailView: View {
     let calculator: ClinicalCalculator
-    
+
+    /// Native Swift spec for this calculator, when one has been ported.
+    /// Ported calculators render natively; unported ones fall back to the
+    /// bundled HTML via WKWebView.
+    private var nativeSpec: WatchCalculatorSpec? {
+        WatchCalculatorCatalog.all.first { $0.id == calculator.id }
+    }
+
     var body: some View {
-        #if os(iOS)
-        ClinicalCalculatorWebView(fileName: calculator.fileName)
-            .navigationTitle(calculator.title)
-            .navigationBarTitleDisplayMode(.inline)
-        #else
-        ClinicalCalculatorWebView(fileName: calculator.fileName)
-            .navigationTitle(calculator.title)
-        #endif
+        if let spec = nativeSpec {
+            NativeCalculatorDetailView(spec: spec)
+        } else {
+            #if os(iOS)
+            ClinicalCalculatorWebView(fileName: calculator.fileName)
+                .navigationTitle(calculator.title)
+                .navigationBarTitleDisplayMode(.inline)
+            #else
+            ClinicalCalculatorWebView(fileName: calculator.fileName)
+                .navigationTitle(calculator.title)
+            #endif
+        }
     }
 }

@@ -35,6 +35,10 @@ public enum CalcFieldKind: Hashable, Sendable {
     /// Fixed set of labeled options; specs map option strings to values in
     /// their compute closure. The first option is the default selection.
     case choice(options: [String])
+    /// Any number of labeled options may be selected (risk-score
+    /// checklists). The value is stored comma-joined in option order;
+    /// read it back with `calcSelected`. Nothing is pre-selected.
+    case multiChoice(options: [String])
 }
 
 /// One input row of a calculator form.
@@ -113,6 +117,13 @@ func calcPositive(_ inputs: [String: String], _ key: String) -> Double? {
     return value
 }
 
+/// Selected options for a `.multiChoice` field (comma-joined value).
+func calcSelected(_ inputs: [String: String], _ key: String) -> Set<String> {
+    guard let raw = inputs[key], !raw.isEmpty else { return [] }
+    return Set(raw.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }
+        .filter { !$0.isEmpty })
+}
+
 /// Fixed-decimal formatting used across all specs.
 func calcFixed(_ value: Double, _ decimals: Int = 1) -> String {
     String(format: "%.\(decimals)f", value)
@@ -139,6 +150,28 @@ public enum WatchCalculatorCatalog {
         meldScore,
         calciumCorrected,
         bsaDuBois,
+        // Batch 2 (CalculatorSpecs2.swift): scores, cell counts, gradients.
+        chads2Vasc,
+        apgarScore,
+        glasgowComaScale,
+        bisapScore,
+        percScore,
+        centorScore,
+        wellsDVT,
+        wellsPE,
+        qsofaScore,
+        absoluteNeutrophilCount,
+        absoluteLymphocyteCount,
+        absoluteEosinophilCount,
+        absoluteReticulocyteCount,
+        saag,
+        aaGradient,
+        anionGapDelta,
+        waterDeficit,
+        idealBodyWeight,
+        bodyMassIndex,
+        meanArterialPressure,
+        shockIndex,
     ]
 
     // MARK: Electrolytes & acid-base
