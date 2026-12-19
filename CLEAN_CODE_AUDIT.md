@@ -233,3 +233,151 @@ id, and test target), but Xcode 27's scheme validation rejects every
 hand-written `Testable` — even plain builds fail while one is present.
 The scheme was reverted to its known-good state; adding the Testable in
 Xcode's Scheme Editor remains a 10-second manual step.
+
+---
+
+# Clean Code Audit — Nurse Vault (2026-12-19, third pass)
+
+Scope: the Siri / App Intents integration (`9f873fb`, 15 files, +1,050 lines —
+`AppRouter`, `CalculatorManifestMapping`, `DrugNameMatcher`, `DrugNameIndex`,
+five intents + shortcuts gallery, and the RootView / ClinicalCalculatorListView
+/
+AssistantChatView consumers) plus a regression sweep of the surrounding tree.
+No code or data was changed by this audit except this report file.
+
+## Verdict
+
+**The integration is solid.** Cold- and warm-launch routing is covered for all
+five intents, the entity layer is actor-isolated with no main-actor dependency,
+voice output stays navigational (no clinical values), and the new Core
+contract tests (69 total, +22) pin the router/matcher/mapping behavior. Gates
+are green: Core 69/69, NurseVaultLLM 30/30, and a full unsigned Release device
+build (iOS + watch, `generic/platform=iOS`) succeeds with zero warnings from
+app code. No correctness, security, or concurrency defects were found in the
+new code. Eight findings below: one is the *known-deferred* P0 native-first
+routing bug that the new calculator intent now makes more visible, one is a
+latent doc-vs-implementation mismatch in the manifest mapper, and the rest are
+polish.
+
+## Gates run (this audit)
+
+| Gate | Result |
+|---|---|
+| `swift test` — NurseVaultCore | **Pass — 69/69** (adds AppRouter ×5, CalculatorManifestMapping ×8, DrugNameMatcher ×9) |
+| `swift test` — NurseVaultLLM | **Pass — 30/30** |
+| `xcodebuild -scheme NurseVault -destination generic/platform=iOS -configuration Release` (unsigned) | **BUILD SUCCEEDED**, no warnings from app code |
+| New-file target membership | `Sources/iOS` is a `PBXFileSystemSynchronizedRootGroup` — the three `Intents/` files need no pbxproj refs and are in the app target (verified) |
+| `DrugInfo` bundle shape | `PBXFileReference … lastKnownFileType = folder` (blue folder) → `resourceURL/DrugInfo` resolves; `DrugInfo/` confirmed present in the archived 5.12.0-116 `.app` |
+| Environment-injection coverage | `RootView` is constructed only in `NurseVaultApp` (the single `.environment(AppRouter.shared)` site); `AssistantChatView` is constructed only under it (root tab + drug sheet, environments propagate to sheets); no `#Preview`s or test entry points bypass injection |
+| Route-consumption matrix (traced by hand) | Every route type has exactly one consumer path in both cold launch (intent runs before any view exists → `onAppear`) and warm app (`onChange(of: routeID)`); calculator/assistant side channels deliberately survive RootView's consumption and are consumed by their own views — covered by `AppRouterTests` |
+| Static scan of new code: `try!`, `fatalError`, `as!`, `TODO`/`FIXME` | None (one guarded force-unwrap, finding 3) |
+
+## Findings (ranked)
+
+### 1. [Medium — known-deferred P0, now user-visible via Siri] Native-first calculator routing still never fires; Siri calculator deep-links open the HTML page even for the 36 ported specs
+
+`ClinicalCalculatorDetailView.nativeSpec` (in
+`Sources/iOS/ClinicalCalculators/ClinicalCalculatorListView.swift`) still does
+`WatchCalculatorCatalog.all.first { $0.id == calculator.id }` — spec ids are
+stems (`"MELD"`) while `ClinicalCalculator.id` is the filename *with extension*
+(`"MELD.htm"`, set in its `init(from:)`), so the comparison can never succeed
+and every calculator renders in WKWebView. This is the deferred **Part B
+Phase 0** item from `SIRI_AND_NATIVE_CALCULATORS_PLAN.md` (build 117), **not a
+regression from 9f873fb** — but the new `OpenCalculatorIntent` makes it more
+visible: the intent's own description promises "Nurse Vault's *native*
+calculator set", and `openCalculator(specID:)` correctly pushes the manifest
+row, which then falls through to HTML. Fix when Phase 0 lands: reuse the new
+`CalculatorManifestMapping` (match `manifestStems(forSpecID: calculator.id …)`
+against `calculator.fileName` via `stem(ofManifestFile:)`) instead of writing
+a second normalization — that closes Phase 0's matching bullet in a few lines.
+
+### 2. [Low] `CalculatorManifestMapping.matchingFileName` ignores its own documented remap preference order
+
+The `remaps` doc says values are "manifest file stems in preference order
+(first match wins at lookup)", but the implementation builds a `Set` of stems
+and returns `fileNames.first { … }` — i.e. **manifest order decides**, not the
+remap list. For `TBW_Watson` the "prefer male source" guarantee therefore
+holds only because `manifest.json` happens to list `TBW_M_Watson.htm` before
+`TBW_W_Watson.htm` today; reordering those rows silently flips the behavior,
+and `testTBWWatsonRemapPrefersMaleSource` passes only because its fixture
+array mirrors the current manifest. Fix: iterate `manifestStems(forSpecID:)`
+in order and scan `fileNames` per stem; add a test with the fixture order
+reversed.
+
+### 3. [Low] `DrugNameMatcher.rank` uses `best!` force-unwraps
+
+`best == nil || strength < best!.strength || …` is safe (short-circuit), but
+force-unwraps were called out as a hygiene *strength* in earlier passes. A
+small local `struct Best { var strength: Int; var length: Int }` or optional
+chaining keeps the invariant local and the codebase-wide "no force-unwraps"
+claim true.
+
+### 4. [Cosmetic] Orphaned doc comment in `AssistantChatView`
+
+The pre-existing `send(retry:)` doc comment ("Asks `question` (or re-asks the
+last one on retry)… C-13") was left sitting above the newly inserted
+`consumeRoutedQuestion()`, so the two doc blocks are merged onto the wrong
+function and `send()` is now undocumented. There is also a double blank line
+after `consumeRoutedQuestion()`. Move the first block back above `send`.
+
+### 5. [Info] `ClinicalCalculatorListView`'s cold-launch retry path is effectively dead code
+
+`ClinicalCalculatorCatalog.load()` is **synchronous** (Data + JSONDecoder on
+the main actor), and it is called immediately before `consumeCalculatorRoute()`
+in `onAppear` — so `calculators` is already populated by the time the route is
+consumed. `pendingCalculatorRetry` + `onChange(of: catalog.calculators.count)`
+can therefore only engage if the manifest *failed* to load, in which case the
+count never changes and the stashed retry is never applied (harmlessly). The
+mechanism only becomes meaningful if `load()` goes async (e.g. the manifest
+grows); either drop it or leave a comment saying so.
+
+### 6. [Info] `ReferenceSectionEntity` ↔ `ReferenceRouteSection` raw-value sync is unguarded
+
+The Siri-facing `AppEnum` wrapper and Core's routing enum must keep identical
+raw values; the runtime `?? .drugReference` fallback silently masks drift
+(wrong section opens instead of a crash). A debug-build assertion or a
+compile-time shared source of truth (e.g. generate one from the other) would
+turn silent drift into a loud failure.
+
+### 7. [Info] A `.search` route whose query equals the current `localSearchText` is a no-op
+
+`applyRoute` sets `localSearchText = query`; if the field already holds that
+exact text, `onChange(of: localSearchText)` never fires and
+`searchManager.searchText` is not refreshed. Practically harmless (results for
+that text are normally already on screen), but a direct
+`searchManager.searchText = query` (or `rerun()`) in the `.search` branch
+would make the route unconditional.
+
+### 8. [Info] Routed assistant question waits out a modal drug-sheet assistant
+
+If an `AskAssistantIntent` arrives while a drug-card assistant sheet
+(`.drug` scope, which deliberately never consumes routed questions) is modal,
+the question stays in the side channel until the sheet closes and the
+library-wide chat appears. Acceptable by design — noted for completeness; the
+alternative (dropping it) would be worse.
+
+## Strengths verified this pass
+
+- **Cold/warm-launch design:** intents enqueue onto a one-way `@MainActor`
+  bus; every consumer covers both "view didn't exist yet" (`onAppear`) and
+  "route arrived while alive" (`routeID` change), and drug routes mid-library-
+  load retry via the `isLoadingLibraries` transition.
+- **Clean separation:** calculator/assistant side channels survive RootView's
+  route consumption so only the views that can act on them (manifest mapping,
+  library-wide chat) consume them; `.drug`-scoped chat is explicitly excluded.
+- **Entity layer is main-actor-free:** `DrugNameIndex` is an actor with a
+  process-lifetime cache; ranking logic lives in testable pure Core code;
+  `DrugInfo` folder-reference shape verified against the shipped bundle.
+- **Clinical-safety posture:** no route carries clinical content; Siri output
+  stays navigational; every destination renders its own disclaimer.
+- **Tests pin the contract:** router channel semantics, stem-mapping rules
+  (case folding, no partial collisions, remaps, native-only specs), and
+  matcher ranking/tie-breaks are all covered.
+
+## Suggested order of work
+
+1. Fix finding 2 (one-line reorder + reversed-fixture test) and 3 while the
+   context is fresh.
+2. Fold finding 1 into build 117's Phase 0 as planned, reusing
+   `CalculatorManifestMapping` (do not write a second normalizer).
+3. Findings 4–7 are polish; batch with the next touch of each file.
