@@ -629,6 +629,10 @@ struct RootView: View {
             // Mirrors typing into the search field: at 2+ characters the
             // results view takes over the detail column (onChange above).
             localSearchText = query
+            // An identical query would not fire onChange(of:
+            // localSearchText) — drive the manager directly so the route
+            // always runs the search (audit 3rd-pass finding 7).
+            searchManager?.searchText = query
         case .section(let section):
             selection = sidebarItem(for: section)
         case .calculator:

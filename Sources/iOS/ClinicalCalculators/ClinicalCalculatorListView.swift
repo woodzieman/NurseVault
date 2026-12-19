@@ -6,9 +6,6 @@ public struct ClinicalCalculatorListView: View {
     @State private var catalog = ClinicalCalculatorCatalog.shared
     /// Siri/Shortcuts route bus (same instance App Intents enqueue onto).
     @Environment(AppRouter.self) private var router
-    /// A calculator route that arrived while the manifest was still loading;
-    /// opened when the catalog arrives (cold-launch case).
-    @State private var pendingCalculatorRetry: String?
     /// Navigation path for the calculator list; also lets the DEBUG
     /// `-debugCalcOpen <name>` launch argument deep-open a specific
     /// calculator (see `applyDebugOpen`).
@@ -54,12 +51,6 @@ public struct ClinicalCalculatorListView: View {
             .onChange(of: router.routeID) { _, _ in
                 consumeCalculatorRoute()
             }
-            .onChange(of: catalog.calculators.count) { _, count in
-                // Manifest finished loading: open the stashed route.
-                guard count > 0, let retry = pendingCalculatorRetry else { return }
-                pendingCalculatorRetry = nil
-                openCalculator(specID: retry)
-            }
         }
     }
 
@@ -69,13 +60,14 @@ public struct ClinicalCalculatorListView: View {
     /// calculator side channel survives RootView's route consumption —
     /// only this view can map a spec id to a manifest row and push the
     /// stack (mapping lives in NurseVaultCore's `CalculatorManifestMapping`).
+    ///
+    /// No cold-launch retry is needed (audit 3rd-pass finding 5):
+    /// `ClinicalCalculatorCatalog.load()` is synchronous and runs earlier
+    /// in this view's `onAppear`, so the manifest is already resident when
+    /// this fires. A failed load leaves the list empty and the route simply
+    /// does not open — the same outcome as a tap on nothing.
     private func consumeCalculatorRoute() {
         guard let specID = router.consumeCalculatorSpecID() else { return }
-        if catalog.calculators.isEmpty {
-            // Manifest still loading (cold launch): retry when it arrives.
-            pendingCalculatorRetry = specID
-            return
-        }
         openCalculator(specID: specID)
     }
 
@@ -115,8 +107,20 @@ struct ClinicalCalculatorDetailView: View {
     /// Native Swift spec for this calculator, when one has been ported.
     /// Ported calculators render natively; unported ones fall back to the
     /// bundled HTML via WKWebView.
+    ///
+    /// Matching goes through `CalculatorManifestMapping` (case-insensitive
+    /// stems + the explicit remaps), never raw id equality: manifest ids
+    /// are file names *with extension* ("MELD.htm") while spec ids are bare
+    /// stems ("MELD") — the old `$0.id == calculator.id` comparison could
+    /// never match, so native-first routing silently never fired on iPhone
+    /// (audit 3rd-pass finding 1 / plan Part B Phase 0).
     private var nativeSpec: WatchCalculatorSpec? {
-        WatchCalculatorCatalog.all.first { $0.id == calculator.id }
+        let specs = WatchCalculatorCatalog.all
+        guard let specID = CalculatorManifestMapping.specID(
+            forManifestFile: calculator.fileName,
+            specIDs: specs.map(\.id)
+        ) else { return nil }
+        return specs.first { $0.id == specID }
     }
 
     var body: some View {

@@ -26,7 +26,7 @@ The sidebar ships with fixed read-only reference entries (plus your own user sec
 |---|---|---|
 | All Documents | books.vertical | Everything in your vault |
 | Drug Reference | cross.case | 2,556 Merck Manual drug monographs, name/brand/content search |
-| Clinical Calculators | calculator.fill | 174 medical calculators with tube-color-coded lab reference and saved results |
+| Clinical Calculators | calculator.fill | 172 medical calculators with tube-color-coded lab reference and saved results |
 | Merck Manual | book | 2,834 medical topics by specialty |
 | DSM-5-TR | book.fill | 54 disorders with full diagnostic criteria, searchable |
 | Labs | testtube.2 | Normal lab values (~70 tests in 15 categories, each described), standardized panels, therapeutic drug monitoring |
@@ -615,7 +615,7 @@ refactors:
    search debounce, diagnostics, and content-cache eviction are shared.
 
 **Watch side — native clinical calculators:** watchOS has no WKWebView, so the
-watch cannot render the 174 HTML calculator pages. Instead the watch — and,
+watch cannot render the 172 HTML calculator pages. Instead the watch — and,
 native-first, the iPhone — ships a curated **native** set of 36 calculators
 whose formulas were transcribed and verified against their source files in
 `ClinicalCalculators/Data/`. Batch 1: anion gap ± albumin correction,

@@ -68,6 +68,46 @@ final class CalculatorManifestMappingTests: XCTestCase {
         XCTAssertEqual(CalculatorManifestMapping.manifestStems(forSpecID: "NotPortedYet"), ["NotPortedYet"])
     }
 
+    func testRemapPreferenceIgnoresManifestOrder() {
+        // Audit 3rd-pass finding 2: the remap list — not manifest order —
+        // decides. Here the male source is listed second; preference order
+        // still wins.
+        let reversed = ["TBW_W_Watson.htm", "TBW_M_Watson.htm"]
+        XCTAssertEqual(
+            CalculatorManifestMapping.matchingFileName(forSpecID: "TBW_Watson", fileNames: reversed),
+            "TBW_M_Watson.htm"
+        )
+    }
+
+    func testReverseLookupResolvesOwners() {
+        let specIDs = ["MELD", "PERC", "MeanArterialPressure", "TBW_Watson", "ShockIndex", "UnportedThing"]
+        XCTAssertEqual(CalculatorManifestMapping.specID(forManifestFile: "MELD.htm", specIDs: specIDs), "MELD")
+        XCTAssertEqual(CalculatorManifestMapping.specID(forManifestFile: "perc.htm", specIDs: specIDs), "PERC")
+        XCTAssertEqual(
+            CalculatorManifestMapping.specID(forManifestFile: "MeanVascPres.htm", specIDs: specIDs),
+            "MeanArterialPressure"
+        )
+        XCTAssertEqual(
+            CalculatorManifestMapping.specID(forManifestFile: "TBW_W_Watson.htm", specIDs: specIDs),
+            "TBW_Watson"
+        )
+        // Native-only specs and unported files own no spec.
+        XCTAssertNil(CalculatorManifestMapping.specID(forManifestFile: "disclaimer-en.htm", specIDs: specIDs))
+        XCTAssertNil(CalculatorManifestMapping.specID(forManifestFile: "SomethingElse.htm", specIDs: specIDs))
+    }
+
+    func testForwardThenReverseRoundTrips() {
+        // For every spec with a manifest source, forward→reverse returns
+        // the same spec — guards future remap additions from drifting.
+        let specIDs = ["MELD", "PERC", "MeanArterialPressure", "TBW_Watson", "ShockIndex"]
+        for specID in specIDs {
+            guard let file = CalculatorManifestMapping.matchingFileName(forSpecID: specID, fileNames: fileNames) else {
+                continue
+            }
+            XCTAssertEqual(CalculatorManifestMapping.specID(forManifestFile: file, specIDs: specIDs), specID)
+        }
+    }
+
     func testStemStripsPathAndExtension() {
         XCTAssertEqual(CalculatorManifestMapping.stem(ofManifestFile: "Data/perc.htm"), "perc")
         XCTAssertEqual(CalculatorManifestMapping.stem(ofManifestFile: "MELD.HTML"), "meld")

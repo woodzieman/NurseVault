@@ -3,7 +3,7 @@ import Foundation
 // MARK: - Native calculator spec ↔ Merck manifest mapping
 //
 // The iOS calculator list is manifest-driven (`ClinicalCalculators/Data/
-// manifest.json`: 174 rows, 172 unique files), while native specs are keyed
+// manifest.json`: 172 rows, deduped by file), while native specs are keyed
 // by `WatchCalculatorSpec.id`. Most ids equal their source file stem
 // (case-insensitively); a few don't, one spec merges two source files, and
 // one spec has no manifest source at all. Siri's "open calculator" intent
@@ -46,10 +46,27 @@ public enum CalculatorManifestMapping {
 
     /// The manifest file whose stem matches a spec id, if any. Comparison
     /// is exact-on-stem, case-insensitive, extension-free
-    /// ("PERC" ↔ "perc.htm"; "MELD" never matches "MELDx.htm").
+    /// ("PERC" ↔ "perc.htm"; "MELD" never matches "MELDx.htm"). Remapped
+    /// specs resolve by **remap preference order**, not manifest order:
+    /// the first stem in `manifestStems(forSpecID:)` that has a row wins
+    /// (audit 3rd-pass finding 2).
     public static func matchingFileName(forSpecID specID: String, fileNames: [String]) -> String? {
-        let stems = Set(manifestStems(forSpecID: specID).map { $0.lowercased() })
-        guard !stems.isEmpty else { return nil }
-        return fileNames.first { stems.contains(stem(ofManifestFile: $0)) }
+        for wantedStem in manifestStems(forSpecID: specID).map({ $0.lowercased() }) {
+            if let match = fileNames.first(where: { stem(ofManifestFile: $0) == wantedStem }) {
+                return match
+            }
+        }
+        return nil
+    }
+
+    /// Reverse of `matchingFileName`: the spec id that owns a manifest
+    /// file, if any. Callers pass the catalog's id list so Core stays free
+    /// of target membership. Files with no native spec (unported rows, the
+    /// disclaimer page) return nil.
+    public static func specID(forManifestFile fileName: String, specIDs: [String]) -> String? {
+        let fileStem = stem(ofManifestFile: fileName)
+        return specIDs.first { specID in
+            manifestStems(forSpecID: specID).contains { $0.lowercased() == fileStem }
+        }
     }
 }

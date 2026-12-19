@@ -75,7 +75,13 @@ public enum DrugNameMatcher {
                 } else {
                     continue
                 }
-                if best == nil || strength < best!.strength || (strength == best!.strength && name.count < best!.length) {
+                // No force-unwraps: compare against the optional directly
+                // (audit 3rd-pass finding 3).
+                if let current = best {
+                    if strength < current.strength || (strength == current.strength && name.count < current.length) {
+                        best = (strength, name.count)
+                    }
+                } else {
                     best = (strength, name.count)
                 }
             }

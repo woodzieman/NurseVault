@@ -100,9 +100,32 @@ enum ReferenceSectionEntity: String, AppEnum {
     ]
 
     var section: ReferenceRouteSection {
-        // Raw values mirror ReferenceRouteSection exactly; the fallback only
-        // matters if the two ever drift (and then the enum must be synced).
-        ReferenceRouteSection(rawValue: rawValue) ?? .drugReference
+        // Raw values mirror ReferenceRouteSection exactly. Debug builds fail
+        // loudly on drift (entity case without a route case); release keeps
+        // the safe fallback so a stray route can never crash the app.
+        guard let mapped = ReferenceRouteSection(rawValue: rawValue) else {
+            assertionFailure("ReferenceSectionEntity.\(rawValue) has no ReferenceRouteSection counterpart")
+            return .drugReference
+        }
+        return mapped
+    }
+}
+
+// Compile-time drift guard (audit 3rd-pass finding 6): every
+// ReferenceRouteSection case must have an entity counterpart. Adding a route
+// case without one here fails to compile — the display-representation
+// dictionary above and the switch below must be extended together with
+// ReferenceRouteSection.allCases.
+private func referenceSectionSyncGuard(_ section: ReferenceRouteSection) -> ReferenceSectionEntity {
+    switch section {
+    case .drugReference: .drugReference
+    case .clinicalCalculators: .clinicalCalculators
+    case .merckManual: .merckManual
+    case .dsmManual: .dsmManual
+    case .books: .books
+    case .labs: .labs
+    case .codeBlue: .codeBlue
+    case .aiAssistant: .aiAssistant
     }
 }
 

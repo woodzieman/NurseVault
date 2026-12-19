@@ -598,10 +598,6 @@ struct AssistantChatView: View {
 
     // MARK: Actions
 
-    /// Asks `question` (or re-asks the last one on retry). Retrieval is
-    /// per-question either way; when "Carry conversation context" is on
-    /// (on by default), the turns before the question are fed back with it
-    /// (C-13).
     /// Consumes a question enqueued by AskAssistantIntent (Siri/Shortcuts).
     /// Only the library-wide chat accepts routed questions — the drug-card
     /// assistant (`.drug` scope) must never hijack a global route.
@@ -618,7 +614,10 @@ struct AssistantChatView: View {
         send()
     }
 
-
+    /// Asks `question` (or re-asks the last one on retry). Retrieval is
+    /// per-question either way; when "Carry conversation context" is on
+    /// (on by default), the turns before the question are fed back with it
+    /// (C-13).
     private func send(retry: Bool = false) {
         guard !isBusy else { return }
         let question = retry

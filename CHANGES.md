@@ -1,5 +1,43 @@
 # Changes Summary — Nurse Vault (Nov 3, 2026)
 
+## Unreleased: third-pass audit fixes — native calculators now render natively
+
+All eight findings from the third-pass clean audit (`CLEAN_CODE_AUDIT.md`),
+implemented same day:
+
+1. **P0 fixed — native-first calculator routing now fires on iPhone.**
+   `ClinicalCalculatorDetailView.nativeSpec` compared spec ids (`"MELD"`)
+   against manifest ids *with extension* (`"MELD.htm"`) — never a match, so
+   all calculators silently rendered in WKWebView. It now resolves through
+   the new `CalculatorManifestMapping.specID(forManifestFile:specIDs:)`
+   reverse lookup (case-insensitive stems + the PERC / MeanVascPres /
+   TBW_Watson remaps). The 36 ported specs (37 manifest rows — TBW_Watson
+   owns two) render natively; Siri's "open calculator" deep links included.
+2. **Manifest deduped: 174 → 172 rows.** Two duplicate rows removed
+   (`SodiumHyperglycemiaKatz.htm` exact dup; `WHOInfantWeightForLength.htm`
+   title-spacing dup) — the list had been showing both calculators twice.
+   `count` field and all user-facing counts updated (watch footer, README).
+3. **Regression tests** (`ManifestIntegrityTests`, 5): no duplicate rows, no
+   missing files, no orphan files (disclaimer whitelisted), every ported spec
+   resolves to a row, forward/reverse mapping round-trips — all run against
+   the real bundled manifest in the Core suite.
+4. **Mapping preference order honored** (finding 2): `matchingFileName`
+   iterates remap stems in documented order instead of manifest order
+   (reversed-fixture test added); `DrugNameMatcher.rank` force-unwraps
+   removed (finding 3); orphaned `send()` doc comment restored in
+   `AssistantChatView` (finding 4).
+5. **Dead code removed** (finding 5): the calculator list's cold-launch
+   retry was unreachable while `ClinicalCalculatorCatalog.load()` is
+   synchronous — dropped, with a comment saying why.
+6. **Drift guards** (findings 6–7): `ReferenceSectionEntity` ↔
+   `ReferenceRouteSection` now fail loudly in debug builds and via a
+   compile-time exhaustive switch; a `.search` route whose query equals the
+   current search text now drives `UniversalSearchManager` directly instead
+   of no-opping.
+
+Gates: Core **77/77** (was 69), NurseVaultLLM 30/30, unsigned Release device
+build (iOS + watch) `BUILD SUCCEEDED` with no app-code warnings.
+
 ## Unreleased: Siri / App Intents integration (Part A, Phases 0–1)
 
 Voice + Shortcuts entry points into the bundled references (plan:

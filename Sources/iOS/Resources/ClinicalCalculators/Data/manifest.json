@@ -1,7 +1,7 @@
 {
  "retrieved": "2026-09-26T21:24:32.146520+00:00",
  "source": "https://www.merckmanuals.com/professional/pages-with-widgets/clinical-calculators?mode=list",
- "count": 174,
+ "count": 172,
  "calculators": [
   {
    "title": "5-Year Risk of Cardiovascular Disease in Type I Diabetes",
@@ -886,12 +886,6 @@
    "widget_url": "https://www.merckmanuals.com/iframe/manual/medical-calculators/SodiumHyperglycemiaKatz.htm"
   },
   {
-   "title": "Sodium Correction in Hyperglycemia (Katz 1973)",
-   "file": "SodiumHyperglycemiaKatz.htm",
-   "merck_page": "https://www.merckmanuals.com/professional/multimedia/clinical-calculator/sodium-correction-in-hyperglycemia-katz-1973",
-   "widget_url": "https://www.merckmanuals.com/iframe/manual/medical-calculators/SodiumHyperglycemiaKatz.htm"
-  },
-  {
    "title": "Sodium Deficit in Hyponatremia",
    "file": "SodiumDeficit.htm",
    "merck_page": "https://www.merckmanuals.com/professional/multimedia/clinical-calculator/sodium-deficit-in-hyponatremia",
@@ -1031,12 +1025,6 @@
   },
   {
    "title": "WHO Infant Weight for Length Percentiles (< 24 months)",
-   "file": "WHOInfantWeightForLength.htm",
-   "merck_page": "https://www.merckmanuals.com/professional/multimedia/clinical-calculator/who-infant-weight-for-length-percentiles-24-months",
-   "widget_url": "https://www.merckmanuals.com/iframe/manual/medical-calculators/WHOInfantWeightForLength.htm"
-  },
-  {
-   "title": "WHO Infant Weight for Length Percentiles (<24 months)",
    "file": "WHOInfantWeightForLength.htm",
    "merck_page": "https://www.merckmanuals.com/professional/multimedia/clinical-calculator/who-infant-weight-for-length-percentiles-24-months",
    "widget_url": "https://www.merckmanuals.com/iframe/manual/medical-calculators/WHOInfantWeightForLength.htm"

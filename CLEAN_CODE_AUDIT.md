@@ -381,3 +381,45 @@ alternative (dropping it) would be worse.
 2. Fold finding 1 into build 117's Phase 0 as planned, reusing
    `CalculatorManifestMapping` (do not write a second normalizer).
 3. Findings 4–7 are polish; batch with the next touch of each file.
+
+## Resolution (2026-12-19, same day)
+
+All eight findings implemented (see `CHANGES.md`, "third-pass audit fixes"):
+
+1. **Fixed (P0).** `ClinicalCalculatorDetailView.nativeSpec` now resolves
+   through the new `CalculatorManifestMapping.specID(forManifestFile:
+   specIDs:)` reverse lookup instead of raw id equality — the 36 ported specs
+   (37 manifest rows) render natively on iPhone, Siri deep links included.
+   The plan's Part B Phase 0 matching bullet is closed early; the manifest
+   dedupe and regression tests landed with it (below).
+2. **Fixed.** `matchingFileName` iterates remap stems in documented
+   preference order (loop-variable shadowing of `stem(ofManifestFile:)`
+   caught by the compiler during the fix); reversed-fixture test added.
+3. **Fixed.** Force-unwraps removed from `DrugNameMatcher.rank`.
+4. **Fixed.** `send()` doc comment restored above `send()`; double blank line
+   removed.
+5. **Fixed.** Dead cold-launch retry removed from
+   `ClinicalCalculatorListView`, with a comment explaining why none is needed
+   while `load()` is synchronous.
+6. **Fixed.** `ReferenceSectionEntity.section` now `assertionFailure`s on
+   drift in debug builds (release keeps the safe fallback), plus a
+   compile-time exhaustive-switch guard for the route→entity direction.
+7. **Fixed.** `.search` route drives `searchManager.searchText` directly, so
+   an identical query still runs the search.
+8. **No change (by design).** The routed question waiting out a modal
+   `.drug`-scope sheet is the intended behavior; documented here for closure.
+
+**Also (plan Phase 0 data work, folded in):** `manifest.json` deduped
+174 → 172 rows (exact-duplicate `SodiumHyperglycemiaKatz.htm` row and
+title-spacing-duplicate `WHOInfantWeightForLength.htm` row removed — the
+list had been showing both calculators twice); `count` field, watch footer,
+and README updated to 172. New `ManifestIntegrityTests` (5 tests) run against
+the real bundled manifest from the Core suite: no duplicate rows, no missing
+files, no orphans (the linked-from-pages `disclaimer-en.htm` whitelisted),
+every ported spec resolves to a row, forward/reverse mapping round-trips.
+
+**Gates after fixes:** Core **77/77** (was 69; +3 mapping, +5 manifest
+integrity), NurseVaultLLM 30/30, unsigned Release device build
+(`generic/platform=iOS`, iOS + watch) **BUILD SUCCEEDED** with no app-code
+warnings. UI tests remain simulator-impossible (llama.xcframework has no sim
+slice) — unchanged caveat from earlier passes.
