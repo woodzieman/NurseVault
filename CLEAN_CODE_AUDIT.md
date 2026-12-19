@@ -1,33 +1,122 @@
-# Clean Code Audit — Nurse Vault (2026-12-19)
+# Clean Code Audit — Nurse Vault (2026-12-19, second pass)
 
-Fresh audit, performed independently of `CODE_AUDIT.md` / `AUDIT_FIXES_SUMMARY.md`
-and prior session notes. Scope: all Swift sources (`Sources/`, `Packages/`),
-project configuration, entitlements, data integrity of the bundled references,
-and build/test gates. No code or data was changed by this audit except this
-report file.
+Fresh, independent audit of the current tree (`258e45c`), performed without
+relying on prior audit documents or session notes. Scope: all Swift sources
+(`Sources/`, `Packages/`), project configuration, entitlements, bundled
+reference data integrity, and build/test gates. No code or data was changed
+by this audit except this report file.
 
 ## Verdict
 
-**Code health: good.** The app builds, both package test suites pass, and the
-risky subsystems (Core Data/CloudKit store, on-device LLM, model download,
-search) show deliberate hardening. The open risks are mostly *repository
-hygiene and stale generated data*, not defects in shipped logic.
+**Code health: good, and better than the first pass.** Both platforms build
+warning-free, all 77 package tests pass, and every reference dataset
+cross-checks cleanly (drugs, DSM-5-TR, calculators). The remaining findings
+are one serious repository-hygiene issue (tracked release archives), two
+test-infrastructure gaps, and low-severity polish items. No correctness,
+security, or concurrency defects were found in shipped logic.
 
 ## Gates run (this audit)
 
 | Gate | Result |
 |---|---|
-| `swift test` — NurseVaultCore | **Pass — 9/9** (Agreement, ArticleHeaderStripper) |
+| `swift test` — NurseVaultCore | **Pass — 47/47** (agreement, header stripper, drug parser, calculators ×2, search) |
 | `swift test` — NurseVaultLLM | **Pass — 30/30** (grounding, labs, section ranking, model download, real-monograph retrieval) |
-| `xcodebuild -scheme NurseVault -destination generic/platform=iOS` (unsigned) | **BUILD SUCCEEDED** (watch app embedded) |
-| Static scan: `try!`, `fatalError`, `preconditionFailure`, force-unwraps, `TODO`/`FIXME`/`HACK`, hardcoded `/Users/` paths, embedded secrets | **None found** |
-| `print()` in app code | Only in `spike-bench` CLI tooling (appropriate there) |
-| DSM index ↔ files | Consistent: 56 entries, 56 files, 0 missing |
-| DrugInfo completeness | 2,557 folders; every folder has `drug-information.txt` + `names.txt`; 0 tiny (<200 B) files |
+| `xcodebuild -scheme NurseVault -destination generic/platform=iOS` (unsigned) | **BUILD SUCCEEDED**, no warnings from app code |
+| `xcodebuild -scheme NurseVault -destination generic/platform=macOS` (unsigned) | **BUILD SUCCEEDED**, no warnings from app code |
+| Static scan: `try!`, `fatalError`, `preconditionFailure`, force-unwraps, `TODO`/`FIXME`/`HACK`, `print()` in app code | **None found** |
+| DrugInfo completeness | 2,509 folders; every folder has `drug-information.txt` + `names.txt`; 0 tiny (<200 B) files |
+| Watch `drugs.index` ↔ DrugInfo | 2,509 rows = 2,509 folders, 0 missing |
+| DSM index ↔ files | 56 entries, 56 files, 0 missing |
+| Calculator manifest ↔ `.htm` files | 174 manifest entries, 0 missing files (`disclaimer-en.htm` is linked from the calculator pages) |
+| Version consistency | `MARKETING_VERSION` 5.12.0 / build 116 in all 6 pbxproj configs; README + CHANGES.md in sync |
+| Privacy / ATS | `PrivacyInfo.xcprivacy` present for app, watch, widget; no ATS exceptions (default-secure) |
 
-Not verified: macOS build, UI tests (need simulator/device), signed archive /
-TestFlight upload, on-device LLM runtime behaviour. Those remain release-gate
-items, not findings.
+Not verified: UI tests (scheme still not test-configured — see finding 3),
+signed archive / TestFlight upload, on-device LLM runtime behaviour, and a
+manual VoiceOver pass. These remain release gates, not code findings.
+
+## Findings (ranked)
+
+### 1. [High] 3.5 GB of release archives are tracked in git
+`.asc/` holds **15,297 tracked files** (`.xcarchive` bundles, `.ipa`
+artifacts, `.dSYM`s) and 3.5 GB on disk; `.git` is 351 MB. `.gitignore`
+now covers `.asc/artifacts/`, but the files were committed before the rule
+existed, so they remain in the index. Every clone downloads them and every
+diff touches them. **Fix:** `git rm -r --cached .asc` (keeps the local
+copies, stops tracking) and, if history size matters, a `git filter-repo`
+pass later. This is the single largest repo-health item.
+
+### 2. [Medium] UI tests exist but cannot run
+`AppUITests/` has a full XCTest suite and a `NurseVaultUITests` target now
+exists in the project, but the `NurseVault` scheme's `Testables` is empty:
+`xcodebuild test` reports *"Scheme NurseVault is not currently configured
+for the test action."* Four hand-written `Testable` attempts (main scheme
+and a dedicated scheme, with/without `selectedPlatformIdentifier` and
+`BuildActionEntry`) were all rejected by Xcode 27's scheme validation.
+**Fix:** add the Testable in Xcode's Scheme Editor (Test → +) and commit
+the generated scheme; the target itself is verified present via
+`xcodebuild -list`.
+
+### 3. [Medium] `scripts/build_watch_reference.py` hardcodes the author's path
+`ROOT = Path("/Users/josephwoods/Documents/Nursing app")` (plus four legacy
+scripts with the same pattern). The live watch-build script therefore fails
+on any other machine or clone. **Fix:** derive `ROOT` from `__file__`
+(`Path(__file__).resolve().parent.parent`), as `scripts/import_davis16.py`
+already does. The legacy `build_watch_drugs*.py` / `build_merck_watch_index.py`
+scripts are superseded (README still documents `build_watch_drugs.py` —
+docs drift) and should be deleted or marked deprecated.
+
+### 4. [Low] Two benign force-unwraps on constant URLs
+`ModelDownloader.swift` unwraps `URL(string:)` on two hardcoded GitHub
+release URLs. Constant strings cannot fail today, but a typo would crash
+at static initialization. **Fix:** `URL(string:)!` → guarded `static let`
+computed with a fallback, or assert in tests.
+
+### 5. [Low] Calculator coverage is partial by design
+36 of 174 Merck calculators are native Swift (watch + iPhone). The other
+138 render via WebView on iPhone only and are absent on watch. This is a
+known, deliberate scope decision, not a defect — but the watch list should
+say so (it currently implies completeness). **Fix (optional):** add a
+footer note on the watch Calculators list, or continue porting batches
+(APACHE, Ranson, SOFA, Child-Pugh are next).
+
+### 6. [Low] Accessibility labels are sparse (19 total)
+Most UI is text-based SwiftUI, which VoiceOver announces natively, and a
+scan found no icon-only controls without labels. But there is no manual
+VoiceOver/Dynamic Type pass recorded, and many list/detail views have zero
+explicit labels. **Fix (manual):** VoiceOver pass over search → drug detail
+→ assistant flows before release.
+
+### 7. [Info] `disclaimer-en.htm` and `DrugInfoIV/` history
+`disclaimer-en.htm` is linked from the calculator HTML pages (not dead
+weight — verified). `DrugInfoIV/` was removed in the previous round after
+verifying the main Amiodarone card already contains the full IV protocol.
+
+## Strengths (verified this pass)
+
+- **Persistence:** `NSPersistentCloudKitContainer` with incompatible-store
+  reset fallback, terminal-failure surfacing, `NSFileProtectionComplete`
+  pinned on store + WAL/SHM, save errors tracked with a failure counter.
+- **LLM engine:** actor-isolated llama.cpp C pointers, model freed on
+  context-init failure, input clamps, cancellation-checked decode loop.
+- **Model download:** total + per-piece SHA-256, size checks, background
+  `URLSession`, disk-space pre-check, resume with corrupt-piece eviction.
+- **Search:** cached parses with LRU + in-flight dedup, tokenised name
+  index, worker-pool content scan off the main actor, min-query guard.
+- **Watch reference:** size caps, bounds checks, and decompressed-size
+  validation before inflate; content cache released on backgrounding.
+- **Calculators:** pure, tested formulas (47 Core tests incl. 28 calculator
+  expectations); WebView restricted to file:// navigations.
+- **Hygiene in code:** no force-unwraps (except the two constants above),
+  no `try!`/`fatalError`, Swift 6.0 throughout, `os.Logger` in app code.
+
+## Suggested order of work
+
+1. Untrack `.asc/` (finding 1) — one command, no content loss.
+2. Wire the UI-test Testable in Xcode and run the suite (finding 2).
+3. De-hardcode `build_watch_reference.py` and prune legacy scripts (finding 3).
+4. Remove the two `URL(string:)!` unwraps (finding 4).
+5. VoiceOver pass; decide on further calculator porting batches (findings 5–6).
 
 ## Findings (ranked)
 
@@ -118,20 +207,3 @@ See `.davis16_plan.json` for per-card provenance.
 4. Delete remaining fragment folders (finding 4).
 5. Add `DrugReferenceTests` (finding 5), then macOS + UI-test gates.
 
-## Resolution (2026-12-19, same day)
-
-All findings fixed and committed (`dc8f797`):
-
-1. Working tree committed; `.gitignore` now covers `*.pdf`, import
-   artifacts, and `.asc/artifacts/`.
-2. Watch drug reference rebuilt — 2,543 entries, round-trip verified.
-3. `llama` is now a checksummed remote SwiftPM binary target (b13037);
-   verified by deleting local artifacts and rebuilding.
-4. All 14 fragment folders deleted after twin verification.
-5. `DrugInfoParser` extracted to NurseVaultCore with 5 unit tests
-   (Core suite now 14/14).
-6. `PrivacyInfo.xcprivacy` added for app/watch/widget; verified in the
-   built bundle. (Still confirm required-reason declarations at
-   submission if new APIs are added.)
-7. Sidebar toggle labeled; remaining accessibility work is a manual
-   VoiceOver pass, which cannot be automated here.
