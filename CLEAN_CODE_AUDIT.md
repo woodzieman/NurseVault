@@ -499,6 +499,17 @@ the watch reference (`scripts/build_watch_reference.py drugs`) so
 prior curation (`52b4fd5`, Dec 15) removed 10 such fragments; these 16 are
 the remainder.
 
+**Resolved (commit `0e51e50`):** all 16 folders handled — 14 deleted, 2 renamed
+(folder + `names.txt` `Drug:`/`Generic name:` + source-doc header), watch
+reference rebuilt to 2,495 entries and cross-checked 1:1. Note: the renamed
+`Estradiol-Levonorgestrel Ring` card's *body* is still OCR-garbled beyond its
+name (e.g. "Erapeutic: contraceptive hormones", "Regulation of m oe") — a
+data-quality issue inherent to the CZUR scan, not a naming one. It was kept
+because it is the only ethinyl-estradiol/levonorgestrel vaginal-ring (NuvaRing-
+equivalent) card, a distinct product from Annovera; the garbled body is
+acceptable given the recovered drug identity. A future re-scan of page 1666
+would improve it.
+
 ### 2. [Medium] UI tests still cannot run (test infrastructure)
 Unchanged from the 2nd/3rd passes. `AppUITests/NurseVaultUITests.swift` and a
 `NurseVaultUITests` target exist, but:
