@@ -39,6 +39,8 @@ User sections can be renamed, reordered (drag), or deleted at any time. All refe
 
 ## Changes (v5.13.0)
 
+- **Added:** Drug Reference alphabet index — the drug browser is grouped into A–Z letter sections with a Contacts-style index bar on the right edge; tap or drag to jump to a letter (only letters present in the current results are tappable).
+- **Added:** Nursing Implications surfaced at the top of every drug card — when a monograph has nursing guidance it now appears in a highlighted card above the Quick Reference Summary (full text, not a snippet), covering 2,458 of 2,495 cards. Davis-monograph detection was broadened so all 325 Davis scans parse their nursing/classification sections (was 248).
 - **Fixed:** Fourth-pass audit drug-card curation — 16 OCR-garbage `DrugInfo` folders removed or renamed: 14 deleted (10 corrupt duplicates with healthy twins, 4 unrecoverable sentence fragments whose drugs exist on clean cards) and 2 renamed to their real identities (`Magnesium Chloride`, `Estradiol-Levonorgestrel Ring`, with corrected `names.txt`). The library stands at **2,495 cards**; the watch drug reference was rebuilt to match (2,495 entries, round-trip verified, cross-checked 1:1 against `DrugInfo/`). Gates green: Core 87/87, LLM 30/30, device build 0 errors / 0 warnings.
 - **Added:** Siri / App Intents integration — open drug cards, references, and calculators by voice; Siri Suggestions donations; native-first calculator routing (36 specs render natively); manifest deduped to 172 rows with integrity tests.
 

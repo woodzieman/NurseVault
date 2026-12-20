@@ -47,7 +47,14 @@ public static func parse(_ text: String) -> DrugInfoParsed {
     // Davis-sourced files (scanned from Davis's Drug Guide) have no nursing
     // quick-reference block; one is synthesized from the Davis fields below
     // so the card looks the same as the Merck-sourced ones.
-    let isDavis = text.contains("Updated with Davis")
+    //
+    // Detection: the reliable marker is the "Davis's Drug Guide" title that
+    // every Davis scan carries in its header (325 cards). Older imports also
+    // stamped "Updated with Davis" (248 cards, a strict subset). Matching
+    // either catches all Davis cards — without it, ~77 Davis scans fell
+    // through to the Merck parser and lost their NURSING IMPLICATIONS /
+    // Classification sections (their headers weren't recognized).
+    let isDavis = text.contains("Updated with Davis") || text.contains("Davis's Drug Guide")
 
     // MARK: Quick-reference summary block
     //

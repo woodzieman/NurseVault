@@ -1,5 +1,31 @@
 # Changes Summary — Nurse Vault (Nov 3, 2026)
 
+## v5.13.0: drug-list alphabet index + Nursing Implications surfaced on cards
+
+Two drug-reference usability features, plus a parser fix they surfaced:
+
+1. **Alphabet index for the drug list** — the Drug Reference browser is now
+   grouped into letter sections (A–Z) with a Contacts-style index bar pinned to
+   the right edge. Tap or drag along the bar to jump to a letter; the bar only
+   enables letters present in the current results (so a filtered search never
+   offers dead taps). Implemented with `List` + `Section` + `.scrollPosition(id:)`
+   (iOS 17) and a reusable `AlphabetIndexBar` view.
+2. **Nursing Implications at the top of every card** — when a monograph has
+   nursing guidance, it is now surfaced in a highlighted card at the very top of
+   the drug detail view (full section text, not a snippet), above the Quick
+   Reference Summary, and excluded from the collapsible sections below to avoid
+   duplication. Covers 2,458 of 2,495 cards (98.5%): 298 Davis "Nursing
+   Implications" sections + 2,160 Merck "Key Nursing Considerations" summaries.
+3. **Parser fix (Davis detection)** — `DrugInfoParser`'s `isDavis` gate only
+   matched the "Updated with Davis" stamp (248 cards), so ~77 Davis scans
+   carrying just the "Davis's Drug Guide" title fell through to the Merck parser
+   and lost their NURSING IMPLICATIONS / Classification sections. Detection now
+   matches either marker (325 Davis cards, a clean superset; zero overlap with
+   the 2,160 Merck cards). Added regression test
+   `testDavisDrugGuideTitleMarkerAloneDetectsDavis`. Core suite: 88/88.
+
+Gates: Core 88/88, LLM 30/30, Release device build (iOS + watch) 0 errors / 0 warnings.
+
 ## v5.13.0 post-audit: drug-card curation (16 OCR-garbage folders resolved)
 
 Follow-up to the fourth-pass audit (finding 1). The 16 OCR-garbage `DrugInfo`

@@ -17,33 +17,78 @@ struct DrugReferenceView: View {
     @State private var contentHits: [DrugSearchHit] = []
     @State private var isScanning = false
     @State private var path: [DrugEntry] = []
+    /// The letter section the list is currently scrolled to, driven by the
+    /// alphabet index bar (tap/drag) and kept in sync as the user scrolls.
+    @State private var scrollTargetLetter: String?
+
+    /// The full A–Z (+ "#") alphabet the index bar renders.
+    private static let alphabet: [String] = {
+        var letters: [String] = []
+        for ch in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" { letters.append(String(ch)) }
+        letters.append("#")
+        return letters
+    }()
+
+    /// The letter-sectioned drug list (rows + the content-scan indicator).
+    @ViewBuilder
+    private var drugList: some View {
+        List {
+            ForEach(sectionedHits) { section in
+                Section {
+                    ForEach(section.hits) { hit in
+                        NavigationLink(value: hit.entry) {
+                            DrugRow(entry: hit.entry, snippet: hit.snippet)
+                        }
+                    }
+                } header: {
+                    Text(section.id)
+                        .font(.headline)
+                }
+                // Give the section a stable identity so `.scrollPosition(id:)`
+                // can jump to it when the index bar selects a letter.
+                .id(section.id)
+            }
+            if isScanning {
+                HStack(spacing: 8) {
+                    ProgressView()
+                    Text("Searching content…")
+                }
+                .font(.callout)
+                .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    /// The A–Z index bar overlaid on the right edge; hidden when there are
+    /// no rows (e.g. an empty search) so it never floats over nothing.
+    @ViewBuilder
+    private var indexBarOverlay: some View {
+        if !sectionedHits.isEmpty {
+            AlphabetIndexBar(
+                letters: Self.alphabet,
+                available: Set(sectionedHits.map(\.id)),
+                onSelect: { letter in scrollTargetLetter = letter }
+            )
+        }
+    }
 
     var body: some View {
         NavigationStack(path: $path) {
-            List {
-                ForEach(visibleHits) { hit in
-                    NavigationLink(value: hit.entry) {
-                        DrugRow(entry: hit.entry, snippet: hit.snippet)
-                    }
+            drugList
+                // Jump-to-letter: the index bar sets `scrollTargetLetter`;
+                // the list scrolls that section into view. Two-way binding
+                // keeps the bar in sync when the user scrolls manually.
+                .scrollPosition(id: $scrollTargetLetter, anchor: .top)
+                .overlay(alignment: .trailing) { indexBarOverlay }
+                .overlay { emptyState }
+                .searchable(text: $searchText, prompt: "Name, brand, or content")
+                .navigationTitle("Drug Reference")
+                .navigationDestination(for: DrugEntry.self) { entry in
+                    DrugDetailView(entry: entry)
                 }
-                if isScanning {
-                    HStack(spacing: 8) {
-                        ProgressView()
-                        Text("Searching content…")
-                    }
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
+                .task(id: searchText) {
+                    await runContentSearch()
                 }
-            }
-            .overlay { emptyState }
-            .searchable(text: $searchText, prompt: "Name, brand, or content")
-            .navigationTitle("Drug Reference")
-            .navigationDestination(for: DrugEntry.self) { entry in
-                DrugDetailView(entry: entry)
-            }
-            .task(id: searchText) {
-                await runContentSearch()
-            }
         }
         .onAppear {
             if let entry = initialEntry {
@@ -83,6 +128,40 @@ struct DrugReferenceView: View {
         return best.values.sorted {
             $0.entry.drugName.localizedCaseInsensitiveCompare($1.entry.drugName) == .orderedAscending
         }
+    }
+
+    /// A letter group of drug rows. Identifiable so `List`/`ForEach` can
+    /// key it and `.scrollPosition(id:)` can jump to it.
+    private struct LetterSection: Identifiable {
+        let id: String
+        let hits: [DrugSearchHit]
+    }
+
+    /// `visibleHits` grouped into letter sections for the index-bar list.
+    /// Each group's id is the drug name's first letter (uppercased), or "#"
+    /// when it starts with a digit/symbol. Groups appear in alphabetical
+    /// order; within a group the existing sort order is preserved. Only
+    /// letters that actually have hits are included, so the index bar's
+    /// available set always matches what's on screen.
+    private var sectionedHits: [LetterSection] {
+        let grouped = Dictionary(grouping: visibleHits) { hit in
+            Self.sectionKey(for: hit.entry.drugName)
+        }
+        return grouped.keys.sorted().map { key in
+            LetterSection(id: key, hits: grouped[key] ?? [])
+        }
+    }
+
+    /// The index-bar section key for a drug name: its first letter
+    /// (uppercased, locale-aware), or "#" for anything non-alphabetic.
+    static func sectionKey(for drugName: String) -> String {
+        guard let first = drugName.unicodeScalars.first else { return "#" }
+        // Uppercase the scalar so "amoxicillin" and "Amoxicillin" group together.
+        let upper = Character(first).uppercased()
+        if let letter = upper.uppercased().first, letter.isLetter, letter.isASCII {
+            return String(letter)
+        }
+        return "#"
     }
 
     private func runContentSearch() async {
@@ -188,11 +267,51 @@ struct DrugDetailView: View {
     @State private var didLoad = false
     @State private var showAsk = false
 
+    /// The full "Nursing Implications" content for the top card, or nil
+    /// when the monograph has none. Prefers the complete section text
+    /// (Davis `NURSING IMPLICATIONS`); falls back to the Quick Reference
+    /// Summary's "Nursing" line (Merck `Key Nursing Considerations`).
+    private var nursingContent: String? {
+        guard let parsed else { return nil }
+        if let section = parsed.sections.first(where: { $0.title == "Nursing Implications" }),
+           !section.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return section.content
+        }
+        if let nursing = parsed.summary.first(where: { $0.key == "Nursing" })?.value,
+           !nursing.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return nursing
+        }
+        return nil
+    }
+
+    /// The detailed sections minus "Nursing Implications" (surfaced at the
+    /// top instead), so the nursing content isn't shown twice.
+    private var detailedSectionsWithoutNursing: [DrugSection] {
+        parsed?.sections.filter { $0.title != "Nursing Implications" } ?? []
+    }
+
     var body: some View {
         ScrollView {
             if didLoad {
                 if let parsed {
                     VStack(alignment: .leading, spacing: 20) {
+                        // Nursing Implications — surfaced first so the
+                        // nursing-specific guidance is immediately visible
+                        // rather than buried in the collapsible sections.
+                        if let nursing = nursingContent {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Label("Nursing Implications", systemImage: "cross.case.fill")
+                                    .font(.headline)
+                                    .foregroundStyle(VaultSemanticColor.alert)
+                                Text(nursing)
+                                    .textSelection(.enabled)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }
+                            .padding()
+                            .background(VaultSemanticColor.alert.opacity(0.1))
+                            .cornerRadius(8)
+                        }
+
                         // Summary Section
                         if !parsed.summary.isEmpty {
                             VStack(alignment: .leading, spacing: 8) {
@@ -218,10 +337,11 @@ struct DrugDetailView: View {
                             .cornerRadius(8)
                         }
 
-                        // Detailed Sections
-                        if !parsed.sections.isEmpty {
+                        // Detailed Sections ("Nursing Implications" is
+                        // surfaced at the top, so it's excluded here).
+                        if !detailedSectionsWithoutNursing.isEmpty {
                             VStack(alignment: .leading, spacing: 12) {
-                                ForEach(parsed.sections) { section in
+                                ForEach(detailedSectionsWithoutNursing) { section in
                                     DisclosureGroup(section.title) {
                                         Text(section.content)
                                             .textSelection(.enabled)
@@ -231,7 +351,7 @@ struct DrugDetailView: View {
                                     .padding(.vertical, 2)
                                 }
                             }
-                        } else if parsed.summary.isEmpty {
+                        } else if parsed.summary.isEmpty, nursingContent == nil {
                            ContentUnavailableView(
                                 "No Detailed Information",
                                 systemImage: "doc.questionmark",

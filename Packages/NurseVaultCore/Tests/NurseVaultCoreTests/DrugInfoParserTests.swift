@@ -145,12 +145,39 @@ final class DrugInfoParserTests: XCTestCase {
     }
 
     func testLowercaseDavisHeadersInMerckFileDoNotCreateDavisSections() {
-        // The Davis branch is gated on "Updated with Davis"; a Merck file
+        // The Davis branch is gated on the Davis markers; a Merck file
         // that merely mentions a lowercase header word must not sprout
         // Davis sections.
         let text = merckFixture + "\nindications\nNot a real section header.\n"
         let parsed = DrugInfoParser.parse(text)
         XCTAssertFalse(parsed.sections.map(\.title).contains("Indications"))
+    }
+
+    func testDavisDrugGuideTitleMarkerAloneDetectsDavis() {
+        // Regression: ~77 Davis scans carry the "Davis's Drug Guide" title
+        // but NOT the "Updated with Davis" stamp. Detection must key on the
+        // title too, or their NURSING IMPLICATIONS / Classification sections
+        // fall through to the Merck parser and are lost.
+        let text = """
+            === Test Drug — Davis's Drug Guide for Nurses (19th ed.) ===
+            Source: Davis's Drug Guide Extracted Text
+
+            Classification
+            Therapeutic: test agents
+            Pharmacologic: test class
+
+            NURSING IMPLICATIONS
+            Assessment
+            \u{2022} Monitor vital signs before and during therapy.
+            """
+        let parsed = DrugInfoParser.parse(text)
+        let titles = parsed.sections.map(\.title)
+        // The Davis branch ran: Classification and Nursing Implications parsed.
+        XCTAssertTrue(titles.contains("Classification"), "title marker must trigger Davis parsing: \(titles)")
+        XCTAssertTrue(titles.contains("Nursing Implications"), "NURSING IMPLICATIONS must parse: \(titles)")
+        // And the nursing content is surfaced for the top-of-card feature.
+        let nursing = parsed.sections.first { $0.title == "Nursing Implications" }
+        XCTAssertTrue(nursing?.content.contains("Monitor vital signs") ?? false)
     }
 }
 
