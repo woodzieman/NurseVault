@@ -576,3 +576,152 @@ figure for consistency.
 2. UI-test scheme/dependency fix (finding 2) — needs the Xcode GUI; optional.
 3. fastlane `app_version` bump (finding 3) — trivial, before next metadata push.
 4. Model-size copy reconciliation (finding 4) — cosmetic.
+
+---
+
+# Clean Code Audit — Nurse Vault (2026-12-20, fifth pass)
+
+Fresh, independent audit of the current tree (`02c3cd7` + the uncommitted
+Siri workstreams 1–3 implementation: 8 modified files, ~2,600 new lines across
+Core/iOS/Watch, dev tooling), on top of shipped v5.13.1 / build 118. Covers
+everything since the fourth pass: card curation, the alphabet index + Nursing
+Implications card, the Merck/DSM lazy-rendering fix, the fastlane lane fix,
+SearchScope scoped search, CalculatorIntentEngine + generated calculator
+intents, the "I Need Help" tab (SceneAssessment wizard + emergency tiles),
+and the watch companion intents. No code or data was changed by this audit
+except this report file.
+
+## Verdict
+
+**Code health: excellent — the Siri/"I Need Help" work is the strongest
+addition yet.** All gates green: NurseVaultCore **141/141** (up from 87),
+NurseVaultLLM **30/30**, Release device builds for iOS **and** watchOS
+**0 errors / 0 warnings**, generator freshness gate in sync. The new clinical
+triage engine is a deterministic, unit-tested rule tree that keeps the LLM out
+of the critical path and defaults every doubt to the Code Blue pathway — the
+right safety posture. Deep links, watch-index sync, version consistency,
+privacy, and secrets all verify clean. Findings are documentation/hygiene
+only; nothing in shipped or WIP logic is defective.
+
+## Gates run (this audit)
+
+| Gate | Result |
+|---|---|
+| `swift test` — NurseVaultCore | **141/141 passed** (18 suites; +54 tests since 4th pass) |
+| `swift test` — NurseVaultLLM | **30/30 passed** (7 suites) |
+| Release device build iOS (`generic/platform=iOS`, unsigned) | **BUILD SUCCEEDED — 0 errors, 0 warnings** |
+| Release device build watchOS (`generic/platform=watchOS`, unsigned) | **BUILD SUCCEEDED — 0 errors, 0 warnings** |
+| Binary verification | New code present in both built apps (`SceneAssessment`, `NeedHelpView`, `Calc*Intent`, `WatchRouter` symbols + verify-line strings) |
+| Static scan: `try!`/`fatalError`/`preconditionFailure` | **None** in app code |
+| Static scan: force-unwraps / TODO / FIXME / HACK / `print()` | **None** (only a `.md` doc sample and `spike-bench` CLI prints — appropriate) |
+| Generator freshness | `generate_calc_intents.py --check` → **36 specs in sync** (also enforced by `GeneratedCalculatorIntentsTests.testNoStaleGeneratedIntents`) |
+| `CatalogDump` executable | Runs; emits catalog JSON (generator input = runtime truth) |
+| Drug-card ↔ watch-index sync | **2,495 DrugInfo folders == 2,495 `drugs.index` lines** |
+| Manifest integrity | `ManifestIntegrityTests` green (172 rows = 172 files) |
+| Algorithm deep-link integrity | All 14 `algorithmID`s referenced by SceneAssessment + NeedHelpContent are defined in `CodeBlueContent`; **0 dangling, 0 orphans** |
+| Version consistency | 8× `MARKETING_VERSION = 5.13.1`, 8× `CURRENT_PROJECT_VERSION = 118`, zero stale strings |
+| Secrets | AuthKey `*.p8` untracked + gitignored; no secrets in tracked files |
+| `.git` size | 249 MB (was 214 MB at 4th pass — see finding 3) |
+| Privacy | 3 manifests intact (iOS/Watch/Widget); **no new required-reason API usage** in any new code |
+
+## Findings (ranked)
+
+### 1. [Low] `SIRI_INTEGRATION_TODO.md` checkboxes never ticked (doc drift)
+The plan document is the coordination record for this workstream, yet shows
+**0 of 32 items checked** even though workstreams 1–3 are implemented and
+green (SearchScope + scoped route + entity wrapper + tests; CalculatorIntent
+Engine + 36 generated intents + freshness gate; WatchRouter + drug/calculator
+intents + entity queries). Genuinely remaining: `WatchShortcutsProvider`
+gallery (2 entries), §A-R2b codegen coverage of the 172-calculator EBMcalc IR
+set, §A-R4 intent-test hardening, and the "verification commands" ritual.
+**Action:** tick completed items when the WIP commit lands so the doc matches
+reality; leave the true remainders open.
+
+### 2. [Low] `scripts/native_calc/gen/` not gitignored; `ir/` undecided
+The transpiler pipeline (Part 2b codegen) is untracked dev tooling. Its
+`gen/` output (116 KB `report.json`) is regenerable and should be gitignored;
+`ir/` (2.8 MB, 172 JSON extracts — the codegen source of truth) should be
+committed alongside `transpile.py`/`harness`/`oracle.js` when the WIP lands,
+or the pipeline's inputs become unreproducible. `Tools/extract_calc_scaffold.py`
+(67 lines) is fine to commit as-is. All tooling uses relative paths — no
+hardcoded author paths. **Action:** add `scripts/native_calc/gen/` to
+`.gitignore`; commit `ir/` with the tooling.
+
+### 3. [Info] `.git` grew 214 MB → 249 MB from the `drugs.content` rebuild
+The curation commit (`0e51e50`) rebuilt the 34 MB watch content blob; git
+stores whole files, so each rebuild adds ~34 MB to history permanently. The
+pattern is established (content must ship in the app), but every future
+curation pass pays the same cost. **Action (optional, later):** Git LFS for
+`Sources/Watch/Resources/WatchReference/*.content`, or accept the growth.
+
+### 4. [Info] Fourth-pass findings 2 and 4 still open (carried)
+- **UI-test scheme** (4th-pass finding 2): unchanged — needs the Xcode Scheme
+  Editor GUI step + the `CompressionCompat` dependency on the UI-test target.
+  Not a blocker; the suite remains aspirational.
+- **Model-size copy** (4th-pass finding 4): still `~3.3 GB` in
+  `AssistantChatView` (3 sites) / `VaultSettingsView` (2 sites) vs `3.5 GB`
+  in the `NurseVault.entitlements` comment. Cosmetic.
+
+### 5. [Info] `WatchShortcutsProvider` not yet implemented
+Workstream 3's last item (2-entry shortcuts gallery for the watch). Tracked
+in the plan doc; the two watch intents themselves are implemented and routed.
+Not a regression — a known remainder.
+
+## Strengths verified this pass
+
+- **Clinical safety architecture (SceneAssessment):** routing is a pure,
+  deterministic rule tree — never the on-device model. "Not sure" on
+  responsiveness or breathing routes to the cardiac-arrest pathway (BLS
+  conservative default); the newborn branch collapses to the NRP hinge
+  (ventilation-first, HR < 60 after ~30 s of effective ventilation → 3:1
+  compressions with 100% O₂ — correct per NRP); every complaint/age combination
+  either deep-links a real ACLS/PALS/NRP algorithm or **escalates — never a
+  dead end**; 16 tests cover the exhaustive walk (terminates ≤ 4 questions,
+  well-formed results, answer overwrite semantics).
+- **Emergency content (NeedHelpContent):** needlestick (wash, don't squeeze,
+  report, PEP within hours), R.A.C.E. fire response, and de-escalation
+  checklists are standard-accurate, each with a facility-protocol caveat;
+  tiles enforce exactly-one-destination and corpus-existence by test.
+- **Generated calculator intents:** 36 thin shells from `CatalogDump` runtime
+  truth (no Swift-source parsing), `catalog-id` markers, regenerate-verify
+  header, and a two-sided freshness gate (script `--check` + Core test).
+  Every success dialog ends with the verify-per-protocol line; success also
+  opens the detail view so values render under the in-app disclaimer.
+  `CalculatorIntentEngine` re-prompts with exact missing-field labels and
+  falls back to naming all fields when the failure is range-based.
+- **The transpiler refuses to guess:** anything outside the EBMcalc grammar
+  raises `Manual` and the file is skipped — "never emits half-verified
+  medical code" is enforced structurally, not just in comments.
+- **Search scoping:** `SearchScope` is a pure Core enum mirroring the actual
+  fan-out; `.all` preserves pre-scope behavior exactly; `apply(query:scope:)`
+  coalesces into one search run with a re-entrancy guard; the Siri parameter
+  is optional so plain searches never get a scope prompt; the AppEnum wrapper
+  fails loudly in Debug on drift; results view shows a scoped chip with a
+  clear action.
+- **Watch companion:** `WatchRouter` mirrors Core's `AppRouter` (routeID,
+  single-consumer, latest-wins) at 50 lines; `WatchDrugEntity` resolves
+  against the watch's own bundled index (standalone, no iPhone dependency);
+  brand walls capped at 3 like the iPhone entity; calculator entity query is
+  a thin shell over the tested Core catalog search.
+- **Deep-link plumbing:** `RootView.pendingCodeBlueAlgorithm` mirrors the
+  established `pendingItem` pattern; `CodeBlueView` handles both arrival
+  paths (fresh build via `onAppear`, retained tab via `onChange`) and clears
+  after pushing — no double-push, no stale deep link.
+- **Build packaging:** the project's filesystem-synchronized groups pick up
+  all new files with zero pbxproj edits (verified: 0 name references needed,
+  both Release builds succeed and binaries contain the new code).
+- **Prior-pass resolutions confirmed:** 4th-pass finding 1 (card curation —
+  2,495 clean cards, watch index rebuilt 1:1) and finding 3 (fastlane
+  `upload_metadata` reads `MARKETING_VERSION` from the project).
+
+## Suggested order of work
+
+1. Land the Siri WIP as a commit (all gates green + binary-verified) — with
+   finding 1 (tick the plan doc) and finding 2 (gitignore `gen/`, commit
+   `ir/`) folded in.
+2. `WatchShortcutsProvider` gallery (finding 5) — small, finishes workstream 3.
+3. §A-R2b: run the transpiler over the 172-calculator IR set, review its
+   `report.json` Manual list, and wire the survivors through the same
+   freshness-gated codegen path.
+4. UI-test scheme fix (finding 4, carried) — needs the Xcode GUI.
+5. Model-size copy reconciliation (finding 4, carried) — cosmetic.
