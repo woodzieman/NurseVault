@@ -1,5 +1,28 @@
 # Changes Summary — Nurse Vault (Nov 3, 2026)
 
+## v5.13.0 post-audit: drug-card curation (16 OCR-garbage folders resolved)
+
+Follow-up to the fourth-pass audit (finding 1). The 16 OCR-garbage `DrugInfo`
+folders flagged in `CLEAN_CODE_AUDIT.md` were resolved and verified:
+
+- **Deleted 14** — 10 corrupt duplicates each verified against a healthy twin
+  (emtricitabine/tenofovir→Descovy, phenobarbital→Luminal, aclidinium/formoterol→
+  Duaklir, mycophenolate→CellCept, pamidronate→Aredia, phenazopyridine→AZO,
+  empagliflozin→Jardiance, insulin degludec→Tresiba, levetiracetam→Elepsia XR,
+  netupitant/palonosetron→Akynzeo) plus 4 unrecoverable sentence fragments
+  whose drugs exist on clean cards (antiretroviral NRTI, anti-MS, SSRI,
+  teriflunomide→AUBAGIO).
+- **Renamed 2** — real cards with garbled names and no clean twin:
+  `Magnesium and magnesium chloride …` → `Magnesium Chloride`, and
+  `Ring and TRANSDERMAL CONTRACEP- …` → `Estradiol-Levonorgestrel Ring`
+  (folder + `names.txt` `Drug:`/`Generic name:` fields + source-doc header).
+- **Watch reference rebuilt** — `drugs.index`/`drugs.content` regenerated from
+  the curated `DrugInfo/` (2,495 entries), round-trip verified, cross-checked
+  1:1 against the folder tree; all 16 garbage generics confirmed gone from the
+  index and both renamed cards present.
+- Library: **2,495 cards** (was 2,509). Gates: Core 87/87, LLM 30/30, device
+  build 0 errors / 0 warnings.
+
 ## Unreleased: fourth-pass audit fixes + 20 improvements (ships as v5.13.0 / build 117)
 
 Fourth clean-audit pass over everything the third pass touched: all 20 findings

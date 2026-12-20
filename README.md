@@ -37,6 +37,11 @@ User sections can be renamed, reordered (drag), or deleted at any time. All refe
 
 ---
 
+## Changes (v5.13.0)
+
+- **Fixed:** Fourth-pass audit drug-card curation — 16 OCR-garbage `DrugInfo` folders removed or renamed: 14 deleted (10 corrupt duplicates with healthy twins, 4 unrecoverable sentence fragments whose drugs exist on clean cards) and 2 renamed to their real identities (`Magnesium Chloride`, `Estradiol-Levonorgestrel Ring`, with corrected `names.txt`). The library stands at **2,495 cards**; the watch drug reference was rebuilt to match (2,495 entries, round-trip verified, cross-checked 1:1 against `DrugInfo/`). Gates green: Core 87/87, LLM 30/30, device build 0 errors / 0 warnings.
+- **Added:** Siri / App Intents integration — open drug cards, references, and calculators by voice; Siri Suggestions donations; native-first calculator routing (36 specs render natively); manifest deduped to 172 rows with integrity tests.
+
 ## Changes (v5.12.0)
 
 - **Added:** Davis's Drug Guide for Nurses, 16th ed., hybrid import — 165 Davis-sourced cards refreshed, 11 new cards, 360 newer Merck cards kept untouched; a Magnesium Sulfate card was added.
