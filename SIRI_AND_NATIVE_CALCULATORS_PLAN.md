@@ -1,6 +1,6 @@
 # Plan: Siri Integration + Finish Native (Pure Swift) Calculators
 
-**Created:** 2026-12-19 · **Status:** proposed · **Companion docs:** `CHANGES.md`, `CLEAN_CODE_AUDIT.md`
+**Created:** 2026-12-19 · **Status:** Part A Phases 0–1 + most of Phase 2 **shipped** (builds 117–118) — remaining work detailed in "Remaining work — detailed plan" under Part A · **Companion docs:** `CHANGES.md`, `CLEAN_CODE_AUDIT.md`
 
 Two workstreams, sequenced so the calculator routing fix (P0, found 2026-12-19) lands first
 and Siri's calculator intents land last.
@@ -60,8 +60,8 @@ and Siri's calculator intents land last.
       Phrases: "Open *X* in Nurse Vault", "Look up *X* in Nurse Vault".
       perform(): exact folded match → `pendingItem = .drug(entry)`; ambiguous → open
       universal search results for the term.
-- [~] `SearchReferenceIntent` — free-text `query` ✓; **scope enum still pending**
-      (UniversalSearchManager has no scopes yet — needs its own focused pass).
+- [~] `SearchReferenceIntent` — free-text `query` ✓ shipped; **scope enum pending**
+      (UniversalSearchManager has no scopes yet — detailed pass: §A-R1).
 - [x] `OpenReferenceSectionIntent` — enum parameter over the reference tabs; sets
       `selection`. Phrases: "Open Code Blue in Nurse Vault", "Open the drug reference".
 - [x] `OpenCalculatorIntent` — `QueryDescriptor` over `WatchCalculatorCatalog` titles;
@@ -73,10 +73,11 @@ and Siri's calculator intents land last.
 - [x] `AskAssistantIntent` — pre-fills and sends in `AssistantChatView`. The model-
       not-downloaded case routes into the chat, whose existing model-check UI is the
       actionable path (a separate dialog would duplicate it).
-- [ ] `CalculateWithIntent` (stretch — lands after Part B Phase 2) — runs a native spec with
-      provided parameters, returns result rows as `.dialog` **plus** opens the detail view;
-      parameter schema generated from each spec's `fields`; every dialog ends with the
-      verify-per-protocol line.
+- [ ] `CalculateWithIntent` (stretch — split per §A-R2: **2a** curated typed intents ship
+      now on the 36 ported specs; **2b** full-catalog codegen lands after Part B Phase 2) —
+      runs a native spec with provided parameters, returns result rows as `.dialog`
+      **plus** opens the detail view; parameter schema from each spec's `fields`; every
+      dialog ends with the verify-per-protocol line.
 - [x] Programmatic **donation** of recently viewed drugs/calculators (Siri Suggestions)
       — `IntentDonations.swift`, throttled once per entity per launch; drug cards
       donate only after the monograph loads.
@@ -86,7 +87,7 @@ and Siri's calculator intents land last.
       drug/calculator/section entities mirror the in-app sidebar icons.
 
 **Phase 3 — Watch + polish (~1 day)**
-- [ ] watchOS companion intents (App Intents availability is satisfied by the watch
+- [ ] watchOS companion intents (§A-R3) (App Intents availability is satisfied by the watch
       deployment target): "Hey Siri, open epinephrine on my Watch". Duplicate minimal
       intent types in the watch target, or extract the shared package from Phase 2 if the
       surface grows.
@@ -98,7 +99,121 @@ and Siri's calculator intents land last.
   already async — hook the entity index onto it).
 - No background/spoken clinical answers (safety + review posture).
 
-**Estimate: ~5–7 focused days; Phase 1 alone is a releasable increment.**
+**Estimate (original): ~5–7 focused days; Phase 1 alone is a releasable increment.**
+Spent: Phases 0–1 + Phase 2 (all but `CalculateWithIntent`) shipped in builds 117–118 —
+about 80% of the estimate. What remains is §A-R below.
+
+### Remaining work — detailed plan (updated 2026-12-19)
+
+**Already shipped** (commits `9f873fb`, `02987ab`, + fourth-pass improvements; in builds
+117–118): `AppRouter` route bus in Core (tested) · `OpenDrugCardIntent` (QueryDescriptor
+over 2,509 drug entries, generic + brand names) · `SearchReferenceIntent` (free text) ·
+`OpenReferenceSectionIntent` · `OpenCalculatorIntent` (native catalog) ·
+`AskAssistantIntent` · Spotlight entity suggestions + SF Symbol thumbnails · donations via
+`IntentDonationManager` (iOS 27 SDK rewrite, throttled once per entity per launch) ·
+17-phrase `AppShortcutsProvider` gallery · README/CHANGES docs.
+
+Four items remain. 1–2 and 4 are iPhone-only and ship independently of Part B; 3 touches
+the watch target; 2b is gated on the full native catalog.
+
+#### §A-R1 — `SearchReferenceIntent` scope parameter (~0.5–1 day)
+
+The intent enqueues `.search(query:)` and lands on unscoped results; "search *drugs* for
+potassium" isn't expressible today.
+
+1. `SearchScope` AppEnum (`all`, `drugs`, `merck`, `dsm`, `books`, `labs`, `documents`) —
+   must be an AppEnum: the phrase/gallery metadata processor only interpolates AppEnum
+   params (same constraint the gallery comments hit).
+2. `UniversalSearchManager.performSearch`: gate each bundled source's query path by scope;
+   default `all` preserves today's behavior exactly. Audit the fan-out first — results
+   grouping and the router's `.search` consumption must stay compatible.
+3. `AppRouter`: `.search(query:scope:)`; the universal-search UI keeps writing the same
+   state.
+4. Intent: optional `scope` parameter (default `.all`); the empty/whitespace guard stays
+   (4th-pass #14). Phrases: keep "Search Nurse Vault for {query}"; add 2–3 curated scope
+   phrases only if the metadata processor accepts them — verify by compiling, don't guess.
+5. Tests: per-scope filtering hits only its source; `all` unchanged; empty guard; router
+   state per scope.
+
+**Accept:** "Search Nurse Vault for potassium in the drug reference" opens drug-only
+results; omitted scope = current behavior; suites green.
+
+#### §A-R2 — `CalculateWithIntent` (split: 2a now, 2b after Part B Phase 2)
+
+Design constraint: `@Parameter`s must be static — there is no runtime parameter bag
+expressible in Shortcuts. Full-catalog coverage therefore means codegen, not one dynamic
+intent.
+
+**2a — curated typed intents (~1–2 days; ships on the existing 36 specs).**
+Hand-write typed intents for the 5–10 highest-use calculators (candidates from
+`calculator_triage.csv`'s simple-formula list — MELD, CHA₂DS₂-VASc, GCS, MAP and friends;
+pick by ward utility):
+- One `@Parameter` per `CalcField` in the spec (`number(unit:)` / `choice` / `multiChoice`
+  map cleanly; choice options come from the spec so they can't drift).
+- `perform()`: resolve the spec from `WatchCalculatorCatalog` by id → validate (missing or
+  out-of-range input → `.result(dialog:)` asking for that value; Siri re-prompts) →
+  `spec.compute` → `.dialog` with the result rows **plus** enqueue `.calculator(specID:)`
+  so the detail view opens behind it.
+- Safety posture unchanged: values render in dialog/detail under the verify-per-protocol
+  line; **never spoken** — Siri confirmation stays navigational ("Opening MELD in Nurse
+  Vault"). No new entitlements, no data collection.
+- Phrases keep "Nurse Vault" in every variant.
+
+**2b — full-catalog coverage (~2–3 days + per-batch regen; gated on Part B Phase 2).**
+Codegen: a `scripts/` tool reads the catalog + each spec's `fields` and emits one intent
+per spec (`Calc{SpecID}Intent`, phrase = spec title + "in Nurse Vault"); generated files
+join the iOS target; regenerate per porting batch; an integrity check (mirror of
+`ManifestIntegrityTests`) fails the suite when a catalog spec lacks an intent. Retire 2a
+hand-written duplicates only where the generated set is equivalent.
+
+**Accept (2a):** top calculators compute end-to-end via voice/Shortcuts with hand-checked
+values; missing-input re-prompt works; nothing clinical is spoken. **Accept (2b):** 100%
+of catalog specs have intents; integrity check green.
+
+#### §A-R3 — watchOS companion intents (~1 day; after 1–2a settle)
+
+The watch target (watchOS 10.0) has its own stores (`WatchDrugReference`,
+`WatchCalculators`, `WatchReferenceStore`) and App Intents availability is satisfied.
+
+1. Surface (minimal — mirror what the watch can show): open drug card, open calculator.
+   **Skip** `AskAssistant` (no on-device model on watch) and donations for now.
+2. Routing: watch-side route bus mirroring `AppRouter`'s enqueue/consume pattern; the
+   original "duplicate minimal intent types" default stands — extract a shared SPM target
+   only if the surface grows past 2–3 intents.
+3. Intents live in the watch target (`Sources/Watch/Intents/`); entity queries resolve
+   against the watch's local `drugs.index` / calculator catalog — standalone, no iPhone
+   dependency.
+4. `openAppWhenRun = true`; phrases keep "Nurse Vault" (device disambiguation — "…on my
+   Watch" — is Siri's job; the same phrase on both devices is fine).
+5. Tests: the watch target has no test bundle — keep resolution/routing logic in Core
+   where possible and test there (same discipline as the iOS intents).
+
+**Accept:** "Hey Siri, open epinephrine in Nurse Vault" on Watch opens the card; the
+calculator intent opens the native spec; iPhone intents unaffected.
+
+#### §A-R4 — hardening (bundle with the above; ~0.5 day)
+
+- **Intent-level `perform()` tests are a real gap:** only `AppRouterTests` (route level)
+  exists — Phase 1's checkbox claimed the per-intent exact/fuzzy/ambiguous/not-found
+  matrix, but no test file references the intents. Land it alongside §A-R1/R2.
+- Gallery: extend the 17-phrase set with scope + calculation phrases as they ship
+  (curated beats exhaustive; keep it ~25 max).
+- Donations: calculator specs opened through `CalculateWithIntent` join the donation
+  stream (same once-per-launch throttle).
+- Future (not planned): the Widget target could adopt App Intents for configurable/
+  interactive widgets — natural follow-on once §A-R2a exists.
+
+#### Sequencing & estimate
+
+| # | Item | Effort | Ships |
+|---|------|--------|-------|
+| 1 | §A-R1 search scope | 0.5–1 day | next build |
+| 2 | §A-R2a curated calculate intents (+ §A-R4 tests) | 1.5–2.5 days | next build |
+| 3 | §A-R3 watch companion intents | ~1 day | build after 1–2 |
+| 4 | §A-R2b full-catalog codegen | 2–3 days + per-batch regen | after Part B Phase 2 |
+
+Remaining total **~3–4.5 days** for items 1–3 — all shippable without Part B — plus 2b
+when the catalog completes. Nothing here changes the App Review / privacy posture.
 
 ---
 
@@ -190,8 +305,9 @@ and Siri's calculator intents land last.
 
 1. **B-Phase 0 first** (live bug; unblocks honest "native" claims) → build 117.
 2. **A-Phase 0+1 in parallel** (router + lookup/open intents) → build 117/118.
-3. **B-Phases 1–2** batches roll through builds; **A-Phase 2** calculator intents land
-   once the native catalog is complete.
+3. **B-Phases 1–2** batches roll through builds; **A-Phase 2** splits per §A-R2: curated
+   `CalculateWithIntent`s ship now on the 36 ported specs, full-catalog codegen (§A-R2b)
+   lands once the catalog is complete.
 4. **B-Phase 3** cutover + **A-Phase 3** watch/polish close the releases.
 
 **Combined estimate: ~13–18 focused days; every phase ends shippable.**
