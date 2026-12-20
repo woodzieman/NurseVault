@@ -34,6 +34,14 @@ let package = Package(
         .testTarget(
             name: "NurseVaultCoreTests",
             dependencies: ["NurseVaultCore"]
+        ),
+        // Emits the calculator catalog as JSON — input for
+        // scripts/generate_calc_intents.py. Reading the compiled catalog
+        // (not Swift source) means the generator can never drift from specs.
+        .executableTarget(
+            name: "CatalogDump",
+            dependencies: ["NurseVaultCore"],
+            path: "Tools/CatalogDump"
         )
     ]
 )

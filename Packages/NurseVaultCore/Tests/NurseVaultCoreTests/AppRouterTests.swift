@@ -10,9 +10,9 @@ final class AppRouterTests: XCTestCase {
     func testEnqueueSetsRouteAndIncrementsID() {
         let router = AppRouter()
         let before = router.routeID
-        router.enqueue(.search(query: "potassium"))
+        router.enqueue(.search(query: "potassium", scope: .all))
         XCTAssertEqual(router.routeID, before + 1)
-        XCTAssertEqual(router.pendingRoute, .search(query: "potassium"))
+        XCTAssertEqual(router.pendingRoute, .search(query: "potassium", scope: .all))
     }
 
     @MainActor
@@ -60,10 +60,10 @@ final class AppRouterTests: XCTestCase {
         // the newest intent wins (last-one-wins semantics).
         let router = AppRouter()
         router.enqueue(.calculator(specID: "MELD"))
-        router.enqueue(.search(query: "potassium"))
+        router.enqueue(.search(query: "potassium", scope: .all))
         XCTAssertNil(router.pendingCalculatorSpecID)
         XCTAssertNil(router.pendingAssistantQuestion)
-        XCTAssertEqual(router.consumeRoute(), .search(query: "potassium"))
+        XCTAssertEqual(router.consumeRoute(), .search(query: "potassium", scope: .all))
     }
 
     @MainActor

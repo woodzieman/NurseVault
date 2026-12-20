@@ -174,6 +174,16 @@ public enum WatchCalculatorCatalog {
         shockIndex,
     ]
 
+    /// Folded-contains filter over titles, used by Siri/Shortcuts typeahead
+    /// (and any future picker). An empty/whitespace query returns the full
+    /// catalog. Lives in Core so the app target's entity query stays a thin
+    /// shell and the matching stays unit-tested.
+    public static func search(matching string: String) -> [WatchCalculatorSpec] {
+        let folded = VaultSearch.normalize(string.trimmingCharacters(in: .whitespacesAndNewlines))
+        guard !folded.isEmpty else { return all }
+        return all.filter { VaultSearch.normalize($0.title).contains(folded) }
+    }
+
     // MARK: Electrolytes & acid-base
 
     public static let anionGap = WatchCalculatorSpec(

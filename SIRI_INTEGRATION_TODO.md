@@ -1,0 +1,148 @@
+# Siri Integration — Persistent TODO
+
+**Created:** 2026-12-19 · **Status: ACTIVE — this file is the durable worklist across sessions.**
+
+**Mission (user directive, 2026-12-19):** integrate Siri as deeply as possible; future-proof
+wherever possible; time and effort are of no consideration; **defer no task** — anything not
+done in a session must be listed here with a reason, never silently dropped.
+
+**Companion docs:** `SIRI_AND_NATIVE_CALCULATORS_PLAN.md` (Part A = the design this executes;
+§A-R1…§A-R4 = the remaining-work items tracked below) · `CHANGES.md` (release notes).
+
+**How to resume in a future session:** read this file top to bottom → run the verification
+commands → pick up the first unchecked task → keep this file's checkboxes and session log
+updated **in the same commit** as the work it describes.
+
+---
+
+## Verification commands (run after every workstream; all must be green before commit)
+
+```bash
+# Core unit suite (all intent logic lives here and is tested here)
+swift test --package-path Packages/NurseVaultCore
+
+# iOS device build (HOME must point at the real user for keychain/signing)
+HOME=/Users/josephwoods xcodebuild -project NurseVault.xcodeproj \
+  -scheme NurseVault -destination 'generic/platform=iOS' build
+
+# watchOS device build
+HOME=/Users/josephwoods xcodebuild -project NurseVault.xcodeproj \
+  -scheme "NurseVault Watch" -destination 'generic/platform=watchOS' build
+
+# Regenerate calculator intents after ANY catalog change (Part B porting batch, etc.):
+swift run --package-path Packages/NurseVaultCore CatalogDump \
+  | python3 scripts/generate_calc_intents.py
+# Verify-only mode (CI / pre-commit):
+python3 scripts/generate_calc_intents.py --check
+```
+
+**Architecture invariants (do not break):**
+1. All intent *decision logic* lives in `NurseVaultCore` (pure, unit-tested). App-target
+   intent structs are thin shells: map `@Parameter`s → dictionary → call Core → format result.
+2. `AppRouter` (Core) is the one-way route bus for iOS; the watch has its own small
+   `WatchRouter` (payloads differ: watch drug entries are `Int` ids, not folder names).
+3. Generated files (`Sources/iOS/Intents/Generated/`) are **never hand-edited** — change the
+   generator or the catalog, then regenerate. `GeneratedCalculatorIntentsTests` fails loudly
+   on drift (this is what makes Part B porting batches self-enforcing).
+4. Safety posture unchanged: voice output navigational; clinical values only render in
+   dialog/detail under the verify-per-protocol line; no entitlements; no data collection;
+   `PrivacyInfo.xcprivacy` untouched.
+
+---
+
+## Workstream 1 — Scoped search (§A-R1)
+
+- [ ] Core: `SearchScope` enum (raw-value String, CaseIterable, Sendable) — cases mirror the
+      *actual* universal-search fan-out: `all, drugs, merckManual, dsmManual, books, documents`.
+      (Plan listed `labs` too — audit found labs is NOT a search source; adding a dead scope
+      would offer Siri a filter that returns nothing. Revisit if labs ever becomes searchable.)
+- [ ] Core: `ReferenceRoute.search` carries `(query, scope)`; update `AppRouterTests`.
+- [ ] iOS: `BundledReferenceLibrary.searchScope` protocol property + 4 conformances.
+- [ ] iOS: `UniversalSearchManager` scope gating + `apply(query:scope:)` single-shot route API.
+- [ ] iOS: `SearchScopeEntity` AppEnum wrapper + compile-time sync guard (pattern: `ReferenceSectionEntity`).
+- [ ] iOS: `SearchReferenceIntent` optional scope parameter (default `.all` = today's behavior).
+- [ ] iOS: RootView `.search` consumption sets scope; results view shows a scoped-search chip
+      with a clear action (scope must never be invisible to the user).
+- [ ] Gallery: scope-interpolated phrases ("Search \(\.$scope) in …") — compile-verified.
+- [ ] Core tests: scope gating matrix, `all` unchanged, route round-trip.
+
+## Workstream 2 — Calculator intents: codegen, full coverage (§A-R2a+R2b unified, §A-R4)
+
+Decision (deviation from plan, deliberate): instead of hand-writing 5–10 curated intents (2a)
+and deferring codegen (2b) until Part B finishes, build the **generator now** and generate
+intents for **all 36 ported specs**. One mechanism, complete coverage, self-enforcing:
+every Part B batch that adds a spec fails the integrity test until regenerated. The plan's
+curated gallery cap (~25) is relaxed to one generated phrase per intent (app-name-bound, so
+collision-safe) — user directive: depth over curation.
+
+- [ ] Core: `CalculatorIntentEngine` — pure `run(specID:inputs:) -> Outcome` (success rows /
+      invalid-missing labels / unknown spec) + `dialogText(for:)` ending with the
+      verify-per-protocol line. Unit-tested (success, missing, unknown, multiChoice join).
+- [ ] Core: `WatchCalculatorCatalog.search(matching:)` (folded contains) + tests; iOS
+      `CalculatorEntityQuery` delegates to it (no logic left in the app target).
+- [ ] Package: `CatalogDump` executable target — emits the catalog as JSON (runtime truth;
+      no Swift-source parsing, cannot drift).
+- [ ] `scripts/generate_calc_intents.py`: JSON → `CalculatorIntents.generated.swift`
+      (one `Calc{SpecID}Intent` per spec; number→`Double`, choice→generated AppEnum,
+      multiChoice→Bool-per-option since App Intents has no array-of-enum parameter) and
+      `CalculatorShortcuts.generated.swift` (one AppShortcut per intent). `--check` mode.
+      Generator validates: identifier uniqueness, no commas in option strings (calcSelected
+      join would corrupt), Swift-keyword collisions.
+- [ ] Generate for all 36 specs; files land in `Sources/iOS/Intents/Generated/` (Xcode 16
+      synchronized groups pick them up automatically — no pbxproj edits).
+- [ ] Core: `GeneratedCalculatorIntentsTests` — every catalog spec has an intent + shortcut;
+      no generated intent lacks a spec; counts match. **This is the Part B enforcement gate.**
+- [ ] iOS build green (metadata processor constraints on generated AppEnum/parameters).
+
+## Workstream 3 — watchOS companion intents (§A-R3)
+
+- [ ] `Sources/Watch/WatchRouter.swift` — small `@Observable` bus mirroring AppRouter's
+      enqueue/consume contract (drug payload = `Int` entry id; calculator payload = spec id).
+- [ ] `WatchReference.loadIndex(_:)` — expose the existing index build to the intent layer
+      (entity queries run off-main, possibly in a background process; never touch UI state).
+- [ ] `WatchDrugEntity` + query over the watch's bundled `drugs.index`; typeahead reuses
+      Core's tested `DrugNameMatcher.rank` (candidates: id-string / title / brands-from-extra).
+- [ ] `WatchOpenDrugCardIntent`, `WatchOpenCalculatorIntent` (+ entity query over the same
+      Core catalog as iOS) — thin shells over Core/watch logic; `openAppWhenRun = true`;
+      phrases keep "Nurse Vault" (same phrases as iPhone; device disambiguation is Siri's job).
+- [ ] `WatchShortcutsProvider` gallery (2 entries).
+- [ ] `NurseVaultWatchApp` injects `WatchRouter.shared`; `WatchHomeView` consumes routes:
+      calculator → root-level detail jump; drug → load-index-and-wait (the proven DEBUG-jump
+      pattern) → detail jump; both with a dismiss affordance back to home.
+- [ ] iPhone intents unaffected (separate process/targets; verify iOS build + Core suite).
+
+## Workstream 4 — Docs & hygiene
+
+- [ ] `SIRI_AND_NATIVE_CALCULATORS_PLAN.md`: mark §A-R1…R4 done; record deviations
+      (scope list without `labs`; codegen-now decision; watch-local router; CatalogDump).
+- [ ] `CHANGES.md`: fix stale "Unreleased" headers (third-pass + Siri sections shipped in
+      v5.13.0/117); add the new work's section.
+- [ ] `README.md`: extend the Siri section (scoped search, voice calculations, Watch).
+- [ ] This file: checkboxes + session log updated **in each workstream's commit**.
+
+## Known follow-ups (explicitly listed so nothing is silently deferred)
+
+- [ ] **iOS unit-test target**: intent *structs* still can't be instantiated in tests (no unit
+      test target for the app; `NurseVaultUITests` is UI-only). Mitigated by invariant 1
+      (all logic in Core, tested) + generated shells being ~15 mechanical lines each. Adding a
+      unit-test target = pbxproj target surgery; do it only if shell-level testing becomes
+      necessary. Re-evaluate after this workstream lands.
+- [ ] **WatchUITests for intent routing**: watch intent consumption (jump host, dismiss)
+      deserves a UI test once the watch scheme's test runner is exercised; the watch target
+      has no unit-test bundle (plan §A-R3 accepted Core-side testing instead).
+- [ ] **Part B porting batches (136 specs)**: after each batch, run the regenerate command;
+      the integrity test enforces it. When the catalog is complete, Part B Phase 3 cutover
+      applies (plan). This is the only remaining path to "Siri can calculate every Merck
+      calculator" — it is calculator work, not Siri work, and is tracked in
+      `SIRI_AND_NATIVE_CALCULATORS_PLAN.md` Part B + `calculator_triage.csv`.
+- [ ] **Interactive/configurable widgets** via App Intents (plan §A-R4 "future"): natural
+      follow-on now that typed calculation intents exist; Widget target currently ships only
+      the watch complication.
+- [ ] **Spoken-result policy revisit**: dialogs render values on-screen (plan-accepted); if a
+      HomePod/Speaker surface ever matters, re-audit what Siri speaks aloud.
+
+## Session log
+
+- **2026-12-19 (session N):** created this worklist; executing Workstreams 1–4 per directive
+  ("as deeply as possible, future-proof, defer no task"). Prior state: Phases 0–2 shipped in
+  builds 117–118 (five intents, donations, 17-phrase gallery, Spotlight entities).

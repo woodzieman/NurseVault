@@ -51,7 +51,7 @@ public enum ReferenceRoute: Hashable, Sendable, CustomDebugStringConvertible {
     public var debugDescription: String {
         switch self {
         case .drug(let folderName): "drug '\(folderName)'"
-        case .search(let query): "search '\(query)'"
+        case .search(let query, let scope): "search '\(query)' [\(scope.rawValue)]"
         case .section(let section): "section '\(section.rawValue)'"
         case .calculator(let specID): "calculator '\(specID)'"
         case .assistant: "assistant question"
@@ -61,8 +61,10 @@ public enum ReferenceRoute: Hashable, Sendable, CustomDebugStringConvertible {
     /// Open a drug monograph. Payload: the `DrugInfo` folder name
     /// (== `DrugEntry.id`), resolved against DrugLibrary when consumed.
     case drug(folderName: String)
-    /// Run a universal search for this query.
-    case search(query: String)
+    /// Run a universal search for this query, optionally scoped to one
+    /// source (§A-R1). `scope` is a Core type; the app-side AppEnum wrapper
+    /// mirrors raw values. `.all` preserves pre-scope behavior.
+    case search(query: String, scope: SearchScope)
     /// Open a reference section.
     case section(ReferenceRouteSection)
     /// Open a native calculator. Payload: `WatchCalculatorSpec.id`.
