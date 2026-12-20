@@ -423,3 +423,145 @@ integrity), NurseVaultLLM 30/30, unsigned Release device build
 (`generic/platform=iOS`, iOS + watch) **BUILD SUCCEEDED** with no app-code
 warnings. UI tests remain simulator-impossible (llama.xcframework has no sim
 slice) — unchanged caveat from earlier passes.
+
+---
+
+# Clean Code Audit — Nurse Vault (2026-12-19, fourth pass)
+
+Fresh, independent audit of the current tree (`07b328e`, v5.13.0 / build 117),
+covering everything the third pass touched (Siri/App Intents, native calculator
+routing, donations) plus the fourth-pass fixes and 20 improvements committed
+since. No code or data was changed by this audit except this report file.
+
+## Verdict
+
+**Code health: excellent.** All three build/test surfaces are green
+(NurseVaultCore 87/87, NurseVaultLLM 30/30, full Release device build
+iOS+watch **0 errors / 0 warnings**). The Siri integration, donation flow,
+native-calculator routing, and manifest integrity are correct and covered by
+tests. The privacy manifest matches actual API usage. No correctness,
+security, concurrency, or data-integrity defects were found in shipped logic.
+
+The only substantive findings are **data-curation** (16 OCR-garbage drug cards
+still shipped) and **test-infrastructure** (UI tests still cannot run). Both
+are pre-existing and were flagged in earlier passes; neither blocks the
+shipped v5.13.0.
+
+## Gates run (this audit)
+
+| Gate | Result |
+|---|---|
+| `swift test` — NurseVaultCore | **87/87 passed** |
+| `swift test` — NurseVaultLLM | **30/30 passed** (7 suites) |
+| Release device build (`generic/platform=iOS`, iOS+watch, unsigned) | **BUILD SUCCEEDED — 0 errors, 0 warnings** |
+| Static scan: `try!`/`fatalError`/`preconditionFailure` in app code | **None** (only SwiftPM `.build/` artifacts) |
+| Static scan: force-unwraps, `URL(string:…)!`, TODO/FIXME/HACK, `print()` | **None** in app code |
+| Manifest integrity (172 rows = 172 files, 0 dupes) | **Verified** (disclaimer-en.htm whitelisted orphan) |
+| Calculator catalog (36 specs, unique ids/titles, mapping round-trips) | **Verified** via ManifestIntegrityTests |
+| `.git` size | **214 MB** (down from 351 MB at 2nd pass — archives untracked) |
+| Secrets | AuthKey `*.p8` **not tracked**, gitignored |
+
+## Findings (ranked)
+
+### 1. [Medium] 16 OCR-garbage drug cards still shipped (data curation)
+`DrugInfo/` (2,509 folders) still contains 16 folders whose names are OCR
+garbage from the CZUR/Davis scans. They are bundled (folder reference), so
+they ship, are searchable on iOS, **and are in the watch index** (verified:
+generics `Alafenamide`, `Beers`, `Cee`, `Cellcept`, `Chemotherapy`, `Cti`,
+`Eee`, `Empaglifiozin`, `Implementation`, `Insulins`, `Levetiraceta`,
+`Magnesium`, `Netupitant`, `Procedure`, `Ring`, `Sio` all appear in
+`drugs.index`). A card named "Cti" or "Beers" is meaningless to a nurse and
+can shadow real cards in search.
+
+Verified disposition (each checked against a healthy twin):
+- **Delete — corrupt duplicate, healthy twin exists (10):** `Alafenamide…`
+  (→ Descovy), `Beers and PHENobarbital…` (→ Luminal), `Cee and
+  aclidiniumformoterol…` (→ Duaklir), `Cellcept and mycophenolic acid…`
+  (→ CellCept), `Chemotherapy and _ pamidronate…` (→ Aredia), `Eee and
+  fen-az-oh-peer-i-deen…` (→ AZO), `Empaglifiozin…` (→ Jardiance), `Insulins
+  and in-su-lin…` (→ Tresiba), `Levetiraceta…` (→ ELEPSIA XR), `Netupitant
+  and ne-too-pi-tant…` (→ Akynzeo).
+- **Delete — unrecoverable sentence garbage, drug twin exists (4):** `Cti and
+  EvaluationDesired…` (antiretroviral; NRTI twins exist), `Sio and
+  EvaluationDesired…` (anti-MS; Ocrelizumab/Natalizumab/Alemtuzumab exist),
+  `Implementation and Doses…` (SSRI; Sertraline/Fluoxetine exist),
+  `Procedure and plasma teriflunomide…` (teriflunomide; AUBAGIO exists).
+- **Rename — real card, garbled name, no clean twin (2):** `Magnesium and
+  magnesium chloride 12 Mg 98 mEq Mgg mag-nee-zhum klor-ide` →
+  `Magnesium Chloride`; `Ring and TRANSDERMAL CONTRACEP-
+  ethinyl estradiollevonorgestrel eth-in-il ess-tra-dye-ole` →
+  `Estradiol-Levonorgestrel Ring`. (Their `names.txt` `Drug:` fields are also
+  garbled — "Magnesium"/"Ring" — and must be updated with the rename.)
+
+**Action:** delete the 14, rename the 2 (folder + `names.txt`), then rebuild
+the watch reference (`scripts/build_watch_reference.py drugs`) so
+`drugs.index`/`drugs.content` stay in sync, and re-run the gates. The
+prior curation (`52b4fd5`, Dec 15) removed 10 such fragments; these 16 are
+the remainder.
+
+### 2. [Medium] UI tests still cannot run (test infrastructure)
+Unchanged from the 2nd/3rd passes. `AppUITests/NurseVaultUITests.swift` and a
+`NurseVaultUITests` target exist, but:
+- the `NurseVault` scheme's `<Testables>` is **empty** — `xcodebuild test`
+  reports "Scheme NurseVault is not currently configured for the test action";
+  four hand-written `Testable` attempts were rejected by Xcode 27's scheme
+  validation (needs the Scheme Editor GUI step);
+- the target **additionally fails to build** standalone: it does not declare
+  a dependency on the `CompressionCompat` system-module shim (a local
+  SwiftPM target in NurseVaultCore), so its module map is never generated
+  (`fatal error: module map file …/GeneratedModuleMaps-iphoneos/CompressionCompat.modulemap
+  not found`). The main app builds fine because it regenerates the module map.
+
+**Action:** in Xcode, add the Testable (Scheme Editor → Test → +) and add the
+UI-test target's dependency on the app/CompressionCompat so the module map is
+produced; commit the regenerated scheme. Until then the UI suite is
+aspirational. Not a blocker for the shipped build.
+
+### 3. [Low] Stale `app_version` in the fastlane `upload_metadata` lane
+`fastlane/Fastfile` `upload_metadata` lane still pins `app_version: "5.11.0"`.
+The `upload` lane (used for builds) is correct and sets the version from the
+archive, so this only affects a metadata-only push. **Action:** bump to
+`5.13.0` (or read it from the project) before the next metadata-only upload.
+
+### 4. [Info] Model-size copy inconsistency (~3.3 GB vs 3.5 GB)
+`AssistantChatView` shows "~3.3 GB" / "≈3.3 GB" for the on-device model, while
+the `NurseVault.entitlements` comment says "3.5 GB" (MedGemma 2 E4B). The UI
+figure is user-facing and the entitlement comment is internal; they describe
+the same model at different rounding. **Action (optional):** reconcile to one
+figure for consistency.
+
+## Strengths verified this pass
+- **Donations** (`IntentDonations`) are `@MainActor`, fire-and-forget,
+  throttled once per entity per launch, and drug-card donations are gated on
+  the monograph actually loading (a broken card is never suggested). The
+  iOS-27-SDK `IntentDonationManager.donate(intent:)` rewrite is correct and
+  constructs intents via the required `init()` + public `wrappedValue` setter.
+- **`DrugQueryCandidate`** is `Sendable` + `Hashable`; the `DrugNameIndex`
+  actor scan crosses to the MainActor donation path cleanly.
+- **Intent routing** (`OpenDrugCard`/`OpenCalculator`/`SearchReference`/
+  `OpenReferenceSection`/`AskAssistant`) enqueues through `AppRouter` with
+  `openAppWhenRun = true`; `RootView` resolves the `.drug(folderName)` route
+  with a cold-launch retry and a text-search fallback for unresolvable names.
+- **Calculator catalog**: 36 specs, unique ids and titles, every ported spec
+  resolves to a manifest row (ShockIndex documented native-only), forward/
+  reverse mapping round-trips against the real bundled manifest.
+- **Manifest**: 172 rows = 172 `.htm` files, 0 duplicates; the lone
+  file-without-row (`disclaimer-en.htm`) is a whitelisted, intentional orphan.
+- **Privacy manifest** matches reality: `NSPrivacyTracking = false`, empty
+  collected-data types; the two declared required-reason APIs are both
+  genuinely used (`UserDefaults` → CA92.1; disk-space via
+  `volumeAvailableCapacityForImportantUsage` in `ModelDownloader` → 2A.1).
+  Entitlements (CloudKit, app group, sandbox, network.client,
+  increased-memory-limit) are consistent with the private-sync + on-device-LLM
+  design.
+- **Scripts** use relative `ROOT` paths (no hardcoded author paths); the
+  AuthKey `.p8` is untracked and gitignored.
+- **Version**: 5.13.0 / 117 consistently across all 8 pbxproj sites; no stale
+  5.12.0/116 references.
+
+## Suggested order of work
+1. DrugInfo curation (finding 1) + watch-reference rebuild + gates — the only
+   user-facing data issue.
+2. UI-test scheme/dependency fix (finding 2) — needs the Xcode GUI; optional.
+3. fastlane `app_version` bump (finding 3) — trivial, before next metadata push.
+4. Model-size copy reconciliation (finding 4) — cosmetic.
