@@ -136,7 +136,9 @@ final class DrugLibrary {
             guard (try? folder.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory == true else {
                 continue
             }
-            let parsed = parseNamesFile(folder.appendingPathComponent("names.txt"))
+            // Shared with the Siri entity scan (DrugNameIndex) so both
+            // surfaces parse names.txt identically (audit 4th-pass #1).
+            let parsed = DrugNamesFile.parse(url: folder.appendingPathComponent("names.txt"))
             let drugName = parsed.drugName ?? folder.lastPathComponent
             let hasInfo = FileManager.default.fileExists(
                 atPath: folder.appendingPathComponent("drug-information.txt").path
@@ -162,38 +164,6 @@ final class DrugLibrary {
             return byName != .orderedSame ? byName == .orderedAscending : $0.folderName < $1.folderName
         }
         return entries
-    }
-
-    /// Parses a `names.txt`:
-    ///
-    /// ```
-    /// Drug: Amoxicillin
-    /// Generic name: Amoxicillin
-    /// Trade/Brand names (6):
-    ///   - Amoxil
-    /// ```
-    nonisolated private static func parseNamesFile(_ url: URL) -> (drugName: String?, brandNames: [String]) {
-        guard let text = try? String(contentsOf: url, encoding: .utf8) else {
-            return (nil, [])
-        }
-        var drugName: String?
-        var brands: [String] = []
-        for line in text.split(whereSeparator: \.isNewline) {
-            let trimmed = line.trimmingCharacters(in: .whitespaces)
-            if trimmed.hasPrefix("Drug:") {
-                drugName = trimmed.dropFirst("Drug:".count).trimmingCharacters(in: .whitespaces)
-            } else if trimmed.hasPrefix("Generic name:") {
-                let generic = trimmed.dropFirst("Generic name:".count).trimmingCharacters(in: .whitespaces)
-                if drugName == nil { drugName = generic }
-            } else if trimmed.hasPrefix("- ") {
-                let brand = trimmed.dropFirst(2)
-                    .trimmingCharacters(in: .whitespaces)
-                    .trimmingCharacters(in: CharacterSet(charactersIn: ","))
-                if !brand.isEmpty, !brands.contains(brand) { brands.append(brand) }
-            }
-        }
-        if drugName?.isEmpty == true { drugName = nil }
-        return (drugName, brands)
     }
 
     // MARK: - Searching

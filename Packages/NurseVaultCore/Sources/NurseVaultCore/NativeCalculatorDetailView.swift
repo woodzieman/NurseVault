@@ -50,6 +50,18 @@ public struct NativeCalculatorDetailView: View {
             }
         }
         .navigationTitle(spec.title)
+        .toolbar {
+            #if !os(watchOS)
+            // Reset between patients without reopening the calculator
+            // (audit 4th-pass improvement 15). Watch keeps its cramped
+            // single-action UI unchanged.
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Clear") { inputs = [:] }
+                    .disabled(inputs.isEmpty)
+                    .accessibilityHint("Clears all entered values")
+            }
+            #endif
+        }
         .onAppear { seedDefaults() }
     }
 

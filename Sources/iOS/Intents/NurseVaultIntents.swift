@@ -34,11 +34,18 @@ struct DrugEntity: AppEntity {
 
     var displayRepresentation: DisplayRepresentation {
         if brandNames.isEmpty {
-            return DisplayRepresentation(title: "\(drugName)")
+            return DisplayRepresentation(title: "\(drugName)", image: .init(systemName: "pills"))
         }
+        // Cap the brand list: some cards carry a dozen brands, and a
+        // wall-of-text subtitle is unreadable in the Shortcuts picker /
+        // Siri Suggestions (audit 4th-pass improvement 4).
+        let shown = brandNames.prefix(3).joined(separator: ", ")
+        let extra = brandNames.count - 3
+        let subtitle = extra > 0 ? "\(shown) +\(extra) more" : shown
         return DisplayRepresentation(
             title: "\(drugName)",
-            subtitle: "\(brandNames.joined(separator: ", "))"
+            subtitle: "\(subtitle)",
+            image: .init(systemName: "pills")
         )
     }
 }
@@ -49,10 +56,13 @@ struct DrugEntityQuery: EntityQuery {
     }
 
     func entities(for identifiers: [String]) async throws -> [DrugEntity] {
-        let wanted = Set(identifiers)
-        return await DrugNameIndex.shared.candidates()
-            .filter { wanted.contains($0.folderName) }
-            .map(Self.entity)
+        // Preserve the requested identifier order — Siri resolves saved
+        // selections in the order given, not index order (audit 4th-pass #3).
+        var byFolder: [String: DrugQueryCandidate] = [:]
+        for candidate in await DrugNameIndex.shared.candidates() where byFolder[candidate.folderName] == nil {
+            byFolder[candidate.folderName] = candidate
+        }
+        return identifiers.compactMap { byFolder[$0].map(Self.entity) }
     }
 
     func suggestedEntities() async throws -> [DrugEntity] {
@@ -88,15 +98,17 @@ enum ReferenceSectionEntity: String, AppEnum {
     case aiAssistant
 
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Reference Section"
+    // Icons mirror the in-app sidebar (RootView) so Spotlight/Siri and the
+    // app read as one product (audit 4th-pass improvement 2).
     static let caseDisplayRepresentations: [ReferenceSectionEntity: DisplayRepresentation] = [
-        .drugReference: DisplayRepresentation(title: "Drug Reference"),
-        .clinicalCalculators: DisplayRepresentation(title: "Clinical Calculators"),
-        .merckManual: DisplayRepresentation(title: "Merck Manual"),
-        .dsmManual: DisplayRepresentation(title: "DSM-5-TR"),
-        .books: DisplayRepresentation(title: "Books"),
-        .labs: DisplayRepresentation(title: "Lab Values"),
-        .codeBlue: DisplayRepresentation(title: "Code Blue"),
-        .aiAssistant: DisplayRepresentation(title: "AI Assistant"),
+        .drugReference: DisplayRepresentation(title: "Drug Reference", image: .init(systemName: "cross.case")),
+        .clinicalCalculators: DisplayRepresentation(title: "Clinical Calculators", image: .init(systemName: "calculator.fill")),
+        .merckManual: DisplayRepresentation(title: "Merck Manual", image: .init(systemName: "book")),
+        .dsmManual: DisplayRepresentation(title: "DSM-5-TR", image: .init(systemName: "book.fill")),
+        .books: DisplayRepresentation(title: "Books", image: .init(systemName: "book.closed")),
+        .labs: DisplayRepresentation(title: "Lab Values", image: .init(systemName: "testtube.2")),
+        .codeBlue: DisplayRepresentation(title: "Code Blue", image: .init(systemName: "cross.vial")),
+        .aiAssistant: DisplayRepresentation(title: "AI Assistant", image: .init(systemName: "brain.head.profile")),
     ]
 
     var section: ReferenceRouteSection {
@@ -140,7 +152,7 @@ struct CalculatorEntity: AppEntity {
     let title: String
 
     var displayRepresentation: DisplayRepresentation {
-        DisplayRepresentation(title: "\(title)")
+        DisplayRepresentation(title: "\(title)", image: .init(systemName: "calculator"))
     }
 }
 
@@ -152,11 +164,23 @@ struct CalculatorEntityQuery: EntityQuery {
     }
 
     func entities(for identifiers: [String]) async throws -> [CalculatorEntity] {
-        Self.specs.filter { identifiers.contains($0.id) }.map(Self.entity)
+        let wanted = Set(identifiers)
+        return Self.specs.filter { wanted.contains($0.id) }.map(Self.entity)
     }
 
     func suggestedEntities() async throws -> [CalculatorEntity] {
         Self.specs.map(Self.entity)
+    }
+
+    /// Typeahead for the Shortcuts picker / Siri (audit 4th-pass improvement 2).
+    /// Only 36 specs today, so a folded contains-filter is ample; an empty
+    /// query returns the full suggested list.
+    func entities(matching string: String) async throws -> [CalculatorEntity] {
+        let folded = VaultSearch.normalize(string)
+        guard !folded.isEmpty else { return Self.specs.map(Self.entity) }
+        return Self.specs
+            .filter { VaultSearch.normalize($0.title).contains(folded) }
+            .map(Self.entity)
     }
 
     func defaultResult() async -> CalculatorEntity? { nil }
@@ -193,7 +217,12 @@ struct SearchReferenceIntent: AppIntent {
     var query: String
 
     func perform() async throws -> some IntentResult {
-        await AppRouter.shared.enqueue(.search(query: query))
+        // Siri normally re-prompts for empty free text; the guard keeps a
+        // stray empty/whitespace value from navigating with no query
+        // (audit 4th-pass improvement 14).
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return .result() }
+        await AppRouter.shared.enqueue(.search(query: trimmed))
         return .result()
     }
 }
@@ -245,7 +274,11 @@ struct AskAssistantIntent: AppIntent {
     var question: String
 
     func perform() async throws -> some IntentResult {
-        await AppRouter.shared.enqueue(.assistant(question: question))
+        // Same empty-guard rationale as SearchReferenceIntent: never
+        // navigate + prefill an empty question (audit 4th-pass #13).
+        let trimmed = question.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return .result() }
+        await AppRouter.shared.enqueue(.assistant(question: trimmed))
         return .result()
     }
 }

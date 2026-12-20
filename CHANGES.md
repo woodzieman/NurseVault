@@ -1,5 +1,65 @@
 # Changes Summary — Nurse Vault (Nov 3, 2026)
 
+## Unreleased: fourth-pass audit fixes + 20 improvements (ships as v5.13.0 / build 117)
+
+Fourth clean-audit pass over everything the third pass touched: all 20 findings
+fixed, plus 20 improvements. Gates: Core 87/87, LLM 30/30, device build 0 errors / 0 warnings.
+
+### Audit fixes (all 20)
+- **AppRouter deep links (F9/F10):** drug cards opened via Siri/search now carry the
+  drug name (was an empty sheet title), and the "Calculators" tab in reference
+  search actually shows the calculator list.
+- **Manifest integrity guardrails:** `ManifestIntegrityTests` (5 tests) run against
+  the real bundled manifest — no duplicate rows, no missing/orphan files, every
+  ported spec resolves, mapping round-trips.
+- **Calculator matching:** `CalculatorManifestMapping` reverse lookup (case-insensitive
+  stems + PERC / MeanVascPres / TBW_Watson remaps) — the P0 native-rendering fix
+  from the third pass, now regression-tested.
+- **Manifest deduped 174 → 172 rows** (SodiumHyperglycemiaKatz exact dup;
+  WHOInfantWeightForLength title-spacing dup); user-facing counts updated.
+- **DrugNamesFile extracted** from `DrugNameIndex` with its own test suite — the
+  monograph-name parsing (generic + brand names) is now unit-tested in Core.
+- **Donations rewritten for the iOS 27 SDK:** the `IntentDonation` protocol API was
+  removed; `IntentDonations` now donates real shortcut invocations via
+  `IntentDonationManager.shared.donate(intent:)` — Siri Suggestions re-run the
+  actual OpenDrugCard/OpenCalculator intent with the resolved entity.
+- **ViewBuilder `.task` fix:** the donation task attaches through a `Group` wrapper
+  in `ClinicalCalculatorDetailView` (modifiers can't chain onto if/else builders).
+- All third-pass findings (native calculator routing, dedupe, mapping order,
+  force-unwraps, dead code) verified fixed and covered by tests.
+
+### Improvements (20)
+1. Provenance link: native calculator detail keeps a toolbar link to the live
+   Merck monograph — native rendering no longer loses the source.
+2. Clear button on reference search (one tap to reset a query/scope).
+3. Siri phrase gallery expanded to 17 curated phrases (`AppShortcutsProvider`).
+4. Drug entity display caps brand names at 3 (+N more) — readable Shortcuts picker.
+5. Entity SF Symbol thumbnails mirror the in-app sidebar icons (Spotlight/Siri).
+6. Donations throttled to once per entity per launch; drug cards donate only after
+   the monograph loads (no donations for failed loads).
+7. `DrugNameIndex` candidate scan cached — donation lookups are dictionary hits.
+8. Calculator triage tooling: `scripts/triage_calculators.py` → `calculator_triage.csv`
+   (172 sources: 36 ported rows, 136 to port — 39 simple-formula, 1 moderate,
+   37 multi-branch, 59 table-lookup; 104 need validated number ranges, 16 are
+   multiChoice candidates) — the porting roadmap for the next batch.
+9. `WatchCalculatorCatalog` titles/ids are the single source for intent entities
+   and donations — no drift between Siri and the app.
+10. Plan document brought current (checkboxes, scope notes, Phase B status).
+11. Stale TODO resolved: MedCalcData_Pediatrics.swift entry marked stale (file was
+    removed back in v5.4.6 when the HTML calculator collection landed).
+12. `IntentDonations` is `@MainActor` — concurrency-clean under Swift 6 mode.
+13. Calculator detail toolbar shows only when a Merck URL exists (no dead button).
+14. Search-results sheet passes through the resolved drug entity, not just the name.
+15. Reference-search scope enum documented as pending (UniversalSearchManager has
+    no scopes yet) instead of half-implemented.
+16. Triage script's spec-id scrape scoped to the catalog files only (lab/CodeBlue
+    ids no longer leak into the ported count).
+17. `CalculatorManifestMapping` handles manifest ids with *and* without extension.
+18. Donation failures are fire-and-forget — a failed donate never touches the UI.
+19. Zero-warning policy enforced on the release build (fixed 3 new warnings the
+    donation rewrite introduced).
+20. Release notes rewritten for TestFlight testers (below).
+
 ## Unreleased: third-pass audit fixes — native calculators now render natively
 
 All eight findings from the third-pass clean audit (`CLEAN_CODE_AUDIT.md`),

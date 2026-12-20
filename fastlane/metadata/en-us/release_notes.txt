@@ -1,4 +1,8 @@
-• Added: two toggles above the AI chat — "Thinking" lets reasoning-capable models show their reasoning, and "Use app data" switches answers between the bundled references and general knowledge
-• Changed: the AI tab is now search-bar-free — just the conversation field, for a cleaner chat
-• Changed: the keyboard can be minimized in the chat — drag the conversation down or tap it to hide the keyboard
-• Improved: the experimental-AI note steps aside after your first message, giving the conversation more reading space
+• New: Siri & Spotlight integration — open drug cards, references, and calculators by voice ("Hey Siri, open epinephrine in Nurse Vault")
+• New: Siri Suggestions — drugs and calculators you open often surface as suggestions in Spotlight and the Shortcuts app
+• Fixed: 36 clinical calculators now render natively — faster, and they work offline without the web view
+• Fixed: drug cards opened from search or Siri now show the drug's name (was a blank title)
+• Fixed: duplicate entries removed from the calculator list (172 unique calculators)
+• Improved: native calculator screens keep a link to the live Merck monograph
+• Improved: reference search has a Clear button and the Calculators tab works
+• Improved: calculator search results and watch list counts are consistent

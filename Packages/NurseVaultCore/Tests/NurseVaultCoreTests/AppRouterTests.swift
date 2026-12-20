@@ -54,6 +54,28 @@ final class AppRouterTests: XCTestCase {
     }
 
     @MainActor
+    func testNewerNonDeepLinkRouteClearsStaleSideChannels() {
+        // Audit 4th-pass finding 9: a calculator/assistant route that
+        // arrived a moment earlier must not fire on a later tab visit —
+        // the newest intent wins (last-one-wins semantics).
+        let router = AppRouter()
+        router.enqueue(.calculator(specID: "MELD"))
+        router.enqueue(.search(query: "potassium"))
+        XCTAssertNil(router.pendingCalculatorSpecID)
+        XCTAssertNil(router.pendingAssistantQuestion)
+        XCTAssertEqual(router.consumeRoute(), .search(query: "potassium"))
+    }
+
+    @MainActor
+    func testStaleAssistantQuestionCannotAutoSendLater() {
+        let router = AppRouter()
+        router.enqueue(.assistant(question: "warfarin reversal?"))
+        router.enqueue(.section(.codeBlue))
+        XCTAssertNil(router.pendingAssistantQuestion)
+        XCTAssertEqual(router.pendingRoute, .section(.codeBlue))
+    }
+
+    @MainActor
     func testSharedInstanceExists() {
         // Intents and the view environment must resolve to one bus; the
         // instance itself is trivially constructible for tests.

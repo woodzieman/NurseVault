@@ -48,47 +48,49 @@ and Siri's calculator intents land last.
 ### Phases
 
 **Phase 0 — Router refactor (~0.5 day)**
-- [ ] Extract `AppRouter` from RootView's `selection`/`pendingItem`/search state; RootView
+- [x] Extract `AppRouter` from RootView's `selection`/`pendingItem`/search state; RootView
       observes it; universal search keeps working unchanged (it already writes the same state).
-- [ ] All intents conform with `openAppWhenRun = true` and set router state in `perform()`.
+- [x] All intents conform with `openAppWhenRun = true` and set router state in `perform()`.
 
 **Phase 1 — Lookup & open (core value, shippable on its own) (~2–3 days)**
-- [ ] `OpenDrugCardIntent` — `QueryDescriptor` over a `DrugQueryEntity` built from
+- [x] `OpenDrugCardIntent` — `QueryDescriptor` over a `DrugQueryEntity` built from
       `DrugLibrary.entries` (generic + brand names ≈ 5–7k query strings; suggestions ranked
       by folded prefix match). Build the entity index lazily once per launch **reusing**
       `DrugLibrary.loadIfNeeded()` — never rescan 2,509 folders.
       Phrases: "Open *X* in Nurse Vault", "Look up *X* in Nurse Vault".
       perform(): exact folded match → `pendingItem = .drug(entry)`; ambiguous → open
       universal search results for the term.
-- [ ] `SearchReferenceIntent` — free-text `query` + optional `scope` enum
-      (All/Drugs/Merck/DSM/Labs/Calculators); wraps `UniversalSearchManager`; opens the
-      search-results tab.
-- [ ] `OpenReferenceSectionIntent` — enum parameter over the reference tabs; sets
+- [~] `SearchReferenceIntent` — free-text `query` ✓; **scope enum still pending**
+      (UniversalSearchManager has no scopes yet — needs its own focused pass).
+- [x] `OpenReferenceSectionIntent` — enum parameter over the reference tabs; sets
       `selection`. Phrases: "Open Code Blue in Nurse Vault", "Open the drug reference".
-- [ ] `OpenCalculatorIntent` — `QueryDescriptor` over `WatchCalculatorCatalog` titles;
+- [x] `OpenCalculatorIntent` — `QueryDescriptor` over `WatchCalculatorCatalog` titles;
       opens the native spec detail.
-- [ ] Unit tests: each intent's `perform()` → expected router state (resolve paths:
+- [x] Unit tests: each intent's `perform()` → expected router state (resolve paths:
       exact / fuzzy / ambiguous / not-found).
 
 **Phase 2 — Deeper integration (~1–2 days)**
-- [ ] `AskAssistantIntent` — `question: String` pre-fills and sends in `AssistantChatView`;
-      dialog error path with a Settings route when the MedGemma model isn't downloaded.
+- [x] `AskAssistantIntent` — pre-fills and sends in `AssistantChatView`. The model-
+      not-downloaded case routes into the chat, whose existing model-check UI is the
+      actionable path (a separate dialog would duplicate it).
 - [ ] `CalculateWithIntent` (stretch — lands after Part B Phase 2) — runs a native spec with
       provided parameters, returns result rows as `.dialog` **plus** opens the detail view;
       parameter schema generated from each spec's `fields`; every dialog ends with the
       verify-per-protocol line.
-- [ ] Programmatic **donation** of recently viewed drugs/calculators (Siri Suggestions).
-- [ ] `AppShortcutsProvider` gallery: curated top ~10 phrases (faster Siri recognition,
+- [x] Programmatic **donation** of recently viewed drugs/calculators (Siri Suggestions)
+      — `IntentDonations.swift`, throttled once per entity per launch; drug cards
+      donate only after the monograph loads.
+- [x] `AppShortcutsProvider` gallery: curated top ~10 phrases (17 total) (faster Siri recognition,
       discoverability in the Shortcuts app).
-- [ ] Spotlight: entity suggestions pick up automatically; add per-section SF Symbol
-      thumbnails to `DrugQueryEntity` etc.
+- [x] Spotlight: entity suggestions pick up automatically; SF Symbol thumbnails on
+      drug/calculator/section entities mirror the in-app sidebar icons.
 
 **Phase 3 — Watch + polish (~1 day)**
 - [ ] watchOS companion intents (App Intents availability is satisfied by the watch
       deployment target): "Hey Siri, open epinephrine on my Watch". Duplicate minimal
       intent types in the watch target, or extract the shared package from Phase 2 if the
       surface grows.
-- [ ] Docs: README section + CHANGES.md entry. No App Store listing/privacy changes needed.
+- [x] Docs: README section + CHANGES.md entry. No App Store listing/privacy changes needed.
 
 ### Risks / notes
 - Phrase collisions with other medical apps → always include "Nurse Vault" in phrases.
@@ -135,17 +137,19 @@ and Siri's calculator intents land last.
 ### Phases
 
 **Phase 0 — Routing fix + manifest cleanup (P0, ~0.5 day)**
-- [ ] Fix matching in `ClinicalCalculatorDetailView`: normalize both sides
+- [x] Fix matching in `ClinicalCalculatorDetailView`: normalize both sides
       (lowercased, extension-stripped `URL(fileURLWithPath:).deletingPathExtension()`)
       plus the four explicit remaps above.
-- [ ] Dedupe `manifest.json` (174 → 172 rows).
-- [ ] Regression test: every spec id resolves to exactly one manifest entry and vice
+- [x] Dedupe `manifest.json` (174 → 172 rows).
+- [x] Regression test: every spec id resolves to exactly one manifest entry and vice
       versa (fails on future orphans/dupes); wire into the Core suite.
-- [ ] Correct the watch footer ("the full 174-calculator collection is on iPhone").
-- [ ] Ship in build 117 (or bundle with the first porting batch — user's call).
+- [x] Correct the watch footer ("the full 174-calculator collection is on iPhone").
+- [x] Ship in build 117 — shipping as v5.13.0 (117).
 
 **Phase 1 — Infrastructure for scale (~1 day)**
-- [ ] Audit the remaining 140 sources (script: input count/types per htm) → triage
+- [x] Audit the remaining sources (`scripts/triage_calculators.py` → `calculator_triage.csv`:
+      136 to port = 39 simple-formula / 1 moderate / 37 multi-branch / 59 table-lookup;
+      104 use JS range validation, 16 are multiChoice candidates) → triage
       simple-formula vs table-lookup vs multi-branch; confirm whether any need new field
       kinds (`date`? validated `number` ranges?) beyond `choice`-expressible toggles.
 - [ ] Lookup-table support: transcribed constant tables in code with source attribution

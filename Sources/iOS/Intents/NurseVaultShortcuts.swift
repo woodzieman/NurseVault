@@ -13,6 +13,7 @@ struct NurseVaultShortcuts: AppShortcutsProvider {
                     "Open \(\.$drug) in \(.applicationName)",
                     "Look up \(\.$drug) in \(.applicationName)",
                     "Find \(\.$drug) in \(.applicationName)",
+                    "Show \(\.$drug) in \(.applicationName)",
                 ],
             shortTitle: "Open Drug Card",
             systemImageName: "pills"
@@ -25,6 +26,7 @@ struct NurseVaultShortcuts: AppShortcutsProvider {
                 phrases: [
                     "Search \(.applicationName)",
                     "Search the references in \(.applicationName)",
+                    "Look up references in \(.applicationName)",
                 ],
             shortTitle: "Search References",
             systemImageName: "magnifyingglass"
@@ -33,6 +35,7 @@ struct NurseVaultShortcuts: AppShortcutsProvider {
                 intent: OpenReferenceSectionIntent(),
                 phrases: [
                     "Open \(\.$section) in \(.applicationName)",
+                    "Go to \(\.$section) in \(.applicationName)",
                 ],
             shortTitle: "Open a Reference",
             systemImageName: "books.vertical"
@@ -41,6 +44,7 @@ struct NurseVaultShortcuts: AppShortcutsProvider {
                 intent: OpenCalculatorIntent(),
                 phrases: [
                     "Open \(\.$calculator) in \(.applicationName)",
+                    "Open the \(\.$calculator) calculator in \(.applicationName)",
                 ],
             shortTitle: "Open Calculator",
             systemImageName: "calculator"
@@ -52,6 +56,7 @@ struct NurseVaultShortcuts: AppShortcutsProvider {
                 phrases: [
                     "Ask \(.applicationName) a question",
                     "Chat with the AI Assistant in \(.applicationName)",
+                    "Ask the AI Assistant in \(.applicationName)",
                 ],
             shortTitle: "Ask AI Assistant",
             systemImageName: "sparkles.message"

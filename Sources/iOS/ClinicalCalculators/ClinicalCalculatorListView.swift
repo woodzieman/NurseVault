@@ -92,6 +92,18 @@ public struct ClinicalCalculatorListView: View {
         let args = ProcessInfo.processInfo.arguments
         guard let index = args.firstIndex(of: "-debugCalcOpen"), index + 1 < args.count else { return }
         let needle = args[index + 1]
+        // A native spec id opens that spec's manifest row (headless
+        // verification of the native set — audit 4th-pass improvement 6);
+        // otherwise fall back to a title-fragment match on any row.
+        if let spec = WatchCalculatorCatalog.all.first(where: { $0.id.caseInsensitiveCompare(needle) == .orderedSame }),
+           let fileName = CalculatorManifestMapping.matchingFileName(
+               forSpecID: spec.id,
+               fileNames: catalog.calculators.map(\.fileName)
+           ),
+           let row = catalog.calculators.first(where: { $0.fileName == fileName }) {
+            navPath.append(row)
+            return
+        }
         if let match = catalog.calculators.first(where: { $0.title.localizedCaseInsensitiveContains(needle) }) {
             navPath.append(match)
         } else {
@@ -124,17 +136,38 @@ struct ClinicalCalculatorDetailView: View {
     }
 
     var body: some View {
-        if let spec = nativeSpec {
+        // Group so the donation `.task` below can attach to the whole
+        // if/else (ViewBuilder blocks don't accept chained modifiers).
+        Group {
+            if let spec = nativeSpec {
             NativeCalculatorDetailView(spec: spec)
-        } else {
-            #if os(iOS)
-            ClinicalCalculatorWebView(fileName: calculator.fileName)
-                .navigationTitle(calculator.title)
-                .navigationBarTitleDisplayMode(.inline)
-            #else
-            ClinicalCalculatorWebView(fileName: calculator.fileName)
-                .navigationTitle(calculator.title)
-            #endif
+                // Provenance: the manifest keeps each calculator's live Merck
+                // Manual page; surfacing it on the native view keeps the
+                // verify-against-source protocol one tap away (audit 4th-pass #7).
+                .toolbar {
+                    if let url = URL(string: calculator.merckPage), url.scheme == "https" {
+                        ToolbarItem(placement: .automatic) {
+                            Link(destination: url) {
+                                Label("Merck Manual source", systemImage: "book")
+                            }
+                        }
+                    }
+                }
+            } else {
+                #if os(iOS)
+                ClinicalCalculatorWebView(fileName: calculator.fileName)
+                    .navigationTitle(calculator.title)
+                    .navigationBarTitleDisplayMode(.inline)
+                #else
+                ClinicalCalculatorWebView(fileName: calculator.fileName)
+                    .navigationTitle(calculator.title)
+                #endif
+            }
+        }
+        // Siri Suggestions: opened calculators become Siri Suggestions /
+        // Spotlight entries (donated once per launch, throttled inside).
+        .task {
+            await IntentDonations.donateCalculator(title: calculator.title)
         }
     }
 }

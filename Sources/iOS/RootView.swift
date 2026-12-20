@@ -613,6 +613,15 @@ struct RootView: View {
     }
 
     private func applyRoute(_ route: ReferenceRoute) {
+        // A newer non-drug route supersedes a drug route stashed while the
+        // libraries were loading (audit 4th-pass finding 10): otherwise the
+        // retry would fire when loading finished and yank the user out of
+        // whatever they navigated to in the meantime.
+        if case .drug = route {
+            // Keep the stash: the switch below replaces it with this route.
+        } else {
+            pendingRouteRetry = nil
+        }
         switch route {
         case .drug(let folderName):
             if let entry = drugLibrary.entries.first(where: { $0.folderName == folderName }) {

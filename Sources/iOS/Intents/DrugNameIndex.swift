@@ -1,5 +1,6 @@
 import Foundation
 import NurseVaultCore
+import OSLog
 
 /// Scans the bundled `DrugInfo` folder into query candidates for the Siri
 /// drug entity. Mirrors `DrugLibrary`'s names.txt parsing, but stands alone
@@ -10,6 +11,8 @@ import NurseVaultCore
 actor DrugNameIndex {
     static let shared = DrugNameIndex()
 
+    private static let log = Logger(subsystem: "com.josephwoods.nursevault", category: "DrugNameIndex")
+
     private var cached: [DrugQueryCandidate]?
 
     /// All queryable drug cards, sorted by display name.
@@ -17,6 +20,7 @@ actor DrugNameIndex {
         if let cached { return cached }
         let built = Self.scan()
         cached = built
+        Self.log.debug("scanned \(built.count, privacy: .public) drug cards for entity queries")
         return built
     }
 
@@ -39,7 +43,9 @@ actor DrugNameIndex {
             guard (try? folder.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory == true else {
                 continue
             }
-            let parsed = parseNamesFile(folder.appendingPathComponent("names.txt"))
+            // Shared with DrugLibrary so Siri suggestions and in-app search
+            // can never disagree about a card's names (audit 4th-pass #1).
+            let parsed = DrugNamesFile.parse(url: folder.appendingPathComponent("names.txt"))
             candidates.append(
                 DrugQueryCandidate(
                     folderName: folder.lastPathComponent,
@@ -56,29 +62,4 @@ actor DrugNameIndex {
         return candidates
     }
 
-    /// Same line rules as `DrugLibrary.parseNamesFile` (kept local so the
-    /// intent layer doesn't depend on a @MainActor library).
-    private static func parseNamesFile(_ url: URL) -> (drugName: String?, brandNames: [String]) {
-        guard let text = try? String(contentsOf: url, encoding: .utf8) else {
-            return (nil, [])
-        }
-        var drugName: String?
-        var brands: [String] = []
-        for line in text.split(whereSeparator: \.isNewline) {
-            let trimmed = line.trimmingCharacters(in: .whitespaces)
-            if trimmed.hasPrefix("Drug:") {
-                drugName = trimmed.dropFirst("Drug:".count).trimmingCharacters(in: .whitespaces)
-            } else if trimmed.hasPrefix("Generic name:") {
-                let generic = trimmed.dropFirst("Generic name:".count).trimmingCharacters(in: .whitespaces)
-                if drugName == nil { drugName = generic }
-            } else if trimmed.hasPrefix("- ") {
-                let brand = trimmed.dropFirst(2)
-                    .trimmingCharacters(in: .whitespaces)
-                    .trimmingCharacters(in: CharacterSet(charactersIn: ","))
-                if !brand.isEmpty, !brands.contains(brand) { brands.append(brand) }
-            }
-        }
-        if drugName?.isEmpty == true { drugName = nil }
-        return (drugName, brands)
-    }
 }

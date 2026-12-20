@@ -210,8 +210,9 @@
 - [x] 2026-10-30 – Updated TODO.md audit log
 
 ### Deferred
-- MedCalcData_Pediatrics.swift oversized file (7,241 lines)
-  - Splitting into modules is a Phase 5 large refactor; data integrity verified, build clean, no functional risk. Will be scheduled separately.
+- ~~MedCalcData_Pediatrics.swift oversized file (7,241 lines)~~ — **resolved/stale**:
+  the file no longer exists. It was removed in 0d28e0c (v5.4.6), which replaced the
+  Swift calculator data with the bundled Merck HTML collection. Nothing left to split.
 - WatchReferenceStore whole-file RAM load
   - Current implementation capped at 50 MB and DEBUG-gated; acceptable for watch constraints. No functional change needed now.
 

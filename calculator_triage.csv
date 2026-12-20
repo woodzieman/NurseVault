@@ -1,0 +1,173 @@
+file,title,text_inputs,radio_groups,checkboxes,selects,tables,table_rows,script_bytes,size_bytes,js_range_validation,ported_spec,class
+AnthraxScreening.htm,Anthrax Screening for Exposed Patients TreeCalc,0,0,0,0,2,2,3516,6639,,,simple-formula
+ArterialBloodGas.htm,Arterial Blood Gas Interpretation TreeCalc,0,0,0,0,2,2,3407,6063,,,simple-formula
+BarrettProgRisk.htm,Barrett Esophagus Progression Risk TreeCalc,0,0,0,0,2,2,3500,6597,,,simple-formula
+DLCO_Anemia.htm,Diffusing capacity for carbon monoxide (DLCO) corrected for anemia,4,1,0,2,5,13,4834,13149,yes,,simple-formula
+Flow.htm,Flow Unit Conversions,2,0,0,3,4,10,2772,8537,yes,,simple-formula
+GlycemicAssessment.htm,Glycemic Assessment,4,0,0,0,3,6,3066,9877,yes,,simple-formula
+HendersonHasselbach.htm,Henderson-Hasselbach Equation,3,0,0,3,5,9,3090,9669,yes,,simple-formula
+HepatitisCriteria.htm,Hepatitis Discriminant Function for Corticosteroid Therapy in Alcoholic Hepatitis,4,0,0,3,5,9,3766,11894,yes,,simple-formula
+LeanBodyWgtF.htm,Lean Body Weight (Female),2,0,0,3,5,8,2825,8758,yes,,simple-formula
+LeanBodyWgtM.htm,Lean Body Weight (Male),2,0,0,3,5,8,2825,8754,yes,,simple-formula
+Length.htm,Length Unit Conversions,2,0,0,3,4,9,2780,8444,yes,,simple-formula
+MICriteriaLBBB.htm,M.I. Criteria for Likelyhood in Chest Pain with LBBB,1,0,3,0,5,13,3956,11736,,,simple-formula
+MaintenanceFluidChildren.htm,Maintenance Fluid Calculation for Children,3,0,0,2,5,8,3714,9966,yes,,simple-formula
+NegPredValueData.htm,Negative Predictive Value from Raw Data,3,0,0,4,5,9,3363,9737,yes,,simple-formula
+Oxygen.htm,Oxygen Delivery Units Conversions,2,0,0,3,4,5,3128,7970,yes,,simple-formula
+PaO2_FIO2Ratio.htm,paO2 / FIO2 Ratio (for MODS Calculation),3,0,0,4,5,9,3762,10970,yes,,simple-formula
+PeakExpFlow.htm,Peak Expiratory Flow Prediction,4,0,0,4,5,10,4013,11483,yes,,simple-formula
+PediatricETTubeSize.htm,Endotracheal tube size for children (Age 1 to 8 years),3,0,0,1,5,11,4918,13664,yes,,simple-formula
+PneumoThorax.htm,Pneumothorax Degree of Collapse,3,0,0,4,5,9,3502,10685,yes,,simple-formula
+PosPredValueData.htm,Positive Predictive Value from Raw Data,3,0,0,4,5,9,3363,9737,yes,,simple-formula
+ProbOdds.htm,Probability from Odds,2,0,0,3,5,8,2833,8041,yes,,simple-formula
+ReticProdIndex.htm,Reticulocyte Production Index,3,0,0,4,5,9,3360,10458,yes,,simple-formula
+Sensitivity.htm,Sensitivity of a Test,3,0,0,4,5,9,3389,9692,yes,,simple-formula
+SmallPox.htm,"Smallpox Risk Assessment  (CDC version 1.0, 2002) TreeCalc",0,0,0,0,2,2,3719,6427,,,simple-formula
+SodiumLipids.htm,Sodium Change in Hypertriglyceridemia,2,0,0,3,5,8,2928,8592,yes,,simple-formula
+SodiumProtein.htm,Sodium Change in Hyperproteinemia,2,0,0,3,5,8,3519,9298,yes,,simple-formula
+Specificity.htm,Specificity of a Test,3,0,0,4,5,9,3389,9692,yes,,simple-formula
+Temperature.htm,Temperature Unit Conversions,2,0,0,3,3,6,2800,7418,yes,,simple-formula
+Transferrin.htm,Transferrin Saturation,3,0,0,4,5,9,3128,9708,yes,,simple-formula
+UreaReducPercent.htm,Urea Reduction Percentage in Hemodialysis (PRU),3,0,0,4,5,9,3349,10137,yes,,simple-formula
+UrinaryProteinExcretion.htm,Urinary Protein Excretion Estimation,3,0,0,4,5,9,3570,11650,yes,,simple-formula
+VeryLowDensityLipoprotein.htm,Very Low Density Lipoprotein (VLDL),2,0,0,3,5,8,2967,9024,yes,,simple-formula
+Volume.htm,Volume Unit Conversions,2,0,0,3,4,14,2780,9946,yes,,simple-formula
+Weight.htm,Weight Unit Conversions,2,0,0,3,4,13,2780,9457,yes,,simple-formula
+WinterFormula.htm,Winter's Formula for Expected PCO2,2,0,0,3,5,8,2811,8790,yes,,simple-formula
+acetaminophentox2023.htm,Acetaminophen (Paracetamol) Toxicity Assessment (Revised 2023),2,0,0,2,5,11,7903,17182,yes,,simple-formula
+clockdrawing.htm,Clock Drawing Task (Cognitive Impairment Screening),1,0,4,0,5,9,2377,8301,,,simple-formula
+ecog.htm,ECOG Performance Status,1,1,0,1,4,11,3706,12488,yes,,simple-formula
+oddsprob.htm,Odds from Probability,2,0,0,3,5,8,3423,8638,yes,,simple-formula
+Milan.htm,Milan Criteria in Liver Transplantation for Hepatocellular Carcinoma,1,3,0,0,5,16,2947,11358,,,moderate
+AndrogenDef.htm,Androgen Deficiency in Aging Males (ADAM) Screener,0,0,9,0,3,16,1705,9702,,,multi-branch
+BenefitIncrease.htm,Benefit Increase / Number Needed to Treat Multicalc,5,0,0,6,5,13,5271,13826,yes,,multi-branch
+CSFProtein.htm,CSF Protein Concentration Correction in Blood Contaminated CSF,6,0,0,7,5,12,4523,13793,yes,,multi-branch
+CSF_WBC.htm,CSF WBC Correction in Blood Contaminated CSF,5,0,0,6,5,11,4030,12381,yes,,multi-branch
+CalciumAlbumin_SI.htm,Calcium Correction in Hypoalbuminemia (SI units),3,1,0,4,5,11,3570,11561,yes,,multi-branch
+CardiacOutput.htm,Cardiac Output,9,0,0,10,5,17,5266,18285,yes,,multi-branch
+CreatinineCl_SI.htm,"Creatinine Clearance (measured, SI units)",4,0,0,5,5,10,3870,11038,yes,,multi-branch
+CreatinineCl_Sanaka.htm,Creatinine Clearance Estimate by Sanaka Formula (for older subjects with low muscle mass),5,1,0,6,5,12,5371,14819,yes,,multi-branch
+FalseNegativeRateSSP.htm,False Negative Rate from Sensitivity and Prevalence,6,0,0,7,5,15,5437,14247,yes,,multi-branch
+FalsePositiveRateSSP.htm,False Positive Rate from Specificity and Prevalence,5,0,0,6,5,13,5127,13071,yes,,multi-branch
+FractExcAmylase.htm,Fractional Excretion of Amylase (Amylase to creatinine clearance ratio),5,0,0,6,5,11,4300,13263,yes,,multi-branch
+FractExcSodium_SI.htm,Fractional Excretion of Sodium (SI units),5,0,0,6,5,11,4090,12607,yes,,multi-branch
+Friedewald.htm,Friedewald Equation for Low Density Lipoprotein (LDL-C),4,0,0,5,5,10,4212,12194,yes,,multi-branch
+Friedewald_SI.htm,"Friedewald Equation for Low Density Lipoprotein (LDL-C, SI units)",4,0,0,5,5,10,4238,11655,yes,,multi-branch
+GFR_CKD_EPI.htm,Glomerular Filtration Rate Estimate by CKD-EPI Equation,3,2,0,3,5,12,3661,13896,yes,,multi-branch
+GFR_CKD_EPI_2021.htm,"Glomerular Filtration Rate Estimation (eGFR) by CKD-EPI Equation with Creatinine, without Race (2021)",7,1,0,8,5,20,7446,21616,yes,,multi-branch
+GFR_CKD_EPI_by_Cystatin_2012.htm,"Glomerular Filtration Rate Estimation (eGFR) by CKD-EPI Equation with Cystatin C, without Race (2012)",7,1,0,8,5,20,6783,21425,yes,,multi-branch
+GFR_MDRD_Full.htm,Glomerular Filtration Rate Estimate by the MDRD Equation,5,2,0,5,5,15,4251,14511,yes,,multi-branch
+GIPSS.htm,Genetically Inspired International Prognostic Scoring System (GIPSS) for Primary Myelofibrosis in Adults,1,1,4,0,5,18,5509,15557,,,multi-branch
+HASBLED.htm,HAS-BLED Bleeding Risk Score,1,0,9,0,5,18,4589,13131,,,multi-branch
+IntracranialBleedingRiskThrombolytics.htm,Intracranial Bleeding Risk from Thrombolytic Therapy of MI,1,0,8,0,5,16,3844,12175,,,multi-branch
+Likelihood.htm,Likelihood Ratio MultiCalc,4,0,0,5,5,11,4703,11998,yes,,multi-branch
+LikelihoodRNData.htm,Likelihood Ratio of Negative from Raw Data,7,0,0,8,5,15,4718,15004,yes,,multi-branch
+LikelihoodRPData.htm,Likelihood Ratio of Positive from Raw Data,7,0,0,8,5,15,4718,15004,yes,,multi-branch
+MedsScore.htm,MEDS Score: Mortality in ER Sepsis,1,0,9,0,5,17,3629,11949,,,multi-branch
+MifflinStJeor.htm,Mifflin-St. Jeor Resting Energy Expenditure (REE),4,1,0,5,5,12,4222,12815,yes,,multi-branch
+NegPredVal.htm,Negative Predictive Value of a Test,4,0,0,5,5,10,3774,10638,yes,,multi-branch
+PosPredValue.htm,Positive Predictive Value of a Test,4,0,0,5,5,10,3782,10670,yes,,multi-branch
+RomhiltEstes.htm,Romhilt-Estes Criteria for Left Ventricular Hypertrophy,1,1,5,0,5,14,2847,10897,,,multi-branch
+TIMI_UA_NSTEMI.htm,Thrombolysis in Myocardial Infarction (TIMI) Score for Unstable Angina Non ST Elevation Myocardial Infarction,1,0,7,0,5,16,5234,13739,,,multi-branch
+UrineAnionGap.htm,Urine anion gap,4,0,0,5,5,10,4431,11209,yes,,multi-branch
+VolumeDistUrea.htm,Volume of Distribution of Urea,5,0,0,6,5,12,3968,11830,yes,,multi-branch
+fib4_multidx.htm,"FIB-4 Index, an Indirect Marker for Liver Fibrosis in Adults (2026 update)",5,1,0,5,7,17,10127,23410,yes,,multi-branch
+meld3.htm,MELD 3.0 Score Including Serum Albumin,9,1,0,9,5,19,6986,21058,yes,,multi-branch
+plasmic.htm,PLASMIC Score for Estimating the Likelihood of Severe ADAMTS13 Deficiency in Adults with Suspected TTP,1,0,7,0,5,14,4098,13046,,,multi-branch
+qtintervalcorrection.htm,QT Interval Correction (EKG),4,0,0,5,5,12,4832,13256,yes,,multi-branch
+revisedgenevascore.htm,Revised Geneva Score for Estimation of the Clinical Probability of Pulmonary Embolism in Adults,1,1,7,0,5,20,4569,14566,,,multi-branch
+AlcoholScreen.htm,Alcohol Consumption Screening AUDIT Questionnaire,1,10,0,0,5,63,6083,32655,,,table-lookup
+ApacheScore.htm,APACHE II Scoring System and Mortality Estimates (Acute Physiology and Chronic Health Disease Classification System II),1,1,0,13,5,42,6472,24900,,,table-lookup
+BODE.htm,BODE Index for COPD Survival Prediction,1,4,0,0,5,26,1866,11137,,,table-lookup
+Basic.htm,Basic Unit Coversions,2,0,0,3,4,86,3123,30784,yes,,table-lookup
+BayesianAnalysis_1.htm,Bayesian Statistics I MultiCalc,19,0,0,20,5,40,10153,30858,yes,,table-lookup
+BayesianAnalysis_2.htm,Bayesian Statistics II MultiCalc,19,0,0,20,5,39,8665,29854,yes,,table-lookup
+BloodPressurePercent2017.htm,"Blood pressure percentiles, 0 to 17 years (2017 standard)",4,1,0,4,17,969,97852,270654,yes,,table-lookup
+BloodPressurePercentBoys.htm,Blood Pressure Percentiles for Boys (2 - 17 years),9,0,0,4,13,316,32653,100212,yes,,table-lookup
+BloodPressurePercentGirls.htm,Blood Pressure Percentiles for Girls (2 - 17 years),9,0,0,4,13,316,32700,100318,yes,,table-lookup
+BodyMassIndexBoys.htm,"Body mass index (BMI) percentiles and Z-scores, males 2 to 20 years (CDC)",7,0,0,4,11,313,28484,74870,yes,,table-lookup
+BodyMassIndexGirls.htm,"Body mass index (BMI) percentiles and Z-scores, females 2 to 20 years (CDC)",7,0,0,4,11,313,28488,74889,yes,,table-lookup
+CDAI.htm,Crohn's disease activity index (CDAI),4,3,7,0,5,35,5316,19847,,,table-lookup
+CDCWeightForAgeBoys.htm,CDC Weight for Age Percentiles for Boys (2-20 years),4,0,0,3,9,293,26714,86777,yes,,table-lookup
+CDCWeightForAgeGirls.htm,CDC Weight for Age Percentiles for Girls (2-20 years),4,0,0,3,9,293,26710,86776,yes,,table-lookup
+CDCWeightForHeightBoys.htm,CDC Weight for Height Percentiles for Boys (77-121 cm tall),4,0,0,3,11,126,15409,53586,yes,,table-lookup
+CDCWeightForHeightGirls.htm,CDC Weight for Height Percentiles for Girls (77-121 cm tall),4,0,0,3,11,126,15414,53603,yes,,table-lookup
+CIWA.htm,CIWA-Ar Clinical Institute Withdrawal Assessment for Alcohol scale,1,10,0,0,5,94,7951,51655,,,table-lookup
+CVDinDM1.htm,Cardiovascular Risk Assessment in Type I Diabetes (5-year),8,3,0,8,5,21,6209,20738,yes,,table-lookup
+CVRiskRevised2018.htm,"Cardiovascular Risk Assessment (10-year, Revised Pooled Cohort Equations 2018)",5,5,0,6,5,28,8406,24292,yes,,table-lookup
+CardiacOutput_MC.htm,Cardiac Output MultiCalc,11,0,0,12,5,21,5924,18823,yes,,table-lookup
+ChildTurPuScore.htm,Child Pugh Classification for Severity of Liver Disease,1,5,0,0,5,28,1859,11511,,,table-lookup
+CommunityAcqPneumonia.htm,Community-Acquired Pneumonia Severity Index (PSI) for Adults,2,1,18,0,5,34,5636,21101,,,table-lookup
+DMSelfAssess.htm,Diabetes Risk Self Assessment,5,2,3,2,5,21,4294,15083,yes,,table-lookup
+Energy.htm,Energy Unit Conversions,2,0,0,3,4,45,3128,19748,yes,,table-lookup
+EuroSCOREAdd.htm,EuroSCORE for Cardiac Surgery Risk Assessment (additive version),1,2,14,1,5,28,3447,15307,,,table-lookup
+GRACE2Score.htm,GRACE 2.0 Score for Acute Coronary Syndrome Prognosis (non-linear model 2014),5,4,0,5,7,29,16203,38952,yes,,table-lookup
+GeriatricDepression.htm,Geriatric Depression Scale,1,15,0,0,5,52,5076,23052,,,table-lookup
+GestationDate.htm,Pregnancy Gestation by LMP and Ultrasound Biometry,11,0,0,12,4,21,10082,29107,yes,,table-lookup
+HIT.htm,Pretest probability of heparin-induced thrombocytopenia (4-T's score),1,4,0,0,5,22,3562,14442,,,table-lookup
+HeightPotential.htm,Height Potential: A Child's Target Height Based on Midparental Height,5,1,0,4,7,80,11105,43173,yes,,table-lookup
+Kt_V_Formulae_Multi.htm,Kt/V Dialysis Dose Formulae MultiCalc,12,0,0,6,5,24,5434,17108,yes,,table-lookup
+LungVolumes.htm,Lung Volume Multicalc,13,0,0,14,5,26,6902,21203,yes,,table-lookup
+MODS.htm,Multiple Organ Dysfunction Score (MODS),12,0,0,13,7,28,12864,36202,yes,,table-lookup
+MartinLDL.htm,Martin Equation for Low Density Lipoprotein (LDL-C),6,0,0,3,6,45,8448,23900,yes,,table-lookup
+NIHStrokeScore.htm,NIH Stroke Score,1,15,0,0,3,79,5400,34752,,,table-lookup
+ProstatismSymptomScore.htm,Prostatism Symptom Score,1,7,0,0,5,56,5318,29448,,,table-lookup
+RheumatoidArthritisCDAI.htm,Rheumatoid Arthritis Clinical Disease Activity Index CDAI,5,0,56,4,14,77,7138,40901,yes,,table-lookup
+RheumatoidArthritisDAS28.htm,Rheumatoid Arthritis Disease Activity Score DAS-28,5,0,56,4,14,77,7276,41674,yes,,table-lookup
+SOFA.htm,Sequential Organ Failure Assessment: SOFA Score,9,2,0,8,5,22,9532,30229,yes,,table-lookup
+SolitaryPulmNod_Cummings.htm,Solitary pulmonary nodule malignancy risk (Cummings prediction model: Bayesian approach),2,0,0,15,5,24,6532,18828,yes,,table-lookup
+TIMI_STEMI.htm,Thrombolysis in Myocardial Infarction (TIMI) Score for ST Elevation Acute Myocardial Infarction,1,1,7,0,5,24,6468,17624,,,table-lookup
+TipsRisk.htm,TIPS Risk predictor / Survival predictor (Transjugular Intrahepatic Portosystemic Shunt),5,2,0,6,5,21,4536,17513,yes,,table-lookup
+WHOInfantHeadCircForAge.htm,WHO infant head circumference for age percentiles (<24 months),4,1,0,3,14,139,14645,54455,yes,,table-lookup
+WHOInfantLengthForAge.htm,WHO Infant Length for Age Percentiles (<24 months),4,1,0,3,11,130,12562,49874,yes,,table-lookup
+WHOInfantWeightForAge.htm,WHO Infant Weight for Age Percentiles (<24 months),4,1,0,3,11,130,12807,50302,yes,,table-lookup
+WHOInfantWeightForLength.htm,WHO infant weight for length percentiles (<24 months),4,1,0,3,14,351,27928,94842,yes,,table-lookup
+abc.htm,ABC Score for Prediction of 30-Day Mortality in Acute GI Bleeding,6,3,0,6,7,21,9006,23604,yes,,table-lookup
+aha_prev.htm,"Cardiovascular risk assessment in adults (10 and 30-year, AHA PREVENT™ 2023)",19,5,0,16,21,386,41972,355062,yes,,table-lookup
+autoImmunehepatitis.htm,Autoimmune Hepatitis Diagnostic Criteria,1,9,3,0,7,61,6995,30979,,,table-lookup
+cirrhosisprobability_mc.htm,Cirrhosis Probability in Hepatitis C MultiCalc,11,0,0,9,15,42,14125,36864,yes,,table-lookup
+epworthsleepscale.htm,Epworth Sleepiness Scale (ESS),1,8,0,0,5,47,4907,23404,,,table-lookup
+gail2018.htm,Breast cancer risk assessment by Gail Model (2018),7,5,0,7,9,80,14016,73736,yes,,table-lookup
+gfr_ckd_epi_with_cystatin_2021.htm,"Glomerular Filtration Rate Estimation (eGFR) by CKD-EPI Equation with Creatinine and Cystatin C, without Race (2021)",8,1,0,9,5,21,8140,23432,yes,,table-lookup
+maggic.htm,MAGGIC Score Predicting Heart Failure Survival,8,8,0,9,7,85,12621,41814,yes,,table-lookup
+neonatalsepsis.htm,Neonatal Early-Onset Sepsis Risk Prediction,0,3,0,6,6,32,11160,28661,yes,,table-lookup
+newbornhyperbili2022.htm,Newborn hyperbilirubinemia assessment for infants born at 35 weeks or more gestation (2022 update),3,4,0,3,10,1323,63712,316240,yes,,table-lookup
+peldcr.htm,PELD-Cr Score for End-stage Liver Disease in patients less than 12 years old (2023 update),10,2,0,24,10,616,54591,145578,yes,,table-lookup
+pft_gli_22.htm,"PFT predicted values by 2022 race-neutral GLI equations, ages 3 to 95",20,1,0,21,8,812,76510,225217,yes,,table-lookup
+westleycroupscore.htm,Westley croup severity score (appropriate for use in children ≤6 years of age),1,5,0,0,5,28,6758,17905,,,table-lookup
+AbsEoCount.htm,Absolute Eosinophil Count,3,0,0,3,5,9,3781,9796,yes,AbsEoCount,simple-formula
+AbsLymphocyteCnt.htm,Absolute Lymphocyte Count,3,0,0,4,5,9,3193,9045,yes,AbsLymphocyteCnt,simple-formula
+AbsReticCnt.htm,Absolute Reticulocyte Count,3,0,0,3,5,9,3102,8826,yes,AbsReticCnt,simple-formula
+AscitesAlbGradient.htm,Ascites Albumin Gradient,3,0,0,4,7,12,4813,13543,yes,AscitesAlbGradient,simple-formula
+BodyMassIndex.htm,Body Mass Index (Quetelet's index),3,0,0,3,7,16,5986,14927,yes,BodyMassIndex,simple-formula
+BodySurfaceArea.htm,Body Surface Area (Du Bois Method),3,0,0,4,5,9,3250,10265,yes,BodySurfaceArea,simple-formula
+BurnInjuryFluidParkland.htm,"Burn Injury Fluid Resuscitation, Adult (Parkland crystalloid estimate)",5,0,0,4,5,13,5040,13809,yes,BurnInjuryFluidParkland,simple-formula
+IdealBodyWgt.htm,Ideal Body Weight,2,1,0,3,5,10,2989,9861,yes,IdealBodyWgt,simple-formula
+MELD.htm,MELD Score for End-Stage Liver Disease (NOT appropriate for patients under the age of 12),4,1,0,3,5,11,5302,13233,yes,MELD,simple-formula
+MeanVascPres.htm,Mean Vascular Pressure (systemic or pulmonary),3,0,0,4,5,9,3340,11744,yes,MeanArterialPressure,simple-formula
+QSOFA.htm,Sequential Organ Failure Assessment (Quick): qSOFA Score,4,0,0,4,7,12,5687,16015,yes,QSOFA,simple-formula
+SodiumHyperglycemiaKatz.htm,Sodium Correction in Hyperglycemia (Katz 1973),3,0,0,4,5,9,4600,11330,yes,SodiumHyperglycemiaKatz,simple-formula
+TBW_58.htm,Total Body Water Estimation Based on Weight Alone,2,0,0,3,5,8,2779,7989,yes,TBW_58,simple-formula
+TBW_W_Watson.htm,Total Body Water in Women (Watson formula),3,0,0,4,5,9,3223,9932,yes,TBW_Watson,simple-formula
+AAGradient.htm,A-a Gradient,9,0,0,10,5,19,8172,23862,yes,AAGradient,multi-branch
+AbsNeutrophileCnt.htm,Absolute Neutrophil Count,4,0,0,5,5,10,3562,10218,yes,AbsNeutrophileCnt,multi-branch
+AnionGap.htm,Anion Gap,4,0,0,5,5,10,4393,10682,yes,AnionGap,multi-branch
+AnionGapDeltaGradient.htm,Anion Gap Delta Delta Gradient Multicalc,8,0,0,9,5,17,6940,18263,yes,AnionGapDeltaGradient,multi-branch
+AnionGapHypoAlb.htm,Anion Gap in Hypoalbumin States,7,0,0,8,5,14,5827,15719,yes,AnionGapHypoAlb,multi-branch
+BISAPScore.htm,Bedside index of severity in acute pancreatitis (BISAP) score,1,0,5,0,5,10,2570,9403,,BISAPScore,multi-branch
+CalciumAlbumin.htm,Calcium Correction in Hypoalbuminemia,3,1,0,4,5,11,3551,11883,yes,CalciumAlbumin,multi-branch
+CentorMcIssacSoreThroatCriteria.htm,Centor Strep Pharyngitis Criteria With McIsaac Modification,3,3,0,3,7,20,7537,20493,yes,CentorMcIssacSoreThroatCriteria,multi-branch
+CreatinineCl.htm,Creatinine Clearance (measured),4,0,0,5,5,10,3851,10944,yes,CreatinineCl,multi-branch
+CreatinineCl_CG_SI.htm,Creatinine Clearance Estimate by Cockcroft-Gault Equation (SI units),4,1,0,5,5,12,3877,13127,yes,CreatinineCl_CG_SI,multi-branch
+DVTScoreWells.htm,DVT Probability: Wells Score System,1,0,9,0,5,16,3142,11903,,DVTScoreWells,multi-branch
+FractExcSodium.htm,Fractional Excretion of Sodium,5,0,0,6,5,11,4072,12873,yes,FractExcSodium,multi-branch
+Osmolality.htm,Osmolality Estimator (serum),4,0,0,5,5,10,3527,10767,yes,Osmolality,multi-branch
+PulmonaryEmbRisk.htm,Pulmonary Embolism Wells Score,1,0,7,0,5,13,3177,10937,,PulmonaryEmbRisk,multi-branch
+SodiumDeficit.htm,Sodium Deficit in Hyponatremia,4,1,0,4,5,12,3762,11799,yes,SodiumDeficit,multi-branch
+TBW_M_Watson.htm,Total Body Water in Men (Watson formula),4,0,0,5,5,10,3590,11012,yes,TBW_Watson,multi-branch
+WaterDeficit.htm,Water Deficit in Hypernatremia,4,1,0,5,5,15,4201,14579,yes,WaterDeficit,multi-branch
+perc.htm,PERC Rule for the Assessment of Possible Pulmonary Embolism,1,0,8,0,5,13,3251,11405,,PERC,multi-branch
+ApgarScore.htm,Apgar Score,1,5,0,0,5,25,3206,14106,,ApgarScore,table-lookup
+AtrialFibCHADSVASc.htm,Atrial Fibrillation CHA(2)DS(2)-VASc Score for Stroke Risk,1,2,5,0,5,25,5764,18463,,AtrialFibCHADSVASc,table-lookup
+GlasgowComaScale.htm,Glasgow Coma Scale,1,3,0,0,5,24,3246,13832,,GlasgowComaScale,table-lookup
+HyponatremiaCorrection.htm,Hyponatremia Correction Infusate Rate,6,2,0,7,5,22,6111,20493,yes,HyponatremiaCorrection,table-lookup

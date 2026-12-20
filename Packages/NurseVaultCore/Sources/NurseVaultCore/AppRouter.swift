@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import OSLog
 
 // MARK: - Siri / Shortcuts routing
 //
@@ -45,7 +46,18 @@ public enum ReferenceRouteSection: String, CaseIterable, Hashable, Sendable {
 /// A navigation request enqueued by an App Intent and consumed by the UI.
 /// Payloads are identity strings; entry objects (e.g. `DrugEntry`) are
 /// resolved against the @MainActor libraries at consumption time.
-public enum ReferenceRoute: Hashable, Sendable {
+public enum ReferenceRoute: Hashable, Sendable, CustomDebugStringConvertible {
+    /// One-line description for debug logs (audit 4th-pass improvement 5).
+    public var debugDescription: String {
+        switch self {
+        case .drug(let folderName): "drug '\(folderName)'"
+        case .search(let query): "search '\(query)'"
+        case .section(let section): "section '\(section.rawValue)'"
+        case .calculator(let specID): "calculator '\(specID)'"
+        case .assistant: "assistant question"
+        }
+    }
+
     /// Open a drug monograph. Payload: the `DrugInfo` folder name
     /// (== `DrugEntry.id`), resolved against DrugLibrary when consumed.
     case drug(folderName: String)
@@ -66,6 +78,8 @@ public enum ReferenceRoute: Hashable, Sendable {
 @MainActor
 @Observable
 public final class AppRouter {
+    private static let log = Logger(subsystem: "com.josephwoods.nursevault", category: "AppRouter")
+
     /// The instance intents enqueue onto. The app injects the same object
     /// into the view environment (`NurseVaultApp`), so there is exactly
     /// one bus per process.
@@ -88,6 +102,9 @@ public final class AppRouter {
     /// Records a route from an intent. If several arrive before consumption,
     /// the last one wins (single-user actions back to back).
     public func enqueue(_ route: ReferenceRoute) {
+        // Privacy: route payloads can be drug names / search queries —
+        // PHI-adjacent — so everything logs as private.
+        Self.log.debug("enqueue \(route.debugDescription, privacy: .private)")
         routeID += 1
         pendingRoute = route
         switch route {
@@ -96,24 +113,37 @@ public final class AppRouter {
         case .assistant(let question):
             pendingAssistantQuestion = question
         case .drug, .search, .section:
-            break
+            // A newer non-deep-link intent supersedes any stale deep-link
+            // side channel (audit 4th-pass finding 9): without this, a
+            // calculator/assistant route that arrived a moment earlier would
+            // fire unexpectedly on the next visit to its tab — or auto-send
+            // an old question in the chat.
+            pendingCalculatorSpecID = nil
+            pendingAssistantQuestion = nil
         }
     }
 
     /// RootView applies this and clears it. The calculator/assistant side
     /// channels are deliberately untouched — their own views consume those.
     public func consumeRoute() -> ReferenceRoute? {
+        let route = pendingRoute
+        if let route { Self.log.debug("consume route \(route.debugDescription, privacy: .private)") }
         defer { pendingRoute = nil }
-        return pendingRoute
+        return route
     }
 
     public func consumeCalculatorSpecID() -> String? {
+        let specID = pendingCalculatorSpecID
+        if let specID { Self.log.debug("consume calculator spec '\(specID, privacy: .private)'") }
         defer { pendingCalculatorSpecID = nil }
-        return pendingCalculatorSpecID
+        return specID
     }
 
     public func consumeAssistantQuestion() -> String? {
+        let question = pendingAssistantQuestion
+        // Never log the question text — it can contain clinical detail.
+        if question != nil { Self.log.debug("consume assistant question") }
         defer { pendingAssistantQuestion = nil }
-        return pendingAssistantQuestion
+        return question
     }
 }

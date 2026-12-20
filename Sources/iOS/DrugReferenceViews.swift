@@ -298,6 +298,15 @@ struct DrugDetailView: View {
             if Task.isCancelled { return }
             parsed = loaded
             didLoad = true
+            // Siri Suggestions: donate the opened card once per launch —
+            // only when the monograph actually loaded, so a broken card is
+            // never suggested (audit 4th-pass improvements 16/18).
+            if loaded != nil {
+                await IntentDonations.donateDrug(
+                    folderName: entryToLoad.folderName,
+                    drugName: entryToLoad.drugName
+                )
+            }
         }
     }
 
