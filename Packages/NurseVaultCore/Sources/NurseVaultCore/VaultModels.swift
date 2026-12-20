@@ -22,6 +22,12 @@ public final class VaultFolder: NSManagedObject {
 }
 
 /// A stored reference document (a file) or a free-text note.
+/// A vault document (PDF, image, text file, or note).
+///
+/// Attributes are optional by design: cards imported from OCR or partially
+/// created (e.g. a folder placeholder) may lack title/name/body, and Core
+/// Data validation must not reject such rows — views degrade to
+/// `VaultTitles.untitled`-style fallbacks instead.
 public final class VaultDoc: NSManagedObject {
     @NSManaged public var title: String?
     @NSManaged public var noteText: String?

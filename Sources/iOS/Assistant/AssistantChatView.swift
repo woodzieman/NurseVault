@@ -100,7 +100,7 @@ struct AssistantChatView: View {
     /// C-13: multi-turn context is on by default — the turns before the
     /// question are fed back with it unless the user turned this off
     /// (Settings → AI Assistant).
-    @AppStorage("assistant.conversationContext.enabled") private var carryContext = true
+    @AppStorage(AssistantDefaults.conversationContextEnabled) private var carryContext = true
     /// Thinking control, shared with Settings → AI Assistant ("Show reasoning
     /// steps"): when on, models that support chain-of-thought (Qwen3 family)
     /// may reason before answering. Read per question in `send()` via

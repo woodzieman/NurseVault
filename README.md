@@ -156,6 +156,13 @@ User sections can be renamed, reordered (drag), or deleted at any time. All refe
 
 ## Building & Running
 
+> **One-time prerequisite after cloning:** run `scripts/fetch_llama_artifact.sh`
+> to assemble the on-device LLM xcframework. It combines the official,
+> checksum-verified device + macOS slices from the pinned llama.cpp release
+> with a locally built iOS-Simulator slice (upstream ships none — the builds
+> and UI tests below need one). Requires `cmake` (`brew install cmake`) and
+> Xcode; idempotent, ~1 min when the build cache is warm.
+
 ```bash
 # Build for iOS simulator
 xcodebuild -project NurseVault.xcodeproj -scheme "NurseVault" \
@@ -862,3 +869,14 @@ Per user request:
 - Calculators UI/category is gone; search no longer indexes calculators.
 - See `SESSION_HANDOFF.md` for detailed handoff notes.
 
+## Running the UI suite
+
+```sh
+scripts/fetch_llama_artifact.sh   # once per machine (assembles the xcframework)
+scripts/run_ui_tests.sh           # runs NurseVaultUITests on the simulator
+```
+
+The suite covers the first-run agreement gate, document import, note
+creation + persistence, and the sync-status surface in Settings. Test
+selectors were corrected against hierarchy dumps of the real app; when the
+UI changes, re-dump rather than guess (see the test file header).

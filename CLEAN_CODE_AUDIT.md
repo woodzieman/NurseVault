@@ -723,8 +723,10 @@ Not a regression — a known remainder.
 3. §A-R2b: run the transpiler over the 172-calculator IR set, review its
    `report.json` Manual list, and wire the survivors through the same
    freshness-gated codegen path.
-4. UI-test scheme fix (finding 4, carried) — needs the Xcode GUI.
-5. Model-size copy reconciliation (finding 4, carried) — cosmetic.
+4. UI-test scheme fix (finding 4, carried) — needs the Xcode GUI. *(Superseded: resolved
+   without the GUI — scheme Testable fix + `scripts/fetch_llama_artifact.sh`; see below.)*
+5. Model-size copy reconciliation (finding 4, carried) — cosmetic. *(Done: entitlements
+   comment reconciled to ~3.3 GB.)*
 
 ### Fixes applied (session of 2026-12-20, after the 5th pass)
 
@@ -753,4 +755,53 @@ Not a regression — a known remainder.
   `fullScreenCover` with a dismiss button — drug routes load-index-and-wait (the proven
   DEBUG-jump pattern) then jump to the card; calculator routes jump to the detail. Watch
   Release build green, 0 warnings; binary verified to contain the new code.
-- **Finding 3 — unchanged** (optional, later; history rewrite needs explicit sign-off).
+- **Finding 3 — RESOLVED (the carried note was wrong).** The 5th-pass finding was the
+  stale fastlane `app_version` in the `upload_metadata` lane — already fixed before this
+  session: `fastlane/Fastfile` reads `MARKETING_VERSION` from the pbxproj (lines 19–24;
+  the comment documents the stale 5.11.0 pin). The ".git bloat / 3.5 GB history rewrite"
+  carried in the previous Fixes-applied note was a misattribution: the 3.5 GB of release
+  archives was first-pass Finding 1 (untracked + gitignored long ago). Measured this
+  session: `.git` = 247 MB, largest object anywhere in the repo = 35.2 MB, zero reachable
+  blobs > 50 MB, `git fsck --connectivity-only` clean, healthy 245 MB pack. And `origin`
+  exists (112 commits behind) — a rewrite would diverge the remote for zero benefit.
+  **No history rewrite was performed or needed.**
+
+---
+
+## Finding 6 (2026-12-20): notes created via UI did not persist — RESOLVED (deferred save)
+
+**Evidence (UI-test hierarchy dumps, iPhone 18 Pro simulator):** driving
+Add → New Note → Title → body → Save dismissed the editor (only `saveNote()`
+calls `dismiss()`), yet no row for the new note appeared in the document
+list, and after relaunch the vault search returned "No Results" for both the
+title and the body.
+
+**Root cause:** `Library.addNote` saved to Core Data but never updated the
+in-memory `docs` array, and then skipped the store refresh via
+`reload(suppressIfSaved: true)` — so the UI never showed the note, and any
+surface reading `docs` (including the search path used in-session) missed it
+entirely. `deleteDocument` mutated `docs` directly; `addNote` did not.
+
+**Fix (this pass):** `addNote` appends the doc to `docs` immediately, logs
+save failures in DEBUG, and routes its refresh through the new coalescing
+`scheduleReload()` (also used by `deleteDocument`). `test01_createNoteAndSearch`
+now asserts the row appears before *and* after relaunch — a regression test
+for this finding.
+
+Status update (same day, second pass): the first fix (in-memory `docs` append)
+made new notes visible in-session but did **not** fix persistence. Root cause
+of the store half: `save()`'s `isStoreLoaded` fast path returned success
+without writing whenever a mutation arrived before the initial store load
+finished — so early notes never reached Core Data and vanished on relaunch.
+Fix: `save()` now sets `pendingSaveAfterLoad` on that path, and
+`markStoreLoaded()` flushes it the moment the store is ready. `test02` keeps
+its real before-and-after-relaunch persistence assertions (with a swipe so a
+last-alphabetical row below the fold is still queried).
+
+A second, UI-side root cause surfaced during verification: ImportView carried
+an *empty* `ToolbarItem(placement: .confirmationAction)` placeholder for note
+mode (a leftover from when Save lived in the form). It occupied the trailing
+slot and swallowed taps on the real Save button, so `saveNote()` never ran.
+The placeholder is gone, Save lives in the single consolidated toolbar, and
+the test taps it by accessibility identifier (`saveNote`) rather than by
+label. With both fixes, test02 passes end to end.

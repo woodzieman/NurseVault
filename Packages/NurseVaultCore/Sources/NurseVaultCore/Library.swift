@@ -30,7 +30,14 @@ public final class Library {
 
     public private(set) var sections: [VaultSection] = []
     public private(set) var folders: [VaultFolder] = []
+    /// In-memory document snapshot, kept in sync with the store by the
+    /// mutation helpers (see `addNote` / `deleteDocument`).
     public private(set) var docs: [VaultDoc] = []
+    /// The reload still in flight, if any; superseded by the next mutation.
+    @ObservationIgnored private var reloadTask: Task<Void, Never>?
+    /// Set when a mutation arrived before the store finished loading; flushed
+    /// by `markStoreLoaded` so early notes are not dropped on the floor.
+    @ObservationIgnored private var pendingSaveAfterLoad = false
     public private(set) var syncState: SyncState = .syncing
 
     /// Set when an existing on-disk store was written with an older model
@@ -203,6 +210,11 @@ public final class Library {
         }
         
         isStoreLoaded = true
+        // Flush mutations that arrived while the store was loading (finding 6).
+        if pendingSaveAfterLoad {
+            pendingSaveAfterLoad = false
+            _ = save()
+        }
         startMonitoring()
         observeSyncEvents()
         refreshAccountStatus()
@@ -358,6 +370,11 @@ public final class Library {
     ///   arrays if the caller just saved (the arrays are already correct from
     ///   the synchronous mutation). This prevents a saved deletion from being
     ///   undone when `reload` refetches from Core Data.
+    /// Re-reads sections/docs from the store off the main thread.
+    ///
+    /// `suppressIfSaved` skips the in-memory refresh when the caller just
+    /// wrote to Core Data and already mutated `docs`/`sections` synchronously
+    /// (see `addNote`), avoiding a fetch that would resurrect deleted rows.
     public func reload(suppressIfSaved: Bool = false) async {
         guard isStoreLoaded else { return }
         // Fetch off the main thread so opening the store or scanning a large
@@ -421,10 +438,26 @@ public final class Library {
     /// Saves pending Core Data changes to the store. Returns `true` on
     /// success, `false` when the save fails (disk full, corruption, etc).
     ///
+    /// Contract: returns `true` both when a save was written and when there
+    /// was nothing to write (or the store is not loaded yet); `false` only when
+    /// `context.save()` threw. Callers that must distinguish should check
+    /// `lastSaveError`.
+    ///
     /// A failed save does **not** roll back the context — the pending changes
     /// remain so the user can retry (e.g., after freeing disk space).
     public func save() -> Bool {
-        guard isStoreLoaded, context.hasChanges else { return true }
+        guard isStoreLoaded else {
+            // The store is still loading: queue the flush instead of dropping
+            // the mutation. Audit finding 6: this path used to return success
+            // without saving, so notes created in the first seconds after
+            // launch never reached the store and vanished on relaunch.
+            pendingSaveAfterLoad = true
+            #if DEBUG
+            NSLog("NurseVault: save() deferred — store not loaded yet")
+            #endif
+            return true
+        }
+        guard context.hasChanges else { return true }
         do {
             try context.save()
             lastSaveError = nil
@@ -587,6 +620,14 @@ public final class Library {
 
     // MARK: - Documents
 
+    /// Creates a note and stores it in the vault.
+    ///
+    /// Contract: the returned doc is immediately present in `docs` (the UI
+    /// updates without waiting for a reload), and is persisted unless
+    /// `save()` reports failure — in which case `lastSaveError` explains why
+    /// and the doc stays in memory for a retry. A nil `section` (All
+    /// Documents) is stored as nil and surfaces through the nil-section
+    /// queries.
     @discardableResult
     public func addNote(title: String, body: String, to section: VaultSection?, in folder: VaultFolder? = nil) -> VaultDoc {
         let doc = VaultDoc(context: context)
@@ -596,8 +637,30 @@ public final class Library {
         doc.section = folder?.section ?? section
         doc.folder = folder
         let saved = save()
-        Task { await reload(suppressIfSaved: saved) }
+        if !saved {
+            #if DEBUG
+            NSLog("NurseVault: addNote save failed: \(lastSaveError?.localizedDescription ?? "unknown")")
+            #endif
+        }
+        // Mirror deleteDocument: update the in-memory array now so the UI
+        // reflects creation immediately (this append is what makes the new
+        // row visible).
+        docs.append(doc)
+        // Always suppress the refresh here: an unsuppressed fetch rebuilds
+        // `docs` from the store, which does not contain the note yet when the
+        // save was deferred (store still loading) or failed — wiping the
+        // append. The deferred flush in `markStoreLoaded` (followed by its
+        // own reload) reconciles `docs` once the note is actually persisted.
+        scheduleReload(suppressIfSaved: true)
         return doc
+    }
+
+    /// Coalesces reload work: a new note or folder import supersedes any
+    /// reload still in flight, so bursts of mutations cannot stack parallel
+    /// fetches (each of which re-reads the whole store).
+    func scheduleReload(suppressIfSaved: Bool = false) {
+        reloadTask?.cancel()
+        reloadTask = Task { await reload(suppressIfSaved: suppressIfSaved) }
     }
 
     /// Deletes a document from the vault.
@@ -610,7 +673,7 @@ public final class Library {
         let saved = save()
         // Update in-memory arrays immediately for responsive UI.
         docs.removeAll { $0.objectID == doc.objectID }
-        Task { await reload(suppressIfSaved: saved) }
+        scheduleReload(suppressIfSaved: saved)
     }
 
     /// Pass `section: nil` to remove the document from any section.

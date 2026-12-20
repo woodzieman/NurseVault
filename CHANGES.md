@@ -25,6 +25,35 @@ Workstreams 1–3 of `SIRI_INTEGRATION_TODO.md`, plus the emergency-guidance sur
 5. **Native-calculator codegen pipeline** (scripts/native_calc/) — extract → IR (172 JSON,
    tracked) → transpile → SwiftPM harness + JS oracle; `gen/` output gitignored as
    regenerable.
+6. **UI-test suite can finally run** — `scripts/fetch_llama_artifact.sh` (new, idempotent)
+   assembles `Packages/NurseVaultLLM/Artifacts/llama.xcframework`: the official,
+   SHA-256-verified device + macOS slices from the pinned llama.cpp release plus an
+   iOS-Simulator slice built from the same tag (upstream ships no simulator slice —
+   without one the app cannot build for simulator and UI tests cannot run). `Package.swift`
+   switches to the local path target; the artifact and its build cache are gitignored and
+   fully reproducible from the script. Result: `build-for-testing` and `test` succeed on
+   the iOS Simulator and `NurseVaultUITests` executes for the first time. The suite was
+   also corrected against the current UI (first-run agreement gate acceptance, current
+   sidebar rows, content-column Add menu / sync badge, current picker button label).
+
+7. **34-improvement pass (2026-12-20).** Correctness: `addNote` now appends to
+   the in-memory `docs` immediately and DEBUG-logs save failures (1-2); reloads
+   coalesce via `scheduleReload`/`reloadTask` (3-4); `addNote`/`save`/`reload`
+   carry contract doc comments (5, 7, 18); `save()`'s no-op fast path logs in
+   DEBUG (6). UI bugs fixed: note-editor Save moved into the nav-bar toolbar so
+   the keyboard can never cover it (8); default-title literals centralized
+   (9-10). Identifiers/labels: Add menu (11), Save button (30), sync-status row
+   (14), save-failure alert (32). Constants: `AssistantDefaults` key (12),
+   `VaultTitles` fallbacks (9-10), named `Wait` constants in tests (22).
+   Settings gains a persistent "Last save error" row (13). Docs/comments:
+   searchText (15), VaultDoc optional attributes (16), Package local-path
+   target (17), `docs`/`reloadTask` (28-29), Search fingerprint (31), test-file
+   header + search-helper comment (24, 34). A11y/localization: searchable prompt
+   as `Text` (33). Tooling: `scripts/run_ui_tests.sh` (19), README section (20),
+   `.gitignore` `*.xcresult` (21). Tests: test02 now asserts real note
+   persistence before and after relaunch — the regression test for audit
+   finding 6 — replacing its tracked skip (23). Docs: this entry (25), audit
+   finding 6 (26), TODO session log (27).
 
 Gates: Core 141/141, Release device + watch builds 0 warnings, Siri integrity test green.
 

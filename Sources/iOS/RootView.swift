@@ -139,6 +139,7 @@ struct RootView: View {
         }
         .alert("Changes couldn’t be saved", isPresented: $showingSaveFailure) {
             Button("OK", role: .cancel) { }
+                .accessibilityIdentifier("saveFailureAlertOK")
         } message: {
             Text((library.lastSaveError?.localizedDescription ?? "An unknown error occurred.")
                 + "\nYour changes are kept in memory and will be saved on the next successful save. Freeing up device space usually fixes this.")

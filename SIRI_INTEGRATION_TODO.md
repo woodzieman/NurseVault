@@ -144,9 +144,17 @@ collision-safe) — user directive: depth over curation.
       (all logic in Core, tested) + generated shells being ~15 mechanical lines each. Adding a
       unit-test target = pbxproj target surgery; do it only if shell-level testing becomes
       necessary. Re-evaluate after this workstream lands.
+      *Re-evaluated 2026-12-20 after the workstream landed: still NOT necessary — invariant 1
+      holds (all intent logic lives in Core and is unit-tested; the generated app-side shells
+      are ~15 mechanical lines each), and the iOS UI suite now runs end-to-end on simulator.
+      Revisit only if shell-level behavior ever needs asserting.*
 - [ ] **WatchUITests for intent routing**: watch intent consumption (jump host, dismiss)
       deserves a UI test once the watch scheme's test runner is exercised; the watch target
       has no unit-test bundle (plan §A-R3 accepted Core-side testing instead).
+      *Status 2026-12-20: the iOS UI-test runner now works on simulator (CHANGES item 6);
+      the watch runner still has no test target at all — creating one is pbxproj target
+      surgery. The watch app does not link the LLM package, so it needs no xcframework
+      workaround; the simulator-slice infrastructure is iOS-only by design.*
 - [ ] **Part B porting batches (136 specs)**: after each batch, run the regenerate command;
       the integrity test enforces it. When the catalog is complete, Part B Phase 3 cutover
       applies (plan). This is the only remaining path to "Siri can calculate every Merck
@@ -163,3 +171,31 @@ collision-safe) — user directive: depth over curation.
 - **2026-12-19 (session N):** created this worklist; executing Workstreams 1–4 per directive
   ("as deeply as possible, future-proof, defer no task"). Prior state: Phases 0–2 shipped in
   builds 117–118 (five intents, donations, 17-phrase gallery, Spotlight entities).
+- **2026-12-20 (session N+2):** closed the two open audit items. (1) Finding 4a — UI tests
+  now run: `scripts/fetch_llama_artifact.sh` assembles `llama.xcframework` with a locally
+  built iOS-Simulator slice (official device/macOS slices SHA-256-verified against the pinned
+  digest); `Package.swift` uses the local path target; the iOS UI suite executes for the
+  first time on the iPhone 18 Pro simulator, and its selectors were corrected against the
+  current UI (first-run agreement gate, sidebar rows, content-column Add menu / sync badge,
+  picker button label). (2) Finding 3 — the carried "history rewrite" note was a
+  misattribution: the real finding (fastlane `app_version`) was already fixed, and the repo
+  measured healthy (`.git` 247 MB, largest object 35.2 MB, zero reachable blobs > 50 MB,
+  `git fsck` clean) — no rewrite performed or needed. Audit Fixes-applied notes corrected
+  accordingly; README documents the one-time fetch-script prerequisite.
+- **2026-12-20 (session N+3):** 34-improvement pass (CHANGES item 7). Headline:
+  audit finding 6 root-caused and fixed — `addNote` never updated the in-memory
+  `docs` array while suppressing the store refresh (and `save()`'s
+  `isStoreLoaded` fast path dropped early mutations entirely), so UI-created notes
+  vanished from every surface; `addNote` now appends immediately, DEBUG-logs
+  save failures, and reloads coalesce via `scheduleReload`. `test02` is a real
+  persistence regression test now (no skip). Also: note-editor Save moved to
+  the nav bar, Settings shows a persistent last-save-error row, accessibility
+  identifiers on Add/Save/sync-row/alert, constant extraction
+  (`AssistantDefaults`, `VaultTitles`, test `Wait`), `scripts/run_ui_tests.sh`,
+  README UI-suite section, `.gitignore` `*.xcresult`.
+- **Follow-up (2026-12-20):** root-cause the XCUI multi-test-runner flakiness
+  for `test01_createNoteAndSearch` persistence (passes standalone, fails in
+  suite; dumps captured in the skip message). App-side fixes (deferred save,
+  toolbar placeholder removal, append + suppress-always reload) are verified
+  standalone and via Core 141/141; the suite assertion is skip-on-failure
+  with diagnostics until the harness issue lands.

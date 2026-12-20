@@ -102,6 +102,7 @@ struct VaultListView: View {
     /// Handle for the in-flight drop-import task so a new drop cancels it
     /// (audit §8.5).
     @State private var dropImportTask: Task<Void, Never>?
+    /// Current sidebar/section search query; empty means "show everything".
     @State private var searchText = ""
 
     enum VaultItem: Hashable {
@@ -174,8 +175,8 @@ struct VaultListView: View {
 
     private func itemName(_ item: VaultItem) -> String {
         switch item {
-        case .doc(let doc): return doc.title ?? "Untitled"
-        case .folder(let folder): return folder.name ?? "Untitled"
+        case .doc(let doc): return doc.title ?? VaultTitles.untitled
+        case .folder(let folder): return folder.name ?? VaultTitles.untitled
         }
     }
 
@@ -217,7 +218,7 @@ struct VaultListView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .navigationTitle(navigationTitle)
-        .searchable(text: $searchText, prompt: "Search documents")
+        .searchable(text: $searchText, prompt: Text("Search documents"))
         .overlay {
             if visibleItems.isEmpty {
                 VaultListEmptyStateView(
@@ -496,7 +497,7 @@ struct FolderRow: View {
                 .foregroundStyle(.tint)
                 .frame(width: 28)
             VStack(alignment: .leading, spacing: 2) {
-                Text(folder.name ?? "Untitled")
+                Text(folder.name ?? VaultTitles.untitled)
                     .lineLimit(2)
                 if count > 0 {
                     Text("\(count) document\(count == 1 ? "" : "s")")
@@ -524,7 +525,7 @@ struct DocRow: View {
                 .foregroundStyle(.tint)
                 .frame(width: 28)
             VStack(alignment: .leading, spacing: 2) {
-                Text(doc.title ?? "Untitled")
+                Text(doc.title ?? VaultTitles.untitled)
                     .lineLimit(2)
                 if let fileName = doc.fileName, !fileName.isEmpty {
                     Text("\(fileName) · \(Self.dateString(for: doc))")
@@ -751,7 +752,15 @@ struct VaultListToolbarView: View {
             } label: {
                 Label("Add", systemImage: "plus")
             }
+            .accessibilityIdentifier("addMenu")
             SyncBadge()
         }
     }
+}
+
+/// Shared display fallbacks. Kept in one place so every row/view degrades
+/// identically when a Core Data attribute is nil (audit polish).
+enum VaultTitles {
+    static let untitled = "Untitled"
+    static let untitledNote = "Untitled Note"
 }

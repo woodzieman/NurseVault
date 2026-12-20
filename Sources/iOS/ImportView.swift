@@ -175,10 +175,13 @@ struct ImportView: View {
                     Button("Cancel") { dismiss() }
                 }
                 if kind == .note {
+                    // In the nav bar, not in the form: the on-screen keyboard
+                    // otherwise covers a form-level Save (UI-test proven).
+                    // This replaces an empty confirmationAction placeholder
+                    // that used to occupy the trailing slot and swallow taps.
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Save") {
-                            saveNote()
-                        }
+                        Button("Save") { saveNote() }
+                            .accessibilityIdentifier("saveNote")
                     }
                 }
             }
@@ -271,7 +274,7 @@ struct ImportView: View {
         let trimmed = noteTitle.trimmingCharacters(in: .whitespaces)
         let targetFolder = makeSaveFolder()
         library.addNote(
-            title: trimmed.isEmpty ? "Untitled Note" : trimmed,
+            title: trimmed.isEmpty ? VaultTitles.untitledNote : trimmed,
             body: noteBody,
             to: targetFolder?.section ?? section,
             in: targetFolder

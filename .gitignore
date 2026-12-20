@@ -91,3 +91,10 @@ dsm_*.png
 # Native-calculator codegen pipeline: regenerable transpiler output
 # (ir/ JSONs are the source of truth and ARE tracked; see scripts/native_calc/)
 scripts/native_calc/gen/
+
+# Assembled llama.xcframework (scripts/fetch_llama_artifact.sh) + its build cache
+Packages/NurseVaultLLM/Artifacts/
+.build-cache/
+
+# Test result bundles
+*.xcresult

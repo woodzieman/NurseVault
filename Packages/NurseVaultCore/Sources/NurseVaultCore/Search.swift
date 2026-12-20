@@ -42,6 +42,8 @@ public enum VaultSearch {
 
     /// A cheap identifier of everything that can change in a document.
     /// Used to tell when cached content needs rebuilding.
+    /// Stable per-document fingerprint used to key the search cache; a doc
+    /// whose fingerprint is unchanged can reuse its cached index entry.
     public static func fingerprint(for doc: VaultDoc) -> String {
         [
             doc.title ?? "",

@@ -94,8 +94,8 @@ struct VaultSettingsView: View {
                     // C-13: multi-turn context is on by default — the toggle
                     // turns it off for strictly single-turn answers.
                     Toggle(isOn: Binding(
-                        get: { UserDefaults.standard.object(forKey: "assistant.conversationContext.enabled") as? Bool ?? true },
-                        set: { UserDefaults.standard.set($0, forKey: "assistant.conversationContext.enabled") }
+                        get: { UserDefaults.standard.object(forKey: AssistantDefaults.conversationContextEnabled) as? Bool ?? true },
+                        set: { UserDefaults.standard.set($0, forKey: AssistantDefaults.conversationContextEnabled) }
                     )) {
                         Label("Carry conversation context", systemImage: "bubble.left.and.bubble.right")
                     }
@@ -121,6 +121,12 @@ struct VaultSettingsView: View {
                 Section("About") {
                     LabeledContent("Version", value: appVersion)
                     LabeledContent("Sync status", value: syncStatusText)
+                        .accessibilityIdentifier("syncStatusRow")
+                    // Persistent counterpart to RootView's one-shot alert: a
+                    // failed save stays visible here until it succeeds again.
+                    if let saveError = library.lastSaveError {
+                        LabeledContent("Last save error", value: saveError.localizedDescription)
+                    }
                 }
             }
             .navigationTitle("Settings")
@@ -160,4 +166,10 @@ struct VaultSettingsView: View {
         case .notSignedIn: "Not signed in to iCloud"
         }
     }
+}
+
+/// UserDefaults keys for assistant behaviour, in one place so the settings
+/// view and any future surface cannot drift apart.
+enum AssistantDefaults {
+    static let conversationContextEnabled = "assistant.conversationContext.enabled"
 }
