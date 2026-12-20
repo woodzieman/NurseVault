@@ -867,7 +867,6 @@ Per user request:
 - App launches and builds (with existing NurseVaultCore module warnings unrelated to this change).
 - Books UI/category is gone.
 - Calculators UI/category is gone; search no longer indexes calculators.
-- See `SESSION_HANDOFF.md` for detailed handoff notes.
 
 ## Running the UI suite
 
