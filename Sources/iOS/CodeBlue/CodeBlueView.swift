@@ -5,6 +5,16 @@ import NurseVaultCore
 /// emergency reference. Shows all algorithms — adult, pediatric, and neonatal —
 /// organized by clinical scenario.
 struct CodeBlueView: View {
+    /// A deep-linked algorithm (pushed by the "I Need Help" tab, universal
+    /// search, or a future Siri route). Only non-nil while this tab is the
+    /// selected one — RootView follows the `initialEntry` pattern.
+    var initialAlgorithm: CodeBlueAlgorithm? = nil
+    /// Called once the deep link has been pushed, so RootView can clear it.
+    var onInitialAlgorithmOpened: (() -> Void)? = nil
+
+    /// The tab's own stack, so a deep link can push an algorithm's detail.
+    @State private var path = NavigationPath()
+
     /// All Code Blue algorithms, organized into categories.
     private let categories = [
         Category(title: "Cardiac Arrest", algorithms: [CodeBlueContent.adultACLS, CodeBlueContent.pediatricPALS, CodeBlueContent.neonatalResuscitation]),
@@ -16,7 +26,7 @@ struct CodeBlueView: View {
     ]
     
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             List {
                 ForEach(categories) { category in
                     Section(category.title) {
@@ -39,7 +49,27 @@ struct CodeBlueView: View {
                 }
             }
             .navigationTitle("Code Blue")
+            .navigationDestination(for: CodeBlueAlgorithm.self) { algorithm in
+                AlgorithmDetail(algorithm: algorithm)
+            }
         }
+        // Two arrival paths, same guard: the tab may be built fresh with the
+        // deep link already pending (onAppear), or already retained in the
+        // detail column when it arrives (onChange).
+        .onAppear(perform: pushInitialAlgorithmIfNeeded)
+        .onChange(of: initialAlgorithm) { _, algorithm in
+            if let algorithm { push(algorithm) }
+        }
+    }
+
+    private func pushInitialAlgorithmIfNeeded() {
+        guard let initialAlgorithm else { return }
+        push(initialAlgorithm)
+    }
+
+    private func push(_ algorithm: CodeBlueAlgorithm) {
+        path.append(algorithm)
+        onInitialAlgorithmOpened?()
     }
     
     /// Groups algorithms under a heading.
