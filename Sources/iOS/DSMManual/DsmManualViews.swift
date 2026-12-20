@@ -180,7 +180,12 @@ struct DsmTopicDetailView: View {
     @State private var fullText: String?
     @State private var isLoading = true
 
-    @State private var cachedBodyString: String? = nil
+    /// The article body split into paragraphs for lazy rendering (see
+    /// `ArticleParagraphs`). DSM articles run up to ~725 KB; a single
+    /// `Text` for a string that size — with `.textSelection` and
+    /// `.fixedSize` — can hang or blank the view. Paragraphs keep every
+    /// layout pass small and lazy.
+    @State private var paragraphs: [String] = []
 
     /// Leading lines that are file metadata, not article content: the
     /// `===` title, `ICD-10-CM:` code (already shown in the header), and the
@@ -190,22 +195,19 @@ struct DsmTopicDetailView: View {
         headerPrefixes: ["===", "ICD-10-CM:", "DSM-5-TR CONTENT:", "Section:", "Source:", "Retrieved:"]
     )
 
-    private func ensureCachedBodyString() {
-        guard let text = fullText else { cachedBodyString = nil; return }
-        if cachedBodyString == nil || (cachedBodyString?.count ?? 0) != text.count - Self.headerStripper.headerLength(of: text) {
-            cachedBodyString = Self.headerStripper.strippingHeaders(from: text)
-        }
-    }
-
     var body: some View {
         ScrollView {
             if let text = fullText {
-                VStack(alignment: .leading, spacing: 16) {
+                // LazyVStack as the ScrollView's direct content, so only the
+                // paragraphs near the viewport are laid out.
+                LazyVStack(alignment: .leading, spacing: 16) {
                     headerView(text)
 
                     Divider()
 
-                    bodyText(text)
+                    ForEach(Array(paragraphs.enumerated()), id: \.offset) { _, paragraph in
+                        ArticleParagraphText(paragraph: paragraph)
+                    }
                 }
                 .padding()
             } else if isLoading {
@@ -214,6 +216,14 @@ struct DsmTopicDetailView: View {
                     systemImage: "book.pages",
                     description: Text("Loading topic content…")
                 )
+            } else {
+                // The file couldn't be read — say so instead of showing a
+                // blank screen.
+                ContentUnavailableView(
+                    "Unable to Load",
+                    systemImage: "book.pages",
+                    description: Text("This disorder's content couldn't be read from the app bundle.")
+                )
             }
         }
         .navigationTitle(entry.displayName)
@@ -221,14 +231,7 @@ struct DsmTopicDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         #endif
         .task(id: entry) {
-            // Invalidate the body cache explicitly for the new entry — the
-            // character-count heuristic alone can mistake two different articles
-            // of equal length (audit §5.8).
-            cachedBodyString = nil
             await loadContent()
-        }
-        .onChange(of: fullText) { _, _ in
-            ensureCachedBodyString()
         }
     }
 
@@ -238,17 +241,13 @@ struct DsmTopicDetailView: View {
         // changes; don't mutate state from a stale load.
         if Task.isCancelled { return }
         fullText = text
+        if let text {
+            let body = Self.headerStripper.strippingHeaders(from: text)
+            paragraphs = ArticleParagraphs.paragraphs(in: body)
+        } else {
+            paragraphs = []
+        }
         isLoading = false
-    }
-
-    private func bodyText(_ text: String) -> some View {
-        // Use the cached body (metadata header stripped), falling back to the
-        // raw text if the cache hasn't been computed yet.
-        let bodyString = cachedBodyString ?? text
-        return Text(bodyString)
-            .font(.body)
-            .fixedSize(horizontal: false, vertical: true)
-            .textSelection(.enabled)
     }
 
     // MARK: - Header with extracted info

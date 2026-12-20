@@ -1,5 +1,32 @@
 # Changes Summary — Nurse Vault (Nov 3, 2026)
 
+## v5.13.1: fix Merck Manual / DSM-5-TR article viewing (hang/blank on large topics)
+
+Tapping a large reference topic could hang or show a blank screen. Root cause:
+both detail views rendered the **entire article as a single SwiftUI `Text`** with
+`.fixedSize(vertical:)` + `.textSelection(.enabled)`. Merck topics run up to
+116 KB and DSM-5-TR topics up to **725 KB (~24k lines)**; a `Text` that size
+forces one enormous eager layout pass (and a giant text-selection structure),
+which can stall the main thread or blank the view. A secondary gap: if a topic
+file failed to read, the view rendered **nothing** (no error state).
+
+Fix:
+1. **Lazy paragraph rendering** — new pure `ArticleParagraphs` (NurseVaultCore)
+splits the stripped body into paragraphs (runs of non-blank lines; blank-line
+runs separate; any run > 200 lines is hard-split). Both detail views now render
+the paragraphs in a `LazyVStack` that is the ScrollView's direct content, so
+only paragraphs near the viewport are laid out and each `.textSelection` setup
+stays bounded to one paragraph. Verified against the real data: max paragraph
+is 4 lines (Merck) / 59 lines (DSM), and no file produces an empty body.
+2. **Error state** — a topic that fails to load now shows "Unable to Load"
+instead of a blank screen.
+3. Removed the now-obsolete `cachedBodyString` heuristic and its `.onChange`
+(invaliation-by-character-count, audit §5.8); paragraphs are computed once per
+entry load in `loadContent`.
+
+New file `ArticleParagraphText` (DesignSystem) renders one paragraph. Tests:
+`ArticleParagraphsTests` (9 cases). Gates: Core 97/97, Release device build 0/0.
+
 ## v5.13.0: drug-list alphabet index + Nursing Implications surfaced on cards
 
 Two drug-reference usability features, plus a parser fix they surfaced:

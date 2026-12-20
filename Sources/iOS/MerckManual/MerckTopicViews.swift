@@ -184,10 +184,14 @@ struct MerckTopicDetailView: View {
 
     @State private var fullText: String?
     @State private var isLoading = true
-    
-    /// Cached processed body text string (split and joined once per fullText change).
-    @State private var cachedBodyString: String? = nil
-    
+
+    /// The article body split into paragraphs for lazy rendering (see
+    /// `ArticleParagraphs`). Computed once per entry load, off the render
+    /// path — replacing the old single-`Text` body, which forced one
+    /// enormous layout pass for large articles (100 KB+) and could hang or
+    /// blank the view.
+    @State private var paragraphs: [String] = []
+
     /// Header lines are file metadata, not article content. Shared with the DSM
     /// view via `ArticleHeaderStripper` so both manuals strip identically
     /// (audit §9.3).
@@ -195,25 +199,23 @@ struct MerckTopicDetailView: View {
         headerPrefixes: ["===", "Section:", "Source:", "Retrieved:"]
     )
 
-    /// Recomputes the body string when fullText changes.
-    private func ensureCachedBodyString() {
-        guard let text = fullText else { cachedBodyString = nil; return }
-        if cachedBodyString == nil || (cachedBodyString?.count ?? 0) != text.count - Self.headerStripper.headerLength(of: text) {
-            cachedBodyString = Self.headerStripper.strippingHeaders(from: text)
-        }
-    }
-
     var body: some View {
         ScrollView {
             if let text = fullText {
-                VStack(alignment: .leading, spacing: 16) {
+                // LazyVStack as the ScrollView's direct content, so only the
+                // paragraphs near the viewport are laid out. Paragraphs are
+                // the direct children (not nested in another stack) to keep
+                // laziness intact.
+                LazyVStack(alignment: .leading, spacing: 16) {
                     // Header
                     headerView(text)
 
                     Divider()
 
-                    // Body text
-                    bodyText(text)
+                    // Body: one lazy text block per paragraph.
+                    ForEach(Array(paragraphs.enumerated()), id: \.offset) { _, paragraph in
+                        ArticleParagraphText(paragraph: paragraph)
+                    }
                 }
                 .padding()
             } else if isLoading {
@@ -222,6 +224,14 @@ struct MerckTopicDetailView: View {
                     systemImage: "book.pages",
                     description: Text("Loading topic content…")
                 )
+            } else {
+                // The file couldn't be read — say so instead of showing a
+                // blank screen.
+                ContentUnavailableView(
+                    "Unable to Load",
+                    systemImage: "book.pages",
+                    description: Text("This topic's content couldn't be read from the app bundle.")
+                )
             }
         }
         .navigationTitle(entry.title)
@@ -229,14 +239,7 @@ struct MerckTopicDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         #endif
         .task(id: entry) {
-            // Invalidate the body cache explicitly for the new entry — the
-            // character-count heuristic alone can mistake two different articles
-            // of equal length (audit §5.8).
-            cachedBodyString = nil
             await loadContent()
-        }
-        .onChange(of: fullText) { _, _ in
-            ensureCachedBodyString()
         }
     }
 
@@ -270,26 +273,22 @@ struct MerckTopicDetailView: View {
         }
     }
 
-    // MARK: - Body text (the full article, minus the metadata header)
-    private func bodyText(_ text: String) -> some View {
-        // Use cached processed string to avoid re-splitting on every render
-        let bodyString = cachedBodyString ?? text
-        return Text(bodyString)
-            .font(.body)
-            .fixedSize(horizontal: false, vertical: true)
-            .textSelection(.enabled)
-    }
-
     // MARK: - Loading
 
-    /// Loads this entry's full text. Called from `.task(id:)`, which cancels the
-    /// previous run when the destination changes; don't mutate state from a
-    /// stale load.
+    /// Loads this entry's full text and splits it into display paragraphs.
+    /// Called from `.task(id:)`, which cancels the previous run when the
+    /// destination changes; don't mutate state from a stale load.
     private func loadContent() async {
         let entryToLoad = entry
         let text = await topics.fullText(for: entryToLoad)
         if Task.isCancelled { return }
         fullText = text
+        if let text {
+            let body = Self.headerStripper.strippingHeaders(from: text)
+            paragraphs = ArticleParagraphs.paragraphs(in: body)
+        } else {
+            paragraphs = []
+        }
         isLoading = false
     }
 }
