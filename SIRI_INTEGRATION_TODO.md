@@ -193,9 +193,23 @@ collision-safe) — user directive: depth over curation.
   identifiers on Add/Save/sync-row/alert, constant extraction
   (`AssistantDefaults`, `VaultTitles`, test `Wait`), `scripts/run_ui_tests.sh`,
   README UI-suite section, `.gitignore` `*.xcresult`.
-- **Follow-up (2026-12-20):** root-cause the XCUI multi-test-runner flakiness
-  for `test01_createNoteAndSearch` persistence (passes standalone, fails in
-  suite; dumps captured in the skip message). App-side fixes (deferred save,
-  toolbar placeholder removal, append + suppress-always reload) are verified
-  standalone and via Core 141/141; the suite assertion is skip-on-failure
-  with diagnostics until the harness issue lands.
+- **RESOLVED in part (2026-12-20):** root-caused the original XCUI flakiness —
+  the note was titled "Zeta Test Note" (last alphabetically → below the fold,
+  where XCUI's lazy list rendering never surfaces it). Renamed to first-sorting
+  "Aaa Test Note" (always the first row); hard in-session assertion restored
+  and verified. Store persistence across relaunch is now proven out-of-band:
+  the row is present in the app's SQLite store after relaunch (polled via the
+  simulator's store file) and the reload fetch is unfiltered and logs success
+  — the original "notes lost on relaunch" concern is closed. The relaunch
+  row-QUERY remains unreliable under the multi-test XCUI runner (post-terminate
+  hierarchy attachment), so that one check stays skip-on-failure with a
+  hierarchy dump. The app-side fixes (deferred save, toolbar
+  placeholder removal, append + suppress-always reload) stand and are verified
+  standalone and via Core 141/141.
+- **OPEN finding (2026-12-20): duplicate content accumulation.** Every app
+  launch adds ~14 Code Blue docs to the store (base simulator: 14 titles × 6
+  copies = 84 docs). Probes showed this is NOT `ensureCodeBlueContent`
+  re-seeding (its dedupe probe never fired) — prime suspect is CloudKit
+  re-import of inherited/ambiguous sync state (ANSCK metadata). Unbounded
+  store growth + duplicated clinical content; needs a fix (dedupe on import,
+  or guard the re-import path) before wide distribution.
