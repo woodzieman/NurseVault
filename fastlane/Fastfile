@@ -16,6 +16,13 @@ ASC_API_KEY = {
   key: File.read(File.expand_path("../#{ASC_KEY_PATH}", __dir__))
 }
 
+# MARKETING_VERSION is read from the project so the metadata lane can never
+# drift from the shipped build (the hardcoded pin went stale at 5.11.0).
+MARKETING_VERSION = File.read(
+  File.expand_path("../NurseVault.xcodeproj/project.pbxproj", __dir__)
+)[/MARKETING_VERSION = ([0-9.]+);/, 1] ||
+  abort("could not read MARKETING_VERSION from NurseVault.xcodeproj/project.pbxproj")
+
 default_platform(:ios)
 
 platform :ios do
@@ -51,10 +58,10 @@ platform :ios do
   lane :upload_metadata do
     upload_to_app_store(
       api_key: ASC_API_KEY,
-      # Pin the version explicitly: with no ipa passed, deliver's dynamic :ipa
-      # default (newest *.ipa in cwd) would make it infer the version from a
-      # stale repo-root .ipa. Keep in sync with MARKETING_VERSION.
-      app_version: "5.11.0",
+      # Version comes from MARKETING_VERSION (read from the pbxproj above):
+      # with no ipa passed, deliver's dynamic :ipa default (newest *.ipa in
+      # cwd) would make it infer the version from a stale repo-root .ipa.
+      app_version: MARKETING_VERSION,
       skip_binary_upload: true,
       force: true,
       precheck_include_in_app_purchases: false,
