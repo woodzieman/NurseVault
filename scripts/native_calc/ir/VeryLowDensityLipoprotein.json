@@ -1,0 +1,170 @@
+{
+ "file": "VeryLowDensityLipoprotein.htm",
+ "stem": "VeryLowDensityLipoprotein",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Triglycerides",
+   "label": "Triglycerides",
+   "unit_options": [
+    {
+     "value": "1000|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "0.0001|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "VLDL",
+   "label": "VLDL",
+   "unit_options": [
+    {
+     "value": "1000|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "0.0001|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Very Low Density Lipoprotein (VLDL)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Triglycerides",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "VLDL",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "VLDL = Triglycerides / 5"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Very Low Density Lipoprotein (VLDL)",
+ "equation": "> VLDL = Triglycerides / 5",
+ "fx_names": [
+  "VeryLowDensityLipoprotein_fx"
+ ],
+ "fx_name": "VeryLowDensityLipoprotein_fx",
+ "fx_body": "{\n\nwith(document.VeryLowDensityLipoprotein_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Triglycerides_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Triglycerides_unit.options[Triglycerides_unit.selectedIndex].value.split('|');\nTriglycerides = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nVLDL =  Triglycerides / 5;\n\nunit_parts = VLDL_unit.options[VLDL_unit.selectedIndex].value.split('|');\nif (doCalc) VLDL_param.value = fixDP((VLDL - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.VeryLowDensityLipoprotein_form){\n\nif (Triglycerides_param.value && isNaN(Triglycerides_param.value)){ clrValue(Triglycerides_param); alertNaN('Triglycerides'); }\n\n\n}\n\n}"
+ }
+}

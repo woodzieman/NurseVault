@@ -1,0 +1,193 @@
+{
+ "file": "HASBLED.htm",
+ "stem": "HASBLED",
+ "fields": [
+  {
+   "kind": "checkbox",
+   "id": "cc1",
+   "label": "cc1"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc2",
+   "label": "cc2"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc3",
+   "label": "cc3"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc4",
+   "label": "cc4"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc5",
+   "label": "cc5"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc6",
+   "label": "cc6"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc7",
+   "label": "cc7"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc8",
+   "label": "cc8"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc9",
+   "label": "cc9"
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_4"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_5"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_6"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "HAS-BLED Bleeding Risk Score"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "",
+     "",
+     "Hypertension (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Abnormal liver function (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Abnormal renal function (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Stroke (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Bleeding tendency or predisposition (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Labile INRs in patients taking warfarin (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Elderly: age greater than 65 years (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Drugs: concomitant antiplatelet agent(s) or NSAIDS (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Drugs: alcohol abuse (1 point)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "HAS-BLED Score Interpretation"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "0 points:",
+     "1.13 bleeds per 100 patient-years"
+    ],
+    [
+     "1 point:",
+     "1.02 bleeds per 100 patient-years"
+    ],
+    [
+     "2 points:",
+     "1.88 bleeds per 100 patient-years"
+    ],
+    [
+     "3 points:",
+     "3.74 bleeds per 100 patient-years"
+    ],
+    [
+     "4 points:",
+     "8.70 bleeds per 100 patient-years"
+    ],
+    [
+     "5 to 9 points:",
+     "Insufficient data (high risk)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "HAS-BLED Bleeding Risk Score",
+ "fx_names": [
+  "HASBLED_fx"
+ ],
+ "fx_name": "HASBLED_fx",
+ "fx_body": "{\nwith(document.HASBLED_form){\n\nScore = 0.0;\ndoCalc = true;\n\nif (cc1.checked){\nScore = Score + 1;\n}\nif (cc2.checked){\nScore = Score + 1;\n}\nif (cc3.checked){\nScore = Score + 1;\n}\nif (cc4.checked){\nScore = Score + 1;\n}\nif (cc5.checked){\nScore = Score + 1;\n}\nif (cc6.checked){\nScore = Score + 1;\n}\nif (cc7.checked){\nScore = Score + 1;\n}\nif (cc8.checked){\nScore = Score + 1;\n}\nif (cc9.checked){\nScore = Score + 1;\n}\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.HASBLED_form.cctotal.value = '';\n}\n\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 0) && (Score <= 0)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nHAS-BLED Score Interpretation: 0 points: 1.13 bleeds per 100 patient-years';\ncalctxt += '\\n\\nHAS-BLED Score Interpretation: 0 points: 1.13 bleeds per 100 patient-years';\nxmltxt += '\\n<Result_Interpretation>HAS-BLED Score Interpretation: 0 points: 1.13 bleeds per 100 patient-years<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 1) && (Score <= 1)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nHAS-BLED Score Interpretation: 1 point:  1.02 bleeds per 100 patient-years';\ncalctxt += '\\n\\nHAS-BLED Score Interpretation: 1 point:  1.02 bleeds per 100 patient-years';\nxmltxt += '\\n<Result_Interpretation>HAS-BLED Score Interpretation: 1 point:  1.02 bleeds per 100 patient-years<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 2) && (Score <= 2)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nHAS-BLED Score Interpretation: 2 points: 1.88 bleeds per 100 patient-years';\ncalctxt += '\\n\\nHAS-BLED Score Interpretation: 2 points: 1.88 bleeds per 100 patient-years';\nxmltxt += '\\n<Result_Interpretation>HAS-BLED Score Interpretation: 2 points: 1.88 bleeds per 100 patient-years<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 3) && (Score <= 3)){ document.getElementById('rr1_4').bgColor = '#8ab2be';\ninterptxt = '\\n\\nHAS-BLED Score Interpretation: 3 points:  3.74 bleeds per 100 patient-years';\ncalctxt += '\\n\\nHAS-BLED Score Interpretation: 3 points:  3.74 bleeds per 100 patient-years';\nxmltxt += '\\n<Result_Interpretation>HAS-BLED Score Interpretation: 3 points:  3.74 bleeds per 100 patient-years<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 4) && (Score <= 4)){ document.getElementById('rr1_5').bgColor = '#8ab2be';\ninterptxt = '\\n\\nHAS-BLED Score Interpretation: 4 points: 8.70 bleeds per 100 patient-years';\ncalctxt += '\\n\\nHAS-BLED Score Interpretation: 4 points: 8.70 bleeds per 100 patient-years';\nxmltxt += '\\n<Result_Interpretation>HAS-BLED Score Interpretation: 4 points: 8.70 bleeds per 100 patient-years<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 5) && (Score <= 9)){ document.getElementById('rr1_6').bgColor = '#8ab2be';\ninterptxt = '\\n\\nHAS-BLED Score Interpretation: 5 to 9 points:  Insufficient data (high risk)';\ncalctxt += '\\n\\nHAS-BLED Score Interpretation: 5 to 9 points:  Insufficient data (high risk)';\nxmltxt += '\\n<Result_Interpretation>HAS-BLED Score Interpretation: 5 to 9 points:  Insufficient data (high risk)<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

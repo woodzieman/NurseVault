@@ -1,0 +1,276 @@
+{
+ "file": "BenefitIncrease.htm",
+ "stem": "BenefitIncrease",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Control_Event_Rate",
+   "label": "Control Event Rate",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": true
+    },
+    {
+     "value": "0.01|0|percent",
+     "label": "percent",
+     "selected": false
+    },
+    {
+     "value": "1|0|rate",
+     "label": "rate",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Exp_Event_Rate",
+   "label": "Exp Event Rate",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": true
+    },
+    {
+     "value": "0.01|0|percent",
+     "label": "percent",
+     "selected": false
+    },
+    {
+     "value": "1|0|rate",
+     "label": "rate",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Abs_Benefit_Increase",
+   "label": "Abs Benefit Increase",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": true
+    },
+    {
+     "value": "0.01|0|percent",
+     "label": "percent",
+     "selected": false
+    },
+    {
+     "value": "1|0|rate",
+     "label": "rate",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Rel_Benefit_Increase",
+   "label": "Rel Benefit Increase",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": true
+    },
+    {
+     "value": "0.01|0|percent",
+     "label": "percent",
+     "selected": false
+    },
+    {
+     "value": "1|0|rate",
+     "label": "rate",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "NNT",
+   "label": "NNT",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": true
+    },
+    {
+     "value": "1|0|count",
+     "label": "count",
+     "selected": false
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|logit",
+     "label": "logit",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": false
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    },
+    {
+     "value": "1|0|",
+     "label": "[No Unit]",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "Benefit Increase / Number Needed to Treat Multicalc"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Control Event Rate",
+     "",
+     "% fraction percent rate ratio"
+    ],
+    [
+     "Exp Event Rate",
+     "",
+     "% fraction percent rate ratio"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Abs Benefit Increase",
+     "",
+     "% fraction percent rate ratio"
+    ],
+    [
+     "Rel Benefit Increase",
+     "",
+     "% fraction percent rate ratio"
+    ],
+    [
+     "NNT",
+     "",
+     "# count index logit none number points score [No Unit]"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "AbsBenefitIncrease = ControlEventRate - ExpEventRate"
+    ],
+    [
+     "RelBenefitIncrease = AbsBenefitIncrease / ControlEventRate"
+    ],
+    [
+     "NNT = 1 / AbsBenefitIncrease"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. EBMcalc is NOT a medical device. EBMcalc NEVER stores cookies or other persistent data in user's browsers. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2026 EBMcalc, LLC [Build 279814 v26.1]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Benefit Increase / Number Needed to Treat Multicalc",
+ "equation": "> AbsBenefitIncrease = ControlEventRate - ExpEventRate RelBenefitIncrease = AbsBenefitIncrease / ControlEventRate NNT = 1 / AbsBenefitIncrease",
+ "fx_names": [
+  "BenefitIncrease_fx"
+ ],
+ "fx_name": "BenefitIncrease_fx",
+ "fx_body": "{\n\nwith(document.BenefitIncrease_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Control_Event_Rate_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Control_Event_Rate_unit.options[Control_Event_Rate_unit.selectedIndex].value.split('|');\nControl_Event_Rate = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Exp_Event_Rate_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Exp_Event_Rate_unit.options[Exp_Event_Rate_unit.selectedIndex].value.split('|');\nExp_Event_Rate = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nAbs_Benefit_Increase =  Control_Event_Rate - Exp_Event_Rate;\n\nunit_parts = Abs_Benefit_Increase_unit.options[Abs_Benefit_Increase_unit.selectedIndex].value.split('|');\nif (doCalc) Abs_Benefit_Increase_param.value = fixDP((Abs_Benefit_Increase - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nRel_Benefit_Increase =  Abs_Benefit_Increase / Control_Event_Rate;\n\nunit_parts = Rel_Benefit_Increase_unit.options[Rel_Benefit_Increase_unit.selectedIndex].value.split('|');\nif (doCalc) Rel_Benefit_Increase_param.value = fixDP((Rel_Benefit_Increase - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nNNT =  1 / Abs_Benefit_Increase;\n\nunit_parts = NNT_unit.options[NNT_unit.selectedIndex].value.split('|');\nif (doCalc) NNT_param.value = fixDP((NNT - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\nif (doCalc) document.getElementById('inputchk').innerHTML = '';\nelse document.getElementById('inputchk').innerHTML = inputchktxt;\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.BenefitIncrease_form){\n\nif (Control_Event_Rate_param.value && isNaN(Control_Event_Rate_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Control_Event_Rate_param); }\nif (Exp_Event_Rate_param.value && isNaN(Exp_Event_Rate_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Exp_Event_Rate_param); }\n\n\n}\n\n}"
+ }
+}

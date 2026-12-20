@@ -1,0 +1,165 @@
+{
+ "file": "WinterFormula.htm",
+ "stem": "WinterFormula",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "HCO3",
+   "label": "HCO3",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "PCO2",
+   "label": "PCO2",
+   "unit_options": [
+    {
+     "value": "0.00750063755419211|0|Pascal",
+     "label": "Pascal",
+     "selected": false
+    },
+    {
+     "value": "760.002100178515|0|atm",
+     "label": "atm",
+     "selected": false
+    },
+    {
+     "value": "750.063755419211|0|bar",
+     "label": "bar",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|cmH2O",
+     "label": "cmH2O",
+     "selected": false
+    },
+    {
+     "value": "10|0|cmHg",
+     "label": "cmHg",
+     "selected": false
+    },
+    {
+     "value": "22.4199156928339|0|ftH2O",
+     "label": "ftH2O",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|gm/sqcm",
+     "label": "gm/sqcm",
+     "selected": false
+    },
+    {
+     "value": "1.86832630773616|0|inH2O",
+     "label": "inH2O",
+     "selected": false
+    },
+    {
+     "value": "25.4000840071406|0|inHg",
+     "label": "inHg",
+     "selected": false
+    },
+    {
+     "value": "7.50063755419211|0|kPa",
+     "label": "kPa",
+     "selected": false
+    },
+    {
+     "value": "0.750063755419211|0|mbar",
+     "label": "mbar",
+     "selected": false
+    },
+    {
+     "value": "1|0|mmHg",
+     "label": "mmHg",
+     "selected": true
+    },
+    {
+     "value": "51.7150957831416|0|psi",
+     "label": "psi",
+     "selected": false
+    },
+    {
+     "value": "1|0|torr",
+     "label": "torr",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Winter's Formula for Expected PCO2"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "HCO3",
+     "",
+     "mEq/L"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "PCO2",
+     "",
+     "Pascal atm bar cmH2O cmHg ftH2O gm/sqcm inH2O inHg kPa mbar mmHg psi torr"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "PCO2 = HCO3 * 1.5 + 8"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Winter's Formula for Expected PCO2",
+ "equation": "> PCO2 = HCO3 * 1.5 + 8",
+ "fx_names": [
+  "WinterFormula_fx"
+ ],
+ "fx_name": "WinterFormula_fx",
+ "fx_body": "{\n\nwith(document.WinterFormula_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(HCO3_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = HCO3_unit.options[HCO3_unit.selectedIndex].value.split('|');\nHCO3 = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nPCO2 =  HCO3 * 1.5 + 8;\n\nunit_parts = PCO2_unit.options[PCO2_unit.selectedIndex].value.split('|');\nif (doCalc) PCO2_param.value = fixDP((PCO2 - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.WinterFormula_form){\n\nif (HCO3_param.value && isNaN(HCO3_param.value)){ clrValue(HCO3_param); alertNaN('HCO3'); }\n\n\n}\n\n}"
+ }
+}

@@ -87,3 +87,7 @@ dsm_*.png
 
 # Test fixture (tracked, despite the *.pdf rule above)
 !AppUITests/Support/*.pdf
+
+# Native-calculator codegen pipeline: regenerable transpiler output
+# (ir/ JSONs are the source of truth and ARE tracked; see scripts/native_calc/)
+scripts/native_calc/gen/

@@ -1,0 +1,149 @@
+{
+ "file": "PulmonaryEmbRisk.htm",
+ "stem": "PulmonaryEmbRisk",
+ "fields": [
+  {
+   "kind": "checkbox",
+   "id": "cc1",
+   "label": "cc1"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc2",
+   "label": "cc2"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc3",
+   "label": "cc3"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc4",
+   "label": "cc4"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc5",
+   "label": "cc5"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc6",
+   "label": "cc6"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc7",
+   "label": "cc7"
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Pulmonary Embolism Wells Score"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "",
+     "",
+     "Symptoms of DVT (3 points)"
+    ],
+    [
+     "",
+     "",
+     "No alternative diagnosis better explains the illness (3 points)"
+    ],
+    [
+     "",
+     "100 (1.5 points)\" />",
+     "Tachycardia with pulse > 100 (1.5 points)"
+    ],
+    [
+     "",
+     "= 3 days) or surgery in the previous four weeks (1.5 points)\" />",
+     "Immobilization (>= 3 days) or surgery in the previous four weeks (1.5 points)"
+    ],
+    [
+     "",
+     "",
+     "Prior history of DVT or pulmonary embolism (1.5 points)"
+    ],
+    [
+     "",
+     "",
+     "Presence of hemoptysis (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Presence of malignancy (1 point)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "Pulmonary Embolism Risk Score Interpretation"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Score > 6:",
+     "High probability"
+    ],
+    [
+     "Score >= 2 and",
+     "Moderate probability"
+    ],
+    [
+     "Score",
+     "Low Probability"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Pulmonary Embolism Wells Score",
+ "fx_names": [
+  "PulmonaryEmbRisk_fx"
+ ],
+ "fx_name": "PulmonaryEmbRisk_fx",
+ "fx_body": "{\nwith(document.PulmonaryEmbRisk_form){\n\nScore = 0.0;\ndoCalc = true;\n\nif (cc1.checked){\nScore = Score + 3;\n}\nif (cc2.checked){\nScore = Score + 3;\n}\nif (cc3.checked){\nScore = Score + 1.5;\n}\nif (cc4.checked){\nScore = Score + 1.5;\n}\nif (cc5.checked){\nScore = Score + 1.5;\n}\nif (cc6.checked){\nScore = Score + 1;\n}\nif (cc7.checked){\nScore = Score + 1;\n}\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.PulmonaryEmbRisk_form.cctotal.value = '';\n}\n\n\n\n\nif (doCalc){\nrrclr();\nif (Score > 6){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nPulmonary Embolism Risk Score Interpretation: > 6 Score: High probability';\ncalctxt += '\\n\\nPulmonary Embolism Risk Score Interpretation: > 6 Score: High probability';\nxmltxt += '\\n<Result_Interpretation>Pulmonary Embolism Risk Score Interpretation: &gt; 6 Score: High probability<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 2) && (Score <= 6)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nPulmonary Embolism Risk Score Interpretation: >= 2 and <= 6 Score: Moderate probability';\ncalctxt += '\\n\\nPulmonary Embolism Risk Score Interpretation: >= 2 and <= 6 Score: Moderate probability';\nxmltxt += '\\n<Result_Interpretation>Pulmonary Embolism Risk Score Interpretation: &gt;= 2 and &lt;= 6 Score: Moderate probability<\\/Result_Interpretation>\\n';\n}\nif (Score < 2){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nPulmonary Embolism Risk Score Interpretation: < 2 Score: Low Probability';\ncalctxt += '\\n\\nPulmonary Embolism Risk Score Interpretation: < 2 Score: Low Probability';\nxmltxt += '\\n<Result_Interpretation>Pulmonary Embolism Risk Score Interpretation: &lt; 2 Score: Low Probability<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

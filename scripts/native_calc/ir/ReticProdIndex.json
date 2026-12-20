@@ -1,0 +1,147 @@
+{
+ "file": "ReticProdIndex.htm",
+ "stem": "ReticProdIndex",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Hct",
+   "label": "Hct",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Retic",
+   "label": "Retic",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "RPI",
+   "label": "RPI",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Reticulocyte Production Index"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Hct",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Retic",
+     "",
+     "% fraction ratio"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "RPI",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "RPI = (Hct / 45) * Retic / Maturation"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Reticulocyte Production Index",
+ "equation": "> RPI = (Hct / 45) * Retic / Maturation",
+ "fx_names": [
+  "ReticProdIndex_fx"
+ ],
+ "fx_name": "ReticProdIndex_fx",
+ "fx_body": "{\n\nwith(document.ReticProdIndex_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Hct_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Hct_unit.options[Hct_unit.selectedIndex].value.split('|');\nHct = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Retic_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Retic_unit.options[Retic_unit.selectedIndex].value.split('|');\nRetic = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nvar Maturation;\nif (Hct >= 40) Maturation = 1;\nif ((Hct >= 30) && (Hct < 40)) Maturation = 1.5;\nif ((Hct >= 20) && (Hct < 30)) Maturation = 2;\nif (Hct < 20) Maturation = 2.5;\nRPI =  (Hct / 45) * Retic / Maturation;\n\nunit_parts = RPI_unit.options[RPI_unit.selectedIndex].value.split('|');\nif (doCalc) RPI_param.value = fixDP((RPI - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.ReticProdIndex_form){\n\nif (Hct_param.value && isNaN(Hct_param.value)){ clrValue(Hct_param); alertNaN('Hct'); }\nif (Retic_param.value && isNaN(Retic_param.value)){ clrValue(Retic_param); alertNaN('Retic'); }\n\n\n}\n\n}"
+ }
+}

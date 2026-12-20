@@ -1,0 +1,281 @@
+{
+ "file": "CentorMcIssacSoreThroatCriteria.htm",
+ "stem": "CentorMcIssacSoreThroatCriteria",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Age",
+   "label": "Age",
+   "unit_options": [
+    {
+     "value": "0.0833333333333333|0|mo",
+     "label": "mo",
+     "selected": false
+    },
+    {
+     "value": "1|0|yr",
+     "label": "yr",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Temperature",
+   "label": "Temperature",
+   "unit_options": [
+    {
+     "value": "1|0|degC",
+     "label": "degC",
+     "selected": true
+    },
+    {
+     "value": "0.555555555555556|-17.7777777777778|degF",
+     "label": "degF",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Cough_radio",
+   "id": "Cough",
+   "label": "Cough",
+   "options": [
+    {
+     "value": "Yes",
+     "score": "0",
+     "label": "Yes"
+    },
+    {
+     "value": "No",
+     "score": "1",
+     "label": "No"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Tender_Anterior_Cervical_Nodes_radio",
+   "id": "Tender_Anterior_Cervical_Nodes",
+   "label": "Tender Anterior Cervical Nodes",
+   "options": [
+    {
+     "value": "Yes",
+     "score": "1",
+     "label": "Yes"
+    },
+    {
+     "value": "No",
+     "score": "0",
+     "label": "No"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Tonsillar_Swelling_or_Exudate_radio",
+   "id": "Tonsillar_Swelling_or_Exudate",
+   "label": "Tonsillar Swelling or Exudate",
+   "options": [
+    {
+     "value": "Yes",
+     "score": "1",
+     "label": "Yes"
+    },
+    {
+     "value": "No",
+     "score": "0",
+     "label": "No"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Score",
+   "label": "Score",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": false
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": true
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_4"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_5"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Centor Strep Pharyngitis Criteria With McIsaac Modification"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Age",
+     "",
+     "mo yr"
+    ],
+    [
+     "Temperature",
+     "",
+     "degC degF"
+    ],
+    [
+     "Cough",
+     "Yes (0)"
+    ],
+    [
+     "",
+     "No (1)"
+    ],
+    [
+     "Tender Anterior Cervical Nodes",
+     "Yes (1)"
+    ],
+    [
+     "",
+     "No (0)"
+    ],
+    [
+     "Tonsillar Swelling or Exudate",
+     "Yes (1)"
+    ],
+    [
+     "",
+     "No (0)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Score",
+     "",
+     "# index none number points score"
+    ],
+    [
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "",
+     "Sore Throat Score"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "0 points:",
+     "2-3% chance of strep; no culture or antibiotics"
+    ],
+    [
+     "1 point:",
+     "4-6% chance of strep; no culture or antibiotics"
+    ],
+    [
+     "2 points:",
+     "10-12% chance of strep; culture and treat if positive"
+    ],
+    [
+     "3 points:",
+     "27-28% chance of strep; culture and treat if positive"
+    ],
+    [
+     "4 to 5 points:",
+     "38-63% chance of strep; culture and treat with antibiotic on clinical grounds"
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "rows": [
+    [
+     "Score = AgeFactor + TemperatureFactor + Cough + Tender Anterior Cervical Nodes + Tonsillar Swelling or Exudate"
+    ]
+   ]
+  },
+  {
+   "index": 6,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Centor Strep Pharyngitis Criteria With McIsaac Modification",
+ "equation": "> Score = AgeFactor + TemperatureFactor + Cough + Tender Anterior Cervical Nodes + Tonsillar Swelling or Exudate",
+ "fx_names": [
+  "CentorMcIssacSoreThroatCriteria_fx"
+ ],
+ "fx_name": "CentorMcIssacSoreThroatCriteria_fx",
+ "fx_body": "{\n\nwith(document.CentorMcIssacSoreThroatCriteria_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Age_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Age_unit.options[Age_unit.selectedIndex].value.split('|');\nAge = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Temperature_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Temperature_unit.options[Temperature_unit.selectedIndex].value.split('|');\nTemperature = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nrbchk = false;\nif (Cough_radio[0].checked){ rbchk = true; Cough = 0;  }\nif (Cough_radio[1].checked){ rbchk = true; Cough = 1;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (Tender_Anterior_Cervical_Nodes_radio[0].checked){ rbchk = true; Tender_Anterior_Cervical_Nodes = 1;  }\nif (Tender_Anterior_Cervical_Nodes_radio[1].checked){ rbchk = true; Tender_Anterior_Cervical_Nodes = 0;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (Tonsillar_Swelling_or_Exudate_radio[0].checked){ rbchk = true; Tonsillar_Swelling_or_Exudate = 1;  }\nif (Tonsillar_Swelling_or_Exudate_radio[1].checked){ rbchk = true; Tonsillar_Swelling_or_Exudate = 0;  }\nif (!rbchk) doCalc = false;\ndp = 0;\n\nif (Age>=45){\nAge_Factor = -1;\n}\nelse \nif (Age>=15){\nAge_Factor = 0;\n}\nelse{ Age_Factor = 1;\n}\nif (Temperature>38){\nTemperature_Factor = 1;\n}\nelse{ Temperature_Factor = 0;\n}Score =  Age_Factor + Temperature_Factor + Cough + Tender_Anterior_Cervical_Nodes + Tonsillar_Swelling_or_Exudate;\n\nunit_parts = Score_unit.options[Score_unit.selectedIndex].value.split('|');\nif (doCalc) Score_param.value = fixDP((Score - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 0) && (Score <= 0)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nSore Throat Score: 0 points: 2-3% chance of strep; no culture or antibiotics ';\ncalctxt += '\\n\\nSore Throat Score: 0 points: 2-3% chance of strep; no culture or antibiotics ';\nxmltxt += '\\n<Result_Interpretation>Sore Throat Score: 0 points: 2-3% chance of strep; no culture or antibiotics <\\/Result_Interpretation>\\n';\n}\nif ((Score >= 1) && (Score <= 1)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nSore Throat Score: 1 point: 4-6% chance of strep; no culture or antibiotics ';\ncalctxt += '\\n\\nSore Throat Score: 1 point: 4-6% chance of strep; no culture or antibiotics ';\nxmltxt += '\\n<Result_Interpretation>Sore Throat Score: 1 point: 4-6% chance of strep; no culture or antibiotics <\\/Result_Interpretation>\\n';\n}\nif ((Score >= 2) && (Score <= 2)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nSore Throat Score: 2 points: 10-12% chance of strep; culture and treat if positive ';\ncalctxt += '\\n\\nSore Throat Score: 2 points: 10-12% chance of strep; culture and treat if positive ';\nxmltxt += '\\n<Result_Interpretation>Sore Throat Score: 2 points: 10-12% chance of strep; culture and treat if positive <\\/Result_Interpretation>\\n';\n}\nif ((Score >= 3) && (Score <= 3)){ document.getElementById('rr1_4').bgColor = '#8ab2be';\ninterptxt = '\\n\\nSore Throat Score: 3 points: 27-28% chance of strep; culture and treat if positive ';\ncalctxt += '\\n\\nSore Throat Score: 3 points: 27-28% chance of strep; culture and treat if positive ';\nxmltxt += '\\n<Result_Interpretation>Sore Throat Score: 3 points: 27-28% chance of strep; culture and treat if positive <\\/Result_Interpretation>\\n';\n}\nif ((Score >= 4) && (Score <= 5)){ document.getElementById('rr1_5').bgColor = '#8ab2be';\ninterptxt = '\\n\\nSore Throat Score: 4 to 5 points: 38-63% chance of strep; culture and treat with antibiotic on clinical grounds';\ncalctxt += '\\n\\nSore Throat Score: 4 to 5 points: 38-63% chance of strep; culture and treat with antibiotic on clinical grounds';\nxmltxt += '\\n<Result_Interpretation>Sore Throat Score: 4 to 5 points: 38-63% chance of strep; culture and treat with antibiotic on clinical grounds<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.CentorMcIssacSoreThroatCriteria_form){\n\nif (Age_param.value && isNaN(Age_param.value)){ clrValue(Age_param); alertNaN('Age'); }\nif (Age_param.value && (Age < (3 - 0.00001))) {\nAge = 0;\nclrValue(Age_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Age is 3 yr.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Temperature_param.value && isNaN(Temperature_param.value)){ clrValue(Temperature_param); alertNaN('Temperature'); }\n\n\n}\n\n}"
+ }
+}

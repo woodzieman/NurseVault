@@ -1,0 +1,177 @@
+{
+ "file": "Specificity.htm",
+ "stem": "Specificity",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "True_Negatives",
+   "label": "True Negatives",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": true
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": false
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "False_Positives",
+   "label": "False Positives",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": true
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": false
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Spec",
+   "label": "Spec",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Specificity of a Test"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "True Negatives",
+     "",
+     "# index none number points score"
+    ],
+    [
+     "False Positives",
+     "",
+     "# index none number points score"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Spec",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Spec = 100 * TrueNegatives / (TrueNegatives + FalsePositives)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Specificity of a Test",
+ "equation": "> Spec = 100 * TrueNegatives / (TrueNegatives + FalsePositives)",
+ "fx_names": [
+  "Specificity_fx"
+ ],
+ "fx_name": "Specificity_fx",
+ "fx_body": "{\n\nwith(document.Specificity_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(True_Negatives_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = True_Negatives_unit.options[True_Negatives_unit.selectedIndex].value.split('|');\nTrue_Negatives = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(False_Positives_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = False_Positives_unit.options[False_Positives_unit.selectedIndex].value.split('|');\nFalse_Positives = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nSpec =  100 * True_Negatives / (True_Negatives + False_Positives);\n\nunit_parts = Spec_unit.options[Spec_unit.selectedIndex].value.split('|');\nif (doCalc) Spec_param.value = fixDP((Spec - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.Specificity_form){\n\nif (True_Negatives_param.value && isNaN(True_Negatives_param.value)){ clrValue(True_Negatives_param); alertNaN('True Negatives'); }\nif (False_Positives_param.value && isNaN(False_Positives_param.value)){ clrValue(False_Positives_param); alertNaN('False Positives'); }\n\n\n}\n\n}"
+ }
+}

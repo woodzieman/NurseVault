@@ -1,0 +1,350 @@
+{
+ "file": "GFR_CKD_EPI_2021.htm",
+ "stem": "GFR_CKD_EPI_2021",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Age",
+   "label": "Age",
+   "unit_options": [
+    {
+     "value": "0.0833333333333333|0|mo",
+     "label": "mo",
+     "selected": false
+    },
+    {
+     "value": "1|0|yr",
+     "label": "yr",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Serum_Creatinine",
+   "label": "Serum Creatinine",
+   "unit_options": [
+    {
+     "value": "0.0113122171945701|0|mcmol/L_Cr",
+     "label": "mcmol/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL_Cr",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "11.3122171945701|0|mmol/L_Cr",
+     "label": "mmol/L",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Height",
+   "label": "Height",
+   "unit_options": [
+    {
+     "value": "1|0|cm",
+     "label": "cm",
+     "selected": true
+    },
+    {
+     "value": "2.54|0|inch(es)",
+     "label": "inch(es)",
+     "selected": false
+    },
+    {
+     "value": "2.54|0|inch",
+     "label": "inch",
+     "selected": false
+    },
+    {
+     "value": "2.54|0|in",
+     "label": "in",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|mm",
+     "label": "mm",
+     "selected": false
+    },
+    {
+     "value": "100|0|m",
+     "label": "m",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Weight",
+   "label": "Weight",
+   "unit_options": [
+    {
+     "value": "0.001|0|gm",
+     "label": "gm",
+     "selected": false
+    },
+    {
+     "value": "1|0|kg",
+     "label": "kg",
+     "selected": true
+    },
+    {
+     "value": "0.45359237|0|lb",
+     "label": "lb",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Sex_radio",
+   "id": "Sex",
+   "label": "Sex",
+   "options": [
+    {
+     "value": "Female",
+     "score": "1",
+     "label": "Female"
+    },
+    {
+     "value": "Male",
+     "score": "2",
+     "label": "Male"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "eGFR",
+   "label": "eGFR",
+   "unit_options": [
+    {
+     "value": "1|0|mL/min/1.73 m(2)",
+     "label": "mL/min/1.73 m(2)",
+     "selected": false
+    },
+    {
+     "value": "1|0|mL/min/1.73 m2",
+     "label": "mL/min/1.73 m2",
+     "selected": false
+    },
+    {
+     "value": "1|0|mL/min/1.73 m^2",
+     "label": "mL/min/1.73 m^2",
+     "selected": false
+    },
+    {
+     "value": "1|0|mL/min/1.73m2",
+     "label": "mL/min/1.73m2",
+     "selected": true
+    },
+    {
+     "value": "60|0|mL/sec/1.73 m^2",
+     "label": "mL/sec/1.73 m^2",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "BSA",
+   "label": "BSA",
+   "unit_options": [
+    {
+     "value": "0.0001|0|cm^2",
+     "label": "cm^2",
+     "selected": false
+    },
+    {
+     "value": "1|0|m(2)",
+     "label": "m(2)",
+     "selected": false
+    },
+    {
+     "value": "1|0|m^2",
+     "label": "m^2",
+     "selected": false
+    },
+    {
+     "value": "0.0001|0|sqcm",
+     "label": "sqcm",
+     "selected": false
+    },
+    {
+     "value": "1|0|sqm",
+     "label": "sqm",
+     "selected": true
+    },
+    {
+     "value": "0.0001|0|sqrcm",
+     "label": "sqrcm",
+     "selected": false
+    },
+    {
+     "value": "1|0|sqrm",
+     "label": "sqrm",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "eGFR_for_this_BSA",
+   "label": "eGFR for this BSA",
+   "unit_options": [
+    {
+     "value": "16.666666667|0|L/hr",
+     "label": "L/hr",
+     "selected": false
+    },
+    {
+     "value": "1000|0|L/min",
+     "label": "L/min",
+     "selected": false
+    },
+    {
+     "value": "60000|0|L/sec",
+     "label": "L/sec",
+     "selected": false
+    },
+    {
+     "value": "0.01666666667|0|mL/hr",
+     "label": "mL/hr",
+     "selected": false
+    },
+    {
+     "value": "1|0|mL/min",
+     "label": "mL/min",
+     "selected": true
+    },
+    {
+     "value": "60|0|mL/sec",
+     "label": "mL/sec",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "Glomerular Filtration Rate Estimation (eGFR) by CKD-EPI Equation with Creatinine, without Race (2021)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Sex",
+     "Female"
+    ],
+    [
+     "",
+     "Male"
+    ],
+    [
+     "Age",
+     "",
+     "mo yr"
+    ],
+    [
+     "Serum Creatinine",
+     "",
+     "mcmol/L mg/dL mmol/L"
+    ],
+    [
+     "Optional parameters to calculate patient-specific eGFR based on patient's Body Surface Area (BSA)"
+    ],
+    [
+     "Height",
+     "",
+     "cm inch(es) inch in mm m"
+    ],
+    [
+     "Weight",
+     "",
+     "gm kg lb"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "eGFR normalized to a BSA of 1.73 m 2"
+    ],
+    [
+     "eGFR",
+     "",
+     "mL/min/1.73 m(2) mL/min/1.73 m2 mL/min/1.73 m^2 mL/min/1.73m2 mL/sec/1.73 m^2"
+    ],
+    [
+     "eGFR without normalization to BSA"
+    ],
+    [
+     "BSA",
+     "",
+     "cm^2 m(2) m^2 sqcm sqm sqrcm sqrm"
+    ],
+    [
+     "eGFR for this BSA",
+     "",
+     "L/hr L/min L/sec mL/hr mL/min mL/sec"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "GFR = 142 * min(Serum Creatinine/kappa, 1) alpha * max(Serum Creatinine/kappa, 1) -1.2 * 0.9938 Age * SexFactor"
+    ],
+    [
+     "BSA = 0.007184 * Height 0.725 * Weight 0.425"
+    ],
+    [
+     "eGFR for this BSA = eGFR * BSA / 1.73"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. EBMcalc is NOT a medical device. EBMcalc NEVER stores cookies or other persistent data in user's browsers. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2025 EBMcalc, LLC [Build 276615 v25.1]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Glomerular Filtration Rate Estimation (eGFR) by CKD-EPI Equation with Creatinine, without Race (2021)",
+ "equation": "> GFR = 142 * min(Serum Creatinine/kappa, 1) alpha * max(Serum Creatinine/kappa, 1) -1.2 * 0.9938 Age * SexFactor BSA = 0.007184 * Height 0.725 * Weight 0.425 eGFR for this BSA = eGFR * BSA / 1.73",
+ "fx_names": [
+  "GFR_CKD_EPI_2021_fx"
+ ],
+ "fx_name": "GFR_CKD_EPI_2021_fx",
+ "fx_body": "{\n\nwith(document.GFR_CKD_EPI_2021_form){\n\n\ndoCalc = true;\nrbchk = false;\nif (Sex_radio[0].checked){ rbchk = true; Sex = 1;  }\nif (Sex_radio[1].checked){ rbchk = true; Sex = 2;  }\nif (!rbchk) doCalc = false;\nparam_value = parseFloat(Age_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Age_unit.options[Age_unit.selectedIndex].value.split('|');\nAge = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Serum_Creatinine_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Serum_Creatinine_unit.options[Serum_Creatinine_unit.selectedIndex].value.split('|');\nSerum_Creatinine = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Height_param.value);\nunit_parts = Height_unit.options[Height_unit.selectedIndex].value.split('|');\nHeight = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Weight_param.value);\nunit_parts = Weight_unit.options[Weight_unit.selectedIndex].value.split('|');\nWeight = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nvar alpha, kappa, Sex, SexFactor, eGFR_not_rounded, eGFR_BSA_not_rounded;\nif (Sex == 1){ SexFactor = 1.012; alpha = -0.241; kappa = 0.7; }\nif (Sex == 2){ SexFactor = 1; alpha = -0.302; kappa = 0.9; }\neGFR_not_rounded = 142 * power(Math.min(Serum_Creatinine/kappa, 1), alpha) * power(Math.max(Serum_Creatinine/kappa, 1), -1.2) * power(0.9938,Age) * SexFactor;\neGFR =  Math.round(eGFR_not_rounded);\n\nunit_parts = eGFR_unit.options[eGFR_unit.selectedIndex].value.split('|');\nif (doCalc) eGFR_param.value = fixDP((eGFR - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\nif (eGFR_param.value == 'NaN') eGFR_param.value = '';\n\n\n\nBSA =  0.007184 * power(Height, 0.725) * power(Weight, 0.425);\n\nunit_parts = BSA_unit.options[BSA_unit.selectedIndex].value.split('|');\nif (doCalc) BSA_param.value = fixDP((BSA - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\nif (BSA_param.value == 'NaN') BSA_param.value = '';\n\n\n\neGFR_BSA_not_rounded = eGFR_not_rounded * BSA / 1.73;\neGFR_for_this_BSA =  Math.round(eGFR_BSA_not_rounded);\n\nunit_parts = eGFR_for_this_BSA_unit.options[eGFR_for_this_BSA_unit.selectedIndex].value.split('|');\nif (doCalc) eGFR_for_this_BSA_param.value = fixDP((eGFR_for_this_BSA - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\nif (eGFR_for_this_BSA_param.value == 'NaN') eGFR_for_this_BSA_param.value = '';\n\n\n\n\n\n}\n\n\nif (doCalc) document.getElementById('inputchk').innerHTML = '';\nelse document.getElementById('inputchk').innerHTML = inputchktxt;\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.GFR_CKD_EPI_2021_form){\n\nif (Age_param.value && isNaN(Age_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Age_param); }\nif (Age_param.value && (Age < (18 - 0.00001))) {\nAge = 0;\n aDelay(\"The minimum value for Age is 18 yr.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Age_param);\n}\n\nif (Age_param.value && Age > 120) {\nAge = 0;\n aDelay(\"The maximum value for Age is 120 yr.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Age_param);\n}\n\nif (Serum_Creatinine_param.value && isNaN(Serum_Creatinine_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Serum_Creatinine_param); }\nif (Serum_Creatinine_param.value && (Serum_Creatinine < (0.3 - 0.00001))) {\nSerum_Creatinine = 0;\n aDelay(\"The minimum value for Serum Creatinine is 0.3 mg/dL.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Serum_Creatinine_param);\n}\n\nif (Serum_Creatinine_param.value && Serum_Creatinine > 30) {\nSerum_Creatinine = 0;\n aDelay(\"The maximum value for Serum Creatinine is 30 mg/dL.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Serum_Creatinine_param);\n}\n\nif (Height_param.value && isNaN(Height_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Height_param); }\nif (Weight_param.value && isNaN(Weight_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Weight_param); }\n\n\n}\n\n}"
+ }
+}

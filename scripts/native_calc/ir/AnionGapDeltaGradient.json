@@ -1,0 +1,211 @@
+{
+ "file": "AnionGapDeltaGradient.htm",
+ "stem": "AnionGapDeltaGradient",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Na",
+   "label": "Na",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Cl",
+   "label": "Cl",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "HCO3",
+   "label": "HCO3",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Baseline_Gap",
+   "label": "Baseline Gap",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Anion_Gap",
+   "label": "Anion Gap",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Delta_Gap",
+   "label": "Delta Gap",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Delta_HCO3",
+   "label": "Delta HCO3",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Delta_Delta_Gradient",
+   "label": "Delta Delta Gradient",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Anion Gap Delta Delta Gradient Multicalc"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Na",
+     "",
+     "mEq/L"
+    ],
+    [
+     "Cl",
+     "",
+     "mEq/L"
+    ],
+    [
+     "HCO3",
+     "",
+     "mEq/L"
+    ],
+    [
+     "Baseline Gap",
+     "",
+     "mEq/L"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Anion Gap",
+     "",
+     "mEq/L"
+    ],
+    [
+     "Delta Gap",
+     "",
+     "mEq/L"
+    ],
+    [
+     "Delta HCO3",
+     "",
+     "mEq/L"
+    ],
+    [
+     "Delta Delta Gradient",
+     "",
+     "mEq/L"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "AnionGap = Na - (Cl + HCO3)"
+    ],
+    [
+     "DeltaGap = AnionGap - BaselineGap"
+    ],
+    [
+     "DeltaHCO3 = 25 - HCO3"
+    ],
+    [
+     "DeltaDeltaGradient = DeltaGap - DeltaHCO3"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Anion Gap Delta Delta Gradient Multicalc",
+ "equation": "> AnionGap = Na - (Cl + HCO3) DeltaGap = AnionGap - BaselineGap DeltaHCO3 = 25 - HCO3 DeltaDeltaGradient = DeltaGap - DeltaHCO3",
+ "fx_names": [
+  "AnionGapDeltaGradient_fx"
+ ],
+ "fx_name": "AnionGapDeltaGradient_fx",
+ "fx_body": "{\n\nwith(document.AnionGapDeltaGradient_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Na_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Na_unit.options[Na_unit.selectedIndex].value.split('|');\nNa = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Cl_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Cl_unit.options[Cl_unit.selectedIndex].value.split('|');\nCl = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(HCO3_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = HCO3_unit.options[HCO3_unit.selectedIndex].value.split('|');\nHCO3 = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Baseline_Gap_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Baseline_Gap_unit.options[Baseline_Gap_unit.selectedIndex].value.split('|');\nBaseline_Gap = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nAnion_Gap =  Na - (Cl + HCO3);\n\nunit_parts = Anion_Gap_unit.options[Anion_Gap_unit.selectedIndex].value.split('|');\nif (doCalc) Anion_Gap_param.value = fixDP((Anion_Gap - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nDelta_Gap =  Anion_Gap - Baseline_Gap;\n\nunit_parts = Delta_Gap_unit.options[Delta_Gap_unit.selectedIndex].value.split('|');\nif (doCalc) Delta_Gap_param.value = fixDP((Delta_Gap - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nDelta_HCO3 =  25 - HCO3;\n\nunit_parts = Delta_HCO3_unit.options[Delta_HCO3_unit.selectedIndex].value.split('|');\nif (doCalc) Delta_HCO3_param.value = fixDP((Delta_HCO3 - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nDelta_Delta_Gradient =  Delta_Gap - Delta_HCO3;\n\nunit_parts = Delta_Delta_Gradient_unit.options[Delta_Delta_Gradient_unit.selectedIndex].value.split('|');\nif (doCalc) Delta_Delta_Gradient_param.value = fixDP((Delta_Delta_Gradient - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.AnionGapDeltaGradient_form){\n\nif (Na_param.value && isNaN(Na_param.value)){ clrValue(Na_param); alertNaN('Na'); }\nif (Na_param.value && (Na < (80 - 0.00001))) {\nNa = 0;\nclrValue(Na_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Na is 80 mEq/L.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Na_param.value && Na > 200) {\nclrValue(Na_param);\nclrResults();\nNa = 0;\ndoCalc = false;\n alert(\"The maximum value for Na is 200 mEq/L.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Cl_param.value && isNaN(Cl_param.value)){ clrValue(Cl_param); alertNaN('Cl'); }\nif (Cl_param.value && (Cl < (60 - 0.00001))) {\nCl = 0;\nclrValue(Cl_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Cl is 60 mEq/L.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Cl_param.value && Cl > 180) {\nclrValue(Cl_param);\nclrResults();\nCl = 0;\ndoCalc = false;\n alert(\"The maximum value for Cl is 180 mEq/L.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (HCO3_param.value && isNaN(HCO3_param.value)){ clrValue(HCO3_param); alertNaN('HCO3'); }\nif (HCO3_param.value && (HCO3 < (0 - 0.00001))) {\nHCO3 = 0;\nclrValue(HCO3_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for HCO3 is 0 mEq/L.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (HCO3_param.value && HCO3 > 30) {\nclrValue(HCO3_param);\nclrResults();\nHCO3 = 0;\ndoCalc = false;\n alert(\"The maximum value for HCO3 is 30 mEq/L.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Baseline_Gap_param.value && isNaN(Baseline_Gap_param.value)){ clrValue(Baseline_Gap_param); alertNaN('Baseline Gap'); }\nif (Baseline_Gap_param.value && (Baseline_Gap < (0 - 0.00001))) {\nBaseline_Gap = 0;\nclrValue(Baseline_Gap_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Baseline Gap is 0 mEq/L.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Baseline_Gap_param.value && Baseline_Gap > 50) {\nclrValue(Baseline_Gap_param);\nclrResults();\nBaseline_Gap = 0;\ndoCalc = false;\n alert(\"The maximum value for Baseline Gap is 50 mEq/L.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

@@ -1,0 +1,382 @@
+{
+ "file": "CVDinDM1.htm",
+ "stem": "CVDinDM1",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Age",
+   "label": "Age",
+   "unit_options": [
+    {
+     "value": "0.0833333333333333|0|months",
+     "label": "months",
+     "selected": false
+    },
+    {
+     "value": "1|0|years",
+     "label": "years",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "DM_Duration",
+   "label": "DM Duration",
+   "unit_options": [
+    {
+     "value": "0.0833333333333333|0|months",
+     "label": "months",
+     "selected": false
+    },
+    {
+     "value": "1|0|years",
+     "label": "years",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Total_Cholesterol",
+   "label": "Total Cholesterol",
+   "unit_options": [
+    {
+     "value": "1|0|mg/dL_Chol",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "38.6697602474865|0|mmol/L_Chol",
+     "label": "mmol/L",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "HDL_Cholesterol",
+   "label": "HDL Cholesterol",
+   "unit_options": [
+    {
+     "value": "1|0|mg/dL_Chol",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "38.6697602474865|0|mmol/L_Chol",
+     "label": "mmol/L",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "HbA1C_DCCT",
+   "label": "HbA1C DCCT",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Systolic_Blood_Pressure",
+   "label": "Systolic Blood Pressure",
+   "unit_options": [
+    {
+     "value": "0.00750063755419211|0|Pascal",
+     "label": "Pascal",
+     "selected": false
+    },
+    {
+     "value": "760.002100178515|0|atm",
+     "label": "atm",
+     "selected": false
+    },
+    {
+     "value": "750.063755419211|0|bar",
+     "label": "bar",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|cmH2O",
+     "label": "cmH2O",
+     "selected": false
+    },
+    {
+     "value": "10|0|cmHg",
+     "label": "cmHg",
+     "selected": false
+    },
+    {
+     "value": "22.4199156928339|0|ftH2O",
+     "label": "ftH2O",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|gm/sqcm",
+     "label": "gm/sqcm",
+     "selected": false
+    },
+    {
+     "value": "1.86832630773616|0|inH2O",
+     "label": "inH2O",
+     "selected": false
+    },
+    {
+     "value": "25.4000840071406|0|inHg",
+     "label": "inHg",
+     "selected": false
+    },
+    {
+     "value": "7.50063755419211|0|kPa",
+     "label": "kPa",
+     "selected": false
+    },
+    {
+     "value": "0.750063755419211|0|mbar",
+     "label": "mbar",
+     "selected": false
+    },
+    {
+     "value": "1|0|mmHg",
+     "label": "mmHg",
+     "selected": true
+    },
+    {
+     "value": "51.7150957831416|0|psi",
+     "label": "psi",
+     "selected": false
+    },
+    {
+     "value": "1|0|torr",
+     "label": "torr",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Smoker_radio",
+   "id": "Smoker",
+   "label": "Smoker",
+   "options": [
+    {
+     "value": "Yes",
+     "score": "1",
+     "label": "Yes"
+    },
+    {
+     "value": "No",
+     "score": "0",
+     "label": "No"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Macroalbuminuria_radio",
+   "id": "Macroalbuminuria",
+   "label": "Macroalbuminuria",
+   "options": [
+    {
+     "value": "Yes",
+     "score": "1",
+     "label": "Yes"
+    },
+    {
+     "value": "No",
+     "score": "0",
+     "label": "No"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Prior_CVD_radio",
+   "id": "Prior_CVD",
+   "label": "Prior CVD",
+   "options": [
+    {
+     "value": "Yes",
+     "score": "1",
+     "label": "Yes"
+    },
+    {
+     "value": "No",
+     "score": "0",
+     "label": "No"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Terms",
+   "label": "Terms",
+   "unit_options": []
+  },
+  {
+   "kind": "field",
+   "id": "CVD_5_Year_Risk",
+   "label": "CVD 5 Year Risk",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Cardiovascular Risk Assessment in Type I Diabetes (5-year)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Age",
+     "",
+     "months years"
+    ],
+    [
+     "DM Duration",
+     "",
+     "months years"
+    ],
+    [
+     "Total Cholesterol",
+     "",
+     "mg/dL mmol/L"
+    ],
+    [
+     "HDL Cholesterol",
+     "",
+     "mg/dL mmol/L"
+    ],
+    [
+     "HbA1C DCCT",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Systolic Blood Pressure",
+     "",
+     "Pascal atm bar cmH2O cmHg ftH2O gm/sqcm inH2O inHg kPa mbar mmHg psi torr"
+    ],
+    [
+     "Smoker",
+     "Yes (1)"
+    ],
+    [
+     "",
+     "No (0)"
+    ],
+    [
+     "Macroalbuminuria",
+     "Yes (1)"
+    ],
+    [
+     "",
+     "No (0)"
+    ],
+    [
+     "Prior CVD",
+     "Yes (1)"
+    ],
+    [
+     "",
+     "No (0)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Terms",
+     "",
+     "logit"
+    ],
+    [
+     "CVD 5 Year Risk",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Terms = (0.08426 * (DMDuration - 28.014)) + (0.04742 * (Age - DMDuration - 16.601)) + (0.80050 * (ln(TotalCholesterol / HDLCholesterol) - 1.1470)) + (1.27275 * (ln(HbA1CDCCT) - 2.065)) + (1.20050 * (ln(SystolicBloodPressure) - 4.8598)) + (0.56688 * (Smoker - 0.1483)) + (0.41995 * (Macroalbuminuria - 0.1237)) + (1.25506 * (PriorCVD - 0.0612))"
+    ],
+    [
+     "CVD5YearRisk = 100 * (1 - 0.97136 e (Terms) )"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Cardiovascular Risk Assessment in Type I Diabetes (5-year)",
+ "equation": "> Terms = (0.08426 * (DMDuration - 28.014)) + (0.04742 * (Age - DMDuration - 16.601)) + (0.80050 * (ln(TotalCholesterol / HDLCholesterol) - 1.1470)) + (1.27275 * (ln(HbA1CDCCT) - 2.065)) + (1.20050 * (ln(SystolicBloodPressure) - 4.8598)) + (0.56688 * (Smoker - 0.1483)) + (0.41995 * (Macroalbuminuria - 0.1237)) + (1.25506 * (PriorCVD - 0.0612)) CVD5YearRisk = 100 * (1 - 0.97136 e (Terms) )",
+ "fx_names": [
+  "CVDinDM1_fx"
+ ],
+ "fx_name": "CVDinDM1_fx",
+ "fx_body": "{\n\nwith(document.CVDinDM1_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Age_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Age_unit.options[Age_unit.selectedIndex].value.split('|');\nAge = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(DM_Duration_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = DM_Duration_unit.options[DM_Duration_unit.selectedIndex].value.split('|');\nDM_Duration = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Total_Cholesterol_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Total_Cholesterol_unit.options[Total_Cholesterol_unit.selectedIndex].value.split('|');\nTotal_Cholesterol = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(HDL_Cholesterol_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = HDL_Cholesterol_unit.options[HDL_Cholesterol_unit.selectedIndex].value.split('|');\nHDL_Cholesterol = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(HbA1C_DCCT_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = HbA1C_DCCT_unit.options[HbA1C_DCCT_unit.selectedIndex].value.split('|');\nHbA1C_DCCT = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Systolic_Blood_Pressure_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Systolic_Blood_Pressure_unit.options[Systolic_Blood_Pressure_unit.selectedIndex].value.split('|');\nSystolic_Blood_Pressure = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nrbchk = false;\nif (Smoker_radio[0].checked){ rbchk = true; Smoker = 1;  }\nif (Smoker_radio[1].checked){ rbchk = true; Smoker = 0;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (Macroalbuminuria_radio[0].checked){ rbchk = true; Macroalbuminuria = 1;  }\nif (Macroalbuminuria_radio[1].checked){ rbchk = true; Macroalbuminuria = 0;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (Prior_CVD_radio[0].checked){ rbchk = true; Prior_CVD = 1;  }\nif (Prior_CVD_radio[1].checked){ rbchk = true; Prior_CVD = 0;  }\nif (!rbchk) doCalc = false;\ndp = decpts.options[decpts.selectedIndex].text;\nTerms =  (0.08426 * (DM_Duration - 28.014)) + (0.04742 * (Age - DM_Duration - 16.601)) +  (0.80050 * (ln(Total_Cholesterol / HDL_Cholesterol) - 1.1470)) + (1.27275 * (ln(HbA1C_DCCT) - 2.065)) +  (1.20050 * (ln(Systolic_Blood_Pressure) - 4.8598)) + (0.56688 * (Smoker - 0.1483)) + (0.41995 * (Macroalbuminuria - 0.1237)) +  (1.25506 * (Prior_CVD - 0.0612));\n\nif (doCalc) Terms_param.value = fixDP(Terms, dp);\n\n\n\nCVD_5_Year_Risk =  100 * (1 - power(0.97136, eTo(Terms)));\n\nunit_parts = CVD_5_Year_Risk_unit.options[CVD_5_Year_Risk_unit.selectedIndex].value.split('|');\nif (doCalc) CVD_5_Year_Risk_param.value = fixDP((CVD_5_Year_Risk - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.CVDinDM1_form){\n\nif (Age_param.value && isNaN(Age_param.value)){ clrValue(Age_param); alertNaN('Age'); }\nif (DM_Duration_param.value && isNaN(DM_Duration_param.value)){ clrValue(DM_Duration_param); alertNaN('DM Duration'); }\nif (Total_Cholesterol_param.value && isNaN(Total_Cholesterol_param.value)){ clrValue(Total_Cholesterol_param); alertNaN('Total Cholesterol'); }\nif (HDL_Cholesterol_param.value && isNaN(HDL_Cholesterol_param.value)){ clrValue(HDL_Cholesterol_param); alertNaN('HDL Cholesterol'); }\nif (HbA1C_DCCT_param.value && isNaN(HbA1C_DCCT_param.value)){ clrValue(HbA1C_DCCT_param); alertNaN('HbA1C DCCT'); }\nif (Systolic_Blood_Pressure_param.value && isNaN(Systolic_Blood_Pressure_param.value)){ clrValue(Systolic_Blood_Pressure_param); alertNaN('Systolic Blood Pressure'); }\n\n\n}\n\n}"
+ }
+}

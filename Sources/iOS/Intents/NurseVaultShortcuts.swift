@@ -27,6 +27,10 @@ struct NurseVaultShortcuts: AppShortcutsProvider {
                     "Search \(.applicationName)",
                     "Search the references in \(.applicationName)",
                     "Look up references in \(.applicationName)",
+                    // Scope-interpolated (§A-R1): the AppEnum parameter is
+                    // interpolatable, the free-text query is not — Siri
+                    // prompts for the query once the scope is recognized.
+                    "Search \(\.$scope) in \(.applicationName)",
                 ],
             shortTitle: "Search References",
             systemImageName: "magnifyingglass"

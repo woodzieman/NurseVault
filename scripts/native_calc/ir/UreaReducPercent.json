@@ -1,0 +1,197 @@
+{
+ "file": "UreaReducPercent.htm",
+ "stem": "UreaReducPercent",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Urea_Pre_HD",
+   "label": "Urea Pre HD",
+   "unit_options": [
+    {
+     "value": "1000|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "0.0001|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Urea_Post_HD",
+   "label": "Urea Post HD",
+   "unit_options": [
+    {
+     "value": "1000|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "0.0001|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "PRU",
+   "label": "PRU",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Urea Reduction Percentage in Hemodialysis (PRU)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Urea Pre HD",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ],
+    [
+     "Urea Post HD",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "PRU",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "PRU = 100 * (UreaPreHD - UreaPostHD) / UreaPreHD"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Urea Reduction Percentage in Hemodialysis (PRU)",
+ "equation": "> PRU = 100 * (UreaPreHD - UreaPostHD) / UreaPreHD",
+ "fx_names": [
+  "UreaReducPercent_fx"
+ ],
+ "fx_name": "UreaReducPercent_fx",
+ "fx_body": "{\n\nwith(document.UreaReducPercent_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Urea_Pre_HD_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Urea_Pre_HD_unit.options[Urea_Pre_HD_unit.selectedIndex].value.split('|');\nUrea_Pre_HD = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Urea_Post_HD_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Urea_Post_HD_unit.options[Urea_Post_HD_unit.selectedIndex].value.split('|');\nUrea_Post_HD = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nPRU =  100 * (Urea_Pre_HD - Urea_Post_HD) / Urea_Pre_HD;\n\nunit_parts = PRU_unit.options[PRU_unit.selectedIndex].value.split('|');\nif (doCalc) PRU_param.value = fixDP((PRU - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.UreaReducPercent_form){\n\nif (Urea_Pre_HD_param.value && isNaN(Urea_Pre_HD_param.value)){ clrValue(Urea_Pre_HD_param); alertNaN('Urea Pre HD'); }\nif (Urea_Post_HD_param.value && isNaN(Urea_Post_HD_param.value)){ clrValue(Urea_Post_HD_param); alertNaN('Urea Post HD'); }\n\n\n}\n\n}"
+ }
+}

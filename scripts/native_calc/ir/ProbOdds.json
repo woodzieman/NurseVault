@@ -1,0 +1,120 @@
+{
+ "file": "ProbOdds.htm",
+ "stem": "ProbOdds",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Odds",
+   "label": "Odds",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Probability",
+   "label": "Probability",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": true
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Probability from Odds"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Odds",
+     "",
+     "% fraction ratio"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Probability",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Probability = Odds / (1 + Odds)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Probability from Odds",
+ "equation": "> Probability = Odds / (1 + Odds)",
+ "fx_names": [
+  "ProbOdds_fx"
+ ],
+ "fx_name": "ProbOdds_fx",
+ "fx_body": "{\n\nwith(document.ProbOdds_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Odds_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Odds_unit.options[Odds_unit.selectedIndex].value.split('|');\nOdds = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nProbability =  Odds / (1 + Odds);\n\nunit_parts = Probability_unit.options[Probability_unit.selectedIndex].value.split('|');\nif (doCalc) Probability_param.value = fixDP((Probability - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.ProbOdds_form){\n\nif (Odds_param.value && isNaN(Odds_param.value)){ clrValue(Odds_param); alertNaN('Odds'); }\n\n\n}\n\n}"
+ }
+}

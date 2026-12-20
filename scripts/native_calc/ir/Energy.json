@@ -1,0 +1,797 @@
+{
+ "file": "Energy.htm",
+ "stem": "Energy",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "from",
+   "label": "FROM",
+   "unit_options": [
+    {
+     "value": "Pull-Down|0|1|0",
+     "label": "Pull-Down",
+     "selected": true
+    },
+    {
+     "value": "barrel oil equiv.|101|6.12e+9|0|",
+     "label": "barrel oil equiv.",
+     "selected": false
+    },
+    {
+     "value": "billion electronvolt (GeV)|101|1.60217733e-10|0|",
+     "label": "billion electronvolt (GeV)",
+     "selected": false
+    },
+    {
+     "value": "British thermal unit (39.2\u00b0F)|101|1059.67|0|",
+     "label": "British thermal unit (39.2\u00b0F)",
+     "selected": false
+    },
+    {
+     "value": "British thermal unit (60\u00b0C)|101|1054.678|0|",
+     "label": "British thermal unit (60\u00b0C)",
+     "selected": false
+    },
+    {
+     "value": "British thermal unit (Gas ins. act reg.)|101|1054.615|0|",
+     "label": "British thermal unit (Gas ins. act reg.)",
+     "selected": false
+    },
+    {
+     "value": "British thermal unit (ISO/TC 12)|101|1055.06|0|",
+     "label": "British thermal unit (ISO/TC 12)",
+     "selected": false
+    },
+    {
+     "value": "British thermal unit (IST)|101|1055.05585262|0|",
+     "label": "British thermal unit (IST)",
+     "selected": false
+    },
+    {
+     "value": "British thermal unit (mean)|101|1055.87|0|",
+     "label": "British thermal unit (mean)",
+     "selected": false
+    },
+    {
+     "value": "British thermal unit (thermochem.)|101|1054.35|0|",
+     "label": "British thermal unit (thermochem.)",
+     "selected": false
+    },
+    {
+     "value": "British thermal unit (UK gas)|101|1054.76|0|",
+     "label": "British thermal unit (UK gas)",
+     "selected": false
+    },
+    {
+     "value": "calorie (15\u00b0C)|101|4.18550|0|",
+     "label": "calorie (15\u00b0C)",
+     "selected": false
+    },
+    {
+     "value": "calorie (20\u00b0C)|101|4.1819|0|",
+     "label": "calorie (20\u00b0C)",
+     "selected": false
+    },
+    {
+     "value": "calorie (4\u00b0C)|101|4.2045|0|",
+     "label": "calorie (4\u00b0C)",
+     "selected": false
+    },
+    {
+     "value": "calorie (IST)|101|4.18674|0|",
+     "label": "calorie (IST)",
+     "selected": false
+    },
+    {
+     "value": "calorie (mean)|101|4.19002|0|",
+     "label": "calorie (mean)",
+     "selected": false
+    },
+    {
+     "value": "calorie (thermochem.)|101|4.184|0|",
+     "label": "calorie (thermochem.)",
+     "selected": false
+    },
+    {
+     "value": "Celsius heat unit (15\u00b0C)|101|1899.1|0|",
+     "label": "Celsius heat unit (15\u00b0C)",
+     "selected": false
+    },
+    {
+     "value": "Celsius heat unit|101|1899.18|0|",
+     "label": "Celsius heat unit",
+     "selected": false
+    },
+    {
+     "value": "electronvolt|101|1.60217733e-19|0|",
+     "label": "electronvolt",
+     "selected": false
+    },
+    {
+     "value": "erg|101|1e-7|0|",
+     "label": "erg",
+     "selected": false
+    },
+    {
+     "value": "foot-pound-force (duty)|101|1.355817948|0|",
+     "label": "foot-pound-force (duty)",
+     "selected": false
+    },
+    {
+     "value": "foot-poundal|101|4.214011009e-2|0|",
+     "label": "foot-poundal",
+     "selected": false
+    },
+    {
+     "value": "frigorie|101|-4.1855e+3|0|",
+     "label": "frigorie",
+     "selected": false
+    },
+    {
+     "value": "hartree (u.a. of energy)|101|4.3597482e-18|0|",
+     "label": "hartree (u.a. of energy)",
+     "selected": false
+    },
+    {
+     "value": "joule (int.)|101|1.000165|0|",
+     "label": "joule (int.)",
+     "selected": false
+    },
+    {
+     "value": "joule|101|1|0|",
+     "label": "joule",
+     "selected": false
+    },
+    {
+     "value": "kilocalorie (therm.)|101|4184|0|",
+     "label": "kilocalorie (therm.)",
+     "selected": false
+    },
+    {
+     "value": "kilogram-force-metre|101|9.80665|0|",
+     "label": "kilogram-force-metre",
+     "selected": false
+    },
+    {
+     "value": "kiloton (TNT)|101|4.18e+18|0|",
+     "label": "kiloton (TNT)",
+     "selected": false
+    },
+    {
+     "value": "kilowatt-hour|101|3.6e+6|0|",
+     "label": "kilowatt-hour",
+     "selected": false
+    },
+    {
+     "value": "litre-atmosphere|101|101.625|0|",
+     "label": "litre-atmosphere",
+     "selected": false
+    },
+    {
+     "value": "megaton (TNT)|101|4.18e+21|0|",
+     "label": "megaton (TNT)",
+     "selected": false
+    },
+    {
+     "value": "pound centigrade unit (15\u00b0C)|101|1899.1|0|",
+     "label": "pound centigrade unit (15\u00b0C)",
+     "selected": false
+    },
+    {
+     "value": "prout|101|2.9638e-14|0|",
+     "label": "prout",
+     "selected": false
+    },
+    {
+     "value": "Q unit|101|1.055e+21|0|",
+     "label": "Q unit",
+     "selected": false
+    },
+    {
+     "value": "quad (quadrillion, Btu)|101|1.055055853e+18|0|",
+     "label": "quad (quadrillion, Btu)",
+     "selected": false
+    },
+    {
+     "value": "rydberg|101|2.1798741e-18|0|",
+     "label": "rydberg",
+     "selected": false
+    },
+    {
+     "value": "therm (EEG)|101|1.055055853e+8|0|",
+     "label": "therm (EEG)",
+     "selected": false
+    },
+    {
+     "value": "therm (US)|101|1.054804000e+8|0|",
+     "label": "therm (US)",
+     "selected": false
+    },
+    {
+     "value": "thermie (15\u00b0C)|101|4.1855e+6|0|",
+     "label": "thermie (15\u00b0C)",
+     "selected": false
+    },
+    {
+     "value": "ton coal equiv.|101|2.929e+8|0|",
+     "label": "ton coal equiv.",
+     "selected": false
+    },
+    {
+     "value": "ton oil equiv.|101|4.187e+8|0|",
+     "label": "ton oil equiv.",
+     "selected": false
+    },
+    {
+     "value": "0|0|1|0",
+     "label": "0|0|1|0",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "to",
+   "label": "TO",
+   "unit_options": [
+    {
+     "value": "Pull-Down|0|1|0",
+     "label": "Pull-Down",
+     "selected": true
+    },
+    {
+     "value": "barrel oil equiv.|101|6.12e+9|0|",
+     "label": "barrel oil equiv.",
+     "selected": false
+    },
+    {
+     "value": "billion electronvolt (GeV)|101|1.60217733e-10|0|",
+     "label": "billion electronvolt (GeV)",
+     "selected": false
+    },
+    {
+     "value": "British thermal unit (39.2\u00b0F)|101|1059.67|0|",
+     "label": "British thermal unit (39.2\u00b0F)",
+     "selected": false
+    },
+    {
+     "value": "British thermal unit (60\u00b0C)|101|1054.678|0|",
+     "label": "British thermal unit (60\u00b0C)",
+     "selected": false
+    },
+    {
+     "value": "British thermal unit (Gas ins. act reg.)|101|1054.615|0|",
+     "label": "British thermal unit (Gas ins. act reg.)",
+     "selected": false
+    },
+    {
+     "value": "British thermal unit (ISO/TC 12)|101|1055.06|0|",
+     "label": "British thermal unit (ISO/TC 12)",
+     "selected": false
+    },
+    {
+     "value": "British thermal unit (IST)|101|1055.05585262|0|",
+     "label": "British thermal unit (IST)",
+     "selected": false
+    },
+    {
+     "value": "British thermal unit (mean)|101|1055.87|0|",
+     "label": "British thermal unit (mean)",
+     "selected": false
+    },
+    {
+     "value": "British thermal unit (thermochem.)|101|1054.35|0|",
+     "label": "British thermal unit (thermochem.)",
+     "selected": false
+    },
+    {
+     "value": "British thermal unit (UK gas)|101|1054.76|0|",
+     "label": "British thermal unit (UK gas)",
+     "selected": false
+    },
+    {
+     "value": "calorie (15\u00b0C)|101|4.18550|0|",
+     "label": "calorie (15\u00b0C)",
+     "selected": false
+    },
+    {
+     "value": "calorie (20\u00b0C)|101|4.1819|0|",
+     "label": "calorie (20\u00b0C)",
+     "selected": false
+    },
+    {
+     "value": "calorie (4\u00b0C)|101|4.2045|0|",
+     "label": "calorie (4\u00b0C)",
+     "selected": false
+    },
+    {
+     "value": "calorie (IST)|101|4.18674|0|",
+     "label": "calorie (IST)",
+     "selected": false
+    },
+    {
+     "value": "calorie (mean)|101|4.19002|0|",
+     "label": "calorie (mean)",
+     "selected": false
+    },
+    {
+     "value": "calorie (thermochem.)|101|4.184|0|",
+     "label": "calorie (thermochem.)",
+     "selected": false
+    },
+    {
+     "value": "Celsius heat unit (15\u00b0C)|101|1899.1|0|",
+     "label": "Celsius heat unit (15\u00b0C)",
+     "selected": false
+    },
+    {
+     "value": "Celsius heat unit|101|1899.18|0|",
+     "label": "Celsius heat unit",
+     "selected": false
+    },
+    {
+     "value": "electronvolt|101|1.60217733e-19|0|",
+     "label": "electronvolt",
+     "selected": false
+    },
+    {
+     "value": "erg|101|1e-7|0|",
+     "label": "erg",
+     "selected": false
+    },
+    {
+     "value": "foot-pound-force (duty)|101|1.355817948|0|",
+     "label": "foot-pound-force (duty)",
+     "selected": false
+    },
+    {
+     "value": "foot-poundal|101|4.214011009e-2|0|",
+     "label": "foot-poundal",
+     "selected": false
+    },
+    {
+     "value": "frigorie|101|-4.1855e+3|0|",
+     "label": "frigorie",
+     "selected": false
+    },
+    {
+     "value": "hartree (u.a. of energy)|101|4.3597482e-18|0|",
+     "label": "hartree (u.a. of energy)",
+     "selected": false
+    },
+    {
+     "value": "joule (int.)|101|1.000165|0|",
+     "label": "joule (int.)",
+     "selected": false
+    },
+    {
+     "value": "joule|101|1|0|",
+     "label": "joule",
+     "selected": false
+    },
+    {
+     "value": "kilocalorie (therm.)|101|4184|0|",
+     "label": "kilocalorie (therm.)",
+     "selected": false
+    },
+    {
+     "value": "kilogram-force-metre|101|9.80665|0|",
+     "label": "kilogram-force-metre",
+     "selected": false
+    },
+    {
+     "value": "kiloton (TNT)|101|4.18e+18|0|",
+     "label": "kiloton (TNT)",
+     "selected": false
+    },
+    {
+     "value": "kilowatt-hour|101|3.6e+6|0|",
+     "label": "kilowatt-hour",
+     "selected": false
+    },
+    {
+     "value": "litre-atmosphere|101|101.625|0|",
+     "label": "litre-atmosphere",
+     "selected": false
+    },
+    {
+     "value": "megaton (TNT)|101|4.18e+21|0|",
+     "label": "megaton (TNT)",
+     "selected": false
+    },
+    {
+     "value": "pound centigrade unit (15\u00b0C)|101|1899.1|0|",
+     "label": "pound centigrade unit (15\u00b0C)",
+     "selected": false
+    },
+    {
+     "value": "prout|101|2.9638e-14|0|",
+     "label": "prout",
+     "selected": false
+    },
+    {
+     "value": "Q unit|101|1.055e+21|0|",
+     "label": "Q unit",
+     "selected": false
+    },
+    {
+     "value": "quad (quadrillion, Btu)|101|1.055055853e+18|0|",
+     "label": "quad (quadrillion, Btu)",
+     "selected": false
+    },
+    {
+     "value": "rydberg|101|2.1798741e-18|0|",
+     "label": "rydberg",
+     "selected": false
+    },
+    {
+     "value": "therm (EEG)|101|1.055055853e+8|0|",
+     "label": "therm (EEG)",
+     "selected": false
+    },
+    {
+     "value": "therm (US)|101|1.054804000e+8|0|",
+     "label": "therm (US)",
+     "selected": false
+    },
+    {
+     "value": "thermie (15\u00b0C)|101|4.1855e+6|0|",
+     "label": "thermie (15\u00b0C)",
+     "selected": false
+    },
+    {
+     "value": "ton coal equiv.|101|2.929e+8|0|",
+     "label": "ton coal equiv.",
+     "selected": false
+    },
+    {
+     "value": "ton oil equiv.|101|4.187e+8|0|",
+     "label": "ton oil equiv.",
+     "selected": false
+    },
+    {
+     "value": "0|0|1|0",
+     "label": "0|0|1|0",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Energy Unit Conversions"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "FROM",
+     "",
+     "Pull-Down barrel oil equiv. billion electronvolt (GeV) British thermal unit (39.2\u00b0F) British thermal unit (60\u00b0C) British thermal unit (Gas ins. act reg.) British thermal unit (ISO/TC 12) British thermal unit (IST) British thermal unit (mean) British thermal unit (thermochem.) British thermal unit (UK gas) calorie (15\u00b0C) calorie (20\u00b0C) calorie (4\u00b0C) calorie (IST) calorie (mean) calorie (thermochem.) Celsius heat unit (15\u00b0C) Celsius heat unit electronvolt erg foot-pound-force (duty) foot-poundal frigorie hartree (u.a. of energy) joule (int.) joule kilocalorie (therm.) kilogram-force-metre kiloton (TNT) kilowatt-hour litre-atmosphere megaton (TNT) pound centigrade unit (15\u00b0C) prout Q unit quad (quadrillion, Btu) rydberg therm (EEG) therm (US) thermie (15\u00b0C) ton coal equiv. ton oil equiv."
+    ],
+    [
+     "TO",
+     "",
+     "Pull-Down barrel oil equiv. billion electronvolt (GeV) British thermal unit (39.2\u00b0F) British thermal unit (60\u00b0C) British thermal unit (Gas ins. act reg.) British thermal unit (ISO/TC 12) British thermal unit (IST) British thermal unit (mean) British thermal unit (thermochem.) British thermal unit (UK gas) calorie (15\u00b0C) calorie (20\u00b0C) calorie (4\u00b0C) calorie (IST) calorie (mean) calorie (thermochem.) Celsius heat unit (15\u00b0C) Celsius heat unit electronvolt erg foot-pound-force (duty) foot-poundal frigorie hartree (u.a. of energy) joule (int.) joule kilocalorie (therm.) kilogram-force-metre kiloton (TNT) kilowatt-hour litre-atmosphere megaton (TNT) pound centigrade unit (15\u00b0C) prout Q unit quad (quadrillion, Btu) rydberg therm (EEG) therm (US) thermie (15\u00b0C) ton coal equiv. ton oil equiv."
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "barrel oil equiv.",
+     "X",
+     "6.12e+9",
+     "=",
+     "joule"
+    ],
+    [
+     "billion electronvolt (GeV)",
+     "X",
+     "1.60217733e-10",
+     "=",
+     "joule"
+    ],
+    [
+     "British thermal unit (39.2\u00b0F)",
+     "X",
+     "1059.67",
+     "=",
+     "joule"
+    ],
+    [
+     "British thermal unit (60\u00b0C)",
+     "X",
+     "1054.678",
+     "=",
+     "joule"
+    ],
+    [
+     "British thermal unit (Gas ins. act reg.)",
+     "X",
+     "1054.615",
+     "=",
+     "joule"
+    ],
+    [
+     "British thermal unit (ISO/TC 12)",
+     "X",
+     "1055.06",
+     "=",
+     "joule"
+    ],
+    [
+     "British thermal unit (IST)",
+     "X",
+     "1055.05585262",
+     "=",
+     "joule"
+    ],
+    [
+     "British thermal unit (mean)",
+     "X",
+     "1055.87",
+     "=",
+     "joule"
+    ],
+    [
+     "British thermal unit (thermochem.)",
+     "X",
+     "1054.35",
+     "=",
+     "joule"
+    ],
+    [
+     "British thermal unit (UK gas)",
+     "X",
+     "1054.76",
+     "=",
+     "joule"
+    ],
+    [
+     "calorie (15\u00b0C)",
+     "X",
+     "4.18550",
+     "=",
+     "joule"
+    ],
+    [
+     "calorie (20\u00b0C)",
+     "X",
+     "4.1819",
+     "=",
+     "joule"
+    ],
+    [
+     "calorie (4\u00b0C)",
+     "X",
+     "4.2045",
+     "=",
+     "joule"
+    ],
+    [
+     "calorie (IST)",
+     "X",
+     "4.18674",
+     "=",
+     "joule"
+    ],
+    [
+     "calorie (mean)",
+     "X",
+     "4.19002",
+     "=",
+     "joule"
+    ],
+    [
+     "calorie (thermochem.)",
+     "X",
+     "4.184",
+     "=",
+     "joule"
+    ],
+    [
+     "Celsius heat unit (15\u00b0C)",
+     "X",
+     "1899.1",
+     "=",
+     "joule"
+    ],
+    [
+     "Celsius heat unit",
+     "X",
+     "1899.18",
+     "=",
+     "joule"
+    ],
+    [
+     "electronvolt",
+     "X",
+     "1.60217733e-19",
+     "=",
+     "joule"
+    ],
+    [
+     "erg",
+     "X",
+     "1e-7",
+     "=",
+     "joule"
+    ],
+    [
+     "foot-pound-force (duty)",
+     "X",
+     "1.355817948",
+     "=",
+     "joule"
+    ],
+    [
+     "foot-poundal",
+     "X",
+     "4.214011009e-2",
+     "=",
+     "joule"
+    ],
+    [
+     "frigorie",
+     "X",
+     "-4.1855e+3",
+     "=",
+     "joule"
+    ],
+    [
+     "hartree (u.a. of energy)",
+     "X",
+     "4.3597482e-18",
+     "=",
+     "joule"
+    ],
+    [
+     "joule (int.)",
+     "X",
+     "1.000165",
+     "=",
+     "joule"
+    ],
+    [
+     "kilocalorie (therm.)",
+     "X",
+     "4184",
+     "=",
+     "joule"
+    ],
+    [
+     "kilogram-force-metre",
+     "X",
+     "9.80665",
+     "=",
+     "joule"
+    ],
+    [
+     "kiloton (TNT)",
+     "X",
+     "4.18e+18",
+     "=",
+     "joule"
+    ],
+    [
+     "kilowatt-hour",
+     "X",
+     "3.6e+6",
+     "=",
+     "joule"
+    ],
+    [
+     "litre-atmosphere",
+     "X",
+     "101.625",
+     "=",
+     "joule"
+    ],
+    [
+     "megaton (TNT)",
+     "X",
+     "4.18e+21",
+     "=",
+     "joule"
+    ],
+    [
+     "pound centigrade unit (15\u00b0C)",
+     "X",
+     "1899.1",
+     "=",
+     "joule"
+    ],
+    [
+     "prout",
+     "X",
+     "2.9638e-14",
+     "=",
+     "joule"
+    ],
+    [
+     "Q unit",
+     "X",
+     "1.055e+21",
+     "=",
+     "joule"
+    ],
+    [
+     "quad (quadrillion, Btu)",
+     "X",
+     "1.055055853e+18",
+     "=",
+     "joule"
+    ],
+    [
+     "rydberg",
+     "X",
+     "2.1798741e-18",
+     "=",
+     "joule"
+    ],
+    [
+     "therm (EEG)",
+     "X",
+     "1.055055853e+8",
+     "=",
+     "joule"
+    ],
+    [
+     "therm (US)",
+     "X",
+     "1.054804000e+8",
+     "=",
+     "joule"
+    ],
+    [
+     "thermie (15\u00b0C)",
+     "X",
+     "4.1855e+6",
+     "=",
+     "joule"
+    ],
+    [
+     "ton coal equiv.",
+     "X",
+     "2.929e+8",
+     "=",
+     "joule"
+    ],
+    [
+     "ton oil equiv.",
+     "X",
+     "4.187e+8",
+     "=",
+     "joule"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Energy Unit Conversions",
+ "fx_names": [],
+ "fx_name": null,
+ "helpers": {
+  "unitConvert": "{\nwith (document.Energy_form){\n\nif (to_unit.selectedIndex + from_unit.selectedIndex == 0) return;\n\nif (from_param.value > ''){\nunitcode = from_unit.options[from_unit.selectedIndex].value;\ncodeparts = unitcode.split('|');\nfromtype = codeparts[1];\nfrommult = parseFloat(codeparts[2]);\nfromadd = parseFloat(codeparts[3]);\n\nunitcode = to_unit.options[to_unit.selectedIndex].value;\ncodeparts = unitcode.split('|');\ntotype = codeparts[1];\ntomult = parseFloat(codeparts[2]);\ntoadd = parseFloat(codeparts[3]);\n\nfromvalue = parseFloat(from_param.value);\ntovalue = ((fromvalue * frommult + fromadd) - toadd) / tomult;\nshowToValue();\n}}}",
+  "showToValue": "{\nwith (document.Energy_form){\nto_param.value = fixDP(tovalue, dp);\n}}",
+  "setDecPts": "{\nwith (document.Energy_form){\ndp = decpts.options[decpts.selectedIndex].text;\nunitConvert();\n}}"
+ }
+}

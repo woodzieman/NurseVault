@@ -1,0 +1,303 @@
+{
+ "file": "HyponatremiaCorrection.htm",
+ "stem": "HyponatremiaCorrection",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Serum_Na_Change_Per_Hr",
+   "label": "Serum Na Change Per Hr",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L/hr",
+     "label": "mEq/L/hr",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Serum_Na",
+   "label": "Serum Na",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Weight",
+   "label": "Weight",
+   "unit_options": [
+    {
+     "value": "0.001|0|gm",
+     "label": "gm",
+     "selected": false
+    },
+    {
+     "value": "1|0|kg",
+     "label": "kg",
+     "selected": true
+    },
+    {
+     "value": "0.45359237|0|lb",
+     "label": "lb",
+     "selected": false
+    },
+    {
+     "value": "1e-06|0|mg",
+     "label": "mg",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "IV_K",
+   "label": "IV K",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Water_Fract_radio",
+   "id": "Water_Fract",
+   "label": "Water Fract",
+   "options": [
+    {
+     "value": "Child",
+     "score": "0.6",
+     "label": "Child"
+    },
+    {
+     "value": "Adult Female",
+     "score": "0.5",
+     "label": "Adult Female"
+    },
+    {
+     "value": "Elderly Female",
+     "score": "0.45",
+     "label": "Elderly Female"
+    },
+    {
+     "value": "Adult Male",
+     "score": "0.6",
+     "label": "Adult Male"
+    },
+    {
+     "value": "Elderly Male",
+     "score": "0.5",
+     "label": "Elderly Male"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "IV_Na_radio",
+   "id": "IV_Na",
+   "label": "IV Na",
+   "options": [
+    {
+     "value": "5% NaCl",
+     "score": "855",
+     "label": "5% NaCl"
+    },
+    {
+     "value": "3% NaCl",
+     "score": "513",
+     "label": "3% NaCl"
+    },
+    {
+     "value": "0.9% NaCl (Normal Saline)",
+     "score": "154",
+     "label": "0"
+    },
+    {
+     "value": "Ringer Lactate (Includes 4 mEq/L K+)",
+     "score": "134",
+     "label": "Ringer Lactate (Includes 4 mEq/L K+)"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Infusate_Rate",
+   "label": "Infusate Rate",
+   "unit_options": [
+    {
+     "value": "59999.999988|0|L/min",
+     "label": "L/min",
+     "selected": false
+    },
+    {
+     "value": "3599999.99928|0|L/sec",
+     "label": "L/sec",
+     "selected": false
+    },
+    {
+     "value": "1|0|mL/hr",
+     "label": "mL/hr",
+     "selected": true
+    },
+    {
+     "value": "59.999999988|0|mL/min",
+     "label": "mL/min",
+     "selected": false
+    },
+    {
+     "value": "3599.99999928|0|mL/sec",
+     "label": "mL/sec",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Serum_Na_Change_Per_Liter",
+   "label": "Serum Na Change Per Liter",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Hyponatremia Correction Infusate Rate"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Serum Na Change Per Hr",
+     "",
+     "mEq/L/hr"
+    ],
+    [
+     "Serum Na",
+     "",
+     "mEq/L"
+    ],
+    [
+     "Water Fract",
+     "Child (0.6)"
+    ],
+    [
+     "",
+     "Adult Female (0.5)"
+    ],
+    [
+     "",
+     "Elderly Female (0.45)"
+    ],
+    [
+     "",
+     "Adult Male (0.6)"
+    ],
+    [
+     "",
+     "Elderly Male (0.5)"
+    ],
+    [
+     "Weight",
+     "",
+     "gm kg lb mg"
+    ],
+    [
+     "IV Na",
+     "5% NaCl (855)"
+    ],
+    [
+     "",
+     "3% NaCl (513)"
+    ],
+    [
+     "",
+     "0.9% NaCl (Normal Saline) (154)"
+    ],
+    [
+     "",
+     "Ringer Lactate (Includes 4 mEq/L K+) (134)"
+    ],
+    [
+     "IV K",
+     "",
+     "mEq/L"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Infusate Rate",
+     "",
+     "L/min L/sec mL/hr mL/min mL/sec"
+    ],
+    [
+     "Serum Na Change Per Liter",
+     "",
+     "mEq/L"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "InfusateRate = (1000 * SerumNaChangePerHr * ((WaterFract * Weight) + 1)) / (IVNa + IVK - SerumNa)"
+    ],
+    [
+     "SerumNaChangePerLiter = (IVNa + IVK - SerumNa) / ((WaterFract * Weight) + 1)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Hyponatremia Correction Infusate Rate",
+ "equation": "> InfusateRate = (1000 * SerumNaChangePerHr * ((WaterFract * Weight) + 1)) / (IVNa + IVK - SerumNa) SerumNaChangePerLiter = (IVNa + IVK - SerumNa) / ((WaterFract * Weight) + 1)",
+ "fx_names": [
+  "HyponatremiaCorrection_fx"
+ ],
+ "fx_name": "HyponatremiaCorrection_fx",
+ "fx_body": "{\n\nwith(document.HyponatremiaCorrection_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Serum_Na_Change_Per_Hr_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Serum_Na_Change_Per_Hr_unit.options[Serum_Na_Change_Per_Hr_unit.selectedIndex].value.split('|');\nSerum_Na_Change_Per_Hr = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Serum_Na_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Serum_Na_unit.options[Serum_Na_unit.selectedIndex].value.split('|');\nSerum_Na = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nrbchk = false;\nif (Water_Fract_radio[0].checked){ rbchk = true; Water_Fract = 0.6;  }\nif (Water_Fract_radio[1].checked){ rbchk = true; Water_Fract = 0.5;  }\nif (Water_Fract_radio[2].checked){ rbchk = true; Water_Fract = 0.45;  }\nif (Water_Fract_radio[3].checked){ rbchk = true; Water_Fract = 0.6;  }\nif (Water_Fract_radio[4].checked){ rbchk = true; Water_Fract = 0.5;  }\nif (!rbchk) doCalc = false;\nparam_value = parseFloat(Weight_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Weight_unit.options[Weight_unit.selectedIndex].value.split('|');\nWeight = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nrbchk = false;\nif (IV_Na_radio[0].checked){ rbchk = true; IV_Na = 855;  }\nif (IV_Na_radio[1].checked){ rbchk = true; IV_Na = 513;  }\nif (IV_Na_radio[2].checked){ rbchk = true; IV_Na = 154;  }\nif (IV_Na_radio[3].checked){ rbchk = true; IV_Na = 134;  }\nif (!rbchk) doCalc = false;\nparam_value = parseFloat(IV_K_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = IV_K_unit.options[IV_K_unit.selectedIndex].value.split('|');\nIV_K = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nInfusate_Rate =  (1000 * Serum_Na_Change_Per_Hr * ((Water_Fract * Weight) + 1)) / (IV_Na + IV_K - Serum_Na);\n\nunit_parts = Infusate_Rate_unit.options[Infusate_Rate_unit.selectedIndex].value.split('|');\nif (doCalc) Infusate_Rate_param.value = fixDP((Infusate_Rate - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nSerum_Na_Change_Per_Liter =  (IV_Na + IV_K - Serum_Na) / ((Water_Fract * Weight) + 1);\n\nunit_parts = Serum_Na_Change_Per_Liter_unit.options[Serum_Na_Change_Per_Liter_unit.selectedIndex].value.split('|');\nif (doCalc) Serum_Na_Change_Per_Liter_param.value = fixDP((Serum_Na_Change_Per_Liter - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.HyponatremiaCorrection_form){\n\nif (Serum_Na_Change_Per_Hr_param.value && isNaN(Serum_Na_Change_Per_Hr_param.value)){ clrValue(Serum_Na_Change_Per_Hr_param); alertNaN('Serum Na Change Per Hr'); }\nif (Serum_Na_Change_Per_Hr_param.value && (Serum_Na_Change_Per_Hr < (0 - 0.00001))) {\nSerum_Na_Change_Per_Hr = 0;\nclrValue(Serum_Na_Change_Per_Hr_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Serum Na Change Per Hr is 0 mEq/L/hr.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Serum_Na_Change_Per_Hr_param.value && Serum_Na_Change_Per_Hr > 2) {\nclrValue(Serum_Na_Change_Per_Hr_param);\nclrResults();\nSerum_Na_Change_Per_Hr = 0;\ndoCalc = false;\n alert(\"The maximum value for Serum Na Change Per Hr is 2 mEq/L/hr.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Serum_Na_param.value && isNaN(Serum_Na_param.value)){ clrValue(Serum_Na_param); alertNaN('Serum Na'); }\nif (Weight_param.value && isNaN(Weight_param.value)){ clrValue(Weight_param); alertNaN('Weight'); }\nif (IV_K_param.value && isNaN(IV_K_param.value)){ clrValue(IV_K_param); alertNaN('IV K'); }\n\n\n}\n\n}"
+ }
+}

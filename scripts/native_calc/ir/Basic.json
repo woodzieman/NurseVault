@@ -1,0 +1,2134 @@
+{
+ "file": "Basic.htm",
+ "stem": "Basic",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "from",
+   "label": "FROM",
+   "unit_options": [
+    {
+     "value": "Pull-Down|0|1|0",
+     "label": "Pull-Down",
+     "selected": true
+    },
+    {
+     "value": "#|0|1|0|",
+     "label": "#",
+     "selected": false
+    },
+    {
+     "value": "$|42|1|0|",
+     "label": "$",
+     "selected": false
+    },
+    {
+     "value": "%O2|23|1|0|",
+     "label": "%O2",
+     "selected": false
+    },
+    {
+     "value": "%|6|1|0|",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "/mm^3|19|1|0|",
+     "label": "/mm^3",
+     "selected": false
+    },
+    {
+     "value": "10^12/L|15|1|0|",
+     "label": "10^12/L",
+     "selected": false
+    },
+    {
+     "value": "10^3/microL|37|1|0|",
+     "label": "10^3/microL",
+     "selected": false
+    },
+    {
+     "value": "10^3/mm^3|58|1|0|",
+     "label": "10^3/mm^3",
+     "selected": false
+    },
+    {
+     "value": "10^9/L|39|1|0|",
+     "label": "10^9/L",
+     "selected": false
+    },
+    {
+     "value": "atm|10|101325|0|",
+     "label": "atm",
+     "selected": false
+    },
+    {
+     "value": "bar|10|1e5|0|",
+     "label": "bar",
+     "selected": false
+    },
+    {
+     "value": "beats/min|38|1|0|",
+     "label": "beats/min",
+     "selected": false
+    },
+    {
+     "value": "bpm|26|1|0|",
+     "label": "bpm",
+     "selected": false
+    },
+    {
+     "value": "breaths/min|36|1|0|",
+     "label": "breaths/min",
+     "selected": false
+    },
+    {
+     "value": "centimeters|49|.01|0|",
+     "label": "centimeters",
+     "selected": false
+    },
+    {
+     "value": "cents|42|.01|0|",
+     "label": "cents",
+     "selected": false
+    },
+    {
+     "value": "cmH2O|10|98.06653543307087|0|",
+     "label": "cmH2O",
+     "selected": false
+    },
+    {
+     "value": "cmHg|10|1333.22|0|",
+     "label": "cmHg",
+     "selected": false
+    },
+    {
+     "value": "cm^2|14|1|0|",
+     "label": "cm^2",
+     "selected": false
+    },
+    {
+     "value": "cm|9|.01|0|",
+     "label": "cm",
+     "selected": false
+    },
+    {
+     "value": "days|48|86400|0|",
+     "label": "days",
+     "selected": false
+    },
+    {
+     "value": "degC|7|1|0|",
+     "label": "degC",
+     "selected": false
+    },
+    {
+     "value": "degF|7|.555555555555556|-17.77777777777778|",
+     "label": "degF",
+     "selected": false
+    },
+    {
+     "value": "dyn-sec-cm-5|18|1|0|",
+     "label": "dyn-sec-cm-5",
+     "selected": false
+    },
+    {
+     "value": "eq|16|1|0|",
+     "label": "eq",
+     "selected": false
+    },
+    {
+     "value": "fL|8|1e-15|0|",
+     "label": "fL",
+     "selected": false
+    },
+    {
+     "value": "fractionO2|23|100|0|",
+     "label": "fractionO2",
+     "selected": false
+    },
+    {
+     "value": "fraction|6|100|0|",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "ftH2O|10|2989.068|0|",
+     "label": "ftH2O",
+     "selected": false
+    },
+    {
+     "value": "ft|9|.3048|0|",
+     "label": "ft",
+     "selected": false
+    },
+    {
+     "value": "g/dL_Alb|30|10|0|",
+     "label": "g/dL_Alb",
+     "selected": false
+    },
+    {
+     "value": "g/dL|2|1000|0|",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "g/L_Alb|30|1|0|",
+     "label": "g/L_Alb",
+     "selected": false
+    },
+    {
+     "value": "gallon|57|3.785411784|0|",
+     "label": "gallon",
+     "selected": false
+    },
+    {
+     "value": "gm/day|35|1000|0|",
+     "label": "gm/day",
+     "selected": false
+    },
+    {
+     "value": "gm/day|44|1|0|",
+     "label": "gm/day",
+     "selected": false
+    },
+    {
+     "value": "gm/dL|2|1000|0|",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "gm/kg/day|20|1|0|",
+     "label": "gm/kg/day",
+     "selected": false
+    },
+    {
+     "value": "gm/kg|54|1000000|0|",
+     "label": "gm/kg",
+     "selected": false
+    },
+    {
+     "value": "gm/L|2|100|0|",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "gm/sqcm|10|98.06653543307087|0|",
+     "label": "gm/sqcm",
+     "selected": false
+    },
+    {
+     "value": "gm_BUN|53|35.714|0|",
+     "label": "gm_BUN",
+     "selected": false
+    },
+    {
+     "value": "gm|1|1|0|",
+     "label": "gm",
+     "selected": false
+    },
+    {
+     "value": "hrs|48|3600|0|",
+     "label": "hrs",
+     "selected": false
+    },
+    {
+     "value": "hr|3|3600|0|",
+     "label": "hr",
+     "selected": false
+    },
+    {
+     "value": "inches|49|.0254|0|",
+     "label": "inches",
+     "selected": false
+    },
+    {
+     "value": "index|0|1|0|",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "inH2O|10|249.089|0|",
+     "label": "inH2O",
+     "selected": false
+    },
+    {
+     "value": "inHg|10|3386.39|0|",
+     "label": "inHg",
+     "selected": false
+    },
+    {
+     "value": "in|9|.0254|0|",
+     "label": "in",
+     "selected": false
+    },
+    {
+     "value": "IU/L|40|1|0|",
+     "label": "IU/L",
+     "selected": false
+    },
+    {
+     "value": "kcal/day|17|1|0|",
+     "label": "kcal/day",
+     "selected": false
+    },
+    {
+     "value": "kg|1|1000|0|",
+     "label": "kg",
+     "selected": false
+    },
+    {
+     "value": "kilograms|50|1000|0|",
+     "label": "kilograms",
+     "selected": false
+    },
+    {
+     "value": "km/hr|13|.2777777777777778|0|",
+     "label": "km/hr",
+     "selected": false
+    },
+    {
+     "value": "km/sec|13|1000|0|",
+     "label": "km/sec",
+     "selected": false
+    },
+    {
+     "value": "knots|13|.514444|0|",
+     "label": "knots",
+     "selected": false
+    },
+    {
+     "value": "kPa|10|1000|0|",
+     "label": "kPa",
+     "selected": false
+    },
+    {
+     "value": "L/min|4|1000|0|",
+     "label": "L/min",
+     "selected": false
+    },
+    {
+     "value": "L/sec|4|60000|0|",
+     "label": "L/sec",
+     "selected": false
+    },
+    {
+     "value": "lb|1|453.59237|0|",
+     "label": "lb",
+     "selected": false
+    },
+    {
+     "value": "Liter|57|1|0|",
+     "label": "Liter",
+     "selected": false
+    },
+    {
+     "value": "litresO2|23|3|21|",
+     "label": "litresO2",
+     "selected": false
+    },
+    {
+     "value": "L|8|1|0|",
+     "label": "L",
+     "selected": false
+    },
+    {
+     "value": "m/sec|13|1|0|",
+     "label": "m/sec",
+     "selected": false
+    },
+    {
+     "value": "mbar|10|100|0|",
+     "label": "mbar",
+     "selected": false
+    },
+    {
+     "value": "mcg/dL|2|.001|0|",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "mcg/kg|54|1|0|",
+     "label": "mcg/kg",
+     "selected": false
+    },
+    {
+     "value": "mcgm/mL|41|1|0|",
+     "label": "mcgm/mL",
+     "selected": false
+    },
+    {
+     "value": "mcmol/L_Bili|34|1|0|",
+     "label": "mcmol/L_Bili",
+     "selected": false
+    },
+    {
+     "value": "mcmol/L_Cr|27|1|0|",
+     "label": "mcmol/L_Cr",
+     "selected": false
+    },
+    {
+     "value": "mEq/L/hr|25|1|0|",
+     "label": "mEq/L/hr",
+     "selected": false
+    },
+    {
+     "value": "mEq/L_Na|32|1|0|",
+     "label": "mEq/L_Na",
+     "selected": false
+    },
+    {
+     "value": "meq/L|59|1|0|",
+     "label": "meq/L",
+     "selected": false
+    },
+    {
+     "value": "mEq/L|5|.1|0|",
+     "label": "mEq/L",
+     "selected": false
+    },
+    {
+     "value": "mEq|16|.001|0|",
+     "label": "mEq",
+     "selected": false
+    },
+    {
+     "value": "mg%_Bili|34|17.1|0|",
+     "label": "mg%_Bili",
+     "selected": false
+    },
+    {
+     "value": "mg%_Cr|27|88.4|0|",
+     "label": "mg%_Cr",
+     "selected": false
+    },
+    {
+     "value": "mg%|2|1|0|",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "mg/day|35|1|0|",
+     "label": "mg/day",
+     "selected": false
+    },
+    {
+     "value": "mg/dL_Bili|34|17.1|0|",
+     "label": "mg/dL_Bili",
+     "selected": false
+    },
+    {
+     "value": "mg/dL_BUN|29|0.357|0|",
+     "label": "mg/dL_BUN",
+     "selected": false
+    },
+    {
+     "value": "mg/dL_Ca|31|0.25|0|",
+     "label": "mg/dL_Ca",
+     "selected": false
+    },
+    {
+     "value": "mg/dL_Chol|55|0.02586|0|",
+     "label": "mg/dL_Chol",
+     "selected": false
+    },
+    {
+     "value": "mg/dL_Cr|27|88.4|0|",
+     "label": "mg/dL_Cr",
+     "selected": false
+    },
+    {
+     "value": "mg/dL_Glu|28|0.0555|0|",
+     "label": "mg/dL_Glu",
+     "selected": false
+    },
+    {
+     "value": "mg/dL_HDL|56|0.02586|0|",
+     "label": "mg/dL_HDL",
+     "selected": false
+    },
+    {
+     "value": "mg/dL|2|1|0|",
+     "label": "mg/dL",
+     "selected": false
+    },
+    {
+     "value": "mg/kg|54|1000|0|",
+     "label": "mg/kg",
+     "selected": false
+    },
+    {
+     "value": "mg/mL|2|100|0|",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "mg|1|.001|0|",
+     "label": "mg",
+     "selected": false
+    },
+    {
+     "value": "micm|9|1e-6|0|",
+     "label": "micm",
+     "selected": false
+    },
+    {
+     "value": "miles/hr|13|.44704|0|",
+     "label": "miles/hr",
+     "selected": false
+    },
+    {
+     "value": "miles/sec|13|1609.344|0|",
+     "label": "miles/sec",
+     "selected": false
+    },
+    {
+     "value": "million/mm^3|19|1e6|0|",
+     "label": "million/mm^3",
+     "selected": false
+    },
+    {
+     "value": "mins|48|60|0|",
+     "label": "mins",
+     "selected": false
+    },
+    {
+     "value": "min|3|60|0|",
+     "label": "min",
+     "selected": false
+    },
+    {
+     "value": "mIU/mL|46|1|0|",
+     "label": "mIU/mL",
+     "selected": false
+    },
+    {
+     "value": "mL/dL|47|1|0|",
+     "label": "mL/dL",
+     "selected": false
+    },
+    {
+     "value": "mL/hr|4|.01666666667|0|",
+     "label": "mL/hr",
+     "selected": false
+    },
+    {
+     "value": "mL/L|47|.1|0|",
+     "label": "mL/L",
+     "selected": false
+    },
+    {
+     "value": "mL/min|4|1|0|",
+     "label": "mL/min",
+     "selected": false
+    },
+    {
+     "value": "mL/sec|4|60|0|",
+     "label": "mL/sec",
+     "selected": false
+    },
+    {
+     "value": "mL/sqm|22|1|0|",
+     "label": "mL/sqm",
+     "selected": false
+    },
+    {
+     "value": "mL|8|.001|0|",
+     "label": "mL",
+     "selected": false
+    },
+    {
+     "value": "mm/hr|45|1|0|",
+     "label": "mm/hr",
+     "selected": false
+    },
+    {
+     "value": "mmHg|10|133.322|0|",
+     "label": "mmHg",
+     "selected": false
+    },
+    {
+     "value": "mmol/L_BUN|29|1|0|",
+     "label": "mmol/L_BUN",
+     "selected": false
+    },
+    {
+     "value": "mmol/L_Ca|31|1|0|",
+     "label": "mmol/L_Ca",
+     "selected": false
+    },
+    {
+     "value": "mmol/L_Chol|55|1|0|",
+     "label": "mmol/L_Chol",
+     "selected": false
+    },
+    {
+     "value": "mmol/L_Glu|28|1|0|",
+     "label": "mmol/L_Glu",
+     "selected": false
+    },
+    {
+     "value": "mmol/L_HDL|56|1|0|",
+     "label": "mmol/L_HDL",
+     "selected": false
+    },
+    {
+     "value": "mmol/L_Na|32|1|0|",
+     "label": "mmol/L_Na",
+     "selected": false
+    },
+    {
+     "value": "mmol/L|33|1|0|",
+     "label": "mmol/L",
+     "selected": false
+    },
+    {
+     "value": "mmol_BUN|53|1|0|",
+     "label": "mmol_BUN",
+     "selected": false
+    },
+    {
+     "value": "mm|9|.001|0|",
+     "label": "mm",
+     "selected": false
+    },
+    {
+     "value": "months|43|1|0|",
+     "label": "months",
+     "selected": false
+    },
+    {
+     "value": "mOsm/dL|11|10|0|",
+     "label": "mOsm/dL",
+     "selected": false
+    },
+    {
+     "value": "mOsm/kg|11|1|0|",
+     "label": "mOsm/kg",
+     "selected": false
+    },
+    {
+     "value": "mo|52|1|0|",
+     "label": "mo",
+     "selected": false
+    },
+    {
+     "value": "m|9|1|0|",
+     "label": "m",
+     "selected": false
+    },
+    {
+     "value": "ng/kg/min|24|1|0|",
+     "label": "ng/kg/min",
+     "selected": false
+    },
+    {
+     "value": "ng/mL|2|.0001|0|",
+     "label": "ng/mL",
+     "selected": false
+    },
+    {
+     "value": "nm|9|1e-9|0|",
+     "label": "nm",
+     "selected": false
+    },
+    {
+     "value": "none|0|1|0|",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "number|0|1|0|",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "Pascal|10|1|0|",
+     "label": "Pascal",
+     "selected": false
+    },
+    {
+     "value": "pg|51|1|0|",
+     "label": "pg",
+     "selected": false
+    },
+    {
+     "value": "ph|12|1|0|",
+     "label": "ph",
+     "selected": false
+    },
+    {
+     "value": "points|0|1|0|",
+     "label": "points",
+     "selected": false
+    },
+    {
+     "value": "pounds|50|453.59237|0|",
+     "label": "pounds",
+     "selected": false
+    },
+    {
+     "value": "psi|10|6894.76|0|",
+     "label": "psi",
+     "selected": false
+    },
+    {
+     "value": "ratio|6|100|0|",
+     "label": "ratio",
+     "selected": false
+    },
+    {
+     "value": "score|0|1|0|",
+     "label": "score",
+     "selected": false
+    },
+    {
+     "value": "secs|48|1|0|",
+     "label": "secs",
+     "selected": false
+    },
+    {
+     "value": "sec|3|1|0|",
+     "label": "sec",
+     "selected": false
+    },
+    {
+     "value": "sqcm|14|1|0|",
+     "label": "sqcm",
+     "selected": false
+    },
+    {
+     "value": "sqm|14|10000|0|",
+     "label": "sqm",
+     "selected": false
+    },
+    {
+     "value": "sqrcm|14|1|0|",
+     "label": "sqrcm",
+     "selected": false
+    },
+    {
+     "value": "sqrm|14|10000|0|",
+     "label": "sqrm",
+     "selected": false
+    },
+    {
+     "value": "torr|10|133.322|0|",
+     "label": "torr",
+     "selected": false
+    },
+    {
+     "value": "u/L|21|1|0|",
+     "label": "u/L",
+     "selected": false
+    },
+    {
+     "value": "Vol%|47|1|0|",
+     "label": "Vol%",
+     "selected": false
+    },
+    {
+     "value": "weeks|48|604800|0|",
+     "label": "weeks",
+     "selected": false
+    },
+    {
+     "value": "yd|9|.9144|0|",
+     "label": "yd",
+     "selected": false
+    },
+    {
+     "value": "years|43|12|0|",
+     "label": "years",
+     "selected": false
+    },
+    {
+     "value": "yr|52|12|0|",
+     "label": "yr",
+     "selected": false
+    },
+    {
+     "value": "0|0|1|0",
+     "label": "0|0|1|0",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "to",
+   "label": "TO",
+   "unit_options": [
+    {
+     "value": "Pull-Down|0|1|0",
+     "label": "Pull-Down",
+     "selected": true
+    },
+    {
+     "value": "#|0|1|0|",
+     "label": "#",
+     "selected": false
+    },
+    {
+     "value": "$|42|1|0|",
+     "label": "$",
+     "selected": false
+    },
+    {
+     "value": "%O2|23|1|0|",
+     "label": "%O2",
+     "selected": false
+    },
+    {
+     "value": "%|6|1|0|",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "/mm^3|19|1|0|",
+     "label": "/mm^3",
+     "selected": false
+    },
+    {
+     "value": "10^12/L|15|1|0|",
+     "label": "10^12/L",
+     "selected": false
+    },
+    {
+     "value": "10^3/microL|37|1|0|",
+     "label": "10^3/microL",
+     "selected": false
+    },
+    {
+     "value": "10^3/mm^3|58|1|0|",
+     "label": "10^3/mm^3",
+     "selected": false
+    },
+    {
+     "value": "10^9/L|39|1|0|",
+     "label": "10^9/L",
+     "selected": false
+    },
+    {
+     "value": "atm|10|101325|0|",
+     "label": "atm",
+     "selected": false
+    },
+    {
+     "value": "bar|10|1e5|0|",
+     "label": "bar",
+     "selected": false
+    },
+    {
+     "value": "beats/min|38|1|0|",
+     "label": "beats/min",
+     "selected": false
+    },
+    {
+     "value": "bpm|26|1|0|",
+     "label": "bpm",
+     "selected": false
+    },
+    {
+     "value": "breaths/min|36|1|0|",
+     "label": "breaths/min",
+     "selected": false
+    },
+    {
+     "value": "centimeters|49|.01|0|",
+     "label": "centimeters",
+     "selected": false
+    },
+    {
+     "value": "cents|42|.01|0|",
+     "label": "cents",
+     "selected": false
+    },
+    {
+     "value": "cmH2O|10|98.06653543307087|0|",
+     "label": "cmH2O",
+     "selected": false
+    },
+    {
+     "value": "cmHg|10|1333.22|0|",
+     "label": "cmHg",
+     "selected": false
+    },
+    {
+     "value": "cm^2|14|1|0|",
+     "label": "cm^2",
+     "selected": false
+    },
+    {
+     "value": "cm|9|.01|0|",
+     "label": "cm",
+     "selected": false
+    },
+    {
+     "value": "days|48|86400|0|",
+     "label": "days",
+     "selected": false
+    },
+    {
+     "value": "degC|7|1|0|",
+     "label": "degC",
+     "selected": false
+    },
+    {
+     "value": "degF|7|.555555555555556|-17.77777777777778|",
+     "label": "degF",
+     "selected": false
+    },
+    {
+     "value": "dyn-sec-cm-5|18|1|0|",
+     "label": "dyn-sec-cm-5",
+     "selected": false
+    },
+    {
+     "value": "eq|16|1|0|",
+     "label": "eq",
+     "selected": false
+    },
+    {
+     "value": "fL|8|1e-15|0|",
+     "label": "fL",
+     "selected": false
+    },
+    {
+     "value": "fractionO2|23|100|0|",
+     "label": "fractionO2",
+     "selected": false
+    },
+    {
+     "value": "fraction|6|100|0|",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "ftH2O|10|2989.068|0|",
+     "label": "ftH2O",
+     "selected": false
+    },
+    {
+     "value": "ft|9|.3048|0|",
+     "label": "ft",
+     "selected": false
+    },
+    {
+     "value": "g/dL_Alb|30|10|0|",
+     "label": "g/dL_Alb",
+     "selected": false
+    },
+    {
+     "value": "g/dL|2|1000|0|",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "g/L_Alb|30|1|0|",
+     "label": "g/L_Alb",
+     "selected": false
+    },
+    {
+     "value": "gallon|57|3.785411784|0|",
+     "label": "gallon",
+     "selected": false
+    },
+    {
+     "value": "gm/day|35|1000|0|",
+     "label": "gm/day",
+     "selected": false
+    },
+    {
+     "value": "gm/day|44|1|0|",
+     "label": "gm/day",
+     "selected": false
+    },
+    {
+     "value": "gm/dL|2|1000|0|",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "gm/kg/day|20|1|0|",
+     "label": "gm/kg/day",
+     "selected": false
+    },
+    {
+     "value": "gm/kg|54|1000000|0|",
+     "label": "gm/kg",
+     "selected": false
+    },
+    {
+     "value": "gm/L|2|100|0|",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "gm/sqcm|10|98.06653543307087|0|",
+     "label": "gm/sqcm",
+     "selected": false
+    },
+    {
+     "value": "gm_BUN|53|35.714|0|",
+     "label": "gm_BUN",
+     "selected": false
+    },
+    {
+     "value": "gm|1|1|0|",
+     "label": "gm",
+     "selected": false
+    },
+    {
+     "value": "hrs|48|3600|0|",
+     "label": "hrs",
+     "selected": false
+    },
+    {
+     "value": "hr|3|3600|0|",
+     "label": "hr",
+     "selected": false
+    },
+    {
+     "value": "inches|49|.0254|0|",
+     "label": "inches",
+     "selected": false
+    },
+    {
+     "value": "index|0|1|0|",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "inH2O|10|249.089|0|",
+     "label": "inH2O",
+     "selected": false
+    },
+    {
+     "value": "inHg|10|3386.39|0|",
+     "label": "inHg",
+     "selected": false
+    },
+    {
+     "value": "in|9|.0254|0|",
+     "label": "in",
+     "selected": false
+    },
+    {
+     "value": "IU/L|40|1|0|",
+     "label": "IU/L",
+     "selected": false
+    },
+    {
+     "value": "kcal/day|17|1|0|",
+     "label": "kcal/day",
+     "selected": false
+    },
+    {
+     "value": "kg|1|1000|0|",
+     "label": "kg",
+     "selected": false
+    },
+    {
+     "value": "kilograms|50|1000|0|",
+     "label": "kilograms",
+     "selected": false
+    },
+    {
+     "value": "km/hr|13|.2777777777777778|0|",
+     "label": "km/hr",
+     "selected": false
+    },
+    {
+     "value": "km/sec|13|1000|0|",
+     "label": "km/sec",
+     "selected": false
+    },
+    {
+     "value": "knots|13|.514444|0|",
+     "label": "knots",
+     "selected": false
+    },
+    {
+     "value": "kPa|10|1000|0|",
+     "label": "kPa",
+     "selected": false
+    },
+    {
+     "value": "L/min|4|1000|0|",
+     "label": "L/min",
+     "selected": false
+    },
+    {
+     "value": "L/sec|4|60000|0|",
+     "label": "L/sec",
+     "selected": false
+    },
+    {
+     "value": "lb|1|453.59237|0|",
+     "label": "lb",
+     "selected": false
+    },
+    {
+     "value": "Liter|57|1|0|",
+     "label": "Liter",
+     "selected": false
+    },
+    {
+     "value": "litresO2|23|3|21|",
+     "label": "litresO2",
+     "selected": false
+    },
+    {
+     "value": "L|8|1|0|",
+     "label": "L",
+     "selected": false
+    },
+    {
+     "value": "m/sec|13|1|0|",
+     "label": "m/sec",
+     "selected": false
+    },
+    {
+     "value": "mbar|10|100|0|",
+     "label": "mbar",
+     "selected": false
+    },
+    {
+     "value": "mcg/dL|2|.001|0|",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "mcg/kg|54|1|0|",
+     "label": "mcg/kg",
+     "selected": false
+    },
+    {
+     "value": "mcgm/mL|41|1|0|",
+     "label": "mcgm/mL",
+     "selected": false
+    },
+    {
+     "value": "mcmol/L_Bili|34|1|0|",
+     "label": "mcmol/L_Bili",
+     "selected": false
+    },
+    {
+     "value": "mcmol/L_Cr|27|1|0|",
+     "label": "mcmol/L_Cr",
+     "selected": false
+    },
+    {
+     "value": "mEq/L/hr|25|1|0|",
+     "label": "mEq/L/hr",
+     "selected": false
+    },
+    {
+     "value": "mEq/L_Na|32|1|0|",
+     "label": "mEq/L_Na",
+     "selected": false
+    },
+    {
+     "value": "meq/L|59|1|0|",
+     "label": "meq/L",
+     "selected": false
+    },
+    {
+     "value": "mEq/L|5|.1|0|",
+     "label": "mEq/L",
+     "selected": false
+    },
+    {
+     "value": "mEq|16|.001|0|",
+     "label": "mEq",
+     "selected": false
+    },
+    {
+     "value": "mg%_Bili|34|17.1|0|",
+     "label": "mg%_Bili",
+     "selected": false
+    },
+    {
+     "value": "mg%_Cr|27|88.4|0|",
+     "label": "mg%_Cr",
+     "selected": false
+    },
+    {
+     "value": "mg%|2|1|0|",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "mg/day|35|1|0|",
+     "label": "mg/day",
+     "selected": false
+    },
+    {
+     "value": "mg/dL_Bili|34|17.1|0|",
+     "label": "mg/dL_Bili",
+     "selected": false
+    },
+    {
+     "value": "mg/dL_BUN|29|0.357|0|",
+     "label": "mg/dL_BUN",
+     "selected": false
+    },
+    {
+     "value": "mg/dL_Ca|31|0.25|0|",
+     "label": "mg/dL_Ca",
+     "selected": false
+    },
+    {
+     "value": "mg/dL_Chol|55|0.02586|0|",
+     "label": "mg/dL_Chol",
+     "selected": false
+    },
+    {
+     "value": "mg/dL_Cr|27|88.4|0|",
+     "label": "mg/dL_Cr",
+     "selected": false
+    },
+    {
+     "value": "mg/dL_Glu|28|0.0555|0|",
+     "label": "mg/dL_Glu",
+     "selected": false
+    },
+    {
+     "value": "mg/dL_HDL|56|0.02586|0|",
+     "label": "mg/dL_HDL",
+     "selected": false
+    },
+    {
+     "value": "mg/dL|2|1|0|",
+     "label": "mg/dL",
+     "selected": false
+    },
+    {
+     "value": "mg/kg|54|1000|0|",
+     "label": "mg/kg",
+     "selected": false
+    },
+    {
+     "value": "mg/mL|2|100|0|",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "mg|1|.001|0|",
+     "label": "mg",
+     "selected": false
+    },
+    {
+     "value": "micm|9|1e-6|0|",
+     "label": "micm",
+     "selected": false
+    },
+    {
+     "value": "miles/hr|13|.44704|0|",
+     "label": "miles/hr",
+     "selected": false
+    },
+    {
+     "value": "miles/sec|13|1609.344|0|",
+     "label": "miles/sec",
+     "selected": false
+    },
+    {
+     "value": "million/mm^3|19|1e6|0|",
+     "label": "million/mm^3",
+     "selected": false
+    },
+    {
+     "value": "mins|48|60|0|",
+     "label": "mins",
+     "selected": false
+    },
+    {
+     "value": "min|3|60|0|",
+     "label": "min",
+     "selected": false
+    },
+    {
+     "value": "mIU/mL|46|1|0|",
+     "label": "mIU/mL",
+     "selected": false
+    },
+    {
+     "value": "mL/dL|47|1|0|",
+     "label": "mL/dL",
+     "selected": false
+    },
+    {
+     "value": "mL/hr|4|.01666666667|0|",
+     "label": "mL/hr",
+     "selected": false
+    },
+    {
+     "value": "mL/L|47|.1|0|",
+     "label": "mL/L",
+     "selected": false
+    },
+    {
+     "value": "mL/min|4|1|0|",
+     "label": "mL/min",
+     "selected": false
+    },
+    {
+     "value": "mL/sec|4|60|0|",
+     "label": "mL/sec",
+     "selected": false
+    },
+    {
+     "value": "mL/sqm|22|1|0|",
+     "label": "mL/sqm",
+     "selected": false
+    },
+    {
+     "value": "mL|8|.001|0|",
+     "label": "mL",
+     "selected": false
+    },
+    {
+     "value": "mm/hr|45|1|0|",
+     "label": "mm/hr",
+     "selected": false
+    },
+    {
+     "value": "mmHg|10|133.322|0|",
+     "label": "mmHg",
+     "selected": false
+    },
+    {
+     "value": "mmol/L_BUN|29|1|0|",
+     "label": "mmol/L_BUN",
+     "selected": false
+    },
+    {
+     "value": "mmol/L_Ca|31|1|0|",
+     "label": "mmol/L_Ca",
+     "selected": false
+    },
+    {
+     "value": "mmol/L_Chol|55|1|0|",
+     "label": "mmol/L_Chol",
+     "selected": false
+    },
+    {
+     "value": "mmol/L_Glu|28|1|0|",
+     "label": "mmol/L_Glu",
+     "selected": false
+    },
+    {
+     "value": "mmol/L_HDL|56|1|0|",
+     "label": "mmol/L_HDL",
+     "selected": false
+    },
+    {
+     "value": "mmol/L_Na|32|1|0|",
+     "label": "mmol/L_Na",
+     "selected": false
+    },
+    {
+     "value": "mmol/L|33|1|0|",
+     "label": "mmol/L",
+     "selected": false
+    },
+    {
+     "value": "mmol_BUN|53|1|0|",
+     "label": "mmol_BUN",
+     "selected": false
+    },
+    {
+     "value": "mm|9|.001|0|",
+     "label": "mm",
+     "selected": false
+    },
+    {
+     "value": "months|43|1|0|",
+     "label": "months",
+     "selected": false
+    },
+    {
+     "value": "mOsm/dL|11|10|0|",
+     "label": "mOsm/dL",
+     "selected": false
+    },
+    {
+     "value": "mOsm/kg|11|1|0|",
+     "label": "mOsm/kg",
+     "selected": false
+    },
+    {
+     "value": "mo|52|1|0|",
+     "label": "mo",
+     "selected": false
+    },
+    {
+     "value": "m|9|1|0|",
+     "label": "m",
+     "selected": false
+    },
+    {
+     "value": "ng/kg/min|24|1|0|",
+     "label": "ng/kg/min",
+     "selected": false
+    },
+    {
+     "value": "ng/mL|2|.0001|0|",
+     "label": "ng/mL",
+     "selected": false
+    },
+    {
+     "value": "nm|9|1e-9|0|",
+     "label": "nm",
+     "selected": false
+    },
+    {
+     "value": "none|0|1|0|",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "number|0|1|0|",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "Pascal|10|1|0|",
+     "label": "Pascal",
+     "selected": false
+    },
+    {
+     "value": "pg|51|1|0|",
+     "label": "pg",
+     "selected": false
+    },
+    {
+     "value": "ph|12|1|0|",
+     "label": "ph",
+     "selected": false
+    },
+    {
+     "value": "points|0|1|0|",
+     "label": "points",
+     "selected": false
+    },
+    {
+     "value": "pounds|50|453.59237|0|",
+     "label": "pounds",
+     "selected": false
+    },
+    {
+     "value": "psi|10|6894.76|0|",
+     "label": "psi",
+     "selected": false
+    },
+    {
+     "value": "ratio|6|100|0|",
+     "label": "ratio",
+     "selected": false
+    },
+    {
+     "value": "score|0|1|0|",
+     "label": "score",
+     "selected": false
+    },
+    {
+     "value": "secs|48|1|0|",
+     "label": "secs",
+     "selected": false
+    },
+    {
+     "value": "sec|3|1|0|",
+     "label": "sec",
+     "selected": false
+    },
+    {
+     "value": "sqcm|14|1|0|",
+     "label": "sqcm",
+     "selected": false
+    },
+    {
+     "value": "sqm|14|10000|0|",
+     "label": "sqm",
+     "selected": false
+    },
+    {
+     "value": "sqrcm|14|1|0|",
+     "label": "sqrcm",
+     "selected": false
+    },
+    {
+     "value": "sqrm|14|10000|0|",
+     "label": "sqrm",
+     "selected": false
+    },
+    {
+     "value": "torr|10|133.322|0|",
+     "label": "torr",
+     "selected": false
+    },
+    {
+     "value": "u/L|21|1|0|",
+     "label": "u/L",
+     "selected": false
+    },
+    {
+     "value": "Vol%|47|1|0|",
+     "label": "Vol%",
+     "selected": false
+    },
+    {
+     "value": "weeks|48|604800|0|",
+     "label": "weeks",
+     "selected": false
+    },
+    {
+     "value": "yd|9|.9144|0|",
+     "label": "yd",
+     "selected": false
+    },
+    {
+     "value": "years|43|12|0|",
+     "label": "years",
+     "selected": false
+    },
+    {
+     "value": "yr|52|12|0|",
+     "label": "yr",
+     "selected": false
+    },
+    {
+     "value": "0|0|1|0",
+     "label": "0|0|1|0",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Basic Unit Coversions"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "FROM",
+     "",
+     "Pull-Down # $ %O2 % /mm^3 10^12/L 10^3/microL 10^3/mm^3 10^9/L atm bar beats/min bpm breaths/min centimeters cents cmH2O cmHg cm^2 cm days degC degF dyn-sec-cm-5 eq fL fractionO2 fraction ftH2O ft g/dL_Alb g/dL g/L_Alb gallon gm/day gm/day gm/dL gm/kg/day gm/kg gm/L gm/sqcm gm_BUN gm hrs hr inches index inH2O inHg in IU/L kcal/day kg kilograms km/hr km/sec knots kPa L/min L/sec lb Liter litresO2 L m/sec mbar mcg/dL mcg/kg mcgm/mL mcmol/L_Bili mcmol/L_Cr mEq/L/hr mEq/L_Na meq/L mEq/L mEq mg%_Bili mg%_Cr mg% mg/day mg/dL_Bili mg/dL_BUN mg/dL_Ca mg/dL_Chol mg/dL_Cr mg/dL_Glu mg/dL_HDL mg/dL mg/kg mg/mL mg micm miles/hr miles/sec million/mm^3 mins min mIU/mL mL/dL mL/hr mL/L mL/min mL/sec mL/sqm mL mm/hr mmHg mmol/L_BUN mmol/L_Ca mmol/L_Chol mmol/L_Glu mmol/L_HDL mmol/L_Na mmol/L mmol_BUN mm months mOsm/dL mOsm/kg mo m ng/kg/min ng/mL nm none number Pascal pg ph points pounds psi ratio score secs sec sqcm sqm sqrcm sqrm torr u/L Vol% weeks yd years yr"
+    ],
+    [
+     "TO",
+     "",
+     "Pull-Down # $ %O2 % /mm^3 10^12/L 10^3/microL 10^3/mm^3 10^9/L atm bar beats/min bpm breaths/min centimeters cents cmH2O cmHg cm^2 cm days degC degF dyn-sec-cm-5 eq fL fractionO2 fraction ftH2O ft g/dL_Alb g/dL g/L_Alb gallon gm/day gm/day gm/dL gm/kg/day gm/kg gm/L gm/sqcm gm_BUN gm hrs hr inches index inH2O inHg in IU/L kcal/day kg kilograms km/hr km/sec knots kPa L/min L/sec lb Liter litresO2 L m/sec mbar mcg/dL mcg/kg mcgm/mL mcmol/L_Bili mcmol/L_Cr mEq/L/hr mEq/L_Na meq/L mEq/L mEq mg%_Bili mg%_Cr mg% mg/day mg/dL_Bili mg/dL_BUN mg/dL_Ca mg/dL_Chol mg/dL_Cr mg/dL_Glu mg/dL_HDL mg/dL mg/kg mg/mL mg micm miles/hr miles/sec million/mm^3 mins min mIU/mL mL/dL mL/hr mL/L mL/min mL/sec mL/sqm mL mm/hr mmHg mmol/L_BUN mmol/L_Ca mmol/L_Chol mmol/L_Glu mmol/L_HDL mmol/L_Na mmol/L mmol_BUN mm months mOsm/dL mOsm/kg mo m ng/kg/min ng/mL nm none number Pascal pg ph points pounds psi ratio score secs sec sqcm sqm sqrcm sqrm torr u/L Vol% weeks yd years yr"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "atm",
+     "X",
+     "101325",
+     "=",
+     ""
+    ],
+    [
+     "bar",
+     "X",
+     "1e5",
+     "=",
+     ""
+    ],
+    [
+     "centimeters",
+     "X",
+     ".01",
+     "=",
+     ""
+    ],
+    [
+     "cents",
+     "X",
+     ".01",
+     "=",
+     ""
+    ],
+    [
+     "cmH2O",
+     "X",
+     "98.06653543307087",
+     "=",
+     ""
+    ],
+    [
+     "cmHg",
+     "X",
+     "1333.22",
+     "=",
+     ""
+    ],
+    [
+     "cm",
+     "X",
+     ".01",
+     "=",
+     ""
+    ],
+    [
+     "days",
+     "X",
+     "86400",
+     "=",
+     ""
+    ],
+    [
+     "degF",
+     "X",
+     ".555555555555556",
+     "=",
+     "degC"
+    ],
+    [
+     "fL",
+     "X",
+     "1e-15",
+     "=",
+     ""
+    ],
+    [
+     "fractionO2",
+     "X",
+     "100",
+     "=",
+     ""
+    ],
+    [
+     "fraction",
+     "X",
+     "100",
+     "=",
+     ""
+    ],
+    [
+     "ftH2O",
+     "X",
+     "2989.068",
+     "=",
+     ""
+    ],
+    [
+     "ft",
+     "X",
+     ".3048",
+     "=",
+     ""
+    ],
+    [
+     "g/dL_Alb",
+     "X",
+     "10",
+     "=",
+     ""
+    ],
+    [
+     "g/dL",
+     "X",
+     "1000",
+     "=",
+     ""
+    ],
+    [
+     "gallon",
+     "X",
+     "3.785411784",
+     "=",
+     ""
+    ],
+    [
+     "gm/day",
+     "X",
+     "1000",
+     "=",
+     ""
+    ],
+    [
+     "gm/dL",
+     "X",
+     "1000",
+     "=",
+     ""
+    ],
+    [
+     "gm/kg",
+     "X",
+     "1000000",
+     "=",
+     ""
+    ],
+    [
+     "gm/L",
+     "X",
+     "100",
+     "=",
+     ""
+    ],
+    [
+     "gm/sqcm",
+     "X",
+     "98.06653543307087",
+     "=",
+     ""
+    ],
+    [
+     "gm_BUN",
+     "X",
+     "35.714",
+     "=",
+     ""
+    ],
+    [
+     "hrs",
+     "X",
+     "3600",
+     "=",
+     ""
+    ],
+    [
+     "hr",
+     "X",
+     "3600",
+     "=",
+     ""
+    ],
+    [
+     "inches",
+     "X",
+     ".0254",
+     "=",
+     ""
+    ],
+    [
+     "inH2O",
+     "X",
+     "249.089",
+     "=",
+     ""
+    ],
+    [
+     "inHg",
+     "X",
+     "3386.39",
+     "=",
+     ""
+    ],
+    [
+     "in",
+     "X",
+     ".0254",
+     "=",
+     ""
+    ],
+    [
+     "kg",
+     "X",
+     "1000",
+     "=",
+     ""
+    ],
+    [
+     "kilograms",
+     "X",
+     "1000",
+     "=",
+     ""
+    ],
+    [
+     "km/hr",
+     "X",
+     ".2777777777777778",
+     "=",
+     ""
+    ],
+    [
+     "km/sec",
+     "X",
+     "1000",
+     "=",
+     ""
+    ],
+    [
+     "knots",
+     "X",
+     ".514444",
+     "=",
+     ""
+    ],
+    [
+     "kPa",
+     "X",
+     "1000",
+     "=",
+     ""
+    ],
+    [
+     "L/min",
+     "X",
+     "1000",
+     "=",
+     ""
+    ],
+    [
+     "L/sec",
+     "X",
+     "60000",
+     "=",
+     ""
+    ],
+    [
+     "lb",
+     "X",
+     "453.59237",
+     "=",
+     ""
+    ],
+    [
+     "litresO2",
+     "X",
+     "3",
+     "=",
+     ""
+    ],
+    [
+     "mbar",
+     "X",
+     "100",
+     "=",
+     ""
+    ],
+    [
+     "mcg/dL",
+     "X",
+     ".001",
+     "=",
+     ""
+    ],
+    [
+     "mEq/L",
+     "X",
+     ".1",
+     "=",
+     ""
+    ],
+    [
+     "mEq",
+     "X",
+     ".001",
+     "=",
+     ""
+    ],
+    [
+     "mg%_Bili",
+     "X",
+     "17.1",
+     "=",
+     ""
+    ],
+    [
+     "mg%_Cr",
+     "X",
+     "88.4",
+     "=",
+     ""
+    ],
+    [
+     "mg/dL_Bili",
+     "X",
+     "17.1",
+     "=",
+     ""
+    ],
+    [
+     "mg/dL_BUN",
+     "X",
+     "0.357",
+     "=",
+     ""
+    ],
+    [
+     "mg/dL_Ca",
+     "X",
+     "0.25",
+     "=",
+     ""
+    ],
+    [
+     "mg/dL_Chol",
+     "X",
+     "0.02586",
+     "=",
+     ""
+    ],
+    [
+     "mg/dL_Cr",
+     "X",
+     "88.4",
+     "=",
+     ""
+    ],
+    [
+     "mg/dL_Glu",
+     "X",
+     "0.0555",
+     "=",
+     ""
+    ],
+    [
+     "mg/dL_HDL",
+     "X",
+     "0.02586",
+     "=",
+     ""
+    ],
+    [
+     "mg/kg",
+     "X",
+     "1000",
+     "=",
+     ""
+    ],
+    [
+     "mg/mL",
+     "X",
+     "100",
+     "=",
+     ""
+    ],
+    [
+     "mg",
+     "X",
+     ".001",
+     "=",
+     ""
+    ],
+    [
+     "micm",
+     "X",
+     "1e-6",
+     "=",
+     ""
+    ],
+    [
+     "miles/hr",
+     "X",
+     ".44704",
+     "=",
+     ""
+    ],
+    [
+     "miles/sec",
+     "X",
+     "1609.344",
+     "=",
+     ""
+    ],
+    [
+     "million/mm^3",
+     "X",
+     "1e6",
+     "=",
+     ""
+    ],
+    [
+     "mins",
+     "X",
+     "60",
+     "=",
+     ""
+    ],
+    [
+     "min",
+     "X",
+     "60",
+     "=",
+     ""
+    ],
+    [
+     "mL/hr",
+     "X",
+     ".01666666667",
+     "=",
+     ""
+    ],
+    [
+     "mL/L",
+     "X",
+     ".1",
+     "=",
+     ""
+    ],
+    [
+     "mL/sec",
+     "X",
+     "60",
+     "=",
+     "mL/min"
+    ],
+    [
+     "mL",
+     "X",
+     ".001",
+     "=",
+     ""
+    ],
+    [
+     "mmHg",
+     "X",
+     "133.322",
+     "=",
+     ""
+    ],
+    [
+     "mm",
+     "X",
+     ".001",
+     "=",
+     ""
+    ],
+    [
+     "mOsm/dL",
+     "X",
+     "10",
+     "=",
+     "mOsm/kg"
+    ],
+    [
+     "ng/mL",
+     "X",
+     ".0001",
+     "=",
+     ""
+    ],
+    [
+     "nm",
+     "X",
+     "1e-9",
+     "=",
+     ""
+    ],
+    [
+     "number",
+     "X",
+     "1",
+     "=",
+     "none"
+    ],
+    [
+     "pounds",
+     "X",
+     "453.59237",
+     "=",
+     ""
+    ],
+    [
+     "psi",
+     "X",
+     "6894.76",
+     "=",
+     ""
+    ],
+    [
+     "ratio",
+     "X",
+     "100",
+     "=",
+     ""
+    ],
+    [
+     "sqm",
+     "X",
+     "10000",
+     "=",
+     "sqcm"
+    ],
+    [
+     "sqrcm",
+     "X",
+     "1",
+     "=",
+     "sqcm"
+    ],
+    [
+     "sqrm",
+     "X",
+     "10000",
+     "=",
+     "sqcm"
+    ],
+    [
+     "torr",
+     "X",
+     "133.322",
+     "=",
+     ""
+    ],
+    [
+     "weeks",
+     "X",
+     "604800",
+     "=",
+     ""
+    ],
+    [
+     "yd",
+     "X",
+     ".9144",
+     "=",
+     ""
+    ],
+    [
+     "years",
+     "X",
+     "12",
+     "=",
+     ""
+    ],
+    [
+     "yr",
+     "X",
+     "12",
+     "=",
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Basic Unit Coversions",
+ "fx_names": [],
+ "fx_name": null,
+ "helpers": {
+  "unitConvert": "{\nwith (document.Basic_form){\n\nif (to_unit.selectedIndex + from_unit.selectedIndex == 0) return;\n\nif (from_param.value > ''){\nunitcode = from_unit.options[from_unit.selectedIndex].value;\ncodeparts = unitcode.split('|');\nfromtype = codeparts[1];\nfrommult = parseFloat(codeparts[2]);\nfromadd = parseFloat(codeparts[3]);\n\nunitcode = to_unit.options[to_unit.selectedIndex].value;\ncodeparts = unitcode.split('|');\ntotype = codeparts[1];\ntomult = parseFloat(codeparts[2]);\ntoadd = parseFloat(codeparts[3]);\n\nfromvalue = parseFloat(from_param.value);\ntovalue = ((fromvalue * frommult + fromadd) - toadd) / tomult;\nshowToValue();\n}}}",
+  "showToValue": "{\nwith (document.Basic_form){\nto_param.value = fixDP(tovalue, dp);\n}}",
+  "setDecPts": "{\nwith (document.Basic_form){\ndp = decpts.options[decpts.selectedIndex].text;\nunitConvert();\n}}"
+ }
+}

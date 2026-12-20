@@ -1,0 +1,179 @@
+{
+ "file": "SodiumDeficit.htm",
+ "stem": "SodiumDeficit",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Normal_Wgt",
+   "label": "Normal Wgt",
+   "unit_options": [
+    {
+     "value": "0.001|0|gm",
+     "label": "gm",
+     "selected": false
+    },
+    {
+     "value": "1|0|kg",
+     "label": "kg",
+     "selected": true
+    },
+    {
+     "value": "0.45359237|0|lb",
+     "label": "lb",
+     "selected": false
+    },
+    {
+     "value": "1e-06|0|mg",
+     "label": "mg",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Serum_Na",
+   "label": "Serum Na",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L_Na",
+     "label": "mEq/L",
+     "selected": true
+    },
+    {
+     "value": "1|0|mmol/L_Na",
+     "label": "mmol/L",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Desired_Na",
+   "label": "Desired Na",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L_Na",
+     "label": "mEq/L",
+     "selected": true
+    },
+    {
+     "value": "1|0|mmol/L_Na",
+     "label": "mmol/L",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Sex_radio",
+   "id": "Sex",
+   "label": "Sex",
+   "options": [
+    {
+     "value": "Female",
+     "score": "0.5",
+     "label": "Female"
+    },
+    {
+     "value": "Male",
+     "score": "0.6",
+     "label": "Male"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Na_Deficit",
+   "label": "Na Deficit",
+   "unit_options": []
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Sodium Deficit in Hyponatremia"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Sex",
+     "Female (0.5)"
+    ],
+    [
+     "",
+     "Male (0.6)"
+    ],
+    [
+     "Normal Wgt",
+     "",
+     "gm kg lb mg"
+    ],
+    [
+     "Serum Na",
+     "",
+     "mEq/L mmol/L"
+    ],
+    [
+     "Desired Na",
+     "",
+     "mEq/L mmol/L"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Na Deficit",
+     "",
+     "mEq_Na"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "NaDeficit = Sex * NormalWgt * (DesiredNa - SerumNa)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Sodium Deficit in Hyponatremia",
+ "equation": "> NaDeficit = Sex * NormalWgt * (DesiredNa - SerumNa)",
+ "fx_names": [
+  "SodiumDeficit_fx"
+ ],
+ "fx_name": "SodiumDeficit_fx",
+ "fx_body": "{\n\nwith(document.SodiumDeficit_form){\n\n\ndoCalc = true;\nrbchk = false;\nif (Sex_radio[0].checked){ rbchk = true; Sex = 0.5;  }\nif (Sex_radio[1].checked){ rbchk = true; Sex = 0.6;  }\nif (!rbchk) doCalc = false;\nparam_value = parseFloat(Normal_Wgt_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Normal_Wgt_unit.options[Normal_Wgt_unit.selectedIndex].value.split('|');\nNormal_Wgt = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Serum_Na_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Serum_Na_unit.options[Serum_Na_unit.selectedIndex].value.split('|');\nSerum_Na = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Desired_Na_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Desired_Na_unit.options[Desired_Na_unit.selectedIndex].value.split('|');\nDesired_Na = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nNa_Deficit =  Sex * Normal_Wgt * (Desired_Na - Serum_Na);\n\nif (doCalc) Na_Deficit_param.value = fixDP(Na_Deficit, dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.SodiumDeficit_form){\n\nif (Normal_Wgt_param.value && isNaN(Normal_Wgt_param.value)){ clrValue(Normal_Wgt_param); alertNaN('Normal Wgt'); }\nif (Serum_Na_param.value && isNaN(Serum_Na_param.value)){ clrValue(Serum_Na_param); alertNaN('Serum Na'); }\nif (Desired_Na_param.value && isNaN(Desired_Na_param.value)){ clrValue(Desired_Na_param); alertNaN('Desired Na'); }\n\n\n}\n\n}"
+ }
+}

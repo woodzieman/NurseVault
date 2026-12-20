@@ -1,0 +1,121 @@
+{
+ "file": "AbsEoCount.htm",
+ "stem": "AbsEoCount",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "WBC",
+   "label": "WBC",
+   "unit_options": [
+    {
+     "value": "1000|0|cells x 10^9/L",
+     "label": "cells x 10^9/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|cells/microL",
+     "label": "cells/microL",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Eosinophils",
+   "label": "Eosinophils",
+   "unit_options": []
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Absolute_Eosinophil_Count",
+   "label": "Absolute Eosinophil Count",
+   "unit_options": [
+    {
+     "value": "1000|0|cells x 10^9/L",
+     "label": "cells x 10^9/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|cells/microL",
+     "label": "cells/microL",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Absolute Eosinophil Count"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "WBC",
+     "",
+     "cells x 10^9/L cells/microL"
+    ],
+    [
+     "Eosinophils",
+     "",
+     "percent"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Absolute Eosinophil Count",
+     "",
+     "cells x 10^9/L cells/microL"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "AbsoluteEosinophilCount = WBC * Eosinophils / 100"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Absolute Eosinophil Count",
+ "equation": "> AbsoluteEosinophilCount = WBC * Eosinophils / 100",
+ "fx_names": [
+  "AbsEoCount_fx"
+ ],
+ "fx_name": "AbsEoCount_fx",
+ "fx_body": "{\n\nwith(document.AbsEoCount_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(WBC_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = WBC_unit.options[WBC_unit.selectedIndex].value.split('|');\nWBC = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Eosinophils_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nEosinophils = param_value;\ndp = decpts.options[decpts.selectedIndex].text;\nAbsolute_Eosinophil_Count =  WBC * Eosinophils / 100;\n\nunit_parts = Absolute_Eosinophil_Count_unit.options[Absolute_Eosinophil_Count_unit.selectedIndex].value.split('|');\nif (doCalc) Absolute_Eosinophil_Count_param.value = fixDP((Absolute_Eosinophil_Count - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.AbsEoCount_form){\n\nif (WBC_param.value && isNaN(WBC_param.value)){ clrValue(WBC_param); alertNaN('WBC'); }\nif (Eosinophils_param.value && isNaN(Eosinophils_param.value)){ clrValue(Eosinophils_param); alertNaN('Eosinophils'); }\nif (Eosinophils_param.value && (Eosinophils < (0 - 0.00001))) {\nEosinophils = 0;\nclrValue(Eosinophils_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Eosinophils is 0 percent.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Eosinophils_param.value && Eosinophils > 100) {\nclrValue(Eosinophils_param);\nclrResults();\nEosinophils = 0;\ndoCalc = false;\n alert(\"The maximum value for Eosinophils is 100 percent.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

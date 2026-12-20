@@ -1,0 +1,865 @@
+{
+ "file": "maggic.htm",
+ "stem": "maggic",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Age",
+   "label": "Age",
+   "unit_options": [
+    {
+     "value": "0.0833333333333333|0|mo",
+     "label": "mo",
+     "selected": false
+    },
+    {
+     "value": "1|0|yr",
+     "label": "yr",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Ejection_Fraction",
+   "label": "Ejection Fraction",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|percent",
+     "label": "percent",
+     "selected": false
+    },
+    {
+     "value": "100|0|rate",
+     "label": "rate",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Systolic_Blood_Pressure",
+   "label": "Systolic Blood Pressure",
+   "unit_options": [
+    {
+     "value": "0.00750063755419211|0|Pascal",
+     "label": "Pascal",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|cmH2O",
+     "label": "cmH2O",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|cm[H2O]",
+     "label": "cm[H2O]",
+     "selected": false
+    },
+    {
+     "value": "1|0|mm/Hg",
+     "label": "mm/Hg",
+     "selected": false
+    },
+    {
+     "value": "1|0|mmHg",
+     "label": "mmHg",
+     "selected": true
+    },
+    {
+     "value": "1|0|mm[Hg]",
+     "label": "mm[Hg]",
+     "selected": false
+    },
+    {
+     "value": "1|0|torr",
+     "label": "torr",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Body_Mass_Index",
+   "label": "Body Mass Index",
+   "unit_options": [
+    {
+     "value": "1|0|kg/m(2)_BMI",
+     "label": "kg/m(2)",
+     "selected": false
+    },
+    {
+     "value": "1|0|kg/m2_BMI",
+     "label": "kg/m2",
+     "selected": false
+    },
+    {
+     "value": "1|0|kg/m^2_BMI",
+     "label": "kg/m^2",
+     "selected": true
+    },
+    {
+     "value": "1|0|kg/sqm_BMI",
+     "label": "kg/sqm",
+     "selected": false
+    },
+    {
+     "value": "1|0|",
+     "label": "[No Unit]",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Creatinine",
+   "label": "Creatinine",
+   "unit_options": [
+    {
+     "value": "1|0|mcmol/L_Cr",
+     "label": "mcmol/L",
+     "selected": true
+    },
+    {
+     "value": "88.4|0|mg/dL_Cr",
+     "label": "mg/dL",
+     "selected": false
+    },
+    {
+     "value": "1000|0|mmol/L_Cr",
+     "label": "mmol/L",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Sex_radio",
+   "id": "Sex",
+   "label": "Sex",
+   "options": [
+    {
+     "value": "Female",
+     "score": "0",
+     "label": "Female"
+    },
+    {
+     "value": "Male",
+     "score": "1",
+     "label": "Male"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "NYHA_Class_radio",
+   "id": "NYHA_Class",
+   "label": "NYHA Class",
+   "options": [
+    {
+     "value": "Class I",
+     "score": "0",
+     "label": "Class I"
+    },
+    {
+     "value": "Class II",
+     "score": "2",
+     "label": "Class II"
+    },
+    {
+     "value": "Class III",
+     "score": "6",
+     "label": "Class III"
+    },
+    {
+     "value": "Class IV",
+     "score": "8",
+     "label": "Class IV"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "On_Beta_Blocker_radio",
+   "id": "On_Beta_Blocker",
+   "label": "On Beta Blocker",
+   "options": [
+    {
+     "value": "No",
+     "score": "3",
+     "label": "No"
+    },
+    {
+     "value": "Yes",
+     "score": "0",
+     "label": "Yes"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "On_ACEI_ARB_radio",
+   "id": "On_ACEI_ARB",
+   "label": "On ACEI ARB",
+   "options": [
+    {
+     "value": "No",
+     "score": "1",
+     "label": "No"
+    },
+    {
+     "value": "Yes",
+     "score": "0",
+     "label": "Yes"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Smoker_radio",
+   "id": "Smoker",
+   "label": "Smoker",
+   "options": [
+    {
+     "value": "No",
+     "score": "0",
+     "label": "No"
+    },
+    {
+     "value": "Yes",
+     "score": "1",
+     "label": "Yes"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Diabetes_radio",
+   "id": "Diabetes",
+   "label": "Diabetes",
+   "options": [
+    {
+     "value": "No",
+     "score": "0",
+     "label": "No"
+    },
+    {
+     "value": "Yes",
+     "score": "3",
+     "label": "Yes"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "COPD_radio",
+   "id": "COPD",
+   "label": "COPD",
+   "options": [
+    {
+     "value": "No",
+     "score": "0",
+     "label": "No"
+    },
+    {
+     "value": "Yes",
+     "score": "2",
+     "label": "Yes"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "HF_Dx_Within_18_Months_radio",
+   "id": "HF_Dx_Within_18_Months",
+   "label": "HF Dx Within 18 Months",
+   "options": [
+    {
+     "value": "No",
+     "score": "0",
+     "label": "No"
+    },
+    {
+     "value": "Yes",
+     "score": "2",
+     "label": "Yes"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "MAGGIC_Score",
+   "label": "MAGGIC Score",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": false
+    },
+    {
+     "value": "1|0|count",
+     "label": "count",
+     "selected": false
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|logit",
+     "label": "logit",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": true
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    },
+    {
+     "value": "1|0|",
+     "label": "[No Unit]",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "m1",
+   "label": "1-Year Mortality",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|percent",
+     "label": "percent",
+     "selected": false
+    },
+    {
+     "value": "100|0|rate",
+     "label": "rate",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "m3",
+   "label": "3-Year Mortality",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|percent",
+     "label": "percent",
+     "selected": false
+    },
+    {
+     "value": "100|0|rate",
+     "label": "rate",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "MAGGIC Score Predicting Heart Failure Survival"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Age",
+     "",
+     "mo yr"
+    ],
+    [
+     "Sex",
+     "Female (0)"
+    ],
+    [
+     "",
+     "Male (1)"
+    ],
+    [
+     "Ejection Fraction",
+     "",
+     "% fraction percent rate ratio"
+    ],
+    [
+     "Systolic Blood Pressure",
+     "",
+     "Pascal cmH2O cm[H2O] mm/Hg mmHg mm[Hg] torr"
+    ],
+    [
+     "Body Mass Index",
+     "",
+     "kg/m(2) kg/m2 kg/m^2 kg/sqm [No Unit]"
+    ],
+    [
+     "Creatinine",
+     "",
+     "mcmol/L mg/dL mmol/L"
+    ],
+    [
+     "NYHA Class",
+     "Class I (0)"
+    ],
+    [
+     "",
+     "Class II (2)"
+    ],
+    [
+     "",
+     "Class III (6)"
+    ],
+    [
+     "",
+     "Class IV (8)"
+    ],
+    [
+     "On Beta Blocker",
+     "No (3)"
+    ],
+    [
+     "",
+     "Yes (0)"
+    ],
+    [
+     "On ACEI ARB",
+     "No (1)"
+    ],
+    [
+     "",
+     "Yes (0)"
+    ],
+    [
+     "Smoker",
+     "No (0)"
+    ],
+    [
+     "",
+     "Yes (1)"
+    ],
+    [
+     "Diabetes",
+     "No (0)"
+    ],
+    [
+     "",
+     "Yes (3)"
+    ],
+    [
+     "COPD",
+     "No (0)"
+    ],
+    [
+     "",
+     "Yes (2)"
+    ],
+    [
+     "HF Dx Within 18 Months",
+     "No (0)"
+    ],
+    [
+     "",
+     "Yes (2)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "MAGGIC Score",
+     "",
+     "# count index logit none number points score [No Unit]"
+    ],
+    [
+     "1-Year Mortality",
+     "",
+     "% fraction percent rate ratio"
+    ],
+    [
+     "3-Year Mortality",
+     "",
+     "% fraction percent rate ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "MAGGICScore = EFFactor + AGEEFFactor + SBPEFFactor + BMIFactor + CreatinineFactor + NYHAClass + Sex + Smoker + Diabetes + COPD + HFDxWithin18Months + OnBetaBlocker + OnACEIARB"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Appendix"
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "rows": [
+    [
+     "MAGGIC Points",
+     "1-Year Mortality",
+     "3-Year Mortality"
+    ],
+    [
+     "0",
+     "1.5%",
+     "3.9%"
+    ],
+    [
+     "1",
+     "1.6%",
+     "4.3%"
+    ],
+    [
+     "2",
+     "1.8%",
+     "4.8%"
+    ],
+    [
+     "3",
+     "2%",
+     "5.2%"
+    ],
+    [
+     "4",
+     "2.2%",
+     "5.8%"
+    ],
+    [
+     "5",
+     "2.4%",
+     "6.3%"
+    ],
+    [
+     "6",
+     "2.7%",
+     "7%"
+    ],
+    [
+     "7",
+     "2.9%",
+     "7.7%"
+    ],
+    [
+     "8",
+     "3.2%",
+     "8.4%"
+    ],
+    [
+     "9",
+     "3.6%",
+     "9.2%"
+    ],
+    [
+     "10",
+     "3.9%",
+     "10.2%"
+    ],
+    [
+     "11",
+     "4.3%",
+     "11.1%"
+    ],
+    [
+     "12",
+     "4.8%",
+     "12.2%"
+    ],
+    [
+     "13",
+     "5.2%",
+     "13.4%"
+    ],
+    [
+     "14",
+     "5.8%",
+     "14.6%"
+    ],
+    [
+     "15",
+     "6.3%",
+     "16%"
+    ],
+    [
+     "16",
+     "7%",
+     "17.5%"
+    ],
+    [
+     "17",
+     "7.7%",
+     "19.1%"
+    ],
+    [
+     "18",
+     "8.4%",
+     "20.9%"
+    ],
+    [
+     "19",
+     "9.3%",
+     "22.7%"
+    ],
+    [
+     "20",
+     "10.2%",
+     "24.7%"
+    ],
+    [
+     "21",
+     "11.1%",
+     "26.9%"
+    ],
+    [
+     "22",
+     "12.2%",
+     "29.2%"
+    ],
+    [
+     "23",
+     "13.4%",
+     "31.6%"
+    ],
+    [
+     "24",
+     "14.7%",
+     "34.2%"
+    ],
+    [
+     "25",
+     "16%",
+     "36.9%"
+    ],
+    [
+     "26",
+     "17.5%",
+     "39.7%"
+    ],
+    [
+     "27",
+     "19.1%",
+     "42.7%"
+    ],
+    [
+     "28",
+     "20.9%",
+     "45.8%"
+    ],
+    [
+     "29",
+     "22.7%",
+     "49%"
+    ],
+    [
+     "30",
+     "24.8%",
+     "52.3%"
+    ],
+    [
+     "31",
+     "26.9%",
+     "55.6%"
+    ],
+    [
+     "32",
+     "29.2%",
+     "59%"
+    ],
+    [
+     "33",
+     "31.6%",
+     "62.5%"
+    ],
+    [
+     "34",
+     "34.2%",
+     "65.8%"
+    ],
+    [
+     "35",
+     "36.9%",
+     "69.2%"
+    ],
+    [
+     "36",
+     "39.8%",
+     "72.5%"
+    ],
+    [
+     "37",
+     "42.7%",
+     "75.6%"
+    ],
+    [
+     "38",
+     "45.8%",
+     "78.7%"
+    ],
+    [
+     "39",
+     "49%",
+     "81.5%"
+    ],
+    [
+     "40",
+     "52.3%",
+     "84.2%"
+    ],
+    [
+     "41",
+     "55.7%",
+     "86.6%"
+    ],
+    [
+     "42",
+     "59.1%",
+     "88.9%"
+    ],
+    [
+     "43",
+     "62.5%",
+     "90.8%"
+    ],
+    [
+     "44",
+     "65.9%",
+     "92.6%"
+    ],
+    [
+     "45",
+     "69.2%",
+     "94.1%"
+    ],
+    [
+     "46",
+     "72.5%",
+     "95.3%"
+    ],
+    [
+     "47",
+     "75.7%",
+     "96.4%"
+    ],
+    [
+     "48",
+     "78.7%",
+     "97.3%"
+    ],
+    [
+     "49",
+     "81.6%",
+     "98%"
+    ],
+    [
+     "50",
+     "84.2%",
+     "98.5%"
+    ]
+   ]
+  },
+  {
+   "index": 6,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. EBMcalc is NOT a medical device. EBMcalc NEVER stores cookies or other persistent data in user's browsers. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2025 EBMcalc, LLC [Build 278906 v25.4]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "MAGGIC Score Predicting Heart Failure Survival",
+ "equation": "> MAGGICScore = EFFactor + AGEEFFactor + SBPEFFactor + BMIFactor + CreatinineFactor + NYHAClass + Sex + Smoker + Diabetes + COPD + HFDxWithin18Months + OnBetaBlocker + OnACEIARB",
+ "fx_names": [
+  "MAGGIC_fx"
+ ],
+ "fx_name": "MAGGIC_fx",
+ "fx_body": "{\n\nwith(document.MAGGIC_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Age_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Age_unit.options[Age_unit.selectedIndex].value.split('|');\nAge = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nrbchk = false;\nif (Sex_radio[0].checked){ rbchk = true; Sex = 0;  }\nif (Sex_radio[1].checked){ rbchk = true; Sex = 1;  }\nif (!rbchk) doCalc = false;\nparam_value = parseFloat(Ejection_Fraction_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Ejection_Fraction_unit.options[Ejection_Fraction_unit.selectedIndex].value.split('|');\nEjection_Fraction = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Systolic_Blood_Pressure_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Systolic_Blood_Pressure_unit.options[Systolic_Blood_Pressure_unit.selectedIndex].value.split('|');\nSystolic_Blood_Pressure = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Body_Mass_Index_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Body_Mass_Index_unit.options[Body_Mass_Index_unit.selectedIndex].value.split('|');\nBody_Mass_Index = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Creatinine_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Creatinine_unit.options[Creatinine_unit.selectedIndex].value.split('|');\nCreatinine = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nrbchk = false;\nif (NYHA_Class_radio[0].checked){ rbchk = true; NYHA_Class = 0;  }\nif (NYHA_Class_radio[1].checked){ rbchk = true; NYHA_Class = 2;  }\nif (NYHA_Class_radio[2].checked){ rbchk = true; NYHA_Class = 6;  }\nif (NYHA_Class_radio[3].checked){ rbchk = true; NYHA_Class = 8;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (On_Beta_Blocker_radio[0].checked){ rbchk = true; On_Beta_Blocker = 3;  }\nif (On_Beta_Blocker_radio[1].checked){ rbchk = true; On_Beta_Blocker = 0;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (On_ACEI_ARB_radio[0].checked){ rbchk = true; On_ACEI_ARB = 1;  }\nif (On_ACEI_ARB_radio[1].checked){ rbchk = true; On_ACEI_ARB = 0;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (Smoker_radio[0].checked){ rbchk = true; Smoker = 0;  }\nif (Smoker_radio[1].checked){ rbchk = true; Smoker = 1;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (Diabetes_radio[0].checked){ rbchk = true; Diabetes = 0;  }\nif (Diabetes_radio[1].checked){ rbchk = true; Diabetes = 3;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (COPD_radio[0].checked){ rbchk = true; COPD = 0;  }\nif (COPD_radio[1].checked){ rbchk = true; COPD = 2;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (HF_Dx_Within_18_Months_radio[0].checked){ rbchk = true; HF_Dx_Within_18_Months = 0;  }\nif (HF_Dx_Within_18_Months_radio[1].checked){ rbchk = true; HF_Dx_Within_18_Months = 2;  }\nif (!rbchk) doCalc = false;\ndp = decpts.options[decpts.selectedIndex].text;\n\nif (Ejection_Fraction<20){\nEF_Factor = 7;\n}\nelse \nif (Ejection_Fraction<=24){\nEF_Factor = 6;\n}\nelse \nif (Ejection_Fraction<=29){\nEF_Factor = 5;\n}\nelse \nif (Ejection_Fraction<=34){\nEF_Factor = 3;\n}\nelse \nif (Ejection_Fraction<=39){\nEF_Factor = 2;\n}\nelse{\nEF_Factor = 0;\n}\n\nif (Body_Mass_Index<15){\nBMI_Factor = 6;\n}\nelse \nif (Body_Mass_Index<=19){\nBMI_Factor = 5;\n}\nelse \nif (Body_Mass_Index<=24){\nBMI_Factor = 3;\n}\nelse \nif (Body_Mass_Index<=29){\nBMI_Factor = 2;\n}\nelse{\nBMI_Factor = 0;\n}\n\nif (Creatinine>=250){\nCreatinine_Factor = 8;\n}\nelse \nif (Creatinine>=210){\nCreatinine_Factor = 6;\n}\nelse \nif (Creatinine>=170){\nCreatinine_Factor = 5;\n}\nelse \nif (Creatinine>=150){\nCreatinine_Factor = 4;\n}\nelse \nif (Creatinine>=130){\nCreatinine_Factor = 3;\n}\nelse \nif (Creatinine>=110){\nCreatinine_Factor = 2;\n}\nelse \nif (Creatinine>=90){\nCreatinine_Factor = 1;\n}\nelse{\nCreatinine_Factor = 0;\n}\nvar AGE_EF_Factor, SBP_EF_Factor;\nif (Ejection_Fraction >= 40){\nif (Age >= 80) AGE_EF_Factor = 15;\nelse if (Age >= 75) AGE_EF_Factor = 12;\nelse if (Age >= 70) AGE_EF_Factor = 9;\nelse if (Age >= 65) AGE_EF_Factor = 7;\nelse if (Age >= 60) AGE_EF_Factor = 5;\nelse if (Age >= 56) AGE_EF_Factor = 3;\nelse AGE_EF_Factor = 0;\nif (Systolic_Blood_Pressure < 110) SBP_EF_Factor = 2;\nelse if (Systolic_Blood_Pressure <= 129) SBP_EF_Factor = 1;\nelse SBP_EF_Factor = 0;\n}\nelse if (Ejection_Fraction >= 30){\nif (Age >= 80) AGE_EF_Factor = 13;\nelse if (Age >= 75) AGE_EF_Factor = 10;\nelse if (Age >= 70) AGE_EF_Factor = 8;\nelse if (Age >= 65) AGE_EF_Factor = 6;\nelse if (Age >= 60) AGE_EF_Factor = 4;\nelse if (Age >= 56) AGE_EF_Factor = 2;\nelse AGE_EF_Factor = 0;\nif (Systolic_Blood_Pressure < 110) SBP_EF_Factor = 3;\nelse if (Systolic_Blood_Pressure <= 119) SBP_EF_Factor = 2;\nelse if (Systolic_Blood_Pressure <= 139) SBP_EF_Factor = 1;\nelse SBP_EF_Factor = 0;\n}\nelse{\nif (Age >= 80) AGE_EF_Factor = 10;\nelse if (Age >= 75) AGE_EF_Factor = 8;\nelse if (Age >= 70) AGE_EF_Factor = 6;\nelse if (Age >= 65) AGE_EF_Factor = 4;\nelse if (Age >= 60) AGE_EF_Factor = 2;\nelse if (Age >= 56) AGE_EF_Factor = 1;\nelse AGE_EF_Factor = 0;\nif (Systolic_Blood_Pressure < 110) SBP_EF_Factor = 5;\nelse if (Systolic_Blood_Pressure <= 119) SBP_EF_Factor = 4;\nelse if (Systolic_Blood_Pressure <= 129) SBP_EF_Factor = 3;\nelse if (Systolic_Blood_Pressure <= 139) SBP_EF_Factor = 2;\nelse if (Systolic_Blood_Pressure <= 149) SBP_EF_Factor = 1;\nelse SBP_EF_Factor = 0;\n}\nMAGGIC_Score =  EF_Factor + AGE_EF_Factor + SBP_EF_Factor + BMI_Factor + Creatinine_Factor + NYHA_Class + Sex + Smoker + Diabetes + COPD + HF_Dx_Within_18_Months + On_Beta_Blocker + On_ACEI_ARB;\n\nunit_parts = MAGGIC_Score_unit.options[MAGGIC_Score_unit.selectedIndex].value.split('|');\nif (doCalc) MAGGIC_Score_param.value = fixDP((MAGGIC_Score - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nm1 =  mort1[MAGGIC_Score];\n\nunit_parts = m1_unit.options[m1_unit.selectedIndex].value.split('|');\nif (doCalc) m1_param.value = fixDP((m1 - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nm3 =  mort3[MAGGIC_Score];\n\nunit_parts = m3_unit.options[m3_unit.selectedIndex].value.split('|');\nif (doCalc) m3_param.value = fixDP((m3 - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\nif (doCalc) document.getElementById('inputchk').innerHTML = '';\nelse document.getElementById('inputchk').innerHTML = inputchktxt;\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.MAGGIC_form){\n\nif (Age_param.value && isNaN(Age_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Age_param); }\nif (Ejection_Fraction_param.value && isNaN(Ejection_Fraction_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Ejection_Fraction_param); }\nif (Systolic_Blood_Pressure_param.value && isNaN(Systolic_Blood_Pressure_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Systolic_Blood_Pressure_param); }\nif (Body_Mass_Index_param.value && isNaN(Body_Mass_Index_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Body_Mass_Index_param); }\nif (Creatinine_param.value && isNaN(Creatinine_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Creatinine_param); }\n\n\n}\n\n}"
+ }
+}

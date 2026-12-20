@@ -9,6 +9,9 @@ struct NurseVaultWatchApp: App {
         WindowGroup {
             WatchHomeView()
                 .environment(library)
+                // The Siri→UI route bus (workstream 3): watch intents enqueue
+                // here; WatchHomeView consumes and presents.
+                .environment(WatchRouter.shared)
                 .onAppear {
                     // On watchOS, Core Data store is separate and always empty.
                     // We rely on the JSON summary written by the main app.
@@ -42,10 +45,56 @@ struct DebugDetailTarget {
 }
 #endif
 
+/// A consumed Siri/Shortcuts route (workstream 3): the detail view for the
+/// requested destination, presented over home in a full-screen cover with a
+/// dismiss affordance back. The drug case carries the loaded `WatchReference`
+/// store so the detail view can resolve continuations and entry content.
+private enum IntentRoute: Identifiable {
+    case drug(WatchReference, WatchReferenceEntry)
+    case calculator(WatchCalculatorSpec)
+
+    var id: String {
+        switch self {
+        case .drug(_, let entry): return "drug-\(entry.id)"
+        case .calculator(let spec): return "calculator-\(spec.id)"
+        }
+    }
+}
+
 struct WatchHomeView: View {
     @Environment(Library.self) private var library
+    @Environment(WatchRouter.self) private var router
+
+    /// The pending Siri/Shortcuts route, if one arrived (nil = show home).
+    @State private var intentRoute: IntentRoute?
 
     var body: some View {
+        homeContent
+            .onChange(of: router.routeID) { _, _ in consumeRouteIfNeeded() }
+            .fullScreenCover(item: $intentRoute) { route in
+                NavigationStack {
+                    switch route {
+                    case .drug(let reference, let entry):
+                        WatchReferenceDetailView(reference: reference, entry: entry)
+                    case .calculator(let spec):
+                        WatchCalculatorDetailView(spec: spec)
+                    }
+                }
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            intentRoute = nil
+                        } label: {
+                            Image(systemName: "xmark.circle.fill")
+                        }
+                        .accessibilityLabel("Close")
+                    }
+                }
+            }
+    }
+
+    @ViewBuilder
+    private var homeContent: some View {
         #if DEBUG
         if let target = debugTarget {
             NavigationStack {
@@ -53,11 +102,47 @@ struct WatchHomeView: View {
             }
         } else {
             normalHome
-                .onAppear { maybeStartDebugJump() }
+                .onAppear {
+                    maybeStartDebugJump()
+                    consumeRouteIfNeeded()
+                }
         }
         #else
         normalHome
+            .onAppear(perform: consumeRouteIfNeeded)
         #endif
+    }
+
+    /// Consume any pending Siri/Shortcuts route. Called on appear (a route can
+    /// be enqueued during cold launch, before this view exists) and on every
+    /// `routeID` change (warm launch). The router clears each payload on
+    /// consume, so repeated calls are harmless.
+    private func consumeRouteIfNeeded() {
+        if let entryID = router.consumeDrugEntryID() {
+            Task { @MainActor in
+                // The proven DEBUG-jump load-index-and-wait pattern: the index
+                // is bundled, so this is local and fast; the 15 s cap is a
+                // safety net, not a wait users feel.
+                let store = WatchReference(.drugs)
+                store.loadIfNeeded()
+                for _ in 0..<75 {
+                    if !store.isLoading { break }
+                    try? await Task.sleep(for: .milliseconds(200))
+                }
+                guard let entry = store.entries.first(where: { $0.id == entryID }) else {
+                    NSLog("NurseVault (watch): drug route id \(entryID) not in index (\(store.entries.count) entries)")
+                    return
+                }
+                intentRoute = .drug(store, entry)
+            }
+        }
+        if let specID = router.consumeCalculatorSpecID() {
+            guard let spec = WatchCalculatorCatalog.all.first(where: { $0.id == specID }) else {
+                NSLog("NurseVault (watch): calculator route '\(specID)' not in catalog")
+                return
+            }
+            intentRoute = .calculator(spec)
+        }
     }
 
     /// The normal watch home: sync status + reference destinations.

@@ -1,0 +1,200 @@
+{
+ "file": "revisedgenevascore.htm",
+ "stem": "revisedgenevascore",
+ "fields": [
+  {
+   "kind": "checkbox",
+   "id": "cc1",
+   "label": "cc1"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc2",
+   "label": "cc2"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc3",
+   "label": "cc3"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc4",
+   "label": "cc4"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc5",
+   "label": "cc5"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc6",
+   "label": "cc6"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc8",
+   "label": "cc8"
+  },
+  {
+   "kind": "radio",
+   "group": "cc7",
+   "id": "cc7",
+   "label": "cc7",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Revised Geneva Score for Estimation of the Clinical Probability of Pulmonary Embolism in Adults"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Risk factors"
+    ],
+    [
+     "",
+     "65 years old (1 point)\" />",
+     "Age >65 years old (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Previous DVT or PE (3 points)"
+    ],
+    [
+     "",
+     "",
+     "Surgery or lower limb fracture within 1 month (2 points)"
+    ],
+    [
+     "",
+     "* (2 points)\" />",
+     "Active malignant disease * (2 points)"
+    ],
+    [
+     "Symptoms"
+    ],
+    [
+     "",
+     "",
+     "Unilateral lower limb pain (3 points)"
+    ],
+    [
+     "",
+     "",
+     "Hemoptysis (2 points)"
+    ],
+    [
+     "Signs"
+    ],
+    [
+     "",
+     "",
+     "Heart rate"
+    ],
+    [
+     "",
+     "",
+     "Heart rate 75 to 94 beats per minute (3 points)"
+    ],
+    [
+     "",
+     "",
+     "Heart rate \u226595 beats per minute (5 points)"
+    ],
+    [
+     "",
+     "",
+     "Pain (tenderness) on palpation of lower limb deep venous structure and unilateral edema (4 points)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "Modified Geneva score interpretation"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Modified Geneva score (points)",
+     "Clinical probability of PE"
+    ],
+    [
+     "0 to 3",
+     "Low"
+    ],
+    [
+     "4 to 10",
+     "Intermediate"
+    ],
+    [
+     "11 to 22",
+     "High"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. EBMcalc is NOT a medical device. EBMcalc NEVER stores cookies or other persistent data in user's browsers. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2024 Foundation Internet Services [Build 274303 v24.4]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Revised Geneva Score for Estimation of the Clinical Probability of Pulmonary Embolism in Adults",
+ "fx_names": [
+  "RevisedGenevaScore_fx"
+ ],
+ "fx_name": "RevisedGenevaScore_fx",
+ "fx_body": "{\nwith(document.RevisedGenevaScore_form){\n\nScore = 0.0;\ndoCalc = true;\n\nif (cc1.checked){\nScore = Score + 1;\n}\nif (cc2.checked){\nScore = Score + 3;\n}\nif (cc3.checked){\nScore = Score + 2;\n}\nif (cc4.checked){\nScore = Score + 2;\n}\nif (cc5.checked){\nScore = Score + 3;\n}\nif (cc6.checked){\nScore = Score + 2;\n}\nrbchk = false;\nif (cc7[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc7[1].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc7[2].checked){\nrbchk = true; Score = Score + 5; \n}\nif (!rbchk) doCalc = false;\nif (cc8.checked){\nScore = Score + 4;\n}\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.RevisedGenevaScore_form.cctotal.value = '';\n}\n\nif (doCalc) document.getElementById('inputchk').innerHTML = '';\nelse document.getElementById('inputchk').innerHTML = inputchktxt;\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 0) && (Score <= 3)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nModified Geneva score interpretation:  Modified Geneva score (points): 0 to 3';\ncalctxt += '\\n\\nModified Geneva score interpretation:  Modified Geneva score (points): 0 to 3';\nxmltxt += '\\n<Result_Interpretation>\\nModified Geneva score interpretation:\\nModified Geneva score (points): 0 to 3';\ninterptxt += '\\n\\nClinical probability of PE: Low';\ncalctxt += '\\n\\nClinical probability of PE: Low';\nxmltxt += '\\nClinical probability of PE: Low\\n';\nxmltxt = xmltxt + '<\\/Result_Interpretation>';\n}\nif ((Score >= 4) && (Score <= 10)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nModified Geneva score interpretation:  Modified Geneva score (points): 4 to 10';\ncalctxt += '\\n\\nModified Geneva score interpretation:  Modified Geneva score (points): 4 to 10';\nxmltxt += '\\n<Result_Interpretation>\\nModified Geneva score interpretation:\\nModified Geneva score (points): 4 to 10';\ninterptxt += '\\n\\nClinical probability of PE: Intermediate';\ncalctxt += '\\n\\nClinical probability of PE: Intermediate';\nxmltxt += '\\nClinical probability of PE: Intermediate\\n';\nxmltxt = xmltxt + '<\\/Result_Interpretation>';\n}\nif ((Score >= 11) && (Score <= 22)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nModified Geneva score interpretation:  Modified Geneva score (points): 11 to 22';\ncalctxt += '\\n\\nModified Geneva score interpretation:  Modified Geneva score (points): 11 to 22';\nxmltxt += '\\n<Result_Interpretation>\\nModified Geneva score interpretation:\\nModified Geneva score (points): 11 to 22';\ninterptxt += '\\n\\nClinical probability of PE: High';\ncalctxt += '\\n\\nClinical probability of PE: High';\nxmltxt += '\\nClinical probability of PE: High\\n';\nxmltxt = xmltxt + '<\\/Result_Interpretation>';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

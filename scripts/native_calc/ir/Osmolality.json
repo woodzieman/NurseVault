@@ -1,0 +1,209 @@
+{
+ "file": "Osmolality.htm",
+ "stem": "Osmolality",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Na",
+   "label": "Na",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Glucose",
+   "label": "Glucose",
+   "unit_options": [
+    {
+     "value": "1000|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "0.0001|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "BUN",
+   "label": "BUN",
+   "unit_options": [
+    {
+     "value": "1000|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "0.0001|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Osm",
+   "label": "Osm",
+   "unit_options": [
+    {
+     "value": "10|0|mOsm/dL",
+     "label": "mOsm/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mOsm/kg",
+     "label": "mOsm/kg",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Osmolality Estimator (serum)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Na",
+     "",
+     "mEq/L"
+    ],
+    [
+     "Glucose",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ],
+    [
+     "BUN",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Osm",
+     "",
+     "mOsm/dL mOsm/kg"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Osm = (Na * 2) + (Glucose / 18) + (BUN / 2.8)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Osmolality Estimator (serum)",
+ "equation": "> Osm = (Na * 2) + (Glucose / 18) + (BUN / 2.8)",
+ "fx_names": [
+  "Osmolality_fx"
+ ],
+ "fx_name": "Osmolality_fx",
+ "fx_body": "{\n\nwith(document.Osmolality_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Na_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Na_unit.options[Na_unit.selectedIndex].value.split('|');\nNa = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Glucose_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Glucose_unit.options[Glucose_unit.selectedIndex].value.split('|');\nGlucose = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(BUN_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = BUN_unit.options[BUN_unit.selectedIndex].value.split('|');\nBUN = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nOsm =  (Na * 2) + (Glucose / 18) + (BUN / 2.8);\n\nunit_parts = Osm_unit.options[Osm_unit.selectedIndex].value.split('|');\nif (doCalc) Osm_param.value = fixDP((Osm - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.Osmolality_form){\n\nif (Na_param.value && isNaN(Na_param.value)){ clrValue(Na_param); alertNaN('Na'); }\nif (Glucose_param.value && isNaN(Glucose_param.value)){ clrValue(Glucose_param); alertNaN('Glucose'); }\nif (BUN_param.value && isNaN(BUN_param.value)){ clrValue(BUN_param); alertNaN('BUN'); }\n\n\n}\n\n}"
+ }
+}

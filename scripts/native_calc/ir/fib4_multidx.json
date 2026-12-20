@@ -1,0 +1,475 @@
+{
+ "file": "fib4_multidx.htm",
+ "stem": "fib4_multidx",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Age",
+   "label": "Age",
+   "unit_options": [
+    {
+     "value": "0.0833333333333333|0|mo",
+     "label": "mo",
+     "selected": false
+    },
+    {
+     "value": "1|0|yr",
+     "label": "yr",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Platelets",
+   "label": "Platelets",
+   "unit_options": [
+    {
+     "value": "1|0|#/mcL",
+     "label": "#/mcL",
+     "selected": false
+    },
+    {
+     "value": "1|0|#/microL",
+     "label": "#/microL",
+     "selected": false
+    },
+    {
+     "value": "1000|0|/ nl",
+     "label": "/ nl",
+     "selected": false
+    },
+    {
+     "value": "1|0|/mcL",
+     "label": "/mcL",
+     "selected": false
+    },
+    {
+     "value": "1|0|/microL",
+     "label": "/microL",
+     "selected": false
+    },
+    {
+     "value": "1000|0|/uL",
+     "label": "/uL",
+     "selected": false
+    },
+    {
+     "value": "1000|0|10*3/uL",
+     "label": "10*3/uL",
+     "selected": false
+    },
+    {
+     "value": "1000000|0|10*6/uL",
+     "label": "10*6/uL",
+     "selected": false
+    },
+    {
+     "value": "1000|0|10E+9/L",
+     "label": "10E+9/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|10^3/microL",
+     "label": "10^3/microL",
+     "selected": false
+    },
+    {
+     "value": "1000|0|10e3cells/mcL",
+     "label": "10e3cells/mcL",
+     "selected": false
+    },
+    {
+     "value": "1000000|0|10e6 cells/mcL",
+     "label": "10e6 cells/mcL",
+     "selected": false
+    },
+    {
+     "value": "1000000|0|10e6cells/mcL",
+     "label": "10e6cells/mcL",
+     "selected": false
+    },
+    {
+     "value": "1000|0|K/mm3",
+     "label": "K/mm3",
+     "selected": false
+    },
+    {
+     "value": "1000|0|K/uL",
+     "label": "K/uL",
+     "selected": false
+    },
+    {
+     "value": "1000000|0|Mill/mcl",
+     "label": "Mill/mcl",
+     "selected": false
+    },
+    {
+     "value": "1000000|0|Million/ul",
+     "label": "Million/ul",
+     "selected": false
+    },
+    {
+     "value": "1000|0|Thous/mcL",
+     "label": "Thous/mcL",
+     "selected": false
+    },
+    {
+     "value": "1000|0|Thousand/uL",
+     "label": "Thousand/uL",
+     "selected": false
+    },
+    {
+     "value": "1000|0|X10E+09/L",
+     "label": "X10E+09/L",
+     "selected": false
+    },
+    {
+     "value": "1000000|0|X10E+12/L",
+     "label": "X10E+12/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|cells/mcL",
+     "label": "cells/mcL",
+     "selected": false
+    },
+    {
+     "value": "1|0|cells/microL",
+     "label": "cells/microL",
+     "selected": false
+    },
+    {
+     "value": "1|0|cells/uL",
+     "label": "cells/uL",
+     "selected": false
+    },
+    {
+     "value": "1|0|count/microL",
+     "label": "count/microL",
+     "selected": true
+    },
+    {
+     "value": "1000000|0|m/cmm",
+     "label": "m/cmm",
+     "selected": false
+    },
+    {
+     "value": "1000000|0|m/mmm3",
+     "label": "m/mmm3",
+     "selected": false
+    },
+    {
+     "value": "1000|0|thou/mcL",
+     "label": "thou/mcL",
+     "selected": false
+    },
+    {
+     "value": "1000000|0|x10(12)/L",
+     "label": "x10(12)/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|x10(3)/mcL",
+     "label": "x10(3)/mcL",
+     "selected": false
+    },
+    {
+     "value": "1000|0|x10(3)/microL",
+     "label": "x10(3)/microL",
+     "selected": false
+    },
+    {
+     "value": "1|0|x10(6)/L",
+     "label": "x10(6)/L",
+     "selected": false
+    },
+    {
+     "value": "1000000|0|x10(6)/mcL",
+     "label": "x10(6)/mcL",
+     "selected": false
+    },
+    {
+     "value": "1000000|0|x10(6)/microL",
+     "label": "x10(6)/microL",
+     "selected": false
+    },
+    {
+     "value": "1000|0|x10(9)/L",
+     "label": "x10(9)/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|x1000/mm3",
+     "label": "x1000/mm3",
+     "selected": false
+    },
+    {
+     "value": "1000|0|x10E3/uL",
+     "label": "x10E3/uL",
+     "selected": false
+    },
+    {
+     "value": "1000000|0|x10E6/uL",
+     "label": "x10E6/uL",
+     "selected": false
+    },
+    {
+     "value": "1000000|0|x10^12/L",
+     "label": "x10^12/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|x10^3/mcL",
+     "label": "x10^3/mcL",
+     "selected": false
+    },
+    {
+     "value": "1000|0|x10^3/microL",
+     "label": "x10^3/microL",
+     "selected": false
+    },
+    {
+     "value": "1|0|x10^6/L",
+     "label": "x10^6/L",
+     "selected": false
+    },
+    {
+     "value": "1000000|0|x10^6/mcL",
+     "label": "x10^6/mcL",
+     "selected": false
+    },
+    {
+     "value": "1000000|0|x10^6/microL",
+     "label": "x10^6/microL",
+     "selected": false
+    },
+    {
+     "value": "1000|0|x10^9/L",
+     "label": "x10^9/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|{cells}/uL",
+     "label": "{cells}/uL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "AST",
+   "label": "AST",
+   "unit_options": [
+    {
+     "value": "1|0|IU/L_AST",
+     "label": "IU/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|IntUnit/L_AST",
+     "label": "IntUnit/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|U/L_AST",
+     "label": "U/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|Unit/L_AST",
+     "label": "Unit/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|Units/L_AST",
+     "label": "Units/L",
+     "selected": true
+    },
+    {
+     "value": "59.9880023995201|0|mcKat/L_AST",
+     "label": "mcKat/L",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "ALT",
+   "label": "ALT",
+   "unit_options": [
+    {
+     "value": "1|0|IU/L_ALT",
+     "label": "IU/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|IntUnit/L_ALT",
+     "label": "IntUnit/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|U/L_ALT",
+     "label": "U/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|Unit/L_ALT",
+     "label": "Unit/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|Units/L_ALT",
+     "label": "Units/L",
+     "selected": true
+    },
+    {
+     "value": "59.9880023995201|0|mcKat/L_ALT",
+     "label": "mcKat/L",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Type_of_liver_disease_radio",
+   "id": "Type_of_liver_disease",
+   "label": "Type of liver disease",
+   "options": [
+    {
+     "value": "MASLD",
+     "score": "1",
+     "label": "MASLD"
+    },
+    {
+     "value": "Non-MASLD",
+     "score": "2",
+     "label": "Non-MASLD"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "FIB4",
+   "label": "FIB-4",
+   "unit_options": []
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "FIB-4 Index, an Indirect Marker for Liver Fibrosis in Adults (2026 update)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Type of liver disease",
+     "MASLD Non-MASLD"
+    ],
+    [
+     "Age",
+     "",
+     "mo yr"
+    ],
+    [
+     "Platelets",
+     "",
+     "#/mcL #/microL / nl /mcL /microL /uL 10*3/uL 10*6/uL 10E+9/L 10^3/microL 10e3cells/mcL 10e6 cells/mcL 10e6cells/mcL K/mm3 K/uL Mill/mcl Million/ul Thous/mcL Thousand/uL X10E+09/L X10E+12/L cells/mcL cells/microL cells/uL count/microL m/cmm m/mmm3 thou/mcL x10(12)/L x10(3)/mcL x10(3)/microL x10(6)/L x10(6)/mcL x10(6)/microL x10(9)/L x1000/mm3 x10E3/uL x10E6/uL x10^12/L x10^3/mcL x10^3/microL x10^6/L x10^6/mcL x10^6/microL x10^9/L {cells}/uL"
+    ],
+    [
+     "AST",
+     "",
+     "IU/L IntUnit/L U/L Unit/L Units/L mcKat/L"
+    ],
+    [
+     "ALT",
+     "",
+     "IU/L IntUnit/L U/L Unit/L Units/L mcKat/L"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "FIB-4",
+     "",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "FIB-4 interpretation"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "FIB-4 index",
+     "Risk"
+    ],
+    [
+     "",
+     "Cirrhosis less likely"
+    ],
+    [
+     "",
+     "Indeterminate"
+    ],
+    [
+     "",
+     "Advanced fibrosis/cirrhosis more likely"
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "rows": [
+    [
+     "FIB-4 = Age * AST / (0.001 * Platelets * sqr(ALT))"
+    ]
+   ]
+  },
+  {
+   "index": 6,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. EBMcalc is NOT a medical device. EBMcalc NEVER stores cookies or other persistent data in user's browsers. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2026 EBMcalc, LLC [Build 280870 v26.2]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "FIB-4 Index, an Indirect Marker for Liver Fibrosis in Adults (2026 update)",
+ "equation": "> FIB-4 = Age * AST / (0.001 * Platelets * sqr(ALT))",
+ "fx_names": [
+  "FIB4_MultiDx_fx"
+ ],
+ "fx_name": "FIB4_MultiDx_fx",
+ "fx_body": "{\n\nwith(document.FIB4_MultiDx_form){\n\n\ndoCalc = true;\nrbchk = false;\nif (Type_of_liver_disease_radio[0].checked){ rbchk = true; Type_of_liver_disease = 1;  }\nif (Type_of_liver_disease_radio[1].checked){ rbchk = true; Type_of_liver_disease = 2;  }\nif (!rbchk) doCalc = false;\nparam_value = parseFloat(Age_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Age_unit.options[Age_unit.selectedIndex].value.split('|');\nAge = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Platelets_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Platelets_unit.options[Platelets_unit.selectedIndex].value.split('|');\nPlatelets = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(AST_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = AST_unit.options[AST_unit.selectedIndex].value.split('|');\nAST = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(ALT_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = ALT_unit.options[ALT_unit.selectedIndex].value.split('|');\nALT = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nFIB4 =  Age * AST / (0.001 * Platelets * sqr(ALT));\n\nif (doCalc) FIB4_param.value = fixDP(FIB4, dp);\n\n\n\nif(doCalc){\nrrclr();\ncalctxt += '\\n\\nRisk Based on Disease Type and Age:\\n\\n';\nhtmtxt += '\\n<br>&nbsp;<br><b>Risk Based on Disease Type and Age:<\\/b><br>&nbsp;<br>';\nxmltxt += '\\n<Result_Interpretation>Risk Based on Disease Type and Age:\\n';\nif ((Type_of_liver_disease === 1) && (Age < 65)){\ndocument.getElementById('rr1row1col0').innerHTML = '&lt;1.3';\ndocument.getElementById('rr1row2col0').innerHTML = '&ge;1.3 and &le;2.67';\ndocument.getElementById('rr1row3col0').innerHTML = '&gt;2.67';\nif (FIB4 > 2.67){\ndocument.getElementById('rr1row3').bgColor = '#8ab2be';\ncalctxt += 'FIB-4 >2.67: Advanced fibrosis/cirrhosis more likely';\nhtmtxt += 'FIB-4 &gt;2.67: Advanced fibrosis/cirrhosis more likely';\nxmltxt += 'FIB-4 &gt;2.67: Advanced fibrosis/cirrhosis more likely';\n}\nelse if (FIB4 >= 1.3){\ndocument.getElementById('rr1row2').bgColor = '#8ab2be';\ncalctxt += 'FIB-4 >=1.3 and <=2.67: Indeterminate risk';\nhtmtxt += 'FIB-4 &ge;1.3 and &le;2.67: Indeterminate risk';\nxmltxt += 'FIB-4 &ge;1.3 and &le;2.67: Indeterminate risk';\n}\nelse {\ndocument.getElementById('rr1row1').bgColor = '#8ab2be';\ncalctxt += 'FIB-4 <1.3: Cirrhosis less likely';\nhtmtxt += 'FIB-4 &lt;1.3: Cirrhosis less likely';\nxmltxt += 'FIB-4 &lt;1.3: Cirrhosis less likely';\n}\n}\nelse if (Type_of_liver_disease === 1){\ndocument.getElementById('rr1row1col0').innerHTML = '&lt;2';\ndocument.getElementById('rr1row2col0').innerHTML = '&ge;2 and &le;2.67';\ndocument.getElementById('rr1row3col0').innerHTML = '&gt;2.67';\nif (FIB4 > 2.67){\ndocument.getElementById('rr1row3').bgColor = '#8ab2be';\ncalctxt += 'FIB-4 >2.67: Advanced fibrosis/cirrhosis more likely';\nhtmtxt += 'FIB-4 &gt;2.67: Advanced fibrosis/cirrhosis more likely';\nxmltxt += 'FIB-4 &gt;2.67: Advanced fibrosis/cirrhosis more likely';\n}\nelse if (FIB4 >= 2){\ndocument.getElementById('rr1row2').bgColor = '#8ab2be';\ncalctxt += 'FIB-4 >=2 and <=2.67: Indeterminate risk';\nhtmtxt += 'FIB-4 &ge;2 and &le;2.67: Indeterminate risk';\nxmltxt += 'FIB-4 &ge;2 and &le;2.67: Indeterminate risk';\n}\nelse{\ndocument.getElementById('rr1row1').bgColor = '#8ab2be';\ncalctxt += 'FIB-4 <2: Cirrhosis less likely';\nhtmtxt += 'FIB-4 &lt;2: Cirrhosis less likely';\nxmltxt += 'FIB-4 &lt;2: Cirrhosis less likely';\n}\n}\nelse if (Type_of_liver_disease === 2){\ndocument.getElementById('rr1row1col0').innerHTML = '&lt;1.45';\ndocument.getElementById('rr1row2col0').innerHTML = '&ge;1.45 and &le;3.25';\ndocument.getElementById('rr1row3col0').innerHTML = '&gt;3.25';\nif (FIB4 > 3.25){\ndocument.getElementById('rr1row3').bgColor = '#8ab2be';\ncalctxt += 'FIB-4 >3.25: Advanced fibrosis/cirrhosis more likely';\nhtmtxt += 'FIB-4 &gt;3.25: Advanced fibrosis/cirrhosis more likely';\nxmltxt += 'FIB-4 &gt;3.25: Advanced fibrosis/cirrhosis more likely';\n}\nelse if (FIB4 >= 1.45){\ndocument.getElementById('rr1row2').bgColor = '#8ab2be';\ncalctxt += 'FIB-4 >=1.45 and <=3.25: Indeterminate risk';\nhtmtxt += 'FIB-4 &ge;1.45 and &le;3.25: Indeterminate risk';\nxmltxt += 'FIB-4 &ge;1.45 and &le;3.25: Indeterminate risk';\n}\nelse{\ndocument.getElementById('rr1row1').bgColor = '#8ab2be';\ncalctxt += 'FIB-4 <1.45: Cirrhosis less likely';\nhtmtxt += 'FIB-4 &lt;1.45: Cirrhosis less likely';\nxmltxt += 'FIB-4 &lt;1.45: Cirrhosis less likely';\n}\nhtmtxt += '<br>&nbsp;<br>';\nxmltxt += '</Result_Interpretation>';\n}\n}\n\n\n}\n\n\nif (doCalc) document.getElementById('inputchk').innerHTML = '';\nelse document.getElementById('inputchk').innerHTML = inputchktxt;\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.FIB4_MultiDx_form){\n\nif (Age_param.value && isNaN(Age_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Age_param); }\nif (Age_param.value && (Age < (18 - 0.00001))) {\nAge = 0;\n aDelay(\"The minimum value for Age is 18 yr.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Age_param);\n}\n\nif (Age_param.value && Age > 120) {\nAge = 0;\n aDelay(\"The maximum value for Age is 120 yr.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Age_param);\n}\n\nif (Platelets_param.value && isNaN(Platelets_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Platelets_param); }\nif (Platelets_param.value && (Platelets < (100 - 0.00001))) {\nPlatelets = 0;\n aDelay(\"The minimum value for Platelets is 100 count/microL.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Platelets_param);\n}\n\nif (Platelets_param.value && Platelets > 1000000) {\nPlatelets = 0;\n aDelay(\"The maximum value for Platelets is 1000000 count/microL.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Platelets_param);\n}\n\nif (AST_param.value && isNaN(AST_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', AST_param); }\nif (ALT_param.value && isNaN(ALT_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', ALT_param); }\n\n\n}\n\n}"
+ }
+}

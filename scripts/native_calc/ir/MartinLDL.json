@@ -1,0 +1,443 @@
+{
+ "file": "MartinLDL.htm",
+ "stem": "MartinLDL",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Total_Cholesterol",
+   "label": "Total Cholesterol",
+   "unit_options": [
+    {
+     "value": "1|0|mg/dL_Chol",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "38.6697602474865|0|mmol/L_Chol",
+     "label": "mmol/L",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "HDL_Cholesterol",
+   "label": "HDL Cholesterol",
+   "unit_options": [
+    {
+     "value": "1|0|mg/dL_HDL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "38.6697602474865|0|mmol/L_HDL",
+     "label": "mmol/L",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Triglycerides",
+   "label": "Triglycerides",
+   "unit_options": []
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Non_HDL_Cholesterol",
+   "label": "Non-HDL Cholesterol",
+   "unit_options": []
+  },
+  {
+   "kind": "field",
+   "id": "Novel_Factor",
+   "label": "Novel Factor",
+   "unit_options": []
+  },
+  {
+   "kind": "field",
+   "id": "LDL_Cholesterol",
+   "label": "LDL Cholesterol",
+   "unit_options": []
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Martin Equation for Low Density Lipoprotein (LDL-C)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Total Cholesterol",
+     "",
+     "mg/dL mmol/L"
+    ],
+    [
+     "HDL Cholesterol",
+     "",
+     "mg/dL mmol/L"
+    ],
+    [
+     "Triglycerides",
+     "",
+     "mg/dL_Trig"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Non-HDL Cholesterol",
+     "",
+     "mg/dL_NonHDL"
+    ],
+    [
+     "Novel Factor",
+     ""
+    ],
+    [
+     "LDL Cholesterol",
+     "",
+     "mg/dL_LDL"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Non-HDL Cholesterol = Total Cholesterol - HDL Cholesterol"
+    ],
+    [
+     "LDL Cholesterol = Non-HDL Cholesterol - (Triglycerides / Novel Factor)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Triglycerides [mg/dL]",
+     "Non-HDL Cholesterol [mg/dL]"
+    ],
+    [
+     "<100",
+     "100-129",
+     "130-159",
+     "160-189",
+     "190-219",
+     "\u2265220"
+    ],
+    [
+     "7-49",
+     "3.5",
+     "3.4",
+     "3.3",
+     "3.3",
+     "3.2",
+     "3.1"
+    ],
+    [
+     "50-56",
+     "4.0",
+     "3.9",
+     "3.7",
+     "3.6",
+     "3.6",
+     "3.4"
+    ],
+    [
+     "57-61",
+     "4.3",
+     "4.1",
+     "4.0",
+     "3.9",
+     "3.8",
+     "3.6"
+    ],
+    [
+     "62-66",
+     "4.5",
+     "4.3",
+     "4.1",
+     "4.0",
+     "3.9",
+     "3.9"
+    ],
+    [
+     "67-71",
+     "4.7",
+     "4.4",
+     "4.3",
+     "4.2",
+     "4.1",
+     "3.9"
+    ],
+    [
+     "72-75",
+     "4.8",
+     "4.6",
+     "4.4",
+     "4.2",
+     "4.2",
+     "4.1"
+    ],
+    [
+     "76-79",
+     "4.9",
+     "4.6",
+     "4.5",
+     "4.3",
+     "4.3",
+     "4.2"
+    ],
+    [
+     "80-83",
+     "5.0",
+     "4.8",
+     "4.6",
+     "4.4",
+     "4.3",
+     "4.2"
+    ],
+    [
+     "84-87",
+     "5.1",
+     "4.8",
+     "4.6",
+     "4.5",
+     "4.4",
+     "4.3"
+    ],
+    [
+     "88-92",
+     "5.2",
+     "4.9",
+     "4.7",
+     "4.6",
+     "4.4",
+     "4.3"
+    ],
+    [
+     "93-96",
+     "5.3",
+     "5.0",
+     "4.8",
+     "4.7",
+     "4.5",
+     "4.4"
+    ],
+    [
+     "97-100",
+     "5.4",
+     "5.1",
+     "4.8",
+     "4.7",
+     "4.5",
+     "4.3"
+    ],
+    [
+     "101-105",
+     "5.5",
+     "5.2",
+     "5.0",
+     "4.7",
+     "4.6",
+     "4.5"
+    ],
+    [
+     "106-110",
+     "5.6",
+     "5.3",
+     "5.0",
+     "4.8",
+     "4.6",
+     "4.5"
+    ],
+    [
+     "111-115",
+     "5.7",
+     "5.4",
+     "5.1",
+     "4.9",
+     "4.7",
+     "4.5"
+    ],
+    [
+     "116-120",
+     "5.8",
+     "5.5",
+     "5.2",
+     "5.0",
+     "4.8",
+     "4.6"
+    ],
+    [
+     "121-126",
+     "6.0",
+     "5.5",
+     "5.3",
+     "5.0",
+     "4.8",
+     "4.6"
+    ],
+    [
+     "127-132",
+     "6.1",
+     "5.7",
+     "5.3",
+     "5.1",
+     "4.9",
+     "4.7"
+    ],
+    [
+     "133-138",
+     "6.2",
+     "5.8",
+     "5.4",
+     "5.2",
+     "5.0",
+     "4.7"
+    ],
+    [
+     "139-146",
+     "6.3",
+     "5.9",
+     "5.6",
+     "5.3",
+     "5.0",
+     "4.8"
+    ],
+    [
+     "147-154",
+     "6.5",
+     "6.0",
+     "5.7",
+     "5.4",
+     "5.1",
+     "4.8"
+    ],
+    [
+     "155-163",
+     "6.7",
+     "6.2",
+     "5.8",
+     "5.4",
+     "5.2",
+     "4.9"
+    ],
+    [
+     "164-173",
+     "6.8",
+     "6.3",
+     "5.9",
+     "5.5",
+     "5.3",
+     "5.0"
+    ],
+    [
+     "174-185",
+     "7.0",
+     "6.5",
+     "6.0",
+     "5.7",
+     "5.4",
+     "5.1"
+    ],
+    [
+     "186-201",
+     "7.3",
+     "6.7",
+     "6.2",
+     "5.8",
+     "5.5",
+     "5.2"
+    ],
+    [
+     "202-220",
+     "7.6",
+     "6.9",
+     "6.4",
+     "6.0",
+     "5.6",
+     "5.3"
+    ],
+    [
+     "221-247",
+     "8.0",
+     "7.2",
+     "6.6",
+     "6.2",
+     "5.9",
+     "5.4"
+    ],
+    [
+     "248-292",
+     "8.5",
+     "7.6",
+     "7.0",
+     "6.5",
+     "6.1",
+     "5.6"
+    ],
+    [
+     "293-399",
+     "9.5",
+     "8.3",
+     "7.5",
+     "7.0",
+     "6.5",
+     "5.9"
+    ],
+    [
+     "400-13975",
+     "11.9",
+     "10.0",
+     "8.8",
+     "8.1",
+     "7.5",
+     "6.7"
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2023 Foundation Internet Services [Build 269824 v23.1]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Martin Equation for Low Density Lipoprotein (LDL-C)",
+ "equation": "> Non-HDL Cholesterol = Total Cholesterol - HDL Cholesterol LDL Cholesterol = Non-HDL Cholesterol - (Triglycerides / Novel Factor)",
+ "fx_names": [
+  "MartinLDL_fx"
+ ],
+ "fx_name": "MartinLDL_fx",
+ "fx_body": "{\n\nwith(document.MartinLDL_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Total_Cholesterol_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Total_Cholesterol_unit.options[Total_Cholesterol_unit.selectedIndex].value.split('|');\nTotal_Cholesterol = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(HDL_Cholesterol_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = HDL_Cholesterol_unit.options[HDL_Cholesterol_unit.selectedIndex].value.split('|');\nHDL_Cholesterol = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Triglycerides_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nTriglycerides = param_value;\ndp = decpts.options[decpts.selectedIndex].text;\nif (Triglycerides >= 400) ti = 29;\nelse if (Triglycerides >= 293) ti = 28;\nelse if (Triglycerides >= 248) ti = 27;\nelse if (Triglycerides >= 221) ti = 26;\nelse if (Triglycerides >= 202) ti = 25;\nelse if (Triglycerides >= 186) ti = 24;\nelse if (Triglycerides >= 174) ti = 23;\nelse if (Triglycerides >= 164) ti = 22;\nelse if (Triglycerides >= 155) ti = 21;\nelse if (Triglycerides >= 147) ti = 20;\nelse if (Triglycerides >= 139) ti = 19;\nelse if (Triglycerides >= 133) ti = 18;\nelse if (Triglycerides >= 127) ti = 17;\nelse if (Triglycerides >= 121) ti = 16;\nelse if (Triglycerides >= 116) ti = 15;\nelse if (Triglycerides >= 111) ti = 14;\nelse if (Triglycerides >= 106) ti = 13;\nelse if (Triglycerides >= 101) ti = 12;\nelse if (Triglycerides >= 97) ti = 11;\nelse if (Triglycerides >= 93) ti = 10;\nelse if (Triglycerides >= 88) ti = 9;\nelse if (Triglycerides >= 84) ti = 8;\nelse if (Triglycerides >= 80) ti = 7;\nelse if (Triglycerides >= 76) ti = 6;\nelse if (Triglycerides >= 72) ti = 5;\nelse if (Triglycerides >= 67) ti = 4;\nelse if (Triglycerides >= 62) ti = 3;\nelse if (Triglycerides >= 57) ti = 2;\nelse if (Triglycerides >= 50) ti = 1;\nelse ti = 0;\nNon_HDL_Cholesterol =  Total_Cholesterol - HDL_Cholesterol;\n\nif (doCalc) Non_HDL_Cholesterol_param.value = fixDP(Non_HDL_Cholesterol, dp);\n\n\n\nif (Non_HDL_Cholesterol >= 220) ni = 5;\nelse if (Non_HDL_Cholesterol >= 190) ni = 4;\nelse if (Non_HDL_Cholesterol >= 160) ni = 3;\nelse if (Non_HDL_Cholesterol >= 130) ni = 2;\nelse if (Non_HDL_Cholesterol >= 100) ni = 1;\nelse ni = 0;\nNovel_Factor =  NF[ti][ni];\n\nif (doCalc) Novel_Factor_param.value = fixDP(Novel_Factor, dp);\n\n\n\nLDL_Cholesterol =  Non_HDL_Cholesterol - (Triglycerides / Novel_Factor);\n\nif (doCalc) LDL_Cholesterol_param.value = fixDP(LDL_Cholesterol, dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.MartinLDL_form){\n\nif (Total_Cholesterol_param.value && isNaN(Total_Cholesterol_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Total_Cholesterol_param); }\nif (Total_Cholesterol_param.value && (Total_Cholesterol < (0 - 0.00001))) {\nTotal_Cholesterol = 0;\n aDelay(\"The minimum value for Total Cholesterol is 0 mg/dL.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Total_Cholesterol_param);\n}\n\nif (HDL_Cholesterol_param.value && isNaN(HDL_Cholesterol_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', HDL_Cholesterol_param); }\nif (HDL_Cholesterol_param.value && (HDL_Cholesterol < (0 - 0.00001))) {\nHDL_Cholesterol = 0;\n aDelay(\"The minimum value for HDL Cholesterol is 0 mg/dL.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", HDL_Cholesterol_param);\n}\n\nif (Triglycerides_param.value && isNaN(Triglycerides_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Triglycerides_param); }\nif (Triglycerides_param.value && (Triglycerides < (0 - 0.00001))) {\nTriglycerides = 0;\n aDelay(\"The minimum value for Triglycerides is 0 mg/dL.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Triglycerides_param);\n}\n\nif (Triglycerides_param.value && Triglycerides > 13975) {\nTriglycerides = 0;\n aDelay(\"The maximum value for Triglycerides is 13975 mg/dL.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Triglycerides_param);\n}\n\n\n\n}\n\n}"
+ }
+}

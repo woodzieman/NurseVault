@@ -1,0 +1,120 @@
+{
+ "file": "oddsprob.htm",
+ "stem": "oddsprob",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Probability",
+   "label": "Probability",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": true
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Odds",
+   "label": "Odds",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Odds from Probability"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Probability",
+     "",
+     "% fraction ratio"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Odds",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Odds = Probability / (1 - Probability)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Odds from Probability",
+ "equation": "> Odds = Probability / (1 - Probability)",
+ "fx_names": [
+  "OddsProb_fx"
+ ],
+ "fx_name": "OddsProb_fx",
+ "fx_body": "{\n\nwith(document.OddsProb_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Probability_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Probability_unit.options[Probability_unit.selectedIndex].value.split('|');\nProbability = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nOdds =  Probability / (1 - Probability);\n\nunit_parts = Odds_unit.options[Odds_unit.selectedIndex].value.split('|');\nif (doCalc) Odds_param.value = fixDP((Odds - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.OddsProb_form){\n\nif (Probability_param.value && isNaN(Probability_param.value)){ clrValue(Probability_param); alertNaN('Probability'); }\nif (Probability_param.value && (Probability < (0 - 0.00001))) {\nProbability = 0;\nclrValue(Probability_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Probability is 0 fraction.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Probability_param.value && Probability > 1) {\nclrValue(Probability_param);\nclrResults();\nProbability = 0;\ndoCalc = false;\n alert(\"The maximum value for Probability is 1 fraction.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

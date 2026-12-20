@@ -1,0 +1,179 @@
+{
+ "file": "GFR_CKD_EPI.htm",
+ "stem": "GFR_CKD_EPI",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Age",
+   "label": "Age",
+   "unit_options": [
+    {
+     "value": "0.0833333333333333|0|mo",
+     "label": "mo",
+     "selected": false
+    },
+    {
+     "value": "1|0|yr",
+     "label": "yr",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Serum_creatinine",
+   "label": "Serum creatinine",
+   "unit_options": [
+    {
+     "value": "0.0113122171945701|0|mcmol/L_Cr",
+     "label": "mcmol/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%_Cr",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL_Cr",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "11.3122171945701|0|mmol/L_Cr",
+     "label": "mmol/L",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Sex_radio",
+   "id": "Sex",
+   "label": "Sex",
+   "options": [
+    {
+     "value": "Female",
+     "score": "Female",
+     "label": "Female"
+    },
+    {
+     "value": "Male",
+     "score": "Male",
+     "label": "Male"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Race_radio",
+   "id": "Race",
+   "label": "Race",
+   "options": [
+    {
+     "value": "White or Other",
+     "score": "1",
+     "label": "White or Other"
+    },
+    {
+     "value": "Black",
+     "score": "1.159",
+     "label": "Black"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "GFR",
+   "label": "GFR",
+   "unit_options": []
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Glomerular Filtration Rate Estimate by CKD-EPI Equation"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Sex",
+     "Female Male"
+    ],
+    [
+     "Race",
+     "White or Other (1)"
+    ],
+    [
+     "",
+     "Black (1.159)"
+    ],
+    [
+     "Age",
+     "",
+     "mo yr"
+    ],
+    [
+     "Serum creatinine",
+     "",
+     "mcmol/L mg% mg/dL mmol/L"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "GFR",
+     "",
+     "mL/min/1.73m 2"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "GFR = 141 * Math.min(Serumcreatinine/kappa 1),alpha * Math.max(Serumcreatinine/kappa 1),-1.209 * 0.993 Age * Sex * Race"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Glomerular Filtration Rate Estimate by CKD-EPI Equation",
+ "equation": "> GFR = 141 * Math.min(Serumcreatinine/kappa 1),alpha * Math.max(Serumcreatinine/kappa 1),-1.209 * 0.993 Age * Sex * Race",
+ "fx_names": [
+  "GFR_CKD_EPI_fx"
+ ],
+ "fx_name": "GFR_CKD_EPI_fx",
+ "fx_body": "{\n\nwith(document.GFR_CKD_EPI_form){\n\n\ndoCalc = true;\nrbchk = false;\nif (Sex_radio[0].checked){ rbchk = true;\nSex = 1.018; alpha = -0.329; kappa = 0.7;\n}\nif (Sex_radio[1].checked){ rbchk = true;\nSex = 1; alpha = -0.411; kappa = 0.9;;\n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (Race_radio[0].checked){ rbchk = true; Race = 1;  }\nif (Race_radio[1].checked){ rbchk = true; Race = 1.159;  }\nif (!rbchk) doCalc = false;\nparam_value = parseFloat(Age_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Age_unit.options[Age_unit.selectedIndex].value.split('|');\nAge = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Serum_creatinine_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Serum_creatinine_unit.options[Serum_creatinine_unit.selectedIndex].value.split('|');\nSerum_creatinine = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nGFR =  141 * power(Math.min(Serum_creatinine/kappa, 1), alpha) * power(Math.max(Serum_creatinine/kappa, 1), -1.209) * power(0.993,Age) * Sex * Race;\n\nif (doCalc) GFR_param.value = fixDP(GFR, dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.GFR_CKD_EPI_form){\n\nif (Age_param.value && isNaN(Age_param.value)){ clrValue(Age_param); alertNaN('Age'); }\nif (Serum_creatinine_param.value && isNaN(Serum_creatinine_param.value)){ clrValue(Serum_creatinine_param); alertNaN('Serum creatinine'); }\n\n\n}\n\n}"
+ }
+}

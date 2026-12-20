@@ -1,0 +1,116 @@
+{
+ "file": "PediatricETTubeSize.htm",
+ "stem": "PediatricETTubeSize",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Age",
+   "label": "Age",
+   "unit_options": [
+    {
+     "value": "0.0833333333333333|0|mo",
+     "label": "mo",
+     "selected": false
+    },
+    {
+     "value": "1|0|yr",
+     "label": "yr",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Uncuffed_Endotracheal_Tube_Size",
+   "label": "Uncuffed endotracheal tube size",
+   "unit_options": []
+  },
+  {
+   "kind": "field",
+   "id": "Cuffed_Endotracheal_Tube_Size",
+   "label": "Cuffed endotracheal tube size",
+   "unit_options": []
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Endotracheal tube size for children (Age 1 to 8 years)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Age",
+     "",
+     "mo yr"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Uncuffed endotracheal tube size",
+     "",
+     "mm (ID)"
+    ],
+    [
+     "Cuffed endotracheal tube size",
+     "",
+     "mm (ID)"
+    ],
+    [
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Uncuffed endotracheal tube size = Uncuffed endotracheal tube size"
+    ],
+    [
+     "Cuffed endotracheal tube size = Cuffed endotracheal tube size"
+    ],
+    [
+     "Uncuffed endotracheal tube size = 4 + (Age / 4)"
+    ],
+    [
+     "Cuffed endotracheal tube size = 3.5 + (Age / 4)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Endotracheal tube size for children (Age 1 to 8 years)",
+ "equation": "> Uncuffed endotracheal tube size = Uncuffed endotracheal tube size Cuffed endotracheal tube size = Cuffed endotracheal tube size Uncuffed endotracheal tube size = 4 + (Age / 4) Cuffed endotracheal tube size = 3.5 + (Age / 4)",
+ "fx_names": [
+  "PediatricETTubeSize_fx"
+ ],
+ "fx_name": "PediatricETTubeSize_fx",
+ "fx_body": "{\n\nwith(document.PediatricETTubeSize_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Age_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Age_unit.options[Age_unit.selectedIndex].value.split('|');\nAge = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = 1;\nUncuffed_Endotracheal_Tube_Size =  Uncuffed_Endotracheal_Tube_Size;\n\nif (doCalc) Uncuffed_Endotracheal_Tube_Size_param.value = fixDP(Uncuffed_Endotracheal_Tube_Size, dp);\n\n\n\nCuffed_Endotracheal_Tube_Size =  Cuffed_Endotracheal_Tube_Size;\n\nif (doCalc) Cuffed_Endotracheal_Tube_Size_param.value = fixDP(Cuffed_Endotracheal_Tube_Size, dp);\n\n\n\nif (doCalc){\nif ((Age - Math.floor(Age)) >= 0.5){ Round_Age = Math.floor(Age) + 1; } else { Round_Age = Math.floor(Age); };\nif (Round_Age == 1){ Uncuffed_Endotracheal_Tube_Size_param.value = '4.0'; };\nif (Round_Age == 2){ Uncuffed_Endotracheal_Tube_Size_param.value = '4.5'; Cuffed_Endotracheal_Tube_Size_param.value = '4.0'; };\nif (Age < 2){ Cuffed_Endotracheal_Tube_Size_param.value = '3.5'; };\nif (Round_Age == 3){ Uncuffed_Endotracheal_Tube_Size_param.value = '5.0'; Cuffed_Endotracheal_Tube_Size_param.value = '4.0'; };\nif (Round_Age == 4){ Uncuffed_Endotracheal_Tube_Size_param.value = '5.0'; Cuffed_Endotracheal_Tube_Size_param.value = '4.5'; };\nif (Round_Age == 5){ Uncuffed_Endotracheal_Tube_Size_param.value = '5.0'; Cuffed_Endotracheal_Tube_Size_param.value = '4.5'; };\nif (Round_Age == 6){ Uncuffed_Endotracheal_Tube_Size_param.value = '5.5'; Cuffed_Endotracheal_Tube_Size_param.value = '5.0'; };\nif (Round_Age == 7){ Uncuffed_Endotracheal_Tube_Size_param.value = '6.0'; Cuffed_Endotracheal_Tube_Size_param.value = '5.0'; };\nif (Round_Age == 8){ Uncuffed_Endotracheal_Tube_Size_param.value = '6.0'; Cuffed_Endotracheal_Tube_Size_param.value = '5.5'; };\n}\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.PediatricETTubeSize_form){\n\nif (Age_param.value && isNaN(Age_param.value)){ clrValue(Age_param); alertNaN('Age'); }\nif (Age_param.value && (Age < (1 - 0.00001))) {\nAge = 0;\nclrValue(Age_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Age is 1 yr.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Age_param.value && Age > 8) {\nclrValue(Age_param);\nclrResults();\nAge = 0;\ndoCalc = false;\n alert(\"The maximum value for Age is 8 yr.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

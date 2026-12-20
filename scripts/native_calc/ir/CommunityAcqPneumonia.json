@@ -1,0 +1,323 @@
+{
+ "file": "CommunityAcqPneumonia.htm",
+ "stem": "CommunityAcqPneumonia",
+ "fields": [
+  {
+   "kind": "checkbox",
+   "id": "cc3",
+   "label": "cc3"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc4",
+   "label": "cc4"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc5",
+   "label": "cc5"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc6",
+   "label": "cc6"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc7",
+   "label": "cc7"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc8",
+   "label": "cc8"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc9",
+   "label": "cc9"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc10",
+   "label": "cc10"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc11",
+   "label": "cc11"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc12",
+   "label": "cc12"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc13",
+   "label": "cc13"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc14",
+   "label": "cc14"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc15",
+   "label": "cc15"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc16",
+   "label": "cc16"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc17",
+   "label": "cc17"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc18",
+   "label": "cc18"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc19",
+   "label": "cc19"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc20",
+   "label": "cc20"
+  },
+  {
+   "kind": "radio",
+   "group": "cc1",
+   "id": "cc1",
+   "label": "cc1",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_4"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_5"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Community-Acquired Pneumonia Severity Index (PSI) for Adults"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Sex"
+    ],
+    [
+     "",
+     "",
+     "M (0 points)"
+    ],
+    [
+     "",
+     "",
+     "F (-10 points)"
+    ],
+    [
+     "Demographic factors"
+    ],
+    [
+     "",
+     "",
+     "Age (1 point for each year)"
+    ],
+    [
+     "",
+     "",
+     "Nursing home resident (10 points)"
+    ],
+    [
+     "Comorbid illnesses"
+    ],
+    [
+     "",
+     "",
+     "Neoplastic disease (30 points)"
+    ],
+    [
+     "",
+     "",
+     "Liver disease (20 points)"
+    ],
+    [
+     "",
+     "",
+     "Congestive heart failure (10 points)"
+    ],
+    [
+     "",
+     "",
+     "Cerebrovascular disease (10 points)"
+    ],
+    [
+     "",
+     "",
+     "Renal disease (10 points)"
+    ],
+    [
+     "Physical examination findings"
+    ],
+    [
+     "",
+     "",
+     "Altered mental status (20 points)"
+    ],
+    [
+     "",
+     "",
+     "Respiratory rate \u226530/minute (20 points)"
+    ],
+    [
+     "",
+     "",
+     "Systolic blood pressure"
+    ],
+    [
+     "",
+     "",
+     "Temperature"
+    ],
+    [
+     "",
+     "",
+     "Pulse \u2265125/minute (10 points)"
+    ],
+    [
+     "Laboratory and radiographic findings"
+    ],
+    [
+     "",
+     "",
+     "Arterial pH"
+    ],
+    [
+     "",
+     "",
+     "Blood urea nitrogen \u226530 mg/dL (11 mmol/L) (20 points)"
+    ],
+    [
+     "",
+     "",
+     "Sodium"
+    ],
+    [
+     "",
+     "",
+     "Glucose \u2265250 mg/dL (14 mmol/L) (10 points)"
+    ],
+    [
+     "",
+     "",
+     "Hematocrit"
+    ],
+    [
+     "",
+     "",
+     "Partial pressure of arterial oxygen"
+    ],
+    [
+     "",
+     "",
+     "Pleural effusion (10 points)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "Pneumonia Score Interpretation"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "",
+     "Class I 0.1% Mortality"
+    ],
+    [
+     "51 to 70 Points:",
+     "Class II 0.6% Mortality"
+    ],
+    [
+     "71 to 90 Points:",
+     "Class III 0.9% Mortality"
+    ],
+    [
+     "91 to 130 Points:",
+     "Class IV 9.3% Mortality"
+    ],
+    [
+     "131 to 395 Points:",
+     "Class V 27.0% Mortality"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Community-Acquired Pneumonia Severity Index (PSI) for Adults",
+ "fx_names": [
+  "CommunityAcqPneumonia_fx"
+ ],
+ "fx_name": "CommunityAcqPneumonia_fx",
+ "fx_body": "{\nwith(document.CommunityAcqPneumonia_form){\n\nScore = 0.0;\ndoCalc = true;\n\nrbchk = false;\nif (cc1[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc1[1].checked){\nrbchk = true; Score = Score + -10; \n}\nif (!rbchk) doCalc = false;\n\nif (cc2.value && isNaN(cc2.value)){\ncc2.value = '';\nif (!postNow) alert(\"This field is improperly formatted.\\n\\nYou may only input the digits 0-9 and a decimal point.\");\ndoCalc = false;\n}\nelse{\nthisvalue = parseFloat(cc2.value);\nThisScore =  thisvalue * 1 + 0;\nScore =  Score + ThisScore;\n}\nif (cc3.checked){\nScore = Score + 10;\n}\nif (cc4.checked){\nScore = Score + 30;\n}\nif (cc5.checked){\nScore = Score + 20;\n}\nif (cc6.checked){\nScore = Score + 10;\n}\nif (cc7.checked){\nScore = Score + 10;\n}\nif (cc8.checked){\nScore = Score + 10;\n}\nif (cc9.checked){\nScore = Score + 20;\n}\nif (cc10.checked){\nScore = Score + 20;\n}\nif (cc11.checked){\nScore = Score + 20;\n}\nif (cc12.checked){\nScore = Score + 15;\n}\nif (cc13.checked){\nScore = Score + 10;\n}\nif (cc14.checked){\nScore = Score + 30;\n}\nif (cc15.checked){\nScore = Score + 20;\n}\nif (cc16.checked){\nScore = Score + 20;\n}\nif (cc17.checked){\nScore = Score + 10;\n}\nif (cc18.checked){\nScore = Score + 10;\n}\nif (cc19.checked){\nScore = Score + 10;\n}\nif (cc20.checked){\nScore = Score + 10;\n}\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.CommunityAcqPneumonia_form.cctotal.value = '';\n}\n\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= -10) && (Score <= -10)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nPneumonia Score Interpretation: -10 Points: Class I 0.1% Mortality';\ncalctxt += '\\n\\nPneumonia Score Interpretation: -10 Points: Class I 0.1% Mortality';\nxmltxt += '\\n<Result_Interpretation>Pneumonia Score Interpretation: -10 Points: Class I 0.1% Mortality<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 51) && (Score <= 70)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nPneumonia Score Interpretation: 51 to 70 Points: Class II 0.6% Mortality';\ncalctxt += '\\n\\nPneumonia Score Interpretation: 51 to 70 Points: Class II 0.6% Mortality';\nxmltxt += '\\n<Result_Interpretation>Pneumonia Score Interpretation: 51 to 70 Points: Class II 0.6% Mortality<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 71) && (Score <= 90)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nPneumonia Score Interpretation: 71 to 90 Points: Class III 0.9% Mortality';\ncalctxt += '\\n\\nPneumonia Score Interpretation: 71 to 90 Points: Class III 0.9% Mortality';\nxmltxt += '\\n<Result_Interpretation>Pneumonia Score Interpretation: 71 to 90 Points: Class III 0.9% Mortality<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 91) && (Score <= 130)){ document.getElementById('rr1_4').bgColor = '#8ab2be';\ninterptxt = '\\n\\nPneumonia Score Interpretation: 91 to 130 Points: Class IV 9.3% Mortality';\ncalctxt += '\\n\\nPneumonia Score Interpretation: 91 to 130 Points: Class IV 9.3% Mortality';\nxmltxt += '\\n<Result_Interpretation>Pneumonia Score Interpretation: 91 to 130 Points: Class IV 9.3% Mortality<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 131) && (Score <= 395)){ document.getElementById('rr1_5').bgColor = '#8ab2be';\ninterptxt = '\\n\\nPneumonia Score Interpretation: 131 to 395 Points: Class V 27.0% Mortality';\ncalctxt += '\\n\\nPneumonia Score Interpretation: 131 to 395 Points: Class V 27.0% Mortality';\nxmltxt += '\\n<Result_Interpretation>Pneumonia Score Interpretation: 131 to 395 Points: Class V 27.0% Mortality<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\nif ((cc2.value && (parseFloat(cc2.value) < 51) && !cc4.checked && !cc5.checked && !cc6.checked && !cc6.checked && !cc7.checked & !cc8.checked &&  !cc9.checked && !cc10.checked && !cc11.checked && !cc12.checked && !cc13.checked)){ rrclr(); document.getElementById('rr1_1').bgColor = '#cccccc'; cctotal.value = '';  cc14.disabled = true; cc15.disabled = true; cc16.disabled = true; cc17.disabled = true; cc18.disabled = true; cc19.disabled = true; cc20.disabled = true; }  else { cc14.disabled = false; cc15.disabled = false; cc16.disabled = false; cc17.disabled = false; cc18.disabled = false; cc19.disabled = false; cc20.disabled = false; }\n}\n}\n}",
+ "helpers": {}
+}

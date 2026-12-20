@@ -1,0 +1,334 @@
+{
+ "file": "CDAI.htm",
+ "stem": "CDAI",
+ "fields": [
+  {
+   "kind": "checkbox",
+   "id": "cc2",
+   "label": "cc2"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc5",
+   "label": "cc5"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc6",
+   "label": "cc6"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc7",
+   "label": "cc7"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc8",
+   "label": "cc8"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc9",
+   "label": "cc9"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc10",
+   "label": "cc10"
+  },
+  {
+   "kind": "radio",
+   "group": "cc3",
+   "id": "cc3",
+   "label": "cc3",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc4",
+   "id": "cc4",
+   "label": "cc4",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    },
+    {
+     "value": "Option 5",
+     "score": "Option 5",
+     "label": "Option 5"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc11",
+   "id": "cc11",
+   "label": "cc11",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_4"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Crohn's disease activity index (CDAI)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Patient reported stool pattern"
+    ],
+    [
+     "",
+     "",
+     "Average number of liquid or soft stools per day over seven days (14 points per stool)"
+    ],
+    [
+     "",
+     "",
+     "Using diphenoxylate or loperimide for diarrhea (30 points)"
+    ],
+    [
+     "Average abdominal pain rating over seven days"
+    ],
+    [
+     "",
+     "",
+     "None (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Mild pain (35 points)"
+    ],
+    [
+     "",
+     "",
+     "Moderate pain (70 points)"
+    ],
+    [
+     "",
+     "",
+     "Severe pain (105 points)"
+    ],
+    [
+     "General well being each day over seven days"
+    ],
+    [
+     "",
+     "",
+     "Well (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Slightly below average (49 points)"
+    ],
+    [
+     "",
+     "",
+     "Poor (98 points)"
+    ],
+    [
+     "",
+     "",
+     "Very poor (147 points)"
+    ],
+    [
+     "",
+     "",
+     "Terrible (196 points)"
+    ],
+    [
+     "Complications"
+    ],
+    [
+     "",
+     "",
+     "Arthritis or arthralgia (20 points)"
+    ],
+    [
+     "",
+     "",
+     "Iritis or uveitis (20 points)"
+    ],
+    [
+     "",
+     "",
+     "Erythema nodosum, pyoderma gangrenosum or aphthous stomatitis (20 points)"
+    ],
+    [
+     "",
+     "",
+     "Anal fissure, fistula or abcess (20 points)"
+    ],
+    [
+     "",
+     "",
+     "Other fistula (20 points)"
+    ],
+    [
+     "",
+     "",
+     "Temperature over 100 degrees F (37.8 degrees C) in the last week (20 points)"
+    ],
+    [
+     "Finding of an abdominal mass"
+    ],
+    [
+     "",
+     "",
+     "No mass (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Possible mass (20 points)"
+    ],
+    [
+     "",
+     "",
+     "Definite mass (50 points)"
+    ],
+    [
+     "Anemia and weight change"
+    ],
+    [
+     "",
+     "",
+     "Absolute deviation of hematocrit from 47% in males or 42% in females (6 points per percent deviation)"
+    ],
+    [
+     "",
+     "",
+     "Percentage deviation from standard weight (1 point for each percent deviation)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "CDAI Interpretation"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "0 to 149 points:",
+     "Asymptomatic remission"
+    ],
+    [
+     "150 to 220 points:",
+     "Mildly to moderately active Crohn's disease"
+    ],
+    [
+     "221 to 450 points:",
+     "Moderately to severely active Crohn's disease"
+    ],
+    [
+     "451 to 1100 points:",
+     "Severely active to fulminant disease"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Crohn's disease activity index (CDAI)",
+ "fx_names": [
+  "CDAI_fx"
+ ],
+ "fx_name": "CDAI_fx",
+ "fx_body": "{\nwith(document.CDAI_form){\n\nScore = 0.0;\ndoCalc = true;\n\n\nif (cc1.value && isNaN(cc1.value)){\ncc1.value = '';\nif (!postNow) alert(\"This field is improperly formatted.\\n\\nYou may only input the digits 0-9 and a decimal point.\");\ndoCalc = false;\n}\nelse{\nthisvalue = parseFloat(cc1.value);\nThisScore =  thisvalue * 14 + 0;\nScore =  Score + ThisScore;\n}\nif (cc2.checked){\nScore = Score + 30;\n}\nrbchk = false;\nif (cc3[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc3[1].checked){\nrbchk = true; Score = Score + 35; \n}\nif (cc3[2].checked){\nrbchk = true; Score = Score + 70; \n}\nif (cc3[3].checked){\nrbchk = true; Score = Score + 105; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc4[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc4[1].checked){\nrbchk = true; Score = Score + 49; \n}\nif (cc4[2].checked){\nrbchk = true; Score = Score + 98; \n}\nif (cc4[3].checked){\nrbchk = true; Score = Score + 147; \n}\nif (cc4[4].checked){\nrbchk = true; Score = Score + 196; \n}\nif (!rbchk) doCalc = false;\nif (cc5.checked){\nScore = Score + 20;\n}\nif (cc6.checked){\nScore = Score + 20;\n}\nif (cc7.checked){\nScore = Score + 20;\n}\nif (cc8.checked){\nScore = Score + 20;\n}\nif (cc9.checked){\nScore = Score + 20;\n}\nif (cc10.checked){\nScore = Score + 20;\n}\nrbchk = false;\nif (cc11[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc11[1].checked){\nrbchk = true; Score = Score + 20; \n}\nif (cc11[2].checked){\nrbchk = true; Score = Score + 50; \n}\nif (!rbchk) doCalc = false;\n\nif (cc12.value && isNaN(cc12.value)){\ncc12.value = '';\nif (!postNow) alert(\"This field is improperly formatted.\\n\\nYou may only input the digits 0-9 and a decimal point.\");\ndoCalc = false;\n}\nelse{\nthisvalue = parseFloat(cc12.value);\nThisScore =  thisvalue * 6 + 0;\nScore =  Score + ThisScore;\n}\n\nif (cc13.value && isNaN(cc13.value)){\ncc13.value = '';\nif (!postNow) alert(\"This field is improperly formatted.\\n\\nYou may only input the digits 0-9 and a decimal point.\");\ndoCalc = false;\n}\nelse{\nthisvalue = parseFloat(cc13.value);\nThisScore =  thisvalue * 1 + 0;\nScore =  Score + ThisScore;\n}\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.CDAI_form.cctotal.value = '';\n}\n\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 0) && (Score <= 149)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nCDAI Interpretation: 0 to 149 points: Asymptomatic remission';\ncalctxt += '\\n\\nCDAI Interpretation: 0 to 149 points: Asymptomatic remission';\nxmltxt += '\\n<Result_Interpretation>CDAI Interpretation: 0 to 149 points: Asymptomatic remission<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 150) && (Score <= 220)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nCDAI Interpretation: 150 to 220 points: Mildly to moderately active Crohn\\'s disease';\ncalctxt += '\\n\\nCDAI Interpretation: 150 to 220 points: Mildly to moderately active Crohn\\'s disease';\nxmltxt += '\\n<Result_Interpretation>CDAI Interpretation: 150 to 220 points: Mildly to moderately active Crohn\\'s disease<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 221) && (Score <= 450)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nCDAI Interpretation: 221 to 450 points: Moderately to severely active Crohn\\'s disease';\ncalctxt += '\\n\\nCDAI Interpretation: 221 to 450 points: Moderately to severely active Crohn\\'s disease';\nxmltxt += '\\n<Result_Interpretation>CDAI Interpretation: 221 to 450 points: Moderately to severely active Crohn\\'s disease<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 451) && (Score <= 1100)){ document.getElementById('rr1_4').bgColor = '#8ab2be';\ninterptxt = '\\n\\nCDAI Interpretation: 451 to 1100 points: Severely active to fulminant disease';\ncalctxt += '\\n\\nCDAI Interpretation: 451 to 1100 points: Severely active to fulminant disease';\nxmltxt += '\\n<Result_Interpretation>CDAI Interpretation: 451 to 1100 points: Severely active to fulminant disease<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

@@ -1,0 +1,203 @@
+{
+ "file": "CalciumAlbumin.htm",
+ "stem": "CalciumAlbumin",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Serum_Ca",
+   "label": "Serum Ca",
+   "unit_options": [
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Patient_Albumin",
+   "label": "Patient Albumin",
+   "unit_options": [
+    {
+     "value": "0.1|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|gm/dL",
+     "label": "gm/dL",
+     "selected": true
+    },
+    {
+     "value": "0.001|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg/dL",
+     "label": "mg/dL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Normal_Albumin_radio",
+   "id": "Normal_Albumin",
+   "label": "Normal Albumin",
+   "options": [
+    {
+     "value": "4 gm/dL",
+     "score": "4",
+     "label": "4 gm/dL"
+    },
+    {
+     "value": "4.4 gm/dL",
+     "score": "4.4",
+     "label": "4"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Ca",
+   "label": "Ca",
+   "unit_options": [
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Calcium Correction in Hypoalbuminemia"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Serum Ca",
+     "",
+     "gm/L gm/dL mg% mg/dL mg/mL"
+    ],
+    [
+     "Normal Albumin",
+     "4 gm/dL"
+    ],
+    [
+     "",
+     "4.4 gm/dL"
+    ],
+    [
+     "Patient Albumin",
+     "",
+     "gm/L gm/dL mg% mg/dL mg/mL"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Ca",
+     "",
+     "gm/L gm/dL mg% mg/dL mg/mL"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Ca = SerumCa + 0.8 * (NormalAlbumin - PatientAlbumin)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Calcium Correction in Hypoalbuminemia",
+ "equation": "> Ca = SerumCa + 0.8 * (NormalAlbumin - PatientAlbumin)",
+ "fx_names": [
+  "CalciumAlbumin_fx"
+ ],
+ "fx_name": "CalciumAlbumin_fx",
+ "fx_body": "{\n\nwith(document.CalciumAlbumin_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Serum_Ca_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Serum_Ca_unit.options[Serum_Ca_unit.selectedIndex].value.split('|');\nSerum_Ca = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nrbchk = false;\nif (Normal_Albumin_radio[0].checked){ rbchk = true; Normal_Albumin = 4;  }\nif (Normal_Albumin_radio[1].checked){ rbchk = true; Normal_Albumin = 4.4;  }\nif (!rbchk) doCalc = false;\nparam_value = parseFloat(Patient_Albumin_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Patient_Albumin_unit.options[Patient_Albumin_unit.selectedIndex].value.split('|');\nPatient_Albumin = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nCa =  Serum_Ca + 0.8 * (Normal_Albumin - Patient_Albumin);\n\nunit_parts = Ca_unit.options[Ca_unit.selectedIndex].value.split('|');\nif (doCalc) Ca_param.value = fixDP((Ca - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.CalciumAlbumin_form){\n\nif (Serum_Ca_param.value && isNaN(Serum_Ca_param.value)){ clrValue(Serum_Ca_param); alertNaN('Serum Ca'); }\nif (Patient_Albumin_param.value && isNaN(Patient_Albumin_param.value)){ clrValue(Patient_Albumin_param); alertNaN('Patient Albumin'); }\n\n\n}\n\n}"
+ }
+}

@@ -1,0 +1,180 @@
+{
+ "file": "DLCO_Anemia.htm",
+ "stem": "DLCO_Anemia",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Age",
+   "label": "Age",
+   "unit_options": []
+  },
+  {
+   "kind": "number",
+   "id": "Hgb",
+   "label": "Hgb",
+   "unit_options": [
+    {
+     "value": "1|0|g/dL",
+     "label": "g/dL",
+     "selected": true
+    },
+    {
+     "value": "0.1|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "1e-06|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg/dL",
+     "label": "mg/dL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "1e-07|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "DLCO_Predicted",
+   "label": "DLCO Predicted",
+   "unit_options": []
+  },
+  {
+   "kind": "radio",
+   "group": "Sex_radio",
+   "id": "Sex",
+   "label": "Sex",
+   "options": [
+    {
+     "value": "Female",
+     "score": "Female",
+     "label": "Female"
+    },
+    {
+     "value": "Male",
+     "score": "Male",
+     "label": "Male"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "DLCO_Predicted_Corrected",
+   "label": "DLCO Predicted Corrected",
+   "unit_options": []
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Diffusing capacity for carbon monoxide (DLCO) corrected for anemia"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Sex",
+     "Female"
+    ],
+    [
+     "",
+     "Male"
+    ],
+    [
+     "Age",
+     "",
+     "Years old"
+    ],
+    [
+     "Hgb",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ],
+    [
+     "DLCO Predicted",
+     "",
+     "mL CO (STPD)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "DLCO Predicted Corrected",
+     "",
+     "mL CO (STPD)"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "DLCOPredictedCorrected = DLCOPredictedCorrected"
+    ],
+    [
+     "DLCO Predicted Corrected = DLCO Predicted * (1.7 * Hgb /(Age-Sex-Factor + Hgb))"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Diffusing capacity for carbon monoxide (DLCO) corrected for anemia",
+ "equation": "> DLCOPredictedCorrected = DLCOPredictedCorrected DLCO Predicted Corrected = DLCO Predicted * (1.7 * Hgb /(Age-Sex-Factor + Hgb))",
+ "fx_names": [
+  "DLCO_Anemia_fx"
+ ],
+ "fx_name": "DLCO_Anemia_fx",
+ "fx_body": "{\n\nwith(document.DLCO_Anemia_form){\n\n\ndoCalc = true;\nrbchk = false;\nif (Sex_radio[0].checked){ rbchk = true; Sex = 'female'; }\nif (Sex_radio[1].checked){ rbchk = true; Sex = 'male'; }\nif (!rbchk) doCalc = false;\nparam_value = parseFloat(Age_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nAge = param_value;\nparam_value = parseFloat(Hgb_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Hgb_unit.options[Hgb_unit.selectedIndex].value.split('|');\nHgb = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(DLCO_Predicted_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nDLCO_Predicted = param_value;\ndp = decpts.options[decpts.selectedIndex].text;\nif ((Sex == 'male') && (Age >= 15)) DLCO_Predicted_Corrected = DLCO_Predicted * (1.7 * Hgb /(10.22 + Hgb));\nif (Sex == 'female') DLCO_Predicted_Corrected = DLCO_Predicted * (1.7 * Hgb /(9.38 + Hgb));\nif (Age < 15) DLCO_Predicted_Corrected = DLCO_Predicted * (1.7 * Hgb /(9.38 + Hgb));\nDLCO_Predicted_Corrected =  DLCO_Predicted_Corrected;\n\nif (doCalc) DLCO_Predicted_Corrected_param.value = fixDP(DLCO_Predicted_Corrected, dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.DLCO_Anemia_form){\n\nif (Age_param.value && isNaN(Age_param.value)){ clrValue(Age_param); alertNaN('Age'); }\nif (Age_param.value && (Age < (1 - 0.00001))) {\nAge = 0;\nclrValue(Age_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Age is 1 Years old.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Age_param.value && Age > 120) {\nclrValue(Age_param);\nclrResults();\nAge = 0;\ndoCalc = false;\n alert(\"The maximum value for Age is 120 Years old.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Hgb_param.value && isNaN(Hgb_param.value)){ clrValue(Hgb_param); alertNaN('Hgb'); }\nif (Hgb_param.value && (Hgb < (5 - 0.00001))) {\nHgb = 0;\nclrValue(Hgb_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Hgb is 5 g/dL.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Hgb_param.value && Hgb > 20) {\nclrValue(Hgb_param);\nclrResults();\nHgb = 0;\ndoCalc = false;\n alert(\"The maximum value for Hgb is 20 g/dL.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (DLCO_Predicted_param.value && isNaN(DLCO_Predicted_param.value)){ clrValue(DLCO_Predicted_param); alertNaN('DLCO Predicted'); }\n\n\n}\n\n}"
+ }
+}

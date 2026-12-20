@@ -1,0 +1,117 @@
+{
+ "file": "Oxygen.htm",
+ "stem": "Oxygen",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "from",
+   "label": "FROM",
+   "unit_options": [
+    {
+     "value": "Pull-Down|0|1|0",
+     "label": "Pull-Down",
+     "selected": true
+    },
+    {
+     "value": "%O2|23|1|0|",
+     "label": "%O2",
+     "selected": false
+    },
+    {
+     "value": "litresO2(nasal)|23|3|21|",
+     "label": "litresO2(nasal)",
+     "selected": false
+    },
+    {
+     "value": "0|0|1|0",
+     "label": "0|0|1|0",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "to",
+   "label": "TO",
+   "unit_options": [
+    {
+     "value": "Pull-Down|0|1|0",
+     "label": "Pull-Down",
+     "selected": true
+    },
+    {
+     "value": "%O2|23|1|0|",
+     "label": "%O2",
+     "selected": false
+    },
+    {
+     "value": "litresO2(nasal)|23|3|21|",
+     "label": "litresO2(nasal)",
+     "selected": false
+    },
+    {
+     "value": "0|0|1|0",
+     "label": "0|0|1|0",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Oxygen Delivery Units Conversions"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "FROM",
+     "",
+     "Pull-Down %O2 litresO2(nasal)"
+    ],
+    [
+     "TO",
+     "",
+     "Pull-Down %O2 litresO2(nasal)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "litresO2(nasal)",
+     "X",
+     "3",
+     "=",
+     "%O2"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Oxygen Delivery Units Conversions",
+ "fx_names": [],
+ "fx_name": null,
+ "helpers": {
+  "unitConvert": "{\nwith (document.Oxygen_form){\n\nif (to_unit.selectedIndex + from_unit.selectedIndex == 0) return;\n\nif (from_param.value > ''){\nunitcode = from_unit.options[from_unit.selectedIndex].value;\ncodeparts = unitcode.split('|');\nfromtype = codeparts[1];\nfrommult = parseFloat(codeparts[2]);\nfromadd = parseFloat(codeparts[3]);\n\nunitcode = to_unit.options[to_unit.selectedIndex].value;\ncodeparts = unitcode.split('|');\ntotype = codeparts[1];\ntomult = parseFloat(codeparts[2]);\ntoadd = parseFloat(codeparts[3]);\n\nfromvalue = parseFloat(from_param.value);\ntovalue = ((fromvalue * frommult + fromadd) - toadd) / tomult;\nshowToValue();\n}}}",
+  "showToValue": "{\nwith (document.Oxygen_form){\nto_param.value = fixDP(tovalue, dp);\n}}",
+  "setDecPts": "{\nwith (document.Oxygen_form){\ndp = decpts.options[decpts.selectedIndex].text;\nunitConvert();\n}}"
+ }
+}

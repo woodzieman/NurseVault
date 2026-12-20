@@ -1,0 +1,243 @@
+{
+ "file": "HIT.htm",
+ "stem": "HIT",
+ "fields": [
+  {
+   "kind": "radio",
+   "group": "cc1",
+   "id": "cc1",
+   "label": "cc1",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc2",
+   "id": "cc2",
+   "label": "cc2",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc3",
+   "id": "cc3",
+   "label": "cc3",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc4",
+   "id": "cc4",
+   "label": "cc4",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Pretest probability of heparin-induced thrombocytopenia (4-T's score)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Thrombocytopenia"
+    ],
+    [
+     "",
+     "50 percent AND nadir \u226520,000/microL (2 points)\" />",
+     "Platelet count fall >50 percent AND nadir \u226520,000/microL (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Platelet count fall 30 to 50 percent OR nadir 10 to 19,000/microL (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Platelet count fall"
+    ],
+    [
+     "Timing of platelet count fall"
+    ],
+    [
+     "",
+     "",
+     "Clear onset between days 5 and 10 of heparin exposure, OR platelet count fall at \u22641 day if prior heparin exposure within the last 30 days (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Consistent with fall in platelet count at 5 to 10 days, but unclear (eg, missing platelet counts), OR onset after day 10, OR fall \u22641 day with prior heparin exposure within 30 to 100 days (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Platelet count fall at"
+    ],
+    [
+     "Thrombosis or other sequelae"
+    ],
+    [
+     "",
+     "",
+     "Confirmed new thrombosis, skin necrosis, or acute systemic reaction after intravenous unfractionated heparin bolus (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Progressive or recurrent thrombosis, non-necrotizing (erythematous) skin lesions, or suspected thrombosis that has not been proven (1 point)"
+    ],
+    [
+     "",
+     "",
+     "None (0 points)"
+    ],
+    [
+     "Other causes for thrombocytopenia present"
+    ],
+    [
+     "",
+     "",
+     "None apparent (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Possible (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Definite (0 points)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "4 T's score interpretation"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "0 to 3 points:",
+     "Low probability"
+    ],
+    [
+     "4 to 5 points:",
+     "Intermediate probability"
+    ],
+    [
+     "6 to 8 points:",
+     "High probability"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Pretest probability of heparin-induced thrombocytopenia (4-T's score)",
+ "fx_names": [
+  "HIT_fx"
+ ],
+ "fx_name": "HIT_fx",
+ "fx_body": "{\nwith(document.HIT_form){\n\nScore = 0.0;\ndoCalc = true;\n\nrbchk = false;\nif (cc1[0].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc1[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc1[2].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc2[0].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc2[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc2[2].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc3[0].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc3[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc3[2].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc4[0].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc4[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc4[2].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.HIT_form.cctotal.value = '';\n}\n\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 0) && (Score <= 3)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\n4 T\\'s score interpretation: 0 to 3 points: Low probability';\ncalctxt += '\\n\\n4 T\\'s score interpretation: 0 to 3 points: Low probability';\nxmltxt += '\\n<Result_Interpretation>4 T\\'s score interpretation: 0 to 3 points: Low probability<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 4) && (Score <= 5)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\n4 T\\'s score interpretation: 4 to 5 points: Intermediate probability';\ncalctxt += '\\n\\n4 T\\'s score interpretation: 4 to 5 points: Intermediate probability';\nxmltxt += '\\n<Result_Interpretation>4 T\\'s score interpretation: 4 to 5 points: Intermediate probability<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 6) && (Score <= 8)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\n4 T\\'s score interpretation: 6 to 8 points: High probability';\ncalctxt += '\\n\\n4 T\\'s score interpretation: 6 to 8 points: High probability';\nxmltxt += '\\n<Result_Interpretation>4 T\\'s score interpretation: 6 to 8 points: High probability<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

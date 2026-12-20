@@ -52,19 +52,19 @@ python3 scripts/generate_calc_intents.py --check
 
 ## Workstream 1 — Scoped search (§A-R1)
 
-- [ ] Core: `SearchScope` enum (raw-value String, CaseIterable, Sendable) — cases mirror the
+- [x] Core: `SearchScope` enum (raw-value String, CaseIterable, Sendable) — cases mirror the
       *actual* universal-search fan-out: `all, drugs, merckManual, dsmManual, books, documents`.
       (Plan listed `labs` too — audit found labs is NOT a search source; adding a dead scope
       would offer Siri a filter that returns nothing. Revisit if labs ever becomes searchable.)
-- [ ] Core: `ReferenceRoute.search` carries `(query, scope)`; update `AppRouterTests`.
-- [ ] iOS: `BundledReferenceLibrary.searchScope` protocol property + 4 conformances.
-- [ ] iOS: `UniversalSearchManager` scope gating + `apply(query:scope:)` single-shot route API.
-- [ ] iOS: `SearchScopeEntity` AppEnum wrapper + compile-time sync guard (pattern: `ReferenceSectionEntity`).
-- [ ] iOS: `SearchReferenceIntent` optional scope parameter (default `.all` = today's behavior).
-- [ ] iOS: RootView `.search` consumption sets scope; results view shows a scoped-search chip
+- [x] Core: `ReferenceRoute.search` carries `(query, scope)`; update `AppRouterTests`.
+- [x] iOS: `BundledReferenceLibrary.searchScope` protocol property + 4 conformances.
+- [x] iOS: `UniversalSearchManager` scope gating + `apply(query:scope:)` single-shot route API.
+- [x] iOS: `SearchScopeEntity` AppEnum wrapper + compile-time sync guard (pattern: `ReferenceSectionEntity`).
+- [x] iOS: `SearchReferenceIntent` optional scope parameter (default `.all` = today's behavior).
+- [x] iOS: RootView `.search` consumption sets scope; results view shows a scoped-search chip
       with a clear action (scope must never be invisible to the user).
-- [ ] Gallery: scope-interpolated phrases ("Search \(\.$scope) in …") — compile-verified.
-- [ ] Core tests: scope gating matrix, `all` unchanged, route round-trip.
+- [x] Gallery: scope-interpolated phrases ("Search \(\.$scope) in …") — compile-verified.
+- [x] Core tests: scope gating matrix, `all` unchanged, route round-trip.
 
 ## Workstream 2 — Calculator intents: codegen, full coverage (§A-R2a+R2b unified, §A-R4)
 
@@ -75,50 +75,67 @@ every Part B batch that adds a spec fails the integrity test until regenerated. 
 curated gallery cap (~25) is relaxed to one generated phrase per intent (app-name-bound, so
 collision-safe) — user directive: depth over curation.
 
-- [ ] Core: `CalculatorIntentEngine` — pure `run(specID:inputs:) -> Outcome` (success rows /
+- [x] Core: `CalculatorIntentEngine` — pure `run(specID:inputs:) -> Outcome` (success rows /
       invalid-missing labels / unknown spec) + `dialogText(for:)` ending with the
       verify-per-protocol line. Unit-tested (success, missing, unknown, multiChoice join).
-- [ ] Core: `WatchCalculatorCatalog.search(matching:)` (folded contains) + tests; iOS
+- [x] Core: `WatchCalculatorCatalog.search(matching:)` (folded contains) + tests; iOS
       `CalculatorEntityQuery` delegates to it (no logic left in the app target).
-- [ ] Package: `CatalogDump` executable target — emits the catalog as JSON (runtime truth;
+- [x] Package: `CatalogDump` executable target — emits the catalog as JSON (runtime truth;
       no Swift-source parsing, cannot drift).
-- [ ] `scripts/generate_calc_intents.py`: JSON → `CalculatorIntents.generated.swift`
+- [x] `scripts/generate_calc_intents.py`: JSON → `CalculatorIntents.generated.swift`
       (one `Calc{SpecID}Intent` per spec; number→`Double`, choice→generated AppEnum,
       multiChoice→Bool-per-option since App Intents has no array-of-enum parameter) and
       `CalculatorShortcuts.generated.swift` (one AppShortcut per intent). `--check` mode.
       Generator validates: identifier uniqueness, no commas in option strings (calcSelected
       join would corrupt), Swift-keyword collisions.
-- [ ] Generate for all 36 specs; files land in `Sources/iOS/Intents/Generated/` (Xcode 16
+- [x] Generate for all 36 specs; files land in `Sources/iOS/Intents/Generated/` (Xcode 16
       synchronized groups pick them up automatically — no pbxproj edits).
-- [ ] Core: `GeneratedCalculatorIntentsTests` — every catalog spec has an intent + shortcut;
+- [x] Core: `GeneratedCalculatorIntentsTests` — every catalog spec has an intent + shortcut;
       no generated intent lacks a spec; counts match. **This is the Part B enforcement gate.**
-- [ ] iOS build green (metadata processor constraints on generated AppEnum/parameters).
+- [x] iOS build green (metadata processor constraints on generated AppEnum/parameters).
 
 ## Workstream 3 — watchOS companion intents (§A-R3)
 
-- [ ] `Sources/Watch/WatchRouter.swift` — small `@Observable` bus mirroring AppRouter's
+- [x] `Sources/Watch/WatchRouter.swift` — small `@Observable` bus mirroring AppRouter's
       enqueue/consume contract (drug payload = `Int` entry id; calculator payload = spec id).
-- [ ] `WatchReference.loadIndex(_:)` — expose the existing index build to the intent layer
+- [x] `WatchReference.loadIndex(_:)` — expose the existing index build to the intent layer
       (entity queries run off-main, possibly in a background process; never touch UI state).
-- [ ] `WatchDrugEntity` + query over the watch's bundled `drugs.index`; typeahead reuses
+- [x] `WatchDrugEntity` + query over the watch's bundled `drugs.index`; typeahead reuses
       Core's tested `DrugNameMatcher.rank` (candidates: id-string / title / brands-from-extra).
-- [ ] `WatchOpenDrugCardIntent`, `WatchOpenCalculatorIntent` (+ entity query over the same
+- [x] `WatchOpenDrugCardIntent`, `WatchOpenCalculatorIntent` (+ entity query over the same
       Core catalog as iOS) — thin shells over Core/watch logic; `openAppWhenRun = true`;
       phrases keep "Nurse Vault" (same phrases as iPhone; device disambiguation is Siri's job).
-- [ ] `WatchShortcutsProvider` gallery (2 entries).
-- [ ] `NurseVaultWatchApp` injects `WatchRouter.shared`; `WatchHomeView` consumes routes:
+- [x] `WatchShortcutsProvider` gallery (2 entries).
+- [x] `NurseVaultWatchApp` injects `WatchRouter.shared`; `WatchHomeView` consumes routes:
       calculator → root-level detail jump; drug → load-index-and-wait (the proven DEBUG-jump
       pattern) → detail jump; both with a dismiss affordance back to home.
-- [ ] iPhone intents unaffected (separate process/targets; verify iOS build + Core suite).
+- [x] iPhone intents unaffected (separate process/targets; verify iOS build + Core suite).
 
 ## Workstream 4 — Docs & hygiene
 
-- [ ] `SIRI_AND_NATIVE_CALCULATORS_PLAN.md`: mark §A-R1…R4 done; record deviations
+- [x] `SIRI_AND_NATIVE_CALCULATORS_PLAN.md`: mark §A-R1…R4 done; record deviations
       (scope list without `labs`; codegen-now decision; watch-local router; CatalogDump).
-- [ ] `CHANGES.md`: fix stale "Unreleased" headers (third-pass + Siri sections shipped in
+- [x] `CHANGES.md`: fix stale "Unreleased" headers (third-pass + Siri sections shipped in
       v5.13.0/117); add the new work's section.
-- [ ] `README.md`: extend the Siri section (scoped search, voice calculations, Watch).
-- [ ] This file: checkboxes + session log updated **in each workstream's commit**.
+- [x] `README.md`: extend the Siri section (scoped search, voice calculations, Watch).
+- [x] This file: checkboxes + session log updated **in each workstream's commit**.
+
+
+- **2026-12-20 (session N+1):** workstreams 1–3 landed as one WIP commit; workstream 4 done
+  (plan status block, CHANGES retitle + new section, README Siri section extended). Naming
+  deviations vs. this file's original wording, all intentional: (1) `WatchReference.loadIndex(_:)`
+  shipped as `WatchReference.loadEntries(_:)` (extension in `WatchDrugEntity.swift`); (2) the
+  watch gallery shipped as `struct WatchShortcuts` (matches the iOS `NurseVaultShortcuts`
+  naming) — both entries present; (3) workstream 2's `CalculatorShortcuts.generated.swift` was
+  NOT generated: Apple hard-caps an app at one AppShortcutsProvider / 10 AppShortcuts
+  (documented in `GeneratedCalculatorIntentsTests`) — catalog reachability comes from the
+  curated OpenCalculatorIntent + CalculatorEntity typeahead instead. New this session:
+  `WatchHomeView` now consumes `WatchRouter` (env injection + onChange/onAppear consumption +
+  fullScreenCover with dismiss; drug = load-index-and-wait per the proven DEBUG-jump pattern,
+  calculator = detail jump) — the last workstream-3 item. Audit fixes applied same session
+  (see `CLEAN_CODE_AUDIT.md` "Fixes applied"): entitlements model-size comment 3.5→3.3 GB,
+  `scripts/native_calc/gen/` gitignored, scheme Testables wired (UI-test *run* remains blocked
+  by the upstream llama.xcframework having no iOS-Simulator slice).
 
 ## Known follow-ups (explicitly listed so nothing is silently deferred)
 

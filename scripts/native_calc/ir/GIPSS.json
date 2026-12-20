@@ -1,0 +1,188 @@
+{
+ "file": "GIPSS.htm",
+ "stem": "GIPSS",
+ "fields": [
+  {
+   "kind": "checkbox",
+   "id": "cc2",
+   "label": "cc2"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc3",
+   "label": "cc3"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc4",
+   "label": "cc4"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc5",
+   "label": "cc5"
+  },
+  {
+   "kind": "radio",
+   "group": "cc1",
+   "id": "cc1",
+   "label": "cc1",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_4"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Genetically Inspired International Prognostic Scoring System (GIPSS) for Primary Myelofibrosis in Adults"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Karyotype classification: *"
+    ],
+    [
+     "",
+     "* . The option is Very high risk (VHR) (2 points)\" />",
+     "Very high risk (VHR) (2 points)"
+    ],
+    [
+     "",
+     "* . The option is Unfavorable (1 point)\" />",
+     "Unfavorable (1 point)"
+    ],
+    [
+     "",
+     "* . The option is Favorable (0 points)\" />",
+     "Favorable (0 points)"
+    ],
+    [
+     "Driver mutations:"
+    ],
+    [
+     "",
+     "",
+     "Absence of type 1-like CALR (1 point)"
+    ],
+    [
+     "High molecular risk (HMR) mutations: **"
+    ],
+    [
+     "",
+     "",
+     "ASXL1 mutation (1 point)"
+    ],
+    [
+     "",
+     "",
+     "SRSF2 mutation (1 point)"
+    ],
+    [
+     "",
+     "",
+     "U2AF1 Q157 mutation (1 point)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "Interpretation"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "GIPSS score (points)",
+     "Risk group",
+     "5-year overall survival",
+     "Median overall survival (years)"
+    ],
+    [
+     "0",
+     "Low risk",
+     "94%",
+     "26.4"
+    ],
+    [
+     "1",
+     "Intermediate risk - 1",
+     "73%",
+     "10.3"
+    ],
+    [
+     "2",
+     "Intermediate risk - 2",
+     "40%",
+     "4.6"
+    ],
+    [
+     "3 to 6",
+     "High risk",
+     "14%",
+     "2.6"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. EBMcalc is NOT a medical device. EBMcalc NEVER stores cookies or other persistent data in user's browsers. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2025 Foundation Internet Services [Build 275671 v25.1]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Genetically Inspired International Prognostic Scoring System (GIPSS) for Primary Myelofibrosis in Adults",
+ "fx_names": [
+  "GIPSS_fx"
+ ],
+ "fx_name": "GIPSS_fx",
+ "fx_body": "{\nwith(document.GIPSS_form){\n\nScore = 0.0;\ndoCalc = true;\n\nrbchk = false;\nif (cc1[0].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc1[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc1[2].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nif (cc2.checked){\nScore = Score + 1;\n}\nif (cc3.checked){\nScore = Score + 1;\n}\nif (cc4.checked){\nScore = Score + 1;\n}\nif (cc5.checked){\nScore = Score + 1;\n}\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.GIPSS_form.cctotal.value = '';\n}\n\nif (doCalc) document.getElementById('inputchk').innerHTML = '';\nelse document.getElementById('inputchk').innerHTML = inputchktxt;\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 0) && (Score <= 0)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nInterpretation:  GIPSS score (points): 0';\ncalctxt += '\\n\\nInterpretation:  GIPSS score (points): 0';\nxmltxt += '\\n<Result_Interpretation>\\nInterpretation:\\nGIPSS score (points): 0';\ninterptxt += '\\n\\nRisk group:  Low risk';\ncalctxt += '\\n\\nRisk group:  Low risk';\nxmltxt += '\\nRisk group:  Low risk\\n';\ninterptxt += '\\n\\n5-year overall survival: 94%';\ncalctxt += '\\n\\n5-year overall survival: 94%';\nxmltxt += '\\n5-year overall survival: 94%\\n';\ninterptxt += '\\n\\nMedian overall survival (years): 26.4';\ncalctxt += '\\n\\nMedian overall survival (years): 26.4';\nxmltxt += '\\nMedian overall survival (years): 26.4\\n';\nxmltxt = xmltxt + '<\\/Result_Interpretation>';\n}\nif ((Score >= 1) && (Score <= 1)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nInterpretation:  GIPSS score (points): 1';\ncalctxt += '\\n\\nInterpretation:  GIPSS score (points): 1';\nxmltxt += '\\n<Result_Interpretation>\\nInterpretation:\\nGIPSS score (points): 1';\ninterptxt += '\\n\\nRisk group: Intermediate risk - 1';\ncalctxt += '\\n\\nRisk group: Intermediate risk - 1';\nxmltxt += '\\nRisk group: Intermediate risk - 1\\n';\ninterptxt += '\\n\\n5-year overall survival: 73%';\ncalctxt += '\\n\\n5-year overall survival: 73%';\nxmltxt += '\\n5-year overall survival: 73%\\n';\ninterptxt += '\\n\\nMedian overall survival (years): 10.3';\ncalctxt += '\\n\\nMedian overall survival (years): 10.3';\nxmltxt += '\\nMedian overall survival (years): 10.3\\n';\nxmltxt = xmltxt + '<\\/Result_Interpretation>';\n}\nif ((Score >= 2) && (Score <= 2)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nInterpretation:  GIPSS score (points): 2';\ncalctxt += '\\n\\nInterpretation:  GIPSS score (points): 2';\nxmltxt += '\\n<Result_Interpretation>\\nInterpretation:\\nGIPSS score (points): 2';\ninterptxt += '\\n\\nRisk group: Intermediate risk - 2';\ncalctxt += '\\n\\nRisk group: Intermediate risk - 2';\nxmltxt += '\\nRisk group: Intermediate risk - 2\\n';\ninterptxt += '\\n\\n5-year overall survival: 40%';\ncalctxt += '\\n\\n5-year overall survival: 40%';\nxmltxt += '\\n5-year overall survival: 40%\\n';\ninterptxt += '\\n\\nMedian overall survival (years): 4.6';\ncalctxt += '\\n\\nMedian overall survival (years): 4.6';\nxmltxt += '\\nMedian overall survival (years): 4.6\\n';\nxmltxt = xmltxt + '<\\/Result_Interpretation>';\n}\nif ((Score >= 3) && (Score <= 6)){ document.getElementById('rr1_4').bgColor = '#8ab2be';\ninterptxt = '\\n\\nInterpretation:  GIPSS score (points): 3 to 6';\ncalctxt += '\\n\\nInterpretation:  GIPSS score (points): 3 to 6';\nxmltxt += '\\n<Result_Interpretation>\\nInterpretation:\\nGIPSS score (points): 3 to 6';\ninterptxt += '\\n\\nRisk group: High risk';\ncalctxt += '\\n\\nRisk group: High risk';\nxmltxt += '\\nRisk group: High risk\\n';\ninterptxt += '\\n\\n5-year overall survival: 14%';\ncalctxt += '\\n\\n5-year overall survival: 14%';\nxmltxt += '\\n5-year overall survival: 14%\\n';\ninterptxt += '\\n\\nMedian overall survival (years): 2.6';\ncalctxt += '\\n\\nMedian overall survival (years): 2.6';\nxmltxt += '\\nMedian overall survival (years): 2.6\\n';\nxmltxt = xmltxt + '<\\/Result_Interpretation>';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

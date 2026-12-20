@@ -1,0 +1,110 @@
+{
+ "file": "SodiumLipids.htm",
+ "stem": "SodiumLipids",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Triglycerides",
+   "label": "Triglycerides",
+   "unit_options": [
+    {
+     "value": "1|0|mg/dL_Trig",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "88.4955752212389|0|mmol/L_Trig",
+     "label": "mmol/L",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Na_Change",
+   "label": "Na Change",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L_Na",
+     "label": "mEq/L",
+     "selected": true
+    },
+    {
+     "value": "1|0|mmol/L_Na",
+     "label": "mmol/L",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Sodium Change in Hypertriglyceridemia"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Triglycerides",
+     "",
+     "mg/dL mmol/L"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Na Change",
+     "",
+     "mEq/L mmol/L"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "NaChange = Triglycerides * 0.002"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Sodium Change in Hypertriglyceridemia",
+ "equation": "> NaChange = Triglycerides * 0.002",
+ "fx_names": [
+  "SodiumLipids_fx"
+ ],
+ "fx_name": "SodiumLipids_fx",
+ "fx_body": "{\n\nwith(document.SodiumLipids_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Triglycerides_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Triglycerides_unit.options[Triglycerides_unit.selectedIndex].value.split('|');\nTriglycerides = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nNa_Change =  Triglycerides * 0.002;\n\nunit_parts = Na_Change_unit.options[Na_Change_unit.selectedIndex].value.split('|');\nif (doCalc) Na_Change_param.value = fixDP((Na_Change - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.SodiumLipids_form){\n\nif (Triglycerides_param.value && isNaN(Triglycerides_param.value)){ clrValue(Triglycerides_param); alertNaN('Triglycerides'); }\n\n\n}\n\n}"
+ }
+}

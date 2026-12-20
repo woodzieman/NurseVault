@@ -1,0 +1,207 @@
+{
+ "file": "FalsePositiveRateSSP.htm",
+ "stem": "FalsePositiveRateSSP",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Prevalence",
+   "label": "Prevalence",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": true
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Specificity",
+   "label": "Specificity",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": true
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "False_Pos",
+   "label": "False Pos",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "True_Neg",
+   "label": "True Neg",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "False_Pos_Rate",
+   "label": "False Pos Rate",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "False Positive Rate from Specificity and Prevalence"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Prevalence",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Specificity",
+     "",
+     "% fraction ratio"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "False Pos",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "True Neg",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "False Pos Rate",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "FalsePos = (1 - Specificity) * (1 - Prevalence)"
+    ],
+    [
+     "TrueNeg = Specificity * (1 - Prevalence)"
+    ],
+    [
+     "FalsePosRate = 100 * FalsePos / (FalsePos + TrueNeg)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "False Positive Rate from Specificity and Prevalence",
+ "equation": "> FalsePos = (1 - Specificity) * (1 - Prevalence) TrueNeg = Specificity * (1 - Prevalence) FalsePosRate = 100 * FalsePos / (FalsePos + TrueNeg)",
+ "fx_names": [
+  "FalsePositiveRateSSP_fx"
+ ],
+ "fx_name": "FalsePositiveRateSSP_fx",
+ "fx_body": "{\n\nwith(document.FalsePositiveRateSSP_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Prevalence_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Prevalence_unit.options[Prevalence_unit.selectedIndex].value.split('|');\nPrevalence = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Specificity_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Specificity_unit.options[Specificity_unit.selectedIndex].value.split('|');\nSpecificity = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nFalse_Pos =  (1 - Specificity) * (1 - Prevalence);\n\nunit_parts = False_Pos_unit.options[False_Pos_unit.selectedIndex].value.split('|');\nif (doCalc) False_Pos_param.value = fixDP((False_Pos - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nTrue_Neg =  Specificity * (1 - Prevalence);\n\nunit_parts = True_Neg_unit.options[True_Neg_unit.selectedIndex].value.split('|');\nif (doCalc) True_Neg_param.value = fixDP((True_Neg - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nFalse_Pos_Rate =  100 * False_Pos / (False_Pos + True_Neg);\n\nunit_parts = False_Pos_Rate_unit.options[False_Pos_Rate_unit.selectedIndex].value.split('|');\nif (doCalc) False_Pos_Rate_param.value = fixDP((False_Pos_Rate - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.FalsePositiveRateSSP_form){\n\nif (Prevalence_param.value && isNaN(Prevalence_param.value)){ clrValue(Prevalence_param); alertNaN('Prevalence'); }\nif (Prevalence_param.value && (Prevalence < (0 - 0.00001))) {\nPrevalence = 0;\nclrValue(Prevalence_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Prevalence is 0 fraction.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Prevalence_param.value && Prevalence > 1) {\nclrValue(Prevalence_param);\nclrResults();\nPrevalence = 0;\ndoCalc = false;\n alert(\"The maximum value for Prevalence is 1 fraction.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Specificity_param.value && isNaN(Specificity_param.value)){ clrValue(Specificity_param); alertNaN('Specificity'); }\nif (Specificity_param.value && (Specificity < (0 - 0.00001))) {\nSpecificity = 0;\nclrValue(Specificity_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Specificity is 0 fraction.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Specificity_param.value && Specificity > 1) {\nclrValue(Specificity_param);\nclrResults();\nSpecificity = 0;\ndoCalc = false;\n alert(\"The maximum value for Specificity is 1 fraction.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

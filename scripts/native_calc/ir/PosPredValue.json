@@ -1,0 +1,174 @@
+{
+ "file": "PosPredValue.htm",
+ "stem": "PosPredValue",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Prevalence",
+   "label": "Prevalence",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": true
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Sensitivity",
+   "label": "Sensitivity",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": true
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Specificity",
+   "label": "Specificity",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": true
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "PPV",
+   "label": "PPV",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Positive Predictive Value of a Test"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Prevalence",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Sensitivity",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Specificity",
+     "",
+     "% fraction ratio"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "PPV",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "PPV = 100 * (Prevalence * Sensitivity) / (Prevalence * Sensitivity + ((1 - Prevalence) * (1 - Specificity)))"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Positive Predictive Value of a Test",
+ "equation": "> PPV = 100 * (Prevalence * Sensitivity) / (Prevalence * Sensitivity + ((1 - Prevalence) * (1 - Specificity)))",
+ "fx_names": [
+  "PosPredValue_fx"
+ ],
+ "fx_name": "PosPredValue_fx",
+ "fx_body": "{\n\nwith(document.PosPredValue_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Prevalence_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Prevalence_unit.options[Prevalence_unit.selectedIndex].value.split('|');\nPrevalence = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Sensitivity_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Sensitivity_unit.options[Sensitivity_unit.selectedIndex].value.split('|');\nSensitivity = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Specificity_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Specificity_unit.options[Specificity_unit.selectedIndex].value.split('|');\nSpecificity = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nPPV =  100 * (Prevalence * Sensitivity) / (Prevalence * Sensitivity + ((1 - Prevalence) * (1 - Specificity)));\n\nunit_parts = PPV_unit.options[PPV_unit.selectedIndex].value.split('|');\nif (doCalc) PPV_param.value = fixDP((PPV - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.PosPredValue_form){\n\nif (Prevalence_param.value && isNaN(Prevalence_param.value)){ clrValue(Prevalence_param); alertNaN('Prevalence'); }\nif (Sensitivity_param.value && isNaN(Sensitivity_param.value)){ clrValue(Sensitivity_param); alertNaN('Sensitivity'); }\nif (Specificity_param.value && isNaN(Specificity_param.value)){ clrValue(Specificity_param); alertNaN('Specificity'); }\n\n\n}\n\n}"
+ }
+}

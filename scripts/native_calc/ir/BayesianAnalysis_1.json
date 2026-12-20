@@ -1,0 +1,624 @@
+{
+ "file": "BayesianAnalysis_1.htm",
+ "stem": "BayesianAnalysis_1",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Prevalence",
+   "label": "Prevalence",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": true
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Sensitivity",
+   "label": "Sensitivity",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": true
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Specificity",
+   "label": "Specificity",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": true
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "True_Pos",
+   "label": "True Pos",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "False_Pos",
+   "label": "False Pos",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "True_Neg",
+   "label": "True Neg",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "False_Neg",
+   "label": "False Neg",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Pos_Pred_Value",
+   "label": "Pos Pred Value",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Neg_Pred_Value",
+   "label": "Neg Pred Value",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "LR_Pos",
+   "label": "LR Pos",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "LR_Neg",
+   "label": "LR Neg",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Pre_Test_Odds",
+   "label": "Pre Test Odds",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Post_Odds_Pos",
+   "label": "Post Odds Pos",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Post_Prob_Pos",
+   "label": "Post Prob Pos",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Post_Odds_Neg",
+   "label": "Post Odds Neg",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Post_Prob_Neg",
+   "label": "Post Prob Neg",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "False_Pos_Rate",
+   "label": "False Pos Rate",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "False_Neg_Rate",
+   "label": "False Neg Rate",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Overall_Acc",
+   "label": "Overall Acc",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Bayesian Statistics I MultiCalc"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Prevalence",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Sensitivity",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Specificity",
+     "",
+     "% fraction ratio"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "True Pos",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "False Pos",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "True Neg",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "False Neg",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Pos Pred Value",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Neg Pred Value",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "LR Pos",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "LR Neg",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Pre Test Odds",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Post Odds Pos",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Post Prob Pos",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Post Odds Neg",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Post Prob Neg",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "False Pos Rate",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "False Neg Rate",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Overall Acc",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "TruePos = Sensitivity * Prevalence"
+    ],
+    [
+     "FalsePos = (1 - Specificity) * (1 - Prevalence)"
+    ],
+    [
+     "TrueNeg = Specificity * (1 - Prevalence)"
+    ],
+    [
+     "FalseNeg = (1 - Sensitivity) * Prevalence"
+    ],
+    [
+     "PosPredValue = 100 * TruePos / (TruePos + FalsePos)"
+    ],
+    [
+     "NegPredValue = 100 * TrueNeg / (TrueNeg + FalseNeg)"
+    ],
+    [
+     "LRPos = Sensitivity / (1-Specificity)"
+    ],
+    [
+     "LRNeg = (1-Sensitivity) / Specificity"
+    ],
+    [
+     "PreTestOdds = Prevalence / (1 - Prevalence)"
+    ],
+    [
+     "PostOddsPos = PreTestOdds * LRPos"
+    ],
+    [
+     "PostProbPos = PostOddsPos / (1 + PostOddsPos)"
+    ],
+    [
+     "PostOddsNeg = PreTestOdds * LRNeg"
+    ],
+    [
+     "PostProbNeg = PostOddsNeg / (1 + PostOddsNeg)"
+    ],
+    [
+     "FalsePosRate = 100 * FalsePos / (FalsePos + TrueNeg)"
+    ],
+    [
+     "FalseNegRate = 100 * FalseNeg / (TruePos + FalseNeg)"
+    ],
+    [
+     "OverallAcc = 100 * (TruePos + TrueNeg)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Bayesian Statistics I MultiCalc",
+ "equation": "> TruePos = Sensitivity * Prevalence FalsePos = (1 - Specificity) * (1 - Prevalence) TrueNeg = Specificity * (1 - Prevalence) FalseNeg = (1 - Sensitivity) * Prevalence PosPredValue = 100 * TruePos / (TruePos + FalsePos) NegPredValue = 100 * TrueNeg / (TrueNeg + FalseNeg) LRPos = Sensitivity / (1-Specificity) LRNeg = (1-Sensitivity) / Specificity PreTestOdds = Prevalence / (1 - Prevalence) PostOddsPos = PreTestOdds * LRPos PostProbPos = PostOddsPos / (1 + PostOddsPos) PostOddsNeg = PreTestOdds * LRNeg PostProbNeg = PostOddsNeg / (1 + PostOddsNeg) FalsePosRate = 100 * FalsePos / (FalsePos + TrueNeg) FalseNegRate = 100 * FalseNeg / (TruePos + FalseNeg) OverallAcc = 100 * (TruePos + TrueNeg)",
+ "fx_names": [
+  "BayesianAnalysis_1_fx"
+ ],
+ "fx_name": "BayesianAnalysis_1_fx",
+ "fx_body": "{\n\nwith(document.BayesianAnalysis_1_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Prevalence_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Prevalence_unit.options[Prevalence_unit.selectedIndex].value.split('|');\nPrevalence = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Sensitivity_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Sensitivity_unit.options[Sensitivity_unit.selectedIndex].value.split('|');\nSensitivity = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Specificity_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Specificity_unit.options[Specificity_unit.selectedIndex].value.split('|');\nSpecificity = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nTrue_Pos =  Sensitivity * Prevalence;\n\nunit_parts = True_Pos_unit.options[True_Pos_unit.selectedIndex].value.split('|');\nif (doCalc) True_Pos_param.value = fixDP((True_Pos - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nFalse_Pos =  (1 - Specificity) * (1 - Prevalence);\n\nunit_parts = False_Pos_unit.options[False_Pos_unit.selectedIndex].value.split('|');\nif (doCalc) False_Pos_param.value = fixDP((False_Pos - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nTrue_Neg =  Specificity * (1 - Prevalence);\n\nunit_parts = True_Neg_unit.options[True_Neg_unit.selectedIndex].value.split('|');\nif (doCalc) True_Neg_param.value = fixDP((True_Neg - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nFalse_Neg =  (1 - Sensitivity) * Prevalence;\n\nunit_parts = False_Neg_unit.options[False_Neg_unit.selectedIndex].value.split('|');\nif (doCalc) False_Neg_param.value = fixDP((False_Neg - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nPos_Pred_Value =  100 * True_Pos / (True_Pos + False_Pos);\n\nunit_parts = Pos_Pred_Value_unit.options[Pos_Pred_Value_unit.selectedIndex].value.split('|');\nif (doCalc) Pos_Pred_Value_param.value = fixDP((Pos_Pred_Value - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nNeg_Pred_Value =  100 * True_Neg / (True_Neg + False_Neg);\n\nunit_parts = Neg_Pred_Value_unit.options[Neg_Pred_Value_unit.selectedIndex].value.split('|');\nif (doCalc) Neg_Pred_Value_param.value = fixDP((Neg_Pred_Value - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nLR_Pos =  Sensitivity / (1-Specificity);\n\nunit_parts = LR_Pos_unit.options[LR_Pos_unit.selectedIndex].value.split('|');\nif (doCalc) LR_Pos_param.value = fixDP((LR_Pos - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nLR_Neg =  (1-Sensitivity) / Specificity;\n\nunit_parts = LR_Neg_unit.options[LR_Neg_unit.selectedIndex].value.split('|');\nif (doCalc) LR_Neg_param.value = fixDP((LR_Neg - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nPre_Test_Odds =  Prevalence / (1 - Prevalence);\n\nunit_parts = Pre_Test_Odds_unit.options[Pre_Test_Odds_unit.selectedIndex].value.split('|');\nif (doCalc) Pre_Test_Odds_param.value = fixDP((Pre_Test_Odds - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nPost_Odds_Pos =  Pre_Test_Odds * LR_Pos;\n\nunit_parts = Post_Odds_Pos_unit.options[Post_Odds_Pos_unit.selectedIndex].value.split('|');\nif (doCalc) Post_Odds_Pos_param.value = fixDP((Post_Odds_Pos - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nPost_Prob_Pos =  Post_Odds_Pos / (1 + Post_Odds_Pos);\n\nunit_parts = Post_Prob_Pos_unit.options[Post_Prob_Pos_unit.selectedIndex].value.split('|');\nif (doCalc) Post_Prob_Pos_param.value = fixDP((Post_Prob_Pos - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nPost_Odds_Neg =  Pre_Test_Odds * LR_Neg;\n\nunit_parts = Post_Odds_Neg_unit.options[Post_Odds_Neg_unit.selectedIndex].value.split('|');\nif (doCalc) Post_Odds_Neg_param.value = fixDP((Post_Odds_Neg - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nPost_Prob_Neg =  Post_Odds_Neg / (1 + Post_Odds_Neg);\n\nunit_parts = Post_Prob_Neg_unit.options[Post_Prob_Neg_unit.selectedIndex].value.split('|');\nif (doCalc) Post_Prob_Neg_param.value = fixDP((Post_Prob_Neg - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nFalse_Pos_Rate =  100 * False_Pos / (False_Pos + True_Neg);\n\nunit_parts = False_Pos_Rate_unit.options[False_Pos_Rate_unit.selectedIndex].value.split('|');\nif (doCalc) False_Pos_Rate_param.value = fixDP((False_Pos_Rate - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nFalse_Neg_Rate =  100 * False_Neg / (True_Pos + False_Neg);\n\nunit_parts = False_Neg_Rate_unit.options[False_Neg_Rate_unit.selectedIndex].value.split('|');\nif (doCalc) False_Neg_Rate_param.value = fixDP((False_Neg_Rate - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nOverall_Acc =  100 * (True_Pos + True_Neg);\n\nunit_parts = Overall_Acc_unit.options[Overall_Acc_unit.selectedIndex].value.split('|');\nif (doCalc) Overall_Acc_param.value = fixDP((Overall_Acc - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.BayesianAnalysis_1_form){\n\nif (Prevalence_param.value && isNaN(Prevalence_param.value)){ clrValue(Prevalence_param); alertNaN('Prevalence'); }\nif (Prevalence_param.value && (Prevalence < (0 - 0.00001))) {\nPrevalence = 0;\nclrValue(Prevalence_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Prevalence is 0 fraction.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Prevalence_param.value && Prevalence > 1) {\nclrValue(Prevalence_param);\nclrResults();\nPrevalence = 0;\ndoCalc = false;\n alert(\"The maximum value for Prevalence is 1 fraction.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Sensitivity_param.value && isNaN(Sensitivity_param.value)){ clrValue(Sensitivity_param); alertNaN('Sensitivity'); }\nif (Sensitivity_param.value && (Sensitivity < (0 - 0.00001))) {\nSensitivity = 0;\nclrValue(Sensitivity_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Sensitivity is 0 fraction.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Sensitivity_param.value && Sensitivity > 1) {\nclrValue(Sensitivity_param);\nclrResults();\nSensitivity = 0;\ndoCalc = false;\n alert(\"The maximum value for Sensitivity is 1 fraction.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Specificity_param.value && isNaN(Specificity_param.value)){ clrValue(Specificity_param); alertNaN('Specificity'); }\nif (Specificity_param.value && (Specificity < (0 - 0.00001))) {\nSpecificity = 0;\nclrValue(Specificity_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Specificity is 0 fraction.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Specificity_param.value && Specificity > 1) {\nclrValue(Specificity_param);\nclrResults();\nSpecificity = 0;\ndoCalc = false;\n alert(\"The maximum value for Specificity is 1 fraction.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

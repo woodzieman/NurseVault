@@ -1,0 +1,304 @@
+{
+ "file": "ChildTurPuScore.htm",
+ "stem": "ChildTurPuScore",
+ "fields": [
+  {
+   "kind": "radio",
+   "group": "cc1",
+   "id": "cc1",
+   "label": "cc1",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    },
+    {
+     "value": "Option 5",
+     "score": "Option 5",
+     "label": "Option 5"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc2",
+   "id": "cc2",
+   "label": "cc2",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc3",
+   "id": "cc3",
+   "label": "cc3",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc4",
+   "id": "cc4",
+   "label": "cc4",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc5",
+   "id": "cc5",
+   "label": "cc5",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Child Pugh Classification for Severity of Liver Disease"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Encephalopathy"
+    ],
+    [
+     "",
+     "",
+     "None (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Grade 1: Altered mood/confusion (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Grade 2: Inappropriate behavior, impending stupor, somnolence (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Grade 3: Markedly confused, stuporous but arousable (3 points)"
+    ],
+    [
+     "",
+     "",
+     "Grade 4: Comatose/unresponsive (3 points)"
+    ],
+    [
+     "Ascites"
+    ],
+    [
+     "",
+     "",
+     "Absent (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Slight (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Moderate (3 points)"
+    ],
+    [
+     "Bilirubin"
+    ],
+    [
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "2-3 mg/dL (2 points)"
+    ],
+    [
+     "",
+     "",
+     ">3 mg/dL (3 points)"
+    ],
+    [
+     "Albumin"
+    ],
+    [
+     "",
+     "",
+     ">3.5 g/dL (1 point)"
+    ],
+    [
+     "",
+     "",
+     "2.8-3.5 g/dL (2 points)"
+    ],
+    [
+     "",
+     "",
+     ""
+    ],
+    [
+     "Prothrombin time prolongation"
+    ],
+    [
+     "",
+     "",
+     "Less than 4 seconds above control/INR"
+    ],
+    [
+     "",
+     "",
+     "4-6 seconds above control/INR 1.7-2.3 (2 points)"
+    ],
+    [
+     "",
+     "",
+     "More than 6 seconds above control/INR >2.3 (3 points)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "CTP Score Interpretation"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "5 to 6 points:",
+     "Child class A"
+    ],
+    [
+     "7 to 9 points:",
+     "Child class B"
+    ],
+    [
+     "10 to 15 points:",
+     "Child class C"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2018 Foundation Internet Services [Build 255633 v18.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Child Pugh Classification for Severity of Liver Disease",
+ "fx_names": [
+  "ChildTurPuScore_fx"
+ ],
+ "fx_name": "ChildTurPuScore_fx",
+ "fx_body": "{\nwith(document.ChildTurPuScore_form){\n\nScore = 0.0;\ndoCalc = true;\n\nif (cc1[0].checked){\nScore = Score + 1; \n}\nif (cc1[1].checked){\nScore = Score + 2; \n}\nif (cc1[2].checked){\nScore = Score + 2; \n}\nif (cc1[3].checked){\nScore = Score + 3; \n}\nif (cc1[4].checked){\nScore = Score + 3; \n}\nif (cc2[0].checked){\nScore = Score + 1; \n}\nif (cc2[1].checked){\nScore = Score + 2; \n}\nif (cc2[2].checked){\nScore = Score + 3; \n}\nif (cc3[0].checked){\nScore = Score + 1; \n}\nif (cc3[1].checked){\nScore = Score + 2; \n}\nif (cc3[2].checked){\nScore = Score + 3; \n}\nif (cc4[0].checked){\nScore = Score + 1; \n}\nif (cc4[1].checked){\nScore = Score + 2; \n}\nif (cc4[2].checked){\nScore = Score + 3; \n}\nif (cc5[0].checked){\nScore = Score + 1; \n}\nif (cc5[1].checked){\nScore = Score + 2; \n}\nif (cc5[2].checked){\nScore = Score + 3; \n}\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.ChildTurPuScore_form.cctotal.value = '';\n}\n\nif (doCalc){\nrrclr();\nif ((Score >= 5) && (Score <= 6)){ document.getElementById('rr1_1').bgColor = '#cccccc';\n}\nif ((Score >= 7) && (Score <= 9)){ document.getElementById('rr1_2').bgColor = '#cccccc';\n}\nif ((Score >= 10) && (Score <= 15)){ document.getElementById('rr1_3').bgColor = '#cccccc';\n}\n\n\n}\n}\n}",
+ "helpers": {}
+}

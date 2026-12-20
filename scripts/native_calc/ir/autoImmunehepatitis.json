@@ -1,0 +1,629 @@
+{
+ "file": "autoImmunehepatitis.htm",
+ "stem": "autoImmunehepatitis",
+ "fields": [
+  {
+   "kind": "checkbox",
+   "id": "cc5",
+   "label": "cc5"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc9",
+   "label": "cc9"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc10",
+   "label": "cc10"
+  },
+  {
+   "kind": "radio",
+   "group": "cc1",
+   "id": "cc1",
+   "label": "cc1",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc2",
+   "id": "cc2",
+   "label": "cc2",
+   "options": [
+    {
+     "value": ">3",
+     "score": ">3",
+     "label": ">3"
+    },
+    {
+     "value": "<3",
+     "score": "<3",
+     "label": "<3"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc3",
+   "id": "cc3",
+   "label": "cc3",
+   "options": [
+    {
+     "value": ">2",
+     "score": ">2",
+     "label": ">2"
+    },
+    {
+     "value": "1",
+     "score": "1",
+     "label": "1"
+    },
+    {
+     "value": "1",
+     "score": "1",
+     "label": "1"
+    },
+    {
+     "value": "<1",
+     "score": "<1",
+     "label": "<1"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc4",
+   "id": "cc4",
+   "label": "cc4",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    },
+    {
+     "value": "Option 5",
+     "score": "Option 5",
+     "label": "Option 5"
+    },
+    {
+     "value": "Option 6",
+     "score": "Option 6",
+     "label": "Option 6"
+    },
+    {
+     "value": "Option 7",
+     "score": "Option 7",
+     "label": "Option 7"
+    },
+    {
+     "value": "Option 8",
+     "score": "Option 8",
+     "label": "Option 8"
+    },
+    {
+     "value": "Option 9",
+     "score": "Option 9",
+     "label": "Option 9"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc6",
+   "id": "cc6",
+   "label": "cc6",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    },
+    {
+     "value": "Option 5",
+     "score": "Option 5",
+     "label": "Option 5"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc7",
+   "id": "cc7",
+   "label": "cc7",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc8",
+   "id": "cc8",
+   "label": "cc8",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc11",
+   "id": "cc11",
+   "label": "cc11",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    },
+    {
+     "value": "Option 5",
+     "score": "Option 5",
+     "label": "Option 5"
+    },
+    {
+     "value": "Option 6",
+     "score": "Option 6",
+     "label": "Option 6"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc12",
+   "id": "cc12",
+   "label": "cc12",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  },
+  {
+   "kind": "div",
+   "id": "rr2_4"
+  },
+  {
+   "kind": "div",
+   "id": "rr2_5"
+  },
+  {
+   "kind": "div",
+   "id": "rr2_6"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Autoimmune Hepatitis Diagnostic Criteria"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Sex"
+    ],
+    [
+     "",
+     "",
+     "Female (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Male (0 points)"
+    ],
+    [
+     "Alkaline phosphatase / aminotransferase ratio"
+    ],
+    [
+     "",
+     "3.0 (-2 points)\" />",
+     ">3.0 (-2 points)"
+    ],
+    [
+     "",
+     "",
+     ""
+    ],
+    [
+     "Ratio of serum globulin, gamma globulin or IgG to corresponding normal"
+    ],
+    [
+     "",
+     "2.0 (3 points)\" />",
+     ">2.0 (3 points)"
+    ],
+    [
+     "",
+     "",
+     "1.5 - 2.0 (2 points)"
+    ],
+    [
+     "",
+     "",
+     "1.0 - 1.5 (1 point)"
+    ],
+    [
+     "",
+     "",
+     ""
+    ],
+    [
+     "Autoantibodies (titres by immunofluorescence on rodent tissues)"
+    ],
+    [
+     "",
+     "1:80 (>1:20 child) (3 points)\" />",
+     "ANA or LKM-1 >1:80 (>1:20 child) (3 points)"
+    ],
+    [
+     "",
+     "",
+     "ANA or LKM-1 1:80 (1:10 - 1:20 child) (2 points)"
+    ],
+    [
+     "",
+     "",
+     "ANA or LKM-1 1:40 (1 point)"
+    ],
+    [
+     "",
+     "",
+     "ANA or LKM-1"
+    ],
+    [
+     "",
+     "1:80 (>1:20 in child) (3 points)\" />",
+     "SMA >1:80 (>1:20 in child) (3 points)"
+    ],
+    [
+     "",
+     "",
+     "SMA 1:80 (1:20 child) (2 points)"
+    ],
+    [
+     "",
+     "",
+     "SMA 1:40 (1 point)"
+    ],
+    [
+     "",
+     "",
+     "SMA"
+    ],
+    [
+     "",
+     "",
+     "Positive SLA, ASGP-R, LSP, LC1, LP, HHPM or sulfatide (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Positive antimitochondrial antibody (-2 points)"
+    ],
+    [
+     "Viral markers"
+    ],
+    [
+     "",
+     "",
+     "IgM anti-HAV, HBsAg or IgM anti HBc (-3 points)"
+    ],
+    [
+     "",
+     "",
+     "Anti-HCV by ELISA or RIBA (-2 points)"
+    ],
+    [
+     "",
+     "",
+     "Anti-HCV by PCR / RNA (-3 points)"
+    ],
+    [
+     "",
+     "",
+     "Other test or active viral infection (-3 points)"
+    ],
+    [
+     "",
+     "",
+     "Sero negative for virii (3 points)"
+    ],
+    [
+     "History of recent hepatotoxic drug exposure or parenteral exposure to blood products"
+    ],
+    [
+     "",
+     "",
+     "Yes (-2 points)"
+    ],
+    [
+     "",
+     "",
+     "No (1 point)"
+    ],
+    [
+     "Alcohol consumption"
+    ],
+    [
+     "",
+     "",
+     "Male"
+    ],
+    [
+     "",
+     "",
+     "Male 35-35 gm/day; female 25-40 gm/day (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Male 50-80 gm/day; female 40-60 gm/day (-2 points)"
+    ],
+    [
+     "",
+     "80 gm/day; female >60 gm/day (-1 point)\" />",
+     "Male >80 gm/day; female >60 gm/day (-1 point)"
+    ],
+    [
+     "Genetic factors"
+    ],
+    [
+     "",
+     "",
+     "Other autoimmune diseases in patient or first-degree relatives (1 point)"
+    ],
+    [
+     "",
+     "",
+     "HLA B8-DR3 haplotype or DR4 allotype (1 point)"
+    ],
+    [
+     "Histology"
+    ],
+    [
+     "",
+     "",
+     "CAH / piecemeal necrosis / lobular involvement / bridging necrosis (3 points)"
+    ],
+    [
+     "",
+     "",
+     "Same without lobular involvement or bridging (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Rosetting (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Marked plasma cell infiltrate (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Biliary changes (-1 point)"
+    ],
+    [
+     "",
+     "",
+     "Granuloma / siderosis / copper / other changes suggestive of a different etiology (-3 points)"
+    ],
+    [
+     "Response to therapy"
+    ],
+    [
+     "",
+     "",
+     "Complete response (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Partial response or failure (0 points)"
+    ],
+    [
+     "",
+     "",
+     "No response in terms of disease activity (-2 points)"
+    ],
+    [
+     "",
+     "",
+     "Relapse during or after treatment withdrawl after complete initial response (3 points)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "Pre-treatment AIH prediction"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "16 to 25 Points:",
+     "Definite Autoimmune Hepatitis"
+    ],
+    [
+     "10 to 15 Points:",
+     "Probable AIH"
+    ],
+    [
+     "0 to 9 Points:",
+     "Less likely AIH"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "",
+     "Post-treatment AIH prediction"
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "rows": [
+    [
+     "18 to 25 Points:",
+     "Definite Autoimmune Hepatitis"
+    ],
+    [
+     "12 to 17 Points:",
+     "Probable AIH"
+    ],
+    [
+     "0 to 11 Points:",
+     "Less likely AIH"
+    ]
+   ]
+  },
+  {
+   "index": 6,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Autoimmune Hepatitis Diagnostic Criteria",
+ "fx_names": [
+  "AutoImmuneHepatitis_fx"
+ ],
+ "fx_name": "AutoImmuneHepatitis_fx",
+ "fx_body": "{\nwith(document.AutoImmuneHepatitis_form){\n\nScore = 0.0;\ndoCalc = true;\n\nrbchk = false;\nif (cc1[0].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc1[1].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc2[0].checked){\nrbchk = true; Score = Score + -2; \n}\nif (cc2[1].checked){\nrbchk = true; Score = Score + 2; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc3[0].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc3[1].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc3[2].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc3[3].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc4[0].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc4[1].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc4[2].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc4[3].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc4[4].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc4[5].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc4[6].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc4[7].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc4[8].checked){\nrbchk = true; Score = Score + 2; \n}\nif (!rbchk) doCalc = false;\nif (cc5.checked){\nScore = Score + -2;\n}\nrbchk = false;\nif (cc6[0].checked){\nrbchk = true; Score = Score + -3; \n}\nif (cc6[1].checked){\nrbchk = true; Score = Score + -2; \n}\nif (cc6[2].checked){\nrbchk = true; Score = Score + -3; \n}\nif (cc6[3].checked){\nrbchk = true; Score = Score + -3; \n}\nif (cc6[4].checked){\nrbchk = true; Score = Score + 3; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc7[0].checked){\nrbchk = true; Score = Score + -2; \n}\nif (cc7[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc8[0].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc8[1].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc8[2].checked){\nrbchk = true; Score = Score + -2; \n}\nif (cc8[3].checked){\nrbchk = true; Score = Score + -1; \n}\nif (!rbchk) doCalc = false;\nif (cc9.checked){\nScore = Score + 1;\n}\nif (cc10.checked){\nScore = Score + 1;\n}\nrbchk = false;\nif (cc11[0].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc11[1].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc11[2].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc11[3].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc11[4].checked){\nrbchk = true; Score = Score + -1; \n}\nif (cc11[5].checked){\nrbchk = true; Score = Score + -3; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc12[0].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc12[1].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc12[2].checked){\nrbchk = true; Score = Score + -2; \n}\nif (cc12[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (!rbchk) doCalc = false;\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.AutoImmuneHepatitis_form.cctotal.value = '';\n}\n\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 16) && (Score <= 25)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nPre-treatment AIH prediction: 16 to 25 Points: Definite Autoimmune Hepatitis';\ncalctxt += '\\n\\nPre-treatment AIH prediction: 16 to 25 Points: Definite Autoimmune Hepatitis';\nxmltxt += '\\n<Result_Interpretation>Pre-treatment AIH prediction: 16 to 25 Points: Definite Autoimmune Hepatitis<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 10) && (Score <= 15)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nPre-treatment AIH prediction: 10 to 15 Points: Probable AIH';\ncalctxt += '\\n\\nPre-treatment AIH prediction: 10 to 15 Points: Probable AIH';\nxmltxt += '\\n<Result_Interpretation>Pre-treatment AIH prediction: 10 to 15 Points: Probable AIH<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 0) && (Score <= 9)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nPre-treatment AIH prediction: 0 to 9 Points: Less likely AIH';\ncalctxt += '\\n\\nPre-treatment AIH prediction: 0 to 9 Points: Less likely AIH';\nxmltxt += '\\n<Result_Interpretation>Pre-treatment AIH prediction: 0 to 9 Points: Less likely AIH<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 18) && (Score <= 25)){ document.getElementById('rr2_4').bgColor = '#8ab2be';\ninterptxt = '\\n\\nPost-treatment AIH prediction: 18 to 25 Points: Definite Autoimmune Hepatitis';\ncalctxt += '\\n\\nPost-treatment AIH prediction: 18 to 25 Points: Definite Autoimmune Hepatitis';\nxmltxt += '\\n<Result_Interpretation>Post-treatment AIH prediction: 18 to 25 Points: Definite Autoimmune Hepatitis<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 12) && (Score <= 17)){ document.getElementById('rr2_5').bgColor = '#8ab2be';\ninterptxt = '\\n\\nPost-treatment AIH prediction: 12 to 17 Points: Probable AIH';\ncalctxt += '\\n\\nPost-treatment AIH prediction: 12 to 17 Points: Probable AIH';\nxmltxt += '\\n<Result_Interpretation>Post-treatment AIH prediction: 12 to 17 Points: Probable AIH<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 0) && (Score <= 11)){ document.getElementById('rr2_6').bgColor = '#8ab2be';\ninterptxt = '\\n\\nPost-treatment AIH prediction: 0 to 11 Points: Less likely AIH';\ncalctxt += '\\n\\nPost-treatment AIH prediction: 0 to 11 Points: Less likely AIH';\nxmltxt += '\\n<Result_Interpretation>Post-treatment AIH prediction: 0 to 11 Points: Less likely AIH<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr2_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

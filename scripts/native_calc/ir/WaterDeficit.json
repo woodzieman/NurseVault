@@ -1,0 +1,212 @@
+{
+ "file": "WaterDeficit.htm",
+ "stem": "WaterDeficit",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Desired_Na",
+   "label": "Desired Na",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Normal_Weight",
+   "label": "Normal Weight",
+   "unit_options": [
+    {
+     "value": "0.001|0|gm",
+     "label": "gm",
+     "selected": false
+    },
+    {
+     "value": "1|0|kg",
+     "label": "kg",
+     "selected": true
+    },
+    {
+     "value": "0.45359237|0|lb",
+     "label": "lb",
+     "selected": false
+    },
+    {
+     "value": "1e-06|0|mg",
+     "label": "mg",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Serum_Na",
+   "label": "Serum Na",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Age_Sex_Factor_radio",
+   "id": "Age_Sex_Factor",
+   "label": "Age Sex Factor",
+   "options": [
+    {
+     "value": "Male <65 years old",
+     "score": "0.6",
+     "label": "Male <65 years old"
+    },
+    {
+     "value": "Male \u226565 years old",
+     "score": "0.5",
+     "label": "Male \u226565 years old"
+    },
+    {
+     "value": "Female <18 years old",
+     "score": "0.6",
+     "label": "Female <18 years old"
+    },
+    {
+     "value": "Female 18-65 years old",
+     "score": "0.5",
+     "label": "Female 18-65 years old"
+    },
+    {
+     "value": "Female \u226565 years old",
+     "score": "0.45",
+     "label": "Female \u226565 years old"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "WDef",
+   "label": "WDef",
+   "unit_options": [
+    {
+     "value": "1|0|L",
+     "label": "L",
+     "selected": true
+    },
+    {
+     "value": "1e-15|0|fL",
+     "label": "fL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mL",
+     "label": "mL",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Water Deficit in Hypernatremia"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Age Sex Factor",
+     "Male"
+    ],
+    [
+     "",
+     "Male \u226565 years old (0.5)"
+    ],
+    [
+     "",
+     "Female"
+    ],
+    [
+     "",
+     "Female 18-65 years old (0.5)"
+    ],
+    [
+     "",
+     "Female \u226565 years old (0.45)"
+    ],
+    [
+     "Desired Na",
+     "",
+     "mEq/L"
+    ],
+    [
+     "Normal Weight",
+     "",
+     "gm kg lb mg"
+    ],
+    [
+     "Serum Na",
+     "",
+     "mEq/L"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "WDef",
+     "",
+     "L fL mL"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "WDef = (AgeSexFactor * NormalWeight) * (SerumNa - DesiredNa) / DesiredNa"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Water Deficit in Hypernatremia",
+ "equation": "> WDef = (AgeSexFactor * NormalWeight) * (SerumNa - DesiredNa) / DesiredNa",
+ "fx_names": [
+  "WaterDeficit_fx"
+ ],
+ "fx_name": "WaterDeficit_fx",
+ "fx_body": "{\n\nwith(document.WaterDeficit_form){\n\n\ndoCalc = true;\nrbchk = false;\nif (Age_Sex_Factor_radio[0].checked){ rbchk = true; Age_Sex_Factor = 0.6;  }\nif (Age_Sex_Factor_radio[1].checked){ rbchk = true; Age_Sex_Factor = 0.5;  }\nif (Age_Sex_Factor_radio[2].checked){ rbchk = true; Age_Sex_Factor = 0.6;  }\nif (Age_Sex_Factor_radio[3].checked){ rbchk = true; Age_Sex_Factor = 0.5;  }\nif (Age_Sex_Factor_radio[4].checked){ rbchk = true; Age_Sex_Factor = 0.45;  }\nif (!rbchk) doCalc = false;\nparam_value = parseFloat(Desired_Na_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Desired_Na_unit.options[Desired_Na_unit.selectedIndex].value.split('|');\nDesired_Na = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Normal_Weight_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Normal_Weight_unit.options[Normal_Weight_unit.selectedIndex].value.split('|');\nNormal_Weight = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Serum_Na_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Serum_Na_unit.options[Serum_Na_unit.selectedIndex].value.split('|');\nSerum_Na = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nWDef =  (Age_Sex_Factor * Normal_Weight) * (Serum_Na - Desired_Na) / Desired_Na;\n\nunit_parts = WDef_unit.options[WDef_unit.selectedIndex].value.split('|');\nif (doCalc) WDef_param.value = fixDP((WDef - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.WaterDeficit_form){\n\nif (Desired_Na_param.value && isNaN(Desired_Na_param.value)){ clrValue(Desired_Na_param); alertNaN('Desired Na'); }\nif (Normal_Weight_param.value && isNaN(Normal_Weight_param.value)){ clrValue(Normal_Weight_param); alertNaN('Normal Weight'); }\nif (Serum_Na_param.value && isNaN(Serum_Na_param.value)){ clrValue(Serum_Na_param); alertNaN('Serum Na'); }\n\n\n}\n\n}"
+ }
+}

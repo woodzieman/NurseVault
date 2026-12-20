@@ -1,0 +1,135 @@
+{
+ "file": "SodiumProtein.htm",
+ "stem": "SodiumProtein",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Serum_Protein",
+   "label": "Serum Protein",
+   "unit_options": [
+    {
+     "value": "1|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|gm/dL",
+     "label": "gm/dL",
+     "selected": true
+    },
+    {
+     "value": "1e-06|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg/dL",
+     "label": "mg/dL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "1e-07|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Na_Change",
+   "label": "Na Change",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Sodium Change in Hyperproteinemia"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Serum Protein",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Na Change",
+     "",
+     "mEq/L"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "NaChange = (SerumProtein - 8) * 0.25"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Sodium Change in Hyperproteinemia",
+ "equation": "> NaChange = (SerumProtein - 8) * 0.25",
+ "fx_names": [
+  "SodiumProtein_fx"
+ ],
+ "fx_name": "SodiumProtein_fx",
+ "fx_body": "{\n\nwith(document.SodiumProtein_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Serum_Protein_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Serum_Protein_unit.options[Serum_Protein_unit.selectedIndex].value.split('|');\nSerum_Protein = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nNa_Change =  (Serum_Protein - 8) * 0.25;\n\nunit_parts = Na_Change_unit.options[Na_Change_unit.selectedIndex].value.split('|');\nif (doCalc) Na_Change_param.value = fixDP((Na_Change - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.SodiumProtein_form){\n\nif (Serum_Protein_param.value && isNaN(Serum_Protein_param.value)){ clrValue(Serum_Protein_param); alertNaN('Serum Protein'); }\nif (Serum_Protein_param.value && (Serum_Protein < (8 - 0.00001))) {\nSerum_Protein = 0;\nclrValue(Serum_Protein_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Serum Protein is 8 gm/dL.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Serum_Protein_param.value && Serum_Protein > 100) {\nclrValue(Serum_Protein_param);\nclrResults();\nSerum_Protein = 0;\ndoCalc = false;\n alert(\"The maximum value for Serum Protein is 100 gm/dL.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

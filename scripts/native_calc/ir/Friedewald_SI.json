@@ -1,0 +1,134 @@
+{
+ "file": "Friedewald_SI.htm",
+ "stem": "Friedewald_SI",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Total_Chol",
+   "label": "Total Chol",
+   "unit_options": [
+    {
+     "value": "1|0|mmol/L",
+     "label": "mmol/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "HDL",
+   "label": "HDL",
+   "unit_options": [
+    {
+     "value": "1|0|mmol/L",
+     "label": "mmol/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Triglyceride",
+   "label": "Triglyceride",
+   "unit_options": [
+    {
+     "value": "1|0|mmol/L",
+     "label": "mmol/L",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "LDL",
+   "label": "LDL",
+   "unit_options": [
+    {
+     "value": "1|0|mmol/L",
+     "label": "mmol/L",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Friedewald Equation for Low Density Lipoprotein (LDL-C, SI units)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Total Chol",
+     "",
+     "mmol/L"
+    ],
+    [
+     "HDL",
+     "",
+     "mmol/L"
+    ],
+    [
+     "Triglyceride",
+     "",
+     "mmol/L"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "LDL",
+     "",
+     "mmol/L"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "LDL = TotalChol - (Triglyceride / 2.2) - HDL"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Friedewald Equation for Low Density Lipoprotein (LDL-C, SI units)",
+ "equation": "> LDL = TotalChol - (Triglyceride / 2.2) - HDL",
+ "fx_names": [
+  "Friedewald_SI_fx"
+ ],
+ "fx_name": "Friedewald_SI_fx",
+ "fx_body": "{\n\nwith(document.Friedewald_SI_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Total_Chol_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Total_Chol_unit.options[Total_Chol_unit.selectedIndex].value.split('|');\nTotal_Chol = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(HDL_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = HDL_unit.options[HDL_unit.selectedIndex].value.split('|');\nHDL = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Triglyceride_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Triglyceride_unit.options[Triglyceride_unit.selectedIndex].value.split('|');\nTriglyceride = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nLDL =  Total_Chol - (Triglyceride / 2.2) - HDL;\n\nunit_parts = LDL_unit.options[LDL_unit.selectedIndex].value.split('|');\nif (doCalc) LDL_param.value = fixDP((LDL - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.Friedewald_SI_form){\n\nif (Total_Chol_param.value && isNaN(Total_Chol_param.value)){ clrValue(Total_Chol_param); alertNaN('Total Chol'); }\nif (HDL_param.value && isNaN(HDL_param.value)){ clrValue(HDL_param); alertNaN('HDL'); }\nif (Triglyceride_param.value && isNaN(Triglyceride_param.value)){ clrValue(Triglyceride_param); alertNaN('Triglyceride'); }\nif (Triglyceride_param.value && (Triglyceride < (0 - 0.00001))) {\nTriglyceride = 0;\nclrValue(Triglyceride_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Triglyceride is 0 mmol/L.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Triglyceride_param.value && Triglyceride > 4.499) {\nclrValue(Triglyceride_param);\nclrResults();\nTriglyceride = 0;\ndoCalc = false;\n alert(\"The maximum value for Triglyceride is 4.499 mmol/L.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

@@ -1,0 +1,262 @@
+{
+ "file": "GFR_MDRD_Full.htm",
+ "stem": "GFR_MDRD_Full",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Serum_Creat",
+   "label": "Serum Creat",
+   "unit_options": [
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Age",
+   "label": "Age",
+   "unit_options": [
+    {
+     "value": "0.0833333333333333|0|mo",
+     "label": "mo",
+     "selected": false
+    },
+    {
+     "value": "1|0|yr",
+     "label": "yr",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "BUN",
+   "label": "BUN",
+   "unit_options": [
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Albumin",
+   "label": "Albumin",
+   "unit_options": [
+    {
+     "value": "0.1|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|gm/dL",
+     "label": "gm/dL",
+     "selected": true
+    },
+    {
+     "value": "0.001|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg/dL",
+     "label": "mg/dL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Sex_radio",
+   "id": "Sex",
+   "label": "Sex",
+   "options": [
+    {
+     "value": "Female",
+     "score": "0.762",
+     "label": "Female"
+    },
+    {
+     "value": "Male",
+     "score": "1",
+     "label": "Male"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Race_radio",
+   "id": "Race",
+   "label": "Race",
+   "options": [
+    {
+     "value": "Black",
+     "score": "1.18",
+     "label": "Black"
+    },
+    {
+     "value": "Non-Black",
+     "score": "1",
+     "label": "Non-Black"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "GFR",
+   "label": "GFR",
+   "unit_options": []
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Glomerular Filtration Rate Estimate by the MDRD Equation"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Serum Creat",
+     "",
+     "gm/L gm/dL mg% mg/dL mg/mL"
+    ],
+    [
+     "Age",
+     "",
+     "mo yr"
+    ],
+    [
+     "Sex",
+     "Female (0.762)"
+    ],
+    [
+     "",
+     "Male (1)"
+    ],
+    [
+     "Race",
+     "Black (1.18)"
+    ],
+    [
+     "",
+     "Non-Black (1)"
+    ],
+    [
+     "BUN",
+     "",
+     "gm/L gm/dL mg% mg/dL mg/mL"
+    ],
+    [
+     "Albumin",
+     "",
+     "gm/L gm/dL mg% mg/dL mg/mL"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "GFR",
+     "",
+     "mL/min/1.73 m 2"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "GFR = 170 * SerumCreat -0.999 * Age -0.176 * Sex * Race * BUN -0.170 * Albumin 0.318"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Glomerular Filtration Rate Estimate by the MDRD Equation",
+ "equation": "> GFR = 170 * SerumCreat -0.999 * Age -0.176 * Sex * Race * BUN -0.170 * Albumin 0.318",
+ "fx_names": [
+  "GFR_MDRD_Full_fx"
+ ],
+ "fx_name": "GFR_MDRD_Full_fx",
+ "fx_body": "{\n\nwith(document.GFR_MDRD_Full_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Serum_Creat_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Serum_Creat_unit.options[Serum_Creat_unit.selectedIndex].value.split('|');\nSerum_Creat = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Age_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Age_unit.options[Age_unit.selectedIndex].value.split('|');\nAge = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nrbchk = false;\nif (Sex_radio[0].checked){ rbchk = true; Sex = 0.762;  }\nif (Sex_radio[1].checked){ rbchk = true; Sex = 1;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (Race_radio[0].checked){ rbchk = true; Race = 1.18;  }\nif (Race_radio[1].checked){ rbchk = true; Race = 1;  }\nif (!rbchk) doCalc = false;\nparam_value = parseFloat(BUN_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = BUN_unit.options[BUN_unit.selectedIndex].value.split('|');\nBUN = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Albumin_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Albumin_unit.options[Albumin_unit.selectedIndex].value.split('|');\nAlbumin = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nGFR =  170 * power(Serum_Creat, -0.999) * power(Age, -0.176) * Sex * Race * power(BUN, -0.170) * power(Albumin, 0.318);\n\nif (doCalc) GFR_param.value = fixDP(GFR, dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.GFR_MDRD_Full_form){\n\nif (Serum_Creat_param.value && isNaN(Serum_Creat_param.value)){ clrValue(Serum_Creat_param); alertNaN('Serum Creat'); }\nif (Age_param.value && isNaN(Age_param.value)){ clrValue(Age_param); alertNaN('Age'); }\nif (BUN_param.value && isNaN(BUN_param.value)){ clrValue(BUN_param); alertNaN('BUN'); }\nif (Albumin_param.value && isNaN(Albumin_param.value)){ clrValue(Albumin_param); alertNaN('Albumin'); }\n\n\n}\n\n}"
+ }
+}

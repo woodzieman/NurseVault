@@ -1,0 +1,321 @@
+{
+ "file": "LikelihoodRPData.htm",
+ "stem": "LikelihoodRPData",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "True_Pos",
+   "label": "True Pos",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": true
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": false
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "False_Pos",
+   "label": "False Pos",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": true
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": false
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "True_Neg",
+   "label": "True Neg",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": true
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": false
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "False_Neg",
+   "label": "False Neg",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": true
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": false
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Sensitivity",
+   "label": "Sensitivity",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": true
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Specificity",
+   "label": "Specificity",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": true
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "LR_Pos",
+   "label": "LR Pos",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Likelihood Ratio of Positive from Raw Data"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "True Pos",
+     "",
+     "# index none number points score"
+    ],
+    [
+     "False Pos",
+     "",
+     "# index none number points score"
+    ],
+    [
+     "True Neg",
+     "",
+     "# index none number points score"
+    ],
+    [
+     "False Neg",
+     "",
+     "# index none number points score"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Sensitivity",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Specificity",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "LR Pos",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Sensitivity = TruePos / (TruePos + FalseNeg)"
+    ],
+    [
+     "Specificity = TrueNeg / (TrueNeg + FalsePos)"
+    ],
+    [
+     "LRPos = Sensitivity / (1-Specificity)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Likelihood Ratio of Positive from Raw Data",
+ "equation": "> Sensitivity = TruePos / (TruePos + FalseNeg) Specificity = TrueNeg / (TrueNeg + FalsePos) LRPos = Sensitivity / (1-Specificity)",
+ "fx_names": [
+  "LikelihoodRPData_fx"
+ ],
+ "fx_name": "LikelihoodRPData_fx",
+ "fx_body": "{\n\nwith(document.LikelihoodRPData_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(True_Pos_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = True_Pos_unit.options[True_Pos_unit.selectedIndex].value.split('|');\nTrue_Pos = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(False_Pos_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = False_Pos_unit.options[False_Pos_unit.selectedIndex].value.split('|');\nFalse_Pos = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(True_Neg_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = True_Neg_unit.options[True_Neg_unit.selectedIndex].value.split('|');\nTrue_Neg = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(False_Neg_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = False_Neg_unit.options[False_Neg_unit.selectedIndex].value.split('|');\nFalse_Neg = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nSensitivity =  True_Pos / (True_Pos + False_Neg);\n\nunit_parts = Sensitivity_unit.options[Sensitivity_unit.selectedIndex].value.split('|');\nif (doCalc) Sensitivity_param.value = fixDP((Sensitivity - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nSpecificity =  True_Neg / (True_Neg + False_Pos);\n\nunit_parts = Specificity_unit.options[Specificity_unit.selectedIndex].value.split('|');\nif (doCalc) Specificity_param.value = fixDP((Specificity - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nLR_Pos =  Sensitivity / (1-Specificity);\n\nunit_parts = LR_Pos_unit.options[LR_Pos_unit.selectedIndex].value.split('|');\nif (doCalc) LR_Pos_param.value = fixDP((LR_Pos - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.LikelihoodRPData_form){\n\nif (True_Pos_param.value && isNaN(True_Pos_param.value)){ clrValue(True_Pos_param); alertNaN('True Pos'); }\nif (False_Pos_param.value && isNaN(False_Pos_param.value)){ clrValue(False_Pos_param); alertNaN('False Pos'); }\nif (True_Neg_param.value && isNaN(True_Neg_param.value)){ clrValue(True_Neg_param); alertNaN('True Neg'); }\nif (False_Neg_param.value && isNaN(False_Neg_param.value)){ clrValue(False_Neg_param); alertNaN('False Neg'); }\n\n\n}\n\n}"
+ }
+}

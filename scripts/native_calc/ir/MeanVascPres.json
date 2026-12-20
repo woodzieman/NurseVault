@@ -1,0 +1,312 @@
+{
+ "file": "MeanVascPres.htm",
+ "stem": "MeanVascPres",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Systolic_BP",
+   "label": "Systolic BP",
+   "unit_options": [
+    {
+     "value": "0.00750063755419211|0|Pascal",
+     "label": "Pascal",
+     "selected": false
+    },
+    {
+     "value": "760.002100178515|0|atm",
+     "label": "atm",
+     "selected": false
+    },
+    {
+     "value": "750.063755419211|0|bar",
+     "label": "bar",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|cmH2O",
+     "label": "cmH2O",
+     "selected": false
+    },
+    {
+     "value": "10|0|cmHg",
+     "label": "cmHg",
+     "selected": false
+    },
+    {
+     "value": "22.4199156928339|0|ftH2O",
+     "label": "ftH2O",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|gm/sqcm",
+     "label": "gm/sqcm",
+     "selected": false
+    },
+    {
+     "value": "1.86832630773616|0|inH2O",
+     "label": "inH2O",
+     "selected": false
+    },
+    {
+     "value": "25.4000840071406|0|inHg",
+     "label": "inHg",
+     "selected": false
+    },
+    {
+     "value": "7.50063755419211|0|kPa",
+     "label": "kPa",
+     "selected": false
+    },
+    {
+     "value": "0.750063755419211|0|mbar",
+     "label": "mbar",
+     "selected": false
+    },
+    {
+     "value": "1|0|mmHg",
+     "label": "mmHg",
+     "selected": true
+    },
+    {
+     "value": "51.7150957831416|0|psi",
+     "label": "psi",
+     "selected": false
+    },
+    {
+     "value": "1|0|torr",
+     "label": "torr",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Diastolic_BP",
+   "label": "Diastolic BP",
+   "unit_options": [
+    {
+     "value": "0.00750063755419211|0|Pascal",
+     "label": "Pascal",
+     "selected": false
+    },
+    {
+     "value": "760.002100178515|0|atm",
+     "label": "atm",
+     "selected": false
+    },
+    {
+     "value": "750.063755419211|0|bar",
+     "label": "bar",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|cmH2O",
+     "label": "cmH2O",
+     "selected": false
+    },
+    {
+     "value": "10|0|cmHg",
+     "label": "cmHg",
+     "selected": false
+    },
+    {
+     "value": "22.4199156928339|0|ftH2O",
+     "label": "ftH2O",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|gm/sqcm",
+     "label": "gm/sqcm",
+     "selected": false
+    },
+    {
+     "value": "1.86832630773616|0|inH2O",
+     "label": "inH2O",
+     "selected": false
+    },
+    {
+     "value": "25.4000840071406|0|inHg",
+     "label": "inHg",
+     "selected": false
+    },
+    {
+     "value": "7.50063755419211|0|kPa",
+     "label": "kPa",
+     "selected": false
+    },
+    {
+     "value": "0.750063755419211|0|mbar",
+     "label": "mbar",
+     "selected": false
+    },
+    {
+     "value": "1|0|mmHg",
+     "label": "mmHg",
+     "selected": true
+    },
+    {
+     "value": "51.7150957831416|0|psi",
+     "label": "psi",
+     "selected": false
+    },
+    {
+     "value": "1|0|torr",
+     "label": "torr",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "MV_BP",
+   "label": "MV BP",
+   "unit_options": [
+    {
+     "value": "0.00750063755419211|0|Pascal",
+     "label": "Pascal",
+     "selected": false
+    },
+    {
+     "value": "760.002100178515|0|atm",
+     "label": "atm",
+     "selected": false
+    },
+    {
+     "value": "750.063755419211|0|bar",
+     "label": "bar",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|cmH2O",
+     "label": "cmH2O",
+     "selected": false
+    },
+    {
+     "value": "10|0|cmHg",
+     "label": "cmHg",
+     "selected": false
+    },
+    {
+     "value": "22.4199156928339|0|ftH2O",
+     "label": "ftH2O",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|gm/sqcm",
+     "label": "gm/sqcm",
+     "selected": false
+    },
+    {
+     "value": "1.86832630773616|0|inH2O",
+     "label": "inH2O",
+     "selected": false
+    },
+    {
+     "value": "25.4000840071406|0|inHg",
+     "label": "inHg",
+     "selected": false
+    },
+    {
+     "value": "7.50063755419211|0|kPa",
+     "label": "kPa",
+     "selected": false
+    },
+    {
+     "value": "0.750063755419211|0|mbar",
+     "label": "mbar",
+     "selected": false
+    },
+    {
+     "value": "1|0|mmHg",
+     "label": "mmHg",
+     "selected": true
+    },
+    {
+     "value": "51.7150957831416|0|psi",
+     "label": "psi",
+     "selected": false
+    },
+    {
+     "value": "1|0|torr",
+     "label": "torr",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Mean Vascular Pressure (systemic or pulmonary)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Systolic BP",
+     "",
+     "Pascal atm bar cmH2O cmHg ftH2O gm/sqcm inH2O inHg kPa mbar mmHg psi torr"
+    ],
+    [
+     "Diastolic BP",
+     "",
+     "Pascal atm bar cmH2O cmHg ftH2O gm/sqcm inH2O inHg kPa mbar mmHg psi torr"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "MV BP",
+     "",
+     "Pascal atm bar cmH2O cmHg ftH2O gm/sqcm inH2O inHg kPa mbar mmHg psi torr"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "MVBP = DiastolicBP + ((SystolicBP - DiastolicBP) / 3)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Mean Vascular Pressure (systemic or pulmonary)",
+ "equation": "> MVBP = DiastolicBP + ((SystolicBP - DiastolicBP) / 3)",
+ "fx_names": [
+  "MeanVascPres_fx"
+ ],
+ "fx_name": "MeanVascPres_fx",
+ "fx_body": "{\n\nwith(document.MeanVascPres_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Systolic_BP_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Systolic_BP_unit.options[Systolic_BP_unit.selectedIndex].value.split('|');\nSystolic_BP = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Diastolic_BP_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Diastolic_BP_unit.options[Diastolic_BP_unit.selectedIndex].value.split('|');\nDiastolic_BP = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nMV_BP =  Diastolic_BP + ((Systolic_BP - Diastolic_BP) / 3);\n\nunit_parts = MV_BP_unit.options[MV_BP_unit.selectedIndex].value.split('|');\nif (doCalc) MV_BP_param.value = fixDP((MV_BP - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.MeanVascPres_form){\n\nif (Systolic_BP_param.value && isNaN(Systolic_BP_param.value)){ clrValue(Systolic_BP_param); alertNaN('Systolic BP'); }\nif (Diastolic_BP_param.value && isNaN(Diastolic_BP_param.value)){ clrValue(Diastolic_BP_param); alertNaN('Diastolic BP'); }\n\n\n}\n\n}"
+ }
+}

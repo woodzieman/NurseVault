@@ -1,0 +1,175 @@
+{
+ "file": "IntracranialBleedingRiskThrombolytics.htm",
+ "stem": "IntracranialBleedingRiskThrombolytics",
+ "fields": [
+  {
+   "kind": "checkbox",
+   "id": "cc1",
+   "label": "cc1"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc2",
+   "label": "cc2"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc3",
+   "label": "cc3"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc4",
+   "label": "cc4"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc5",
+   "label": "cc5"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc6",
+   "label": "cc6"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc7",
+   "label": "cc7"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc8",
+   "label": "cc8"
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_4"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_5"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Intracranial Bleeding Risk from Thrombolytic Therapy of MI"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "",
+     "",
+     "Patient 75 years old or older (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Patient of Black race (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Patient is female (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Prior history of stroke (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Systolic BP \u2265160 mmHg (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Body weight \u226465 Kg for women, \u226480 Kg for men (1 point)"
+    ],
+    [
+     "",
+     "4 or prothrombin time >24 seconds (1 point)\" />",
+     "INR >4 or prothrombin time >24 seconds (1 point)"
+    ],
+    [
+     "",
+     "",
+     "TPA used instead of another thrombolytic (1 point)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "Risk of Cerebral Bleeding"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "0 to 1 point:",
+     "0.69% Risk"
+    ],
+    [
+     "2 points:",
+     "1.02% Risk"
+    ],
+    [
+     "3 points:",
+     "1.63% Risk"
+    ],
+    [
+     "4 points:",
+     "2.49% Risk"
+    ],
+    [
+     "5 to 8 points:",
+     "4.11% Risk"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Intracranial Bleeding Risk from Thrombolytic Therapy of MI",
+ "fx_names": [
+  "IntracranialBleedingRiskThrombolytics_fx"
+ ],
+ "fx_name": "IntracranialBleedingRiskThrombolytics_fx",
+ "fx_body": "{\nwith(document.IntracranialBleedingRiskThrombolytics_form){\n\nScore = 0.0;\ndoCalc = true;\n\nif (cc1.checked){\nScore = Score + 1;\n}\nif (cc2.checked){\nScore = Score + 1;\n}\nif (cc3.checked){\nScore = Score + 1;\n}\nif (cc4.checked){\nScore = Score + 1;\n}\nif (cc5.checked){\nScore = Score + 1;\n}\nif (cc6.checked){\nScore = Score + 1;\n}\nif (cc7.checked){\nScore = Score + 1;\n}\nif (cc8.checked){\nScore = Score + 1;\n}\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.IntracranialBleedingRiskThrombolytics_form.cctotal.value = '';\n}\n\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 0) && (Score <= 1)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nRisk of Cerebral Bleeding: 0 to 1 point: 0.69% Risk';\ncalctxt += '\\n\\nRisk of Cerebral Bleeding: 0 to 1 point: 0.69% Risk';\nxmltxt += '\\n<Result_Interpretation>Risk of Cerebral Bleeding: 0 to 1 point: 0.69% Risk<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 2) && (Score <= 2)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nRisk of Cerebral Bleeding: 2 points: 1.02% Risk';\ncalctxt += '\\n\\nRisk of Cerebral Bleeding: 2 points: 1.02% Risk';\nxmltxt += '\\n<Result_Interpretation>Risk of Cerebral Bleeding: 2 points: 1.02% Risk<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 3) && (Score <= 3)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nRisk of Cerebral Bleeding: 3 points: 1.63% Risk';\ncalctxt += '\\n\\nRisk of Cerebral Bleeding: 3 points: 1.63% Risk';\nxmltxt += '\\n<Result_Interpretation>Risk of Cerebral Bleeding: 3 points: 1.63% Risk<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 4) && (Score <= 4)){ document.getElementById('rr1_4').bgColor = '#8ab2be';\ninterptxt = '\\n\\nRisk of Cerebral Bleeding: 4 points: 2.49% Risk';\ncalctxt += '\\n\\nRisk of Cerebral Bleeding: 4 points: 2.49% Risk';\nxmltxt += '\\n<Result_Interpretation>Risk of Cerebral Bleeding: 4 points: 2.49% Risk<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 5) && (Score <= 8)){ document.getElementById('rr1_5').bgColor = '#8ab2be';\ninterptxt = '\\n\\nRisk of Cerebral Bleeding: 5 to 8 points: 4.11% Risk';\ncalctxt += '\\n\\nRisk of Cerebral Bleeding: 5 to 8 points: 4.11% Risk';\nxmltxt += '\\n<Result_Interpretation>Risk of Cerebral Bleeding: 5 to 8 points: 4.11% Risk<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

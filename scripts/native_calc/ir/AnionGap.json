@@ -1,0 +1,134 @@
+{
+ "file": "AnionGap.htm",
+ "stem": "AnionGap",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Na",
+   "label": "Na",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Cl",
+   "label": "Cl",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "HCO3",
+   "label": "HCO3",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "AG",
+   "label": "AG",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Anion Gap"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Na",
+     "",
+     "mEq/L"
+    ],
+    [
+     "Cl",
+     "",
+     "mEq/L"
+    ],
+    [
+     "HCO3",
+     "",
+     "mEq/L"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "AG",
+     "",
+     "mEq/L"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "AG = Na - (Cl + HCO3)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Anion Gap",
+ "equation": "> AG = Na - (Cl + HCO3)",
+ "fx_names": [
+  "AnionGap_fx"
+ ],
+ "fx_name": "AnionGap_fx",
+ "fx_body": "{\n\nwith(document.AnionGap_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Na_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Na_unit.options[Na_unit.selectedIndex].value.split('|');\nNa = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Cl_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Cl_unit.options[Cl_unit.selectedIndex].value.split('|');\nCl = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(HCO3_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = HCO3_unit.options[HCO3_unit.selectedIndex].value.split('|');\nHCO3 = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nAG =  Na - (Cl + HCO3);\n\nunit_parts = AG_unit.options[AG_unit.selectedIndex].value.split('|');\nif (doCalc) AG_param.value = fixDP((AG - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.AnionGap_form){\n\nif (Na_param.value && isNaN(Na_param.value)){ clrValue(Na_param); alertNaN('Na'); }\nif (Na_param.value && (Na < (80 - 0.00001))) {\nNa = 0;\nclrValue(Na_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Na is 80 mEq/L.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Na_param.value && Na > 200) {\nclrValue(Na_param);\nclrResults();\nNa = 0;\ndoCalc = false;\n alert(\"The maximum value for Na is 200 mEq/L.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Cl_param.value && isNaN(Cl_param.value)){ clrValue(Cl_param); alertNaN('Cl'); }\nif (Cl_param.value && (Cl < (60 - 0.00001))) {\nCl = 0;\nclrValue(Cl_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Cl is 60 mEq/L.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Cl_param.value && Cl > 180) {\nclrValue(Cl_param);\nclrResults();\nCl = 0;\ndoCalc = false;\n alert(\"The maximum value for Cl is 180 mEq/L.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (HCO3_param.value && isNaN(HCO3_param.value)){ clrValue(HCO3_param); alertNaN('HCO3'); }\n\n\n}\n\n}"
+ }
+}

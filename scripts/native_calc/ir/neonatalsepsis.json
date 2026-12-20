@@ -1,0 +1,513 @@
+{
+ "file": "neonatalsepsis.htm",
+ "stem": "neonatalsepsis",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Highest_antepartum_maternal_temperature",
+   "label": "Highest antepartum maternal temperature",
+   "unit_options": [
+    {
+     "value": "1.8|32|Cel",
+     "label": "Cel",
+     "selected": false
+    },
+    {
+     "value": "1.8|32|Degrees C",
+     "label": "Degrees C",
+     "selected": false
+    },
+    {
+     "value": "1|0|Degrees F",
+     "label": "Degrees F",
+     "selected": false
+    },
+    {
+     "value": "1.8|32|degC",
+     "label": "degC",
+     "selected": false
+    },
+    {
+     "value": "1|0|degF",
+     "label": "degF",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Hours_since_ROM",
+   "label": "Hours since ROM",
+   "unit_options": [
+    {
+     "value": "24|0|days",
+     "label": "days",
+     "selected": false
+    },
+    {
+     "value": "24|0|day",
+     "label": "day",
+     "selected": false
+    },
+    {
+     "value": "1|0|hrs",
+     "label": "hrs",
+     "selected": false
+    },
+    {
+     "value": "1|0|hr",
+     "label": "hr",
+     "selected": true
+    },
+    {
+     "value": "0.0166666666666667|0|minutes",
+     "label": "minutes",
+     "selected": false
+    },
+    {
+     "value": "0.0166666666666667|0|min",
+     "label": "min",
+     "selected": false
+    },
+    {
+     "value": "0.000277777777777778|0|seconds",
+     "label": "seconds",
+     "selected": false
+    },
+    {
+     "value": "0.000277777777777778|0|second",
+     "label": "second",
+     "selected": false
+    },
+    {
+     "value": "0.000277777777777778|0|sec",
+     "label": "sec",
+     "selected": false
+    },
+    {
+     "value": "0.000277777777777778|0|s",
+     "label": "s",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Maternal_GBS_status_radio",
+   "id": "Maternal_GBS_status",
+   "label": "Maternal GBS status",
+   "options": [
+    {
+     "value": "Negative",
+     "score": "0",
+     "label": "Negative"
+    },
+    {
+     "value": "Positive",
+     "score": "0.5771",
+     "label": "Positive"
+    },
+    {
+     "value": "Unknown",
+     "score": "0.0427",
+     "label": "Unknown"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Intrapartum_antibiotics_radio",
+   "id": "Intrapartum_antibiotics",
+   "label": "Intrapartum antibiotics",
+   "options": [
+    {
+     "value": "Broad spectrum \u22654 hours prior to birth",
+     "score": "-1.18610",
+     "label": "Broad spectrum \u22654 hours prior to birth"
+    },
+    {
+     "value": "Broad spectrum 2 to 3.99 hours prior to birth",
+     "score": "-1.0488",
+     "label": "Broad spectrum 2 to 3"
+    },
+    {
+     "value": " GBS specific \u22652 hours prior to birth",
+     "score": "-1.0488",
+     "label": "GBS specific \u22652 hours prior to birth"
+    },
+    {
+     "value": "None or any antibiotic <2 hours prior to birth",
+     "score": "0",
+     "label": "None or any antibiotic <2 hours prior to birth"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Clinical_exam_LR_radio",
+   "id": "Clinical_exam_LR",
+   "label": "Clinical exam LR",
+   "options": [
+    {
+     "value": "Well appearing",
+     "score": "0.41",
+     "label": "Well appearing"
+    },
+    {
+     "value": "Equivocal exam",
+     "score": "5",
+     "label": "Equivocal exam"
+    },
+    {
+     "value": "Ill appearing",
+     "score": "21.2",
+     "label": "Ill appearing"
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "Local_incidence_EOS_pulldown",
+   "label": "Local incidence EOS",
+   "options": [
+    {
+     "value": "",
+     "label": "Pull down",
+     "selected": false
+    },
+    {
+     "value": "38.952265",
+     "label": "0.1/1000 births (38.952265)",
+     "selected": false
+    },
+    {
+     "value": "39.646367",
+     "label": "0.2/1000 births (39.646367)",
+     "selected": false
+    },
+    {
+     "value": "40.0528",
+     "label": "0.3/1000 births (incidence at KPNC) (40.0528)",
+     "selected": false
+    },
+    {
+     "value": "40.3415",
+     "label": "0.4/1000 births (40.3415)",
+     "selected": false
+    },
+    {
+     "value": "40.5656",
+     "label": "0.5/1000 births (national incidence per CDC) (40.5656)",
+     "selected": false
+    },
+    {
+     "value": "40.7489",
+     "label": "0.6/1000 births (40.7489)",
+     "selected": false
+    },
+    {
+     "value": "40.903919",
+     "label": "0.7/1000 births (40.903919)",
+     "selected": false
+    },
+    {
+     "value": "41.0384",
+     "label": "0.8/1000 births (41.0384)",
+     "selected": false
+    },
+    {
+     "value": "41.1571",
+     "label": "0.9/1000 births (41.1571)",
+     "selected": false
+    },
+    {
+     "value": "41.263432",
+     "label": "1/1000 births (41.263432)",
+     "selected": false
+    },
+    {
+     "value": "41.965852",
+     "label": "2/1000 births (41.965852)",
+     "selected": false
+    },
+    {
+     "value": "42.676976",
+     "label": "4/1000 births (42.676976)",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "Gestation_weeks_pulldown",
+   "label": "Gestation weeks",
+   "options": [
+    {
+     "value": "",
+     "label": "Pull down",
+     "selected": false
+    },
+    {
+     "value": "34",
+     "label": "34 weeks",
+     "selected": false
+    },
+    {
+     "value": "35",
+     "label": "35 weeks",
+     "selected": false
+    },
+    {
+     "value": "36",
+     "label": "36 weeks",
+     "selected": false
+    },
+    {
+     "value": "37",
+     "label": "37 weeks",
+     "selected": false
+    },
+    {
+     "value": "38",
+     "label": "38 weeks",
+     "selected": false
+    },
+    {
+     "value": "39",
+     "label": "39 weeks",
+     "selected": false
+    },
+    {
+     "value": "40",
+     "label": "40 weeks",
+     "selected": false
+    },
+    {
+     "value": "41",
+     "label": "41 weeks",
+     "selected": false
+    },
+    {
+     "value": "42",
+     "label": "42 weeks",
+     "selected": false
+    },
+    {
+     "value": "43",
+     "label": "43 weeks",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "Gestation_days_pulldown",
+   "label": "Gestation days",
+   "options": [
+    {
+     "value": "0",
+     "label": "0 days",
+     "selected": false
+    },
+    {
+     "value": "1",
+     "label": "1 day",
+     "selected": false
+    },
+    {
+     "value": "2",
+     "label": "2 days",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "3 days",
+     "selected": false
+    },
+    {
+     "value": "4",
+     "label": "4 days",
+     "selected": false
+    },
+    {
+     "value": "5",
+     "label": "5 days",
+     "selected": false
+    },
+    {
+     "value": "6",
+     "label": "6 days",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "Neonatal Early-Onset Sepsis Risk Prediction"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Local incidence EOS",
+     "Pull down 0.1/1000 births (38.952265) 0.2/1000 births (39.646367) 0.3/1000 births (incidence at KPNC) (40.0528) 0.4/1000 births (40.3415) 0.5/1000 births (national incidence per CDC) (40.5656) 0.6/1000 births (40.7489) 0.7/1000 births (40.903919) 0.8/1000 births (41.0384) 0.9/1000 births (41.1571) 1/1000 births (41.263432) 2/1000 births (41.965852) 4/1000 births (42.676976)"
+    ],
+    [
+     "Gestation weeks",
+     "Pull down 34 weeks 35 weeks 36 weeks 37 weeks 38 weeks 39 weeks 40 weeks 41 weeks 42 weeks 43 weeks"
+    ],
+    [
+     "Gestation days",
+     "0 days 1 day 2 days 3 days 4 days 5 days 6 days"
+    ],
+    [
+     "Highest antepartum maternal temperature",
+     "",
+     "Cel Degrees C Degrees F degC degF"
+    ],
+    [
+     "Hours since ROM",
+     "",
+     "days day hrs hr minutes min seconds second sec s"
+    ],
+    [
+     "Maternal GBS status",
+     "Negative (0)"
+    ],
+    [
+     "",
+     "Positive (0.5771)"
+    ],
+    [
+     "",
+     "Unknown (0.0427)"
+    ],
+    [
+     "Intrapartum antibiotics",
+     "Broad spectrum \u22654 hours prior to birth (-1.18610)"
+    ],
+    [
+     "",
+     "Broad spectrum 2 to 3.99 hours prior to birth (-1.0488)"
+    ],
+    [
+     "",
+     "GBS specific \u22652 hours prior to birth (-1.0488)"
+    ],
+    [
+     "",
+     "None or any antibiotic"
+    ],
+    [
+     "Clinical exam LR",
+     "Well appearing (0.41)"
+    ],
+    [
+     "",
+     "Equivocal exam (5)"
+    ],
+    [
+     "",
+     "Ill appearing (21.2)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "EOS risk at birth",
+     "",
+     "per 1000 births"
+    ],
+    [
+     "EOS risk after exam",
+     "",
+     "per 1000 births"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Recommendations Based on EOS Risk [1]"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "EOS Risk per 1000 Births",
+     "Recommendations"
+    ],
+    [
+     "Exam EOS <1 and birth EOS <1",
+     "No culture, no antibiotics, routine vitals"
+    ],
+    [
+     "Exam EOS <1 and birth EOS \u22651",
+     "No culture, no antibiotics, vitals q4 hours for 24 hours"
+    ],
+    [
+     "Exam EOS \u22651 and <3",
+     "Blood culture, no antibiotics, vitals q4 hours for 24 hours"
+    ],
+    [
+     "Exam EOS \u22653",
+     "Empiric antibiotics, vitals per NICU"
+    ],
+    [
+     "Exam EOS <3 but ill appearing",
+     "Strongly consider empiric antibiotics, vitals per NICU"
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "rows": [
+    [
+     "EOSrisklogit = LocalincidenceEOS + (0.868 * Highestantepartummaternaltemperature) - (6.9325 * (Gestationweeks + (Gestationdays / 7))) + (0.0877 * sq(Gestationweeks + (Gestationdays / 7))) + (1.2256 * HourssinceROM+0.05 0.2 ) + Intrapartumantibiotics + MaternalGBSstatus"
+    ],
+    [
+     "EOSriskatbirth = 1000 / (1 + e (-EOSrisklogit) )"
+    ],
+    [
+     "EOSoddsafterexam = e (EOSrisklogit) * ClinicalexamLR"
+    ],
+    [
+     "EOSriskafterexam = 1000 * EOSoddsafterexam / ( 1 + EOSoddsafterexam)"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Neonatal Early-Onset Sepsis Risk Prediction",
+ "equation": "> EOSrisklogit = LocalincidenceEOS + (0.868 * Highestantepartummaternaltemperature) - (6.9325 * (Gestationweeks + (Gestationdays / 7))) + (0.0877 * sq(Gestationweeks + (Gestationdays / 7))) + (1.2256 * HourssinceROM+0.05 0.2 ) + Intrapartumantibiotics + MaternalGBSstatus EOSriskatbirth = 1000 / (1 + e (-EOSrisklogit) ) EOSoddsafterexam = e (EOSrisklogit) * ClinicalexamLR EOSriskafterexam = 1000 * EOSoddsafterexam / ( 1 + EOSoddsafterexam)",
+ "fx_names": [
+  "NeonatalSepsis_fx"
+ ],
+ "fx_name": "NeonatalSepsis_fx",
+ "fx_body": "{\n\nwith(document.NeonatalSepsis_form){\n\n\ndoCalc = true;\nif (Local_incidence_EOS_pulldown.options[Local_incidence_EOS_pulldown.selectedIndex].value != ''){\nLocal_incidence_EOS = parseFloat(Local_incidence_EOS_pulldown.options[Local_incidence_EOS_pulldown.selectedIndex].value); }\nelse { doCalc = false; clrResults(); };\nif (Gestation_weeks_pulldown.options[Gestation_weeks_pulldown.selectedIndex].value != ''){\nGestation_weeks = parseFloat(Gestation_weeks_pulldown.options[Gestation_weeks_pulldown.selectedIndex].value); }\nelse { doCalc = false; clrResults(); };\nif (Gestation_days_pulldown.options[Gestation_days_pulldown.selectedIndex].value != ''){\nGestation_days = parseFloat(Gestation_days_pulldown.options[Gestation_days_pulldown.selectedIndex].value); }\nelse { doCalc = false; clrResults(); };\nparam_value = parseFloat(Highest_antepartum_maternal_temperature_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Highest_antepartum_maternal_temperature_unit.options[Highest_antepartum_maternal_temperature_unit.selectedIndex].value.split('|');\nHighest_antepartum_maternal_temperature = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Hours_since_ROM_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Hours_since_ROM_unit.options[Hours_since_ROM_unit.selectedIndex].value.split('|');\nHours_since_ROM = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nrbchk = false;\nif (Maternal_GBS_status_radio[0].checked){ rbchk = true; Maternal_GBS_status = 0;  }\nif (Maternal_GBS_status_radio[1].checked){ rbchk = true; Maternal_GBS_status = 0.5771;  }\nif (Maternal_GBS_status_radio[2].checked){ rbchk = true; Maternal_GBS_status = 0.0427;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (Intrapartum_antibiotics_radio[0].checked){ rbchk = true; Intrapartum_antibiotics = -1.18610;  }\nif (Intrapartum_antibiotics_radio[1].checked){ rbchk = true; Intrapartum_antibiotics = -1.0488;  }\nif (Intrapartum_antibiotics_radio[2].checked){ rbchk = true; Intrapartum_antibiotics = -1.0488;  }\nif (Intrapartum_antibiotics_radio[3].checked){ rbchk = true; Intrapartum_antibiotics = 0;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (Clinical_exam_LR_radio[0].checked){ rbchk = true; Clinical_exam_LR = 0.41;  }\nif (Clinical_exam_LR_radio[1].checked){ rbchk = true; Clinical_exam_LR = 5;  }\nif (Clinical_exam_LR_radio[2].checked){ rbchk = true; Clinical_exam_LR = 21.2;  }\nif (!rbchk) doCalc = false;\ndp = decpts.options[decpts.selectedIndex].text;\nrrclr();\nEOS_risk_logit =  Local_incidence_EOS  + (0.868 * Highest_antepartum_maternal_temperature)  - (6.9325 * (Gestation_weeks + (Gestation_days / 7)))  + (0.0877 * sq(Gestation_weeks + (Gestation_days / 7)))  + (1.2256 * power(Hours_since_ROM + 0.05, 0.2))  + Intrapartum_antibiotics  + Maternal_GBS_status;\n\nEOS_risk_at_birth =  1000 / (1 + eTo(-EOS_risk_logit));\n\nif (doCalc) EOS_risk_at_birth_param.value = fixDP(EOS_risk_at_birth, dp);\n\n\n\nEOS_odds_after_exam =  eTo(EOS_risk_logit) * Clinical_exam_LR;\n\nEOS_risk_after_exam =  1000 * EOS_odds_after_exam / ( 1 + EOS_odds_after_exam);\n\nif (doCalc) EOS_risk_after_exam_param.value = fixDP(EOS_risk_after_exam, dp);\n\n\n\nif (doCalc){\nrrclr();\ncalctxt += '\\n\\nRecommendations Based on EOS Risk:\\n\\n';\nhtmtxt += '\\n<br>&nbsp;<br><b>Recommendations Based on EOS Risk:<\\/b><br>&nbsp;<br>';\nxmltxt += '\\n<Result_Interpretation>Recommendations Based on EOS Risk:\\n';\nif ((EOS_risk_after_exam < 3) && (Clinical_exam_LR == 21.2)){\ndocument.getElementById('rr1row5').bgColor = '#8ab2be';\ncurinterp = 'Exam EOS &lt;3 but ill appearing: Strongly consider empiric antibiotics, vitals per NICU';\ncalctxt += curinterp;\nhtmtxt += curinterp;\nxmltxt += curinterp;\n}\nelse if ((EOS_risk_after_exam < 1) && (EOS_risk_at_birth < 1)){\ndocument.getElementById('rr1row1').bgColor = '#8ab2be';\ncurinterp = 'Exam EOS &lt;1 and birth EOS &lt;1: No culture, no antibiotics, routine vitals';\ncalctxt += curinterp;\nhtmtxt += curinterp;\nxmltxt += curinterp;\n}\nelse if ((EOS_risk_after_exam < 1) && (EOS_risk_at_birth >= 1)){\ndocument.getElementById('rr1row2').bgColor = '#8ab2be';\ncurinterp = 'Exam EOS &lt;1 and birth EOS &ge;1: No culture, no antibiotics, vitals q4 hours for 24 hours';\ncalctxt += curinterp;\nhtmtxt += curinterp;\nxmltxt += curinterp;\n}\nelse if ((EOS_risk_after_exam >= 1) && (EOS_risk_after_exam < 3)){\ndocument.getElementById('rr1row3').bgColor = '#8ab2be';\ncurinterp = 'Exam EOS &ge;1 and &lt;3: Blood culture, no antibiotics, vitals q4 hours for 24 hours';\ncalctxt += curinterp;\nhtmtxt += curinterp;\nxmltxt += curinterp;\n}\nelse if (EOS_risk_after_exam >= 3){\ndocument.getElementById('rr1row4').bgColor = '#8ab2be';\ncurinterp = 'Exam EOS &ge;3: Empiric antibiotics, vitals per NICU';\ncalctxt += curinterp;\nhtmtxt += curinterp;\nxmltxt += curinterp;\n}\nhtmtxt += '<br>&nbsp;<br>';\nxmltxt += '</Result_Interpretation>';\n}\n\n\n}\n\n\nif (doCalc) document.getElementById('inputchk').innerHTML = '';\nelse document.getElementById('inputchk').innerHTML = inputchktxt;\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.NeonatalSepsis_form){\n\nif (Highest_antepartum_maternal_temperature_param.value && isNaN(Highest_antepartum_maternal_temperature_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Highest_antepartum_maternal_temperature_param); }\nif (Highest_antepartum_maternal_temperature_param.value && (Highest_antepartum_maternal_temperature < (96 - 0.00001))) {\nHighest_antepartum_maternal_temperature = 0;\n aDelay(\"The minimum value for Highest antepartum maternal temperature is 96 degF.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Highest_antepartum_maternal_temperature_param);\n}\n\nif (Highest_antepartum_maternal_temperature_param.value && Highest_antepartum_maternal_temperature > 104) {\nHighest_antepartum_maternal_temperature = 0;\n aDelay(\"The maximum value for Highest antepartum maternal temperature is 104 degF.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Highest_antepartum_maternal_temperature_param);\n}\n\nif (Hours_since_ROM_param.value && isNaN(Hours_since_ROM_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Hours_since_ROM_param); }\nif (Hours_since_ROM_param.value && (Hours_since_ROM < (0 - 0.00001))) {\nHours_since_ROM = 0;\n aDelay(\"The minimum value for Hours since ROM is 0 hr.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Hours_since_ROM_param);\n}\n\n\n\n}\n\n}"
+ }
+}

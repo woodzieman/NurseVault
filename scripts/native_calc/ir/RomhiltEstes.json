@@ -1,0 +1,160 @@
+{
+ "file": "RomhiltEstes.htm",
+ "stem": "RomhiltEstes",
+ "fields": [
+  {
+   "kind": "checkbox",
+   "id": "cc1",
+   "label": "cc1"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc2",
+   "label": "cc2"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc3",
+   "label": "cc3"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc4",
+   "label": "cc4"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc5",
+   "label": "cc5"
+  },
+  {
+   "kind": "radio",
+   "group": "cc6",
+   "id": "cc6",
+   "label": "cc6",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Romhilt-Estes Criteria for Left Ventricular Hypertrophy"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "",
+     "",
+     "Biggest R or S wave in the limb leads greater than or equal to 20 mm; or S wave in V1 or V2 greater than or equal to 30 mm; or R wave in V5 or V6 greater than or equal to 30 mm (3 points)"
+    ],
+    [
+     "",
+     "",
+     "Left atrial involvement - terminal deflection of P wave in V1 is 1 box wide, and 1 box deep or more (3 points)"
+    ],
+    [
+     "",
+     "",
+     "Left axis deviation - QRS axis is -30 degrees or more negative (2 points)"
+    ],
+    [
+     "",
+     "",
+     "QRS duration greater than or equal to 0.09 second (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Intrinsicoid deflection in V5 and V6 greater than or equal to 0.05 second (1 point)"
+    ],
+    [
+     "ST-T segment changes (\"LV strain\" = ST-T vector shifted opposite to QRS vector)"
+    ],
+    [
+     "",
+     "",
+     "Without digitalis (3 points)"
+    ],
+    [
+     "",
+     "",
+     "With digitalis (1 point)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "LVH Score"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "5 to 13 Points:",
+     "LVH present"
+    ],
+    [
+     "4 Points:",
+     "LVH likely"
+    ],
+    [
+     "0 to 3 Points:",
+     "LVH unlikely"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Romhilt-Estes Criteria for Left Ventricular Hypertrophy",
+ "fx_names": [
+  "RomhiltEstes_fx"
+ ],
+ "fx_name": "RomhiltEstes_fx",
+ "fx_body": "{\nwith(document.RomhiltEstes_form){\n\nScore = 0.0;\ndoCalc = true;\n\nif (cc1.checked){\nScore = Score + 3;\n}\nif (cc2.checked){\nScore = Score + 3;\n}\nif (cc3.checked){\nScore = Score + 2;\n}\nif (cc4.checked){\nScore = Score + 1;\n}\nif (cc5.checked){\nScore = Score + 1;\n}\nrbchk = false;\nif (cc6[0].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc6[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (!rbchk) doCalc = false;\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.RomhiltEstes_form.cctotal.value = '';\n}\n\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 5) && (Score <= 13)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nLVH Score: 5 to 13 Points: LVH present';\ncalctxt += '\\n\\nLVH Score: 5 to 13 Points: LVH present';\nxmltxt += '\\n<Result_Interpretation>LVH Score: 5 to 13 Points: LVH present<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 4) && (Score <= 4)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nLVH Score: 4 Points: LVH likely';\ncalctxt += '\\n\\nLVH Score: 4 Points: LVH likely';\nxmltxt += '\\n<Result_Interpretation>LVH Score: 4 Points: LVH likely<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 0) && (Score <= 3)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nLVH Score: 0 to 3 Points: LVH unlikely';\ncalctxt += '\\n\\nLVH Score: 0 to 3 Points: LVH unlikely';\nxmltxt += '\\n<Result_Interpretation>LVH Score: 0 to 3 Points: LVH unlikely<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

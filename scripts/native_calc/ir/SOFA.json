@@ -1,0 +1,557 @@
+{
+ "file": "SOFA.htm",
+ "stem": "SOFA",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "PaO2",
+   "label": "PaO 2",
+   "unit_options": [
+    {
+     "value": "0.00750063755419211|0|Pascal",
+     "label": "Pascal",
+     "selected": false
+    },
+    {
+     "value": "760.002100178515|0|atm",
+     "label": "atm",
+     "selected": false
+    },
+    {
+     "value": "750.063755419211|0|bar",
+     "label": "bar",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|cmH2O",
+     "label": "cmH2O",
+     "selected": false
+    },
+    {
+     "value": "10|0|cmHg",
+     "label": "cmHg",
+     "selected": false
+    },
+    {
+     "value": "22.4199156928339|0|ftH2O",
+     "label": "ftH2O",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|gm/sqcm",
+     "label": "gm/sqcm",
+     "selected": false
+    },
+    {
+     "value": "1.86832630773616|0|inH2O",
+     "label": "inH2O",
+     "selected": false
+    },
+    {
+     "value": "25.4000840071406|0|inHg",
+     "label": "inHg",
+     "selected": false
+    },
+    {
+     "value": "7.50063755419211|0|kPa",
+     "label": "kPa",
+     "selected": false
+    },
+    {
+     "value": "0.750063755419211|0|mbar",
+     "label": "mbar",
+     "selected": false
+    },
+    {
+     "value": "1|0|mmHg",
+     "label": "mmHg",
+     "selected": true
+    },
+    {
+     "value": "51.7150957831416|0|psi",
+     "label": "psi",
+     "selected": false
+    },
+    {
+     "value": "1|0|torr",
+     "label": "torr",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "FIO2",
+   "label": "FIO 2",
+   "unit_options": [
+    {
+     "value": "1|0|%O2",
+     "label": "%O2",
+     "selected": true
+    },
+    {
+     "value": "100|0|fractionO2",
+     "label": "fractionO2",
+     "selected": false
+    },
+    {
+     "value": "3|21|litresO2",
+     "label": "litresO2",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Platelets",
+   "label": "Platelets",
+   "unit_options": [
+    {
+     "value": "0.001|0|#/mcL",
+     "label": "#/mcL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|#/microL",
+     "label": "#/microL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|/mcL",
+     "label": "/mcL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|/microL",
+     "label": "/microL",
+     "selected": false
+    },
+    {
+     "value": "1|0|10E+9/L",
+     "label": "10E+9/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|Mill/mcl",
+     "label": "Mill/mcl",
+     "selected": false
+    },
+    {
+     "value": "1|0|Thous/mcL",
+     "label": "Thous/mcL",
+     "selected": false
+    },
+    {
+     "value": "1|0|X10E+09/L",
+     "label": "X10E+09/L",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|cells/mcL",
+     "label": "cells/mcL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|cells/microL",
+     "label": "cells/microL",
+     "selected": false
+    },
+    {
+     "value": "1|0|x10(3)/mcL",
+     "label": "x10(3)/mcL",
+     "selected": true
+    },
+    {
+     "value": "1|0|x10(3)/microL",
+     "label": "x10(3)/microL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|x10(6)/L",
+     "label": "x10(6)/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|x10(6)/mcL",
+     "label": "x10(6)/mcL",
+     "selected": false
+    },
+    {
+     "value": "1000|0|x10(6)/microL",
+     "label": "x10(6)/microL",
+     "selected": false
+    },
+    {
+     "value": "1|0|x10(9)/L",
+     "label": "x10(9)/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|x1000/mm3",
+     "label": "x1000/mm3",
+     "selected": false
+    },
+    {
+     "value": "1|0|x10^3/mcL",
+     "label": "x10^3/mcL",
+     "selected": false
+    },
+    {
+     "value": "1|0|x10^3/microL",
+     "label": "x10^3/microL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|x10^6/L",
+     "label": "x10^6/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|x10^6/mcL",
+     "label": "x10^6/mcL",
+     "selected": false
+    },
+    {
+     "value": "1000|0|x10^6/microL",
+     "label": "x10^6/microL",
+     "selected": false
+    },
+    {
+     "value": "1|0|x10^9/L",
+     "label": "x10^9/L",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Total_Bilirubin",
+   "label": "Total Bilirubin",
+   "unit_options": [
+    {
+     "value": "0.0584795321637427|0|mcmol/L_Bili",
+     "label": "mcmol/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%_Bili",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL_Bili",
+     "label": "mg/dL",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Glasgow_Coma_Score",
+   "label": "Glasgow Coma Score",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": false
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": true
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Creatinine",
+   "label": "Creatinine",
+   "unit_options": [
+    {
+     "value": "0.0113122171945701|0|mcmol/L_Cr",
+     "label": "mcmol/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%_Cr",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL_Cr",
+     "label": "mg/dL",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Urine_Output",
+   "label": "Urine Output",
+   "unit_options": []
+  },
+  {
+   "kind": "radio",
+   "group": "Ventilatory_Support_radio",
+   "id": "Ventilatory_Support",
+   "label": "Ventilatory Support",
+   "options": [
+    {
+     "value": "Yes",
+     "score": "1",
+     "label": "Yes"
+    },
+    {
+     "value": "No",
+     "score": "0",
+     "label": "No"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Blood_Pressure_radio",
+   "id": "Blood_Pressure",
+   "label": "Blood Pressure",
+   "options": [
+    {
+     "value": "Hypotension absent",
+     "score": "0",
+     "label": "Hypotension absent"
+    },
+    {
+     "value": "Mean arterial pressure <70 mmHg",
+     "score": "1",
+     "label": "Mean arterial pressure <70 mmHg"
+    },
+    {
+     "value": "On Dopamine \u22645 mcg/kg/min or any Dobutamine",
+     "score": "2",
+     "label": "On Dopamine \u22645 mcg/kg/min or any Dobutamine"
+    },
+    {
+     "value": " On Dopamine >5 mcg/kg/min, Epinephrine <=0.1 mcg/kg/min or Norepinephrine <=0.1 mcg/kg/min",
+     "score": "3",
+     "label": "On Dopamine >5 mcg/kg/min, Epinephrine <=0"
+    },
+    {
+     "value": "On Dopamine >15 mcg/kg/min or Epinephrine >0.1 mcg/kg/min or Norepinephrine >0.1 mcg/kg/min",
+     "score": "4",
+     "label": "On Dopamine >15 mcg/kg/min or Epinephrine >0"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "pafi",
+   "label": "PaO 2 /FIO 2",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "SOFA_Score",
+   "label": "SOFA Score",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": false
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": true
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Sequential Organ Failure Assessment: SOFA Score"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "PaO 2",
+     "",
+     "Pascal atm bar cmH2O cmHg ftH2O gm/sqcm inH2O inHg kPa mbar mmHg psi torr"
+    ],
+    [
+     "FIO 2",
+     "",
+     "%O2 fractionO2 litresO2"
+    ],
+    [
+     "Ventilatory Support",
+     "Yes (1)"
+    ],
+    [
+     "",
+     "No (0)"
+    ],
+    [
+     "Platelets",
+     "",
+     "#/mcL #/microL /mcL /microL 10E+9/L Mill/mcl Thous/mcL X10E+09/L cells/mcL cells/microL x10(3)/mcL x10(3)/microL x10(6)/L x10(6)/mcL x10(6)/microL x10(9)/L x1000/mm3 x10^3/mcL x10^3/microL x10^6/L x10^6/mcL x10^6/microL x10^9/L"
+    ],
+    [
+     "Total Bilirubin",
+     "",
+     "mcmol/L mg% mg/dL"
+    ],
+    [
+     "Blood Pressure",
+     "Hypotension absent (0)"
+    ],
+    [
+     "",
+     "Mean arterial pressure"
+    ],
+    [
+     "",
+     "On Dopamine \u22645 mcg/kg/min or any Dobutamine (2)"
+    ],
+    [
+     "",
+     "5 mcg/kg/min, Epinephrine 5 mcg/kg/min, Epinephrine On Dopamine >5 mcg/kg/min, Epinephrine"
+    ],
+    [
+     "",
+     "15 mcg/kg/min or Epinephrine >0.1 mcg/kg/min or Norepinephrine >0.1 mcg/kg/min|4\" onclick=\"SOFA_fx();\" aria-label=\"This button selects an option for the variable: Blood Pressure. The variable option is On Dopamine >15 mcg/kg/min or Epinephrine >0.1 mcg/kg/min or Norepinephrine >0.1 mcg/kg/min. The value for this variable is 4\" /> On Dopamine >15 mcg/kg/min or Epinephrine >0.1 mcg/kg/min or Norepinephrine >0.1 mcg/kg/min (4)"
+    ],
+    [
+     "Glasgow Coma Score",
+     "",
+     "# index none number points score"
+    ],
+    [
+     "Creatinine",
+     "",
+     "mcmol/L mg% mg/dL"
+    ],
+    [
+     "Urine Output",
+     "",
+     "mL/day"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "PaO 2 /FIO 2",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "SOFA Score",
+     "",
+     "# index none number points score"
+    ],
+    [
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "PaO 2 /FIO 2 = 100 * PaO 2 / FIO 2"
+    ],
+    [
+     "SOFAScore = PaO 2 /FIO 2 Factor + PlateletsFactor + TotalBilirubinFactor + BloodPressure + GlasgowComaScoreFactor + RenalFactor"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Sequential Organ Failure Assessment: SOFA Score",
+ "equation": "> PaO 2 /FIO 2 = 100 * PaO 2 / FIO 2 SOFAScore = PaO 2 /FIO 2 Factor + PlateletsFactor + TotalBilirubinFactor + BloodPressure + GlasgowComaScoreFactor + RenalFactor",
+ "fx_names": [
+  "SOFA_fx"
+ ],
+ "fx_name": "SOFA_fx",
+ "fx_body": "{\n\nwith(document.SOFA_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(PaO2_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = PaO2_unit.options[PaO2_unit.selectedIndex].value.split('|');\nPaO2 = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(FIO2_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = FIO2_unit.options[FIO2_unit.selectedIndex].value.split('|');\nFIO2 = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nrbchk = false;\nif (Ventilatory_Support_radio[0].checked){ rbchk = true; Ventilatory_Support = 1;  }\nif (Ventilatory_Support_radio[1].checked){ rbchk = true; Ventilatory_Support = 0;  }\nif (!rbchk) doCalc = false;\nparam_value = parseFloat(Platelets_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Platelets_unit.options[Platelets_unit.selectedIndex].value.split('|');\nPlatelets = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Total_Bilirubin_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Total_Bilirubin_unit.options[Total_Bilirubin_unit.selectedIndex].value.split('|');\nTotal_Bilirubin = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nrbchk = false;\nif (Blood_Pressure_radio[0].checked){ rbchk = true; Blood_Pressure = 0;  }\nif (Blood_Pressure_radio[1].checked){ rbchk = true; Blood_Pressure = 1;  }\nif (Blood_Pressure_radio[2].checked){ rbchk = true; Blood_Pressure = 2;  }\nif (Blood_Pressure_radio[3].checked){ rbchk = true; Blood_Pressure = 3;  }\nif (Blood_Pressure_radio[4].checked){ rbchk = true; Blood_Pressure = 4;  }\nif (!rbchk) doCalc = false;\nparam_value = parseFloat(Glasgow_Coma_Score_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Glasgow_Coma_Score_unit.options[Glasgow_Coma_Score_unit.selectedIndex].value.split('|');\nGlasgow_Coma_Score = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Creatinine_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Creatinine_unit.options[Creatinine_unit.selectedIndex].value.split('|');\nCreatinine = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Urine_Output_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nUrine_Output = param_value;\ndp = 0;\n\nif (Platelets<20){\nPlatelets_Factor = 4;\n}\nelse \nif (Platelets<50){\nPlatelets_Factor = 3;\n}\nelse \nif (Platelets<100){\nPlatelets_Factor = 2;\n}\nelse \nif (Platelets<150){\nPlatelets_Factor = 1;\n}\nelse{ Platelets_Factor = 0;\n}\nif (Total_Bilirubin<1.2){\nTotal_Bilirubin_Factor = 0;\n}\nelse \nif (Total_Bilirubin<2){\nTotal_Bilirubin_Factor = 1;\n}\nelse \nif (Total_Bilirubin<6){\nTotal_Bilirubin_Factor = 2;\n}\nelse \nif (Total_Bilirubin<12){\nTotal_Bilirubin_Factor = 3;\n}\nelse{ Total_Bilirubin_Factor = 4;\n}\nif (Glasgow_Coma_Score>14){\nGlasgow_Coma_Score_Factor = 0;\n}\nelse \nif (Glasgow_Coma_Score>12){\nGlasgow_Coma_Score_Factor = 1;\n}\nelse \nif (Glasgow_Coma_Score>9){\nGlasgow_Coma_Score_Factor = 2;\n}\nelse \nif (Glasgow_Coma_Score>5){\nGlasgow_Coma_Score_Factor = 3;\n}\nelse{ Glasgow_Coma_Score_Factor = 4;\n}var pafi = 0; var pafi_Factor = 0; var Renal_Factor = 0;\npafi =  100 * PaO2 / FIO2;\n\nunit_parts = pafi_unit.options[pafi_unit.selectedIndex].value.split('|');\nif (doCalc) pafi_param.value = fixDP((pafi - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nif ((pafi <= 100) && (Ventilatory_Support == 1)) pafi_Factor = 4;\nelse if ((pafi <= 200) && (Ventilatory_Support == 1)) pafi_Factor = 3;\nelse if (pafi <= 300) pafi_Factor = 2;\nelse if (pafi <= 400) pafi_Factor = 1;\nelse pafi_Factor = 0;\nif (Creatinine < 1.2) Renal_Factor = 0;\nelse if (Creatinine < 2) Renal_Factor = 1;\nelse if (Creatinine < 3.5) Renal_Factor = 2;\nelse if (Creatinine < 5) Renal_Factor = 3;\nelse Renal_Factor = 4;\nif ((Renal_Factor < 3) && (Urine_Output < 500)) Renal_Factor = 3;\nif ((Renal_Factor < 4) && (Urine_Output < 200)) Renal_Factor = 4;\nSOFA_Score =  pafi_Factor + Platelets_Factor + Total_Bilirubin_Factor + Blood_Pressure + Glasgow_Coma_Score_Factor + Renal_Factor;\n\nunit_parts = SOFA_Score_unit.options[SOFA_Score_unit.selectedIndex].value.split('|');\nif (doCalc) SOFA_Score_param.value = fixDP((SOFA_Score - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.SOFA_form){\n\nif (PaO2_param.value && isNaN(PaO2_param.value)){ clrValue(PaO2_param); alertNaN('PaO<sub>2</sub>'); }\nif (FIO2_param.value && isNaN(FIO2_param.value)){ clrValue(FIO2_param); alertNaN('FIO<sub>2</sub>'); }\nif (FIO2_param.value && (FIO2 < (0 - 0.00001))) {\nFIO2 = 0;\nclrValue(FIO2_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for FIO2 is 0 %O2.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (FIO2_param.value && FIO2 > 100) {\nclrValue(FIO2_param);\nclrResults();\nFIO2 = 0;\ndoCalc = false;\n alert(\"The maximum value for FIO2 is 100 %O2.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Platelets_param.value && isNaN(Platelets_param.value)){ clrValue(Platelets_param); alertNaN('Platelets'); }\nif (Total_Bilirubin_param.value && isNaN(Total_Bilirubin_param.value)){ clrValue(Total_Bilirubin_param); alertNaN('Total Bilirubin'); }\nif (Glasgow_Coma_Score_param.value && isNaN(Glasgow_Coma_Score_param.value)){ clrValue(Glasgow_Coma_Score_param); alertNaN('Glasgow Coma Score'); }\nif (Glasgow_Coma_Score_param.value && (Glasgow_Coma_Score < (1 - 0.00001))) {\nGlasgow_Coma_Score = 0;\nclrValue(Glasgow_Coma_Score_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Glasgow Coma Score is 1 points.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Glasgow_Coma_Score_param.value && Glasgow_Coma_Score > 15) {\nclrValue(Glasgow_Coma_Score_param);\nclrResults();\nGlasgow_Coma_Score = 0;\ndoCalc = false;\n alert(\"The maximum value for Glasgow Coma Score is 15 points.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Creatinine_param.value && isNaN(Creatinine_param.value)){ clrValue(Creatinine_param); alertNaN('Creatinine'); }\nif (Urine_Output_param.value && isNaN(Urine_Output_param.value)){ clrValue(Urine_Output_param); alertNaN('Urine Output'); }\nif (Urine_Output_param.value && (Urine_Output < (0 - 0.00001))) {\nUrine_Output = 0;\nclrValue(Urine_Output_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Urine Output is 0 mL/day.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Urine_Output_param.value && Urine_Output > 100000) {\nclrValue(Urine_Output_param);\nclrResults();\nUrine_Output = 0;\ndoCalc = false;\n alert(\"The maximum value for Urine Output is 100000 mL/day.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

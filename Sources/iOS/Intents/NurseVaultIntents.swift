@@ -96,6 +96,7 @@ enum ReferenceSectionEntity: String, AppEnum {
     case labs
     case codeBlue
     case aiAssistant
+    case needHelp
 
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Reference Section"
     // Icons mirror the in-app sidebar (RootView) so Spotlight/Siri and the
@@ -109,6 +110,7 @@ enum ReferenceSectionEntity: String, AppEnum {
         .labs: DisplayRepresentation(title: "Lab Values", image: .init(systemName: "testtube.2")),
         .codeBlue: DisplayRepresentation(title: "Code Blue", image: .init(systemName: "cross.vial")),
         .aiAssistant: DisplayRepresentation(title: "AI Assistant", image: .init(systemName: "brain.head.profile")),
+        .needHelp: DisplayRepresentation(title: "I Need Help", image: .init(systemName: "cross.circle")),
     ]
 
     var section: ReferenceRouteSection {
@@ -138,6 +140,7 @@ private func referenceSectionSyncGuard(_ section: ReferenceRouteSection) -> Refe
     case .labs: .labs
     case .codeBlue: .codeBlue
     case .aiAssistant: .aiAssistant
+    case .needHelp: .needHelp
     }
 }
 
@@ -173,17 +176,60 @@ struct CalculatorEntityQuery: EntityQuery {
     }
 
     /// Typeahead for the Shortcuts picker / Siri (audit 4th-pass improvement 2).
-    /// Only 36 specs today, so a folded contains-filter is ample; an empty
-    /// query returns the full suggested list.
+    /// Matching lives in Core (WatchCalculatorCatalog.search) so it stays
+    /// unit-tested and grows with the catalog; the entity query is a shell.
     func entities(matching string: String) async throws -> [CalculatorEntity] {
-        let folded = VaultSearch.normalize(string)
-        guard !folded.isEmpty else { return Self.specs.map(Self.entity) }
-        return Self.specs
-            .filter { VaultSearch.normalize($0.title).contains(folded) }
-            .map(Self.entity)
+        WatchCalculatorCatalog.search(matching: string).map(Self.entity)
     }
 
     func defaultResult() async -> CalculatorEntity? { nil }
+}
+
+// MARK: - Search scope entity
+
+/// Siri-facing wrapper for Core's `SearchScope` (raw values mirror 1:1;
+/// Core stays free of AppIntents — same pattern as ReferenceSectionEntity).
+enum SearchScopeEntity: String, AppEnum {
+    case all
+    case drugs
+    case merckManual
+    case dsmManual
+    case books
+    case documents
+
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Search Scope"
+    static let caseDisplayRepresentations: [SearchScopeEntity: DisplayRepresentation] = [
+        .all: DisplayRepresentation(title: "All References"),
+        .drugs: DisplayRepresentation(title: "Drug Reference"),
+        .merckManual: DisplayRepresentation(title: "Merck Manual"),
+        .dsmManual: DisplayRepresentation(title: "DSM-5-TR"),
+        .books: DisplayRepresentation(title: "Books"),
+        .documents: DisplayRepresentation(title: "Vault Documents"),
+    ]
+
+    var scope: SearchScope {
+        // Raw values mirror SearchScope exactly. Debug builds fail loudly
+        // on drift; release keeps the safe fallback (pattern: the section
+        // entity above).
+        guard let mapped = SearchScope(rawValue: rawValue) else {
+            assertionFailure("SearchScopeEntity.\(rawValue) has no SearchScope counterpart")
+            return .all
+        }
+        return mapped
+    }
+}
+
+/// Compile-time drift guard: every SearchScope case must have an entity
+/// counterpart (same discipline as referenceSectionSyncGuard).
+private func searchScopeSyncGuard(_ scope: SearchScope) -> SearchScopeEntity {
+    switch scope {
+    case .all: .all
+    case .drugs: .drugs
+    case .merckManual: .merckManual
+    case .dsmManual: .dsmManual
+    case .books: .books
+    case .documents: .documents
+    }
 }
 
 // MARK: - Intents
@@ -216,13 +262,19 @@ struct SearchReferenceIntent: AppIntent {
     @Parameter(title: "Query")
     var query: String
 
+    /// Optional scope (§A-R1): nil/.all preserves pre-scope behavior; a
+    /// scoped value restricts results to one source. Optional so a plain
+    /// "search X in Nurse Vault" never gets a scope prompt.
+    @Parameter(title: "Scope")
+    var scope: SearchScopeEntity?
+
     func perform() async throws -> some IntentResult {
         // Siri normally re-prompts for empty free text; the guard keeps a
         // stray empty/whitespace value from navigating with no query
         // (audit 4th-pass improvement 14).
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return .result() }
-        await AppRouter.shared.enqueue(.search(query: trimmed))
+        await AppRouter.shared.enqueue(.search(query: trimmed, scope: scope?.scope ?? .all))
         return .result()
     }
 }

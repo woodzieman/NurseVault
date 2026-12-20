@@ -1,0 +1,141 @@
+{
+ "file": "IdealBodyWgt.htm",
+ "stem": "IdealBodyWgt",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Height",
+   "label": "Height",
+   "unit_options": [
+    {
+     "value": "0.01|0|cm",
+     "label": "cm",
+     "selected": false
+    },
+    {
+     "value": "0.0254|0|in",
+     "label": "in",
+     "selected": false
+    },
+    {
+     "value": "1|0|m",
+     "label": "m",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Sex_radio",
+   "id": "Sex",
+   "label": "Sex",
+   "options": [
+    {
+     "value": "Female",
+     "score": "21.5",
+     "label": "Female"
+    },
+    {
+     "value": "Male",
+     "score": "23",
+     "label": "Male"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "IBW",
+   "label": "IBW",
+   "unit_options": [
+    {
+     "value": "1|0|kg",
+     "label": "kg",
+     "selected": true
+    },
+    {
+     "value": "0.45359237|0|lb",
+     "label": "lb",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Ideal Body Weight"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Height",
+     "",
+     "cm in m"
+    ],
+    [
+     "Sex",
+     "Female (21.5)"
+    ],
+    [
+     "",
+     "Male (23)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "IBW",
+     "",
+     "kg lb"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "IBW = Height 2 * Sex"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Ideal Body Weight",
+ "equation": "> IBW = Height 2 * Sex",
+ "fx_names": [
+  "IdealBodyWgt_fx"
+ ],
+ "fx_name": "IdealBodyWgt_fx",
+ "fx_body": "{\n\nwith(document.IdealBodyWgt_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Height_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Height_unit.options[Height_unit.selectedIndex].value.split('|');\nHeight = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nrbchk = false;\nif (Sex_radio[0].checked){ rbchk = true; Sex = 21.5;  }\nif (Sex_radio[1].checked){ rbchk = true; Sex = 23;  }\nif (!rbchk) doCalc = false;\ndp = decpts.options[decpts.selectedIndex].text;\nIBW =  power(Height, 2) * Sex;\n\nunit_parts = IBW_unit.options[IBW_unit.selectedIndex].value.split('|');\nif (doCalc) IBW_param.value = fixDP((IBW - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.IdealBodyWgt_form){\n\nif (Height_param.value && isNaN(Height_param.value)){ clrValue(Height_param); alertNaN('Height'); }\n\n\n}\n\n}"
+ }
+}

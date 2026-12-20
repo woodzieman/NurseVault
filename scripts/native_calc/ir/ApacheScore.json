@@ -1,0 +1,892 @@
+{
+ "file": "ApacheScore.htm",
+ "stem": "ApacheScore",
+ "fields": [
+  {
+   "kind": "radio",
+   "group": "cc14",
+   "id": "cc14",
+   "label": "cc14",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "cc1",
+   "label": "cc1",
+   "options": [
+    {
+     "value": "4",
+     "label": ">= 41 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "39-40.9 (3 points)",
+     "selected": false
+    },
+    {
+     "value": "1",
+     "label": "38.5-38.9 (1 point)",
+     "selected": false
+    },
+    {
+     "value": "0",
+     "label": "36-38.4 (0 points)",
+     "selected": true
+    },
+    {
+     "value": "1",
+     "label": "34-35.9 (1 point)",
+     "selected": false
+    },
+    {
+     "value": "2",
+     "label": "32-33.9 (2 points)",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "30-31.9 (3 points)",
+     "selected": false
+    },
+    {
+     "value": "4",
+     "label": "<= 29.9 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "",
+     "label": "_______________________________",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "cc2",
+   "label": "cc2",
+   "options": [
+    {
+     "value": "4",
+     "label": ">= 160 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "130-159 (3 points)",
+     "selected": false
+    },
+    {
+     "value": "2",
+     "label": "110-129 (2 points)",
+     "selected": false
+    },
+    {
+     "value": "0",
+     "label": "70-109 (0 points)",
+     "selected": true
+    },
+    {
+     "value": "2",
+     "label": "50-69 (2 points)",
+     "selected": false
+    },
+    {
+     "value": "4",
+     "label": "<= 49 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "",
+     "label": "_______________________________",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "cc3",
+   "label": "cc3",
+   "options": [
+    {
+     "value": "4",
+     "label": ">= 180 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "140-179 (3 points)",
+     "selected": false
+    },
+    {
+     "value": "2",
+     "label": "110-139 (2 points)",
+     "selected": false
+    },
+    {
+     "value": "0",
+     "label": "70-109 (0 points)",
+     "selected": true
+    },
+    {
+     "value": "2",
+     "label": "55-69 (2 points)",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "40-54 (3 points)",
+     "selected": false
+    },
+    {
+     "value": "4",
+     "label": "<= 39 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "",
+     "label": "_______________________________",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "cc4",
+   "label": "cc4",
+   "options": [
+    {
+     "value": "4",
+     "label": ">= 50 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "35-49 (3 points)",
+     "selected": false
+    },
+    {
+     "value": "1",
+     "label": "25-34 (1 point)",
+     "selected": false
+    },
+    {
+     "value": "0",
+     "label": "12-24 (0 points)",
+     "selected": true
+    },
+    {
+     "value": "1",
+     "label": "10-11 (1 point)",
+     "selected": false
+    },
+    {
+     "value": "2",
+     "label": "6-9 (2 points)",
+     "selected": false
+    },
+    {
+     "value": "4",
+     "label": "<= 5 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "",
+     "label": "_______________________________",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "cc5",
+   "label": "cc5",
+   "options": [
+    {
+     "value": "4",
+     "label": ">= 500 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "350-499 (3 points)",
+     "selected": false
+    },
+    {
+     "value": "2",
+     "label": "200-349 (2 points)",
+     "selected": false
+    },
+    {
+     "value": "0",
+     "label": "70 (0 points)",
+     "selected": true
+    },
+    {
+     "value": "1",
+     "label": "PaO2 61-70 (1 point)",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "PaO2 55-60 (3 points)",
+     "selected": false
+    },
+    {
+     "value": "4",
+     "label": "PaO2 < 55 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "",
+     "label": "_______________________________",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "cc6",
+   "label": "cc6",
+   "options": [
+    {
+     "value": "4",
+     "label": "pH >=7.7 or HCO3 >=52 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "pH 7.6-7.69 or HCO3 41-51.9 (3 points)",
+     "selected": false
+    },
+    {
+     "value": "1",
+     "label": "pH 7.5-7.59 or HCO3 32-40.9 (1 point)",
+     "selected": false
+    },
+    {
+     "value": "0",
+     "label": "pH 7.33-7.49 or HCO3 22-31.9 (0 points)",
+     "selected": true
+    },
+    {
+     "value": "2",
+     "label": "pH 7.25-7.32 or HCO3 18-21.9 (2 points)",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "pH 7.15-7.24 or HCO3 15-17.9 (3 points)",
+     "selected": false
+    },
+    {
+     "value": "4",
+     "label": "pH <7.15 or HCO3 <15 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "",
+     "label": "_______________________________",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "cc7",
+   "label": "cc7",
+   "options": [
+    {
+     "value": "4",
+     "label": ">= 180 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "160-179 (3 points)",
+     "selected": false
+    },
+    {
+     "value": "2",
+     "label": "155-159 (2 points)",
+     "selected": false
+    },
+    {
+     "value": "1",
+     "label": "150-154 (1 point)",
+     "selected": false
+    },
+    {
+     "value": "0",
+     "label": "130-149 (0 points)",
+     "selected": true
+    },
+    {
+     "value": "2",
+     "label": "120-129 (2 points)",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "111-119 (3 points)",
+     "selected": false
+    },
+    {
+     "value": "4",
+     "label": "<= 110 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "",
+     "label": "_______________________________",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "cc8",
+   "label": "cc8",
+   "options": [
+    {
+     "value": "4",
+     "label": ">= 7 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "6-6.9 (3 points)",
+     "selected": false
+    },
+    {
+     "value": "1",
+     "label": "5.5-5.9 (1 point)",
+     "selected": false
+    },
+    {
+     "value": "0",
+     "label": "3.5-5.4 (0 points)",
+     "selected": true
+    },
+    {
+     "value": "1",
+     "label": "3-3.4 (1 point)",
+     "selected": false
+    },
+    {
+     "value": "2",
+     "label": "2.5-2.9 (2 points)",
+     "selected": false
+    },
+    {
+     "value": "4",
+     "label": "< 2.5 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "",
+     "label": "_______________________________",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "cc9",
+   "label": "cc9",
+   "options": [
+    {
+     "value": "4",
+     "label": ">= 3.5 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "8",
+     "label": "> 3.5 in ARF (8 points)",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "2-3.4 (3 points)",
+     "selected": false
+    },
+    {
+     "value": "6",
+     "label": "2-3.4 in ARF (6 points)",
+     "selected": false
+    },
+    {
+     "value": "2",
+     "label": "1.5-1.9 (2 points)",
+     "selected": false
+    },
+    {
+     "value": "4",
+     "label": "1.5-1.9 in ARF (4 points)",
+     "selected": false
+    },
+    {
+     "value": "0",
+     "label": "0.6-1.4 (0 points)",
+     "selected": true
+    },
+    {
+     "value": "2",
+     "label": "< 0.6 (2 points)",
+     "selected": false
+    },
+    {
+     "value": "",
+     "label": "_______________________________",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "cc10",
+   "label": "cc10",
+   "options": [
+    {
+     "value": "4",
+     "label": ">= 60 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "2",
+     "label": "50-59.9 (2 points)",
+     "selected": false
+    },
+    {
+     "value": "1",
+     "label": "46-49.9 (1 point)",
+     "selected": false
+    },
+    {
+     "value": "0",
+     "label": "30-45.9 (0 points)",
+     "selected": true
+    },
+    {
+     "value": "2",
+     "label": "20-29.9 (2 points)",
+     "selected": false
+    },
+    {
+     "value": "4",
+     "label": "< 20 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "",
+     "label": "_______________________________",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "cc11",
+   "label": "cc11",
+   "options": [
+    {
+     "value": "4",
+     "label": ">= 40 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "2",
+     "label": "20-39.9 (2 points)",
+     "selected": false
+    },
+    {
+     "value": "1",
+     "label": "15-19.9 (1 point)",
+     "selected": false
+    },
+    {
+     "value": "0",
+     "label": "3-14.9 (0 points)",
+     "selected": true
+    },
+    {
+     "value": "2",
+     "label": "1-2.9 (2 points)",
+     "selected": false
+    },
+    {
+     "value": "4",
+     "label": "< 1 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "",
+     "label": "_______________________________",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "cc12",
+   "label": "cc12",
+   "options": [
+    {
+     "value": "0",
+     "label": "15 (0 points)",
+     "selected": true
+    },
+    {
+     "value": "1",
+     "label": "14 (1 point)",
+     "selected": false
+    },
+    {
+     "value": "2",
+     "label": "13 (2 points)",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "12 (3 points)",
+     "selected": false
+    },
+    {
+     "value": "4",
+     "label": "11 (4 points)",
+     "selected": false
+    },
+    {
+     "value": "5",
+     "label": "10 (5 points)",
+     "selected": false
+    },
+    {
+     "value": "6",
+     "label": "9 (6 points)",
+     "selected": false
+    },
+    {
+     "value": "7",
+     "label": "8 (7 points)",
+     "selected": false
+    },
+    {
+     "value": "8",
+     "label": "7 (8 points)",
+     "selected": false
+    },
+    {
+     "value": "9",
+     "label": "6 (9 points)",
+     "selected": false
+    },
+    {
+     "value": "10",
+     "label": "5 (10 points)",
+     "selected": false
+    },
+    {
+     "value": "11",
+     "label": "4 (11 points)",
+     "selected": false
+    },
+    {
+     "value": "12",
+     "label": "<=3 (12 points)",
+     "selected": false
+    },
+    {
+     "value": "",
+     "label": "_______________________________",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "cc13",
+   "label": "cc13",
+   "options": [
+    {
+     "value": "6",
+     "label": ">= 75 (6 points)",
+     "selected": false
+    },
+    {
+     "value": "5",
+     "label": "65-74 (5 points)",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "55-64 (3 points)",
+     "selected": false
+    },
+    {
+     "value": "2",
+     "label": "45-54 (2 points)",
+     "selected": false
+    },
+    {
+     "value": "0",
+     "label": "<= 44 (0 points)",
+     "selected": true
+    },
+    {
+     "value": "",
+     "label": "_______________________________",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_4"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_5"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_6"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_7"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_8"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "APACHE II Scoring System and Mortality Estimates (Acute Physiology and Chronic Health Disease Classification System II)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Temperature (Degrees C)"
+    ],
+    [
+     "",
+     ">= 41 (4 points) 39-40.9 (3 points) 38.5-38.9 (1 point) 36-38.4 (0 points) 34-35.9 (1 point) 32-33.9 (2 points) 30-31.9 (3 points) _______________________________"
+    ],
+    [
+     "Mean Arterial Pressure (mmHg)"
+    ],
+    [
+     "",
+     ">= 160 (4 points) 130-159 (3 points) 110-129 (2 points) 70-109 (0 points) 50-69 (2 points) _______________________________"
+    ],
+    [
+     "Heart Rate"
+    ],
+    [
+     "",
+     ">= 180 (4 points) 140-179 (3 points) 110-139 (2 points) 70-109 (0 points) 55-69 (2 points) 40-54 (3 points) _______________________________"
+    ],
+    [
+     "Respiratory Rate"
+    ],
+    [
+     "",
+     ">= 50 (4 points) 35-49 (3 points) 25-34 (1 point) 12-24 (0 points) 10-11 (1 point) 6-9 (2 points) _______________________________"
+    ],
+    [
+     "A-aPO2(FiO2>50%) or PaO2(FiO2"
+    ],
+    [
+     "",
+     "50%) or PaO2(FiO2 >= 500 (4 points) 350-499 (3 points) 200-349 (2 points) 70 (0 points) PaO2 61-70 (1 point) PaO2 55-60 (3 points) PaO2 _______________________________"
+    ],
+    [
+     "Arterial pH or HCO3"
+    ],
+    [
+     "",
+     "pH >=7.7 or HCO3 >=52 (4 points) pH 7.6-7.69 or HCO3 41-51.9 (3 points) pH 7.5-7.59 or HCO3 32-40.9 (1 point) pH 7.33-7.49 or HCO3 22-31.9 (0 points) pH 7.25-7.32 or HCO3 18-21.9 (2 points) pH 7.15-7.24 or HCO3 15-17.9 (3 points) pH _______________________________"
+    ],
+    [
+     "Serum Na+ (mEq/L)"
+    ],
+    [
+     "",
+     ">= 180 (4 points) 160-179 (3 points) 155-159 (2 points) 150-154 (1 point) 130-149 (0 points) 120-129 (2 points) 111-119 (3 points) _______________________________"
+    ],
+    [
+     "Serum K+ (mEq/L)"
+    ],
+    [
+     "",
+     ">= 7 (4 points) 6-6.9 (3 points) 5.5-5.9 (1 point) 3.5-5.4 (0 points) 3-3.4 (1 point) 2.5-2.9 (2 points) _______________________________"
+    ],
+    [
+     "Serum Creatinine (ARF means Acute Renal Failure)"
+    ],
+    [
+     "",
+     ">= 3.5 (4 points) > 3.5 in ARF (8 points) 2-3.4 (3 points) 2-3.4 in ARF (6 points) 1.5-1.9 (2 points) 1.5-1.9 in ARF (4 points) 0.6-1.4 (0 points) _______________________________"
+    ],
+    [
+     "Hematocrit"
+    ],
+    [
+     "",
+     ">= 60 (4 points) 50-59.9 (2 points) 46-49.9 (1 point) 30-45.9 (0 points) 20-29.9 (2 points) _______________________________"
+    ],
+    [
+     "WBC Count(10^9/L)"
+    ],
+    [
+     "",
+     ">= 40 (4 points) 20-39.9 (2 points) 15-19.9 (1 point) 3-14.9 (0 points) 1-2.9 (2 points) _______________________________"
+    ],
+    [
+     "Glasgow"
+    ],
+    [
+     "",
+     "15 (0 points) 14 (1 point) 13 (2 points) 12 (3 points) 11 (4 points) 10 (5 points) 9 (6 points) 8 (7 points) 7 (8 points) 6 (9 points) 5 (10 points) 4 (11 points) _______________________________"
+    ],
+    [
+     "Age (years)"
+    ],
+    [
+     "",
+     ">= 75 (6 points) 65-74 (5 points) 55-64 (3 points) 45-54 (2 points) _______________________________"
+    ],
+    [
+     "Chronic Health Problems: 1) Cirrhosis of the liver confirmed by biopsy 2) New York Heart Association Class IV 3) Severe COPD -- Hypercapnia, home O2 use, or pulmonary hypertension 4) On regular dialysis or 5) Immunocompromised"
+    ],
+    [
+     "",
+     "",
+     "None (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Non-Surgical (5 points)"
+    ],
+    [
+     "",
+     "",
+     "Emergent operation (5 points)"
+    ],
+    [
+     "",
+     "",
+     "Elective operation (2 points)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "Apache II Score / Approximate Mortality"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "0 to 4 points:",
+     "4% non-op, 1% post-op"
+    ],
+    [
+     "5 to 9 points:",
+     "8% non-op, 3% post-op"
+    ],
+    [
+     "10 to 14 points:",
+     "15% non-op, 7% post-op"
+    ],
+    [
+     "15 to 19 points:",
+     "24% non-op, 12% post-op"
+    ],
+    [
+     "20 to 24 points:",
+     "40% non-op, 30% post-op"
+    ],
+    [
+     "25 to 29 points:",
+     "55% non-op, 35% post-op"
+    ],
+    [
+     "30 to 34 points:",
+     "Approx 73% both"
+    ],
+    [
+     "35 to 100 points:",
+     "85% non-op, 88% post-op"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "APACHE II Scoring System and Mortality Estimates (Acute Physiology and Chronic Health Disease Classification System II)",
+ "fx_names": [
+  "ApacheScore_fx"
+ ],
+ "fx_name": "ApacheScore_fx",
+ "fx_body": "{\nwith(document.ApacheScore_form){\n\nScore = 0.0;\ndoCalc = true;\n\nScore = Score + parseFloat(cc1.options[cc1.selectedIndex].value);\nScore = Score + parseFloat(cc2.options[cc2.selectedIndex].value);\nScore = Score + parseFloat(cc3.options[cc3.selectedIndex].value);\nScore = Score + parseFloat(cc4.options[cc4.selectedIndex].value);\nScore = Score + parseFloat(cc5.options[cc5.selectedIndex].value);\nScore = Score + parseFloat(cc6.options[cc6.selectedIndex].value);\nScore = Score + parseFloat(cc7.options[cc7.selectedIndex].value);\nScore = Score + parseFloat(cc8.options[cc8.selectedIndex].value);\nScore = Score + parseFloat(cc9.options[cc9.selectedIndex].value);\nScore = Score + parseFloat(cc10.options[cc10.selectedIndex].value);\nScore = Score + parseFloat(cc11.options[cc11.selectedIndex].value);\nScore = Score + parseFloat(cc12.options[cc12.selectedIndex].value);\nScore = Score + parseFloat(cc13.options[cc13.selectedIndex].value);\nrbchk = false;\nif (cc14[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc14[1].checked){\nrbchk = true; Score = Score + 5; \n}\nif (cc14[2].checked){\nrbchk = true; Score = Score + 5; \n}\nif (cc14[3].checked){\nrbchk = true; Score = Score + 2; \n}\nif (!rbchk) doCalc = false;\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.ApacheScore_form.cctotal.value = '';\n}\n\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 0) && (Score <= 4)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nApache II Score / Approximate Mortality: 0 to 4 points: 4% non-op, 1% post-op ';\ncalctxt += '\\n\\nApache II Score / Approximate Mortality: 0 to 4 points: 4% non-op, 1% post-op ';\nxmltxt += '\\n<Result_Interpretation>Apache II Score / Approximate Mortality: 0 to 4 points: 4% non-op, 1% post-op <\\/Result_Interpretation>\\n';\n}\nif ((Score >= 5) && (Score <= 9)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nApache II Score / Approximate Mortality: 5 to 9 points: 8% non-op, 3% post-op';\ncalctxt += '\\n\\nApache II Score / Approximate Mortality: 5 to 9 points: 8% non-op, 3% post-op';\nxmltxt += '\\n<Result_Interpretation>Apache II Score / Approximate Mortality: 5 to 9 points: 8% non-op, 3% post-op<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 10) && (Score <= 14)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nApache II Score / Approximate Mortality: 10 to 14 points: 15% non-op, 7% post-op';\ncalctxt += '\\n\\nApache II Score / Approximate Mortality: 10 to 14 points: 15% non-op, 7% post-op';\nxmltxt += '\\n<Result_Interpretation>Apache II Score / Approximate Mortality: 10 to 14 points: 15% non-op, 7% post-op<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 15) && (Score <= 19)){ document.getElementById('rr1_4').bgColor = '#8ab2be';\ninterptxt = '\\n\\nApache II Score / Approximate Mortality: 15 to 19 points: 24% non-op, 12% post-op ';\ncalctxt += '\\n\\nApache II Score / Approximate Mortality: 15 to 19 points: 24% non-op, 12% post-op ';\nxmltxt += '\\n<Result_Interpretation>Apache II Score / Approximate Mortality: 15 to 19 points: 24% non-op, 12% post-op <\\/Result_Interpretation>\\n';\n}\nif ((Score >= 20) && (Score <= 24)){ document.getElementById('rr1_5').bgColor = '#8ab2be';\ninterptxt = '\\n\\nApache II Score / Approximate Mortality: 20 to 24 points: 40% non-op, 30% post-op';\ncalctxt += '\\n\\nApache II Score / Approximate Mortality: 20 to 24 points: 40% non-op, 30% post-op';\nxmltxt += '\\n<Result_Interpretation>Apache II Score / Approximate Mortality: 20 to 24 points: 40% non-op, 30% post-op<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 25) && (Score <= 29)){ document.getElementById('rr1_6').bgColor = '#8ab2be';\ninterptxt = '\\n\\nApache II Score / Approximate Mortality: 25 to 29 points: 55% non-op, 35% post-op';\ncalctxt += '\\n\\nApache II Score / Approximate Mortality: 25 to 29 points: 55% non-op, 35% post-op';\nxmltxt += '\\n<Result_Interpretation>Apache II Score / Approximate Mortality: 25 to 29 points: 55% non-op, 35% post-op<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 30) && (Score <= 34)){ document.getElementById('rr1_7').bgColor = '#8ab2be';\ninterptxt = '\\n\\nApache II Score / Approximate Mortality: 30 to 34 points: Approx 73% both';\ncalctxt += '\\n\\nApache II Score / Approximate Mortality: 30 to 34 points: Approx 73% both';\nxmltxt += '\\n<Result_Interpretation>Apache II Score / Approximate Mortality: 30 to 34 points: Approx 73% both<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 35) && (Score <= 100)){ document.getElementById('rr1_8').bgColor = '#8ab2be';\ninterptxt = '\\n\\nApache II Score / Approximate Mortality: 35 to 100 points:  85% non-op, 88% post-op';\ncalctxt += '\\n\\nApache II Score / Approximate Mortality: 35 to 100 points:  85% non-op, 88% post-op';\nxmltxt += '\\n<Result_Interpretation>Apache II Score / Approximate Mortality: 35 to 100 points:  85% non-op, 88% post-op<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

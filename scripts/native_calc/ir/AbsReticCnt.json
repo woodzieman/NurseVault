@@ -1,0 +1,131 @@
+{
+ "file": "AbsReticCnt.htm",
+ "stem": "AbsReticCnt",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Retic_Percent",
+   "label": "Retic Percent",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "HCT",
+   "label": "HCT",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "ARC",
+   "label": "ARC",
+   "unit_options": []
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Absolute Reticulocyte Count"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Retic Percent",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "HCT",
+     "",
+     "% fraction ratio"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "ARC",
+     "",
+     "10^6/microL"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "ARC = ReticPercent * HCT / 45"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Absolute Reticulocyte Count",
+ "equation": "> ARC = ReticPercent * HCT / 45",
+ "fx_names": [
+  "AbsReticCnt_fx"
+ ],
+ "fx_name": "AbsReticCnt_fx",
+ "fx_body": "{\n\nwith(document.AbsReticCnt_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Retic_Percent_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Retic_Percent_unit.options[Retic_Percent_unit.selectedIndex].value.split('|');\nRetic_Percent = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(HCT_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = HCT_unit.options[HCT_unit.selectedIndex].value.split('|');\nHCT = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nARC =  Retic_Percent * HCT / 45;\n\nif (doCalc) ARC_param.value = fixDP(ARC, dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.AbsReticCnt_form){\n\nif (Retic_Percent_param.value && isNaN(Retic_Percent_param.value)){ clrValue(Retic_Percent_param); alertNaN('Retic Percent'); }\nif (HCT_param.value && isNaN(HCT_param.value)){ clrValue(HCT_param); alertNaN('HCT'); }\n\n\n}\n\n}"
+ }
+}

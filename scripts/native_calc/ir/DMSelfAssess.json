@@ -1,0 +1,245 @@
+{
+ "file": "DMSelfAssess.htm",
+ "stem": "DMSelfAssess",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Weight",
+   "label": "Weight",
+   "unit_options": [
+    {
+     "value": "2.20462262184878|0|kg",
+     "label": "kg",
+     "selected": false
+    },
+    {
+     "value": "1|0|lb",
+     "label": "lb",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Height",
+   "label": "Height",
+   "unit_options": [
+    {
+     "value": "0.393700787401575|0|cm",
+     "label": "cm",
+     "selected": false
+    },
+    {
+     "value": "1|0|in",
+     "label": "in",
+     "selected": true
+    },
+    {
+     "value": "39.3700787401575|0|m",
+     "label": "m",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "checkbox",
+   "id": "Active_checkbox",
+   "label": "Height"
+  },
+  {
+   "kind": "checkbox",
+   "id": "HTN_checkbox",
+   "label": "Height"
+  },
+  {
+   "kind": "checkbox",
+   "id": "FMH_checkbox",
+   "label": "Height"
+  },
+  {
+   "kind": "radio",
+   "group": "Age_radio",
+   "id": "Age",
+   "label": "Age",
+   "options": [
+    {
+     "value": "<40 years",
+     "score": "0",
+     "label": "<40 years"
+    },
+    {
+     "value": "40-49 years",
+     "score": "1",
+     "label": "40-49 years"
+    },
+    {
+     "value": "50-59 years",
+     "score": "2",
+     "label": "50-59 years"
+    },
+    {
+     "value": "\u226560 years",
+     "score": "3",
+     "label": "\u226560 years"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Sex_radio",
+   "id": "Sex",
+   "label": "Sex",
+   "options": [
+    {
+     "value": "Female",
+     "score": "0",
+     "label": "Female"
+    },
+    {
+     "value": "Male",
+     "score": "1",
+     "label": "Male"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "BMI",
+   "label": "BMI",
+   "unit_options": []
+  },
+  {
+   "kind": "field",
+   "id": "BMI_Points",
+   "label": "BMI Points",
+   "unit_options": []
+  },
+  {
+   "kind": "field",
+   "id": "Diabetes_Risk_Score",
+   "label": "Diabetes Risk Score",
+   "unit_options": []
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Diabetes Risk Self Assessment"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Age",
+     ""
+    ],
+    [
+     "",
+     "40-49 years (1)"
+    ],
+    [
+     "",
+     "50-59 years (2)"
+    ],
+    [
+     "",
+     "\u226560 years (3)"
+    ],
+    [
+     "Sex",
+     "Female (0)"
+    ],
+    [
+     "",
+     "Male (1)"
+    ],
+    [
+     "Weight",
+     "",
+     "kg lb"
+    ],
+    [
+     "Height",
+     "",
+     "cm in m"
+    ],
+    [
+     "Physically active",
+     "(-1)"
+    ],
+    [
+     "History of hypertension",
+     "(1)"
+    ],
+    [
+     "Family history of diabetes",
+     "(1)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "BMI",
+     ""
+    ],
+    [
+     "BMI Points",
+     ""
+    ],
+    [
+     "Diabetes Risk Score",
+     ""
+    ],
+    [
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "BMI = (Weight/2.205) / (Height/39.37) 2"
+    ],
+    [
+     "BMIPoints = BMIP"
+    ],
+    [
+     "DiabetesRiskScore = BMIP + Age + Sex + FMH + Active + HTN"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Diabetes Risk Self Assessment",
+ "equation": "> BMI = (Weight/2.205) / (Height/39.37) 2 BMIPoints = BMIP DiabetesRiskScore = BMIP + Age + Sex + FMH + Active + HTN",
+ "fx_names": [
+  "DMSelfAssess_fx"
+ ],
+ "fx_name": "DMSelfAssess_fx",
+ "fx_body": "{\n\nwith(document.DMSelfAssess_form){\n\n\ndoCalc = true;\nrbchk = false;\nif (Age_radio[0].checked){ rbchk = true; Age = 0;  }\nif (Age_radio[1].checked){ rbchk = true; Age = 1;  }\nif (Age_radio[2].checked){ rbchk = true; Age = 2;  }\nif (Age_radio[3].checked){ rbchk = true; Age = 3;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (Sex_radio[0].checked){ rbchk = true; Sex = 0;  }\nif (Sex_radio[1].checked){ rbchk = true; Sex = 1;  }\nif (!rbchk) doCalc = false;\nparam_value = parseFloat(Weight_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Weight_unit.options[Weight_unit.selectedIndex].value.split('|');\nWeight = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Height_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Height_unit.options[Height_unit.selectedIndex].value.split('|');\nHeight = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nif (Active_checkbox.checked){ Active = -1;\n} else { Active = 0; }\nif (HTN_checkbox.checked){ HTN = 1;\n} else { HTN = 0; }\nif (FMH_checkbox.checked){ FMH = 1;\n} else { FMH = 0; }\ndp = 0;\nBMI =  (Weight/2.205) / power((Height/39.37), 2);\n\nif (doCalc) BMI_param.value = fixDP(BMI, dp);\n\n\n\nif (BMI < 25) {BMIP = 0} else if (BMI < 30){BMIP = 1} else if (BMI < 40) {BMIP = 2} else BMIP = 3;\nBMI_Points =  BMIP;\n\nif (doCalc) BMI_Points_param.value = fixDP(BMI_Points, dp);\n\n\n\nDiabetes_Risk_Score =  BMIP + Age + Sex + FMH + Active + HTN;\n\nif (doCalc) Diabetes_Risk_Score_param.value = fixDP(Diabetes_Risk_Score, dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.DMSelfAssess_form){\n\nif (Weight_param.value && isNaN(Weight_param.value)){ clrValue(Weight_param); alertNaN('Weight'); }\nif (Height_param.value && isNaN(Height_param.value)){ clrValue(Height_param); alertNaN('Height'); }\n\n\n}\n\n}"
+ }
+}

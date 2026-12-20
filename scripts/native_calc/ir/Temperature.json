@@ -1,0 +1,99 @@
+{
+ "file": "Temperature.htm",
+ "stem": "Temperature",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "from",
+   "label": "from",
+   "unit_options": [
+    {
+     "value": "Pull-Down|0|1|0",
+     "label": "Pull-Down",
+     "selected": true
+    },
+    {
+     "value": "degC|1|0",
+     "label": "degC",
+     "selected": false
+    },
+    {
+     "value": "degF|0.555555555555556|-17.77777777777778",
+     "label": "degF",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "to",
+   "label": "to",
+   "unit_options": [
+    {
+     "value": "Pull-Down|0|1|0",
+     "label": "Pull-Down",
+     "selected": true
+    },
+    {
+     "value": "degC|1|0",
+     "label": "degC",
+     "selected": false
+    },
+    {
+     "value": "degF|0.555555555555556|-17.77777777777778",
+     "label": "degF",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Temperature Unit Conversions"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "FROM:"
+    ],
+    [
+     "",
+     "Pull-Down degC degF"
+    ],
+    [
+     "TO:"
+    ],
+    [
+     "",
+     "Pull-Down degC degF"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Temperature Unit Conversions",
+ "fx_names": [],
+ "fx_name": null,
+ "helpers": {
+  "unitConvert": "{\nwith (document.Temperature_form){\n\nif ((to_unit.selectedIndex == 0) || (from_unit.selectedIndex == 0)){ to_param.value = ''; return; }\n\nif (from_param.value && isNaN(from_param.value)){ clrValue(from_param); alertNaN('From Value'); return;}\nif (from_param.value && (parseFloat(from_param.value) < 0)){ clrValue(from_param); alert('Negative values are not allowed'); return;}\n\nif (from_param.value > ''){\nunitcode = from_unit.options[from_unit.selectedIndex].value;\ncodeparts = unitcode.split('|');\nfrommult = parseFloat(codeparts[1]);\nfromadd = parseFloat(codeparts[2]);\n\nunitcode = to_unit.options[to_unit.selectedIndex].value;\ncodeparts = unitcode.split('|');\ntomult = parseFloat(codeparts[1]);\ntoadd = parseFloat(codeparts[2]);\n\nfromvalue = parseFloat(from_param.value);\ntovalue = ((fromvalue * frommult + fromadd) - toadd) / tomult;\nshowToValue();\n}}}",
+  "showToValue": "{\nwith (document.Temperature_form){\nto_param.value = fixDP(tovalue, dp);\n}}",
+  "setDecPts": "{\nwith (document.Temperature_form){\ndp = decpts.options[decpts.selectedIndex].text;\nunitConvert();\n}}"
+ }
+}

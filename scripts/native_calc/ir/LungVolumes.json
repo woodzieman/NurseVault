@@ -1,0 +1,438 @@
+{
+ "file": "LungVolumes.htm",
+ "stem": "LungVolumes",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Exp_Reserve_Vol",
+   "label": "Exp Reserve Vol",
+   "unit_options": [
+    {
+     "value": "1|0|L",
+     "label": "L",
+     "selected": true
+    },
+    {
+     "value": "1e-15|0|fL",
+     "label": "fL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mL",
+     "label": "mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Residual_Vol",
+   "label": "Residual Vol",
+   "unit_options": [
+    {
+     "value": "1|0|L",
+     "label": "L",
+     "selected": true
+    },
+    {
+     "value": "1e-15|0|fL",
+     "label": "fL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mL",
+     "label": "mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Insp_Reserve_Vol",
+   "label": "Insp Reserve Vol",
+   "unit_options": [
+    {
+     "value": "1|0|L",
+     "label": "L",
+     "selected": true
+    },
+    {
+     "value": "1e-15|0|fL",
+     "label": "fL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mL",
+     "label": "mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Tidal_Vol",
+   "label": "Tidal Vol",
+   "unit_options": [
+    {
+     "value": "1|0|L",
+     "label": "L",
+     "selected": true
+    },
+    {
+     "value": "1e-15|0|fL",
+     "label": "fL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mL",
+     "label": "mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Closing_Vol",
+   "label": "Closing Vol",
+   "unit_options": [
+    {
+     "value": "1|0|L",
+     "label": "L",
+     "selected": true
+    },
+    {
+     "value": "1e-15|0|fL",
+     "label": "fL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mL",
+     "label": "mL",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Func_Res_Cap",
+   "label": "Func Res Cap",
+   "unit_options": [
+    {
+     "value": "1|0|L",
+     "label": "L",
+     "selected": true
+    },
+    {
+     "value": "1e-15|0|fL",
+     "label": "fL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mL",
+     "label": "mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Insp_Cap",
+   "label": "Insp Cap",
+   "unit_options": [
+    {
+     "value": "1|0|L",
+     "label": "L",
+     "selected": true
+    },
+    {
+     "value": "1e-15|0|fL",
+     "label": "fL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mL",
+     "label": "mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Total_Lung_Cap",
+   "label": "Total Lung Cap",
+   "unit_options": [
+    {
+     "value": "1|0|L",
+     "label": "L",
+     "selected": true
+    },
+    {
+     "value": "1e-15|0|fL",
+     "label": "fL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mL",
+     "label": "mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Vital_Cap",
+   "label": "Vital Cap",
+   "unit_options": [
+    {
+     "value": "1|0|L",
+     "label": "L",
+     "selected": true
+    },
+    {
+     "value": "1e-15|0|fL",
+     "label": "fL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mL",
+     "label": "mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Closing_Cap",
+   "label": "Closing Cap",
+   "unit_options": [
+    {
+     "value": "1|0|L",
+     "label": "L",
+     "selected": true
+    },
+    {
+     "value": "1e-15|0|fL",
+     "label": "fL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mL",
+     "label": "mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "CV_VC_Ratio",
+   "label": "CV VC Ratio",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "CC_TLC_Ratio",
+   "label": "CC TLC Ratio",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "RV_TLC_Ratio",
+   "label": "RV TLC Ratio",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Lung Volume Multicalc"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Exp Reserve Vol",
+     "",
+     "L fL mL"
+    ],
+    [
+     "Residual Vol",
+     "",
+     "L fL mL"
+    ],
+    [
+     "Insp Reserve Vol",
+     "",
+     "L fL mL"
+    ],
+    [
+     "Tidal Vol",
+     "",
+     "L fL mL"
+    ],
+    [
+     "Closing Vol",
+     "",
+     "L fL mL"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Func Res Cap",
+     "",
+     "L fL mL"
+    ],
+    [
+     "Insp Cap",
+     "",
+     "L fL mL"
+    ],
+    [
+     "Total Lung Cap",
+     "",
+     "L fL mL"
+    ],
+    [
+     "Vital Cap",
+     "",
+     "L fL mL"
+    ],
+    [
+     "Closing Cap",
+     "",
+     "L fL mL"
+    ],
+    [
+     "CV VC Ratio",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "CC TLC Ratio",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "RV TLC Ratio",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "FuncResCap = ExpReserveVol + ResidualVol"
+    ],
+    [
+     "InspCap = InspReserveVol + TidalVol"
+    ],
+    [
+     "TotalLungCap = InspReserveVol + TidalVol + ExpReserveVol + ResidualVol"
+    ],
+    [
+     "VitalCap = InspReserveVol + TidalVol + ExpReserveVol"
+    ],
+    [
+     "ClosingCap = ClosingVol + ResidualVol"
+    ],
+    [
+     "CVVCRatio = 100 * ClosingVol / VitalCap"
+    ],
+    [
+     "CCTLCRatio = 100 * ClosingCap / TotalLungCap"
+    ],
+    [
+     "RVTLCRatio = 100 * ResidualVol / TotalLungCap"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Lung Volume Multicalc",
+ "equation": "> FuncResCap = ExpReserveVol + ResidualVol InspCap = InspReserveVol + TidalVol TotalLungCap = InspReserveVol + TidalVol + ExpReserveVol + ResidualVol VitalCap = InspReserveVol + TidalVol + ExpReserveVol ClosingCap = ClosingVol + ResidualVol CVVCRatio = 100 * ClosingVol / VitalCap CCTLCRatio = 100 * ClosingCap / TotalLungCap RVTLCRatio = 100 * ResidualVol / TotalLungCap",
+ "fx_names": [
+  "LungVolumes_fx"
+ ],
+ "fx_name": "LungVolumes_fx",
+ "fx_body": "{\n\nwith(document.LungVolumes_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Exp_Reserve_Vol_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Exp_Reserve_Vol_unit.options[Exp_Reserve_Vol_unit.selectedIndex].value.split('|');\nExp_Reserve_Vol = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Residual_Vol_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Residual_Vol_unit.options[Residual_Vol_unit.selectedIndex].value.split('|');\nResidual_Vol = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Insp_Reserve_Vol_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Insp_Reserve_Vol_unit.options[Insp_Reserve_Vol_unit.selectedIndex].value.split('|');\nInsp_Reserve_Vol = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Tidal_Vol_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Tidal_Vol_unit.options[Tidal_Vol_unit.selectedIndex].value.split('|');\nTidal_Vol = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Closing_Vol_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Closing_Vol_unit.options[Closing_Vol_unit.selectedIndex].value.split('|');\nClosing_Vol = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nFunc_Res_Cap =  Exp_Reserve_Vol + Residual_Vol;\n\nunit_parts = Func_Res_Cap_unit.options[Func_Res_Cap_unit.selectedIndex].value.split('|');\nif (doCalc) Func_Res_Cap_param.value = fixDP((Func_Res_Cap - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nInsp_Cap =  Insp_Reserve_Vol + Tidal_Vol;\n\nunit_parts = Insp_Cap_unit.options[Insp_Cap_unit.selectedIndex].value.split('|');\nif (doCalc) Insp_Cap_param.value = fixDP((Insp_Cap - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nTotal_Lung_Cap =  Insp_Reserve_Vol + Tidal_Vol + Exp_Reserve_Vol + Residual_Vol;\n\nunit_parts = Total_Lung_Cap_unit.options[Total_Lung_Cap_unit.selectedIndex].value.split('|');\nif (doCalc) Total_Lung_Cap_param.value = fixDP((Total_Lung_Cap - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nVital_Cap =  Insp_Reserve_Vol + Tidal_Vol + Exp_Reserve_Vol;\n\nunit_parts = Vital_Cap_unit.options[Vital_Cap_unit.selectedIndex].value.split('|');\nif (doCalc) Vital_Cap_param.value = fixDP((Vital_Cap - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nClosing_Cap =  Closing_Vol + Residual_Vol;\n\nunit_parts = Closing_Cap_unit.options[Closing_Cap_unit.selectedIndex].value.split('|');\nif (doCalc) Closing_Cap_param.value = fixDP((Closing_Cap - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nCV_VC_Ratio =  100 * Closing_Vol / Vital_Cap;\n\nunit_parts = CV_VC_Ratio_unit.options[CV_VC_Ratio_unit.selectedIndex].value.split('|');\nif (doCalc) CV_VC_Ratio_param.value = fixDP((CV_VC_Ratio - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nCC_TLC_Ratio =  100 * Closing_Cap / Total_Lung_Cap;\n\nunit_parts = CC_TLC_Ratio_unit.options[CC_TLC_Ratio_unit.selectedIndex].value.split('|');\nif (doCalc) CC_TLC_Ratio_param.value = fixDP((CC_TLC_Ratio - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nRV_TLC_Ratio =  100 * Residual_Vol / Total_Lung_Cap;\n\nunit_parts = RV_TLC_Ratio_unit.options[RV_TLC_Ratio_unit.selectedIndex].value.split('|');\nif (doCalc) RV_TLC_Ratio_param.value = fixDP((RV_TLC_Ratio - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.LungVolumes_form){\n\nif (Exp_Reserve_Vol_param.value && isNaN(Exp_Reserve_Vol_param.value)){ clrValue(Exp_Reserve_Vol_param); alertNaN('Exp Reserve Vol'); }\nif (Residual_Vol_param.value && isNaN(Residual_Vol_param.value)){ clrValue(Residual_Vol_param); alertNaN('Residual Vol'); }\nif (Insp_Reserve_Vol_param.value && isNaN(Insp_Reserve_Vol_param.value)){ clrValue(Insp_Reserve_Vol_param); alertNaN('Insp Reserve Vol'); }\nif (Tidal_Vol_param.value && isNaN(Tidal_Vol_param.value)){ clrValue(Tidal_Vol_param); alertNaN('Tidal Vol'); }\nif (Closing_Vol_param.value && isNaN(Closing_Vol_param.value)){ clrValue(Closing_Vol_param); alertNaN('Closing Vol'); }\n\n\n}\n\n}"
+ }
+}

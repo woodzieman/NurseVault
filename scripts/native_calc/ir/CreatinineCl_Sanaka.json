@@ -1,0 +1,233 @@
+{
+ "file": "CreatinineCl_Sanaka.htm",
+ "stem": "CreatinineCl_Sanaka",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Age",
+   "label": "Age",
+   "unit_options": [
+    {
+     "value": "0.0833333333333333|0|mo",
+     "label": "mo",
+     "selected": false
+    },
+    {
+     "value": "1|0|yr",
+     "label": "yr",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Serum_Creat",
+   "label": "Serum Creat",
+   "unit_options": [
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Plasma_Albumin",
+   "label": "Plasma Albumin",
+   "unit_options": [
+    {
+     "value": "0.1|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|gm/dL",
+     "label": "gm/dL",
+     "selected": true
+    },
+    {
+     "value": "0.001|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg/dL",
+     "label": "mg/dL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Weight",
+   "label": "Weight",
+   "unit_options": [
+    {
+     "value": "1|0|kg",
+     "label": "kg",
+     "selected": true
+    },
+    {
+     "value": "0.45359237|0|lb",
+     "label": "lb",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Sex_radio",
+   "id": "Sex",
+   "label": "Sex",
+   "options": [
+    {
+     "value": "Female",
+     "score": "Female",
+     "label": "Female"
+    },
+    {
+     "value": "Male",
+     "score": "Male",
+     "label": "Male"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "CrCl",
+   "label": "CrCl",
+   "unit_options": [
+    {
+     "value": "16.666666667|0|L/hr",
+     "label": "L/hr",
+     "selected": false
+    },
+    {
+     "value": "0.01666666667|0|mL/hr",
+     "label": "mL/hr",
+     "selected": false
+    },
+    {
+     "value": "1|0|mL/min",
+     "label": "mL/min",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Creatinine Clearance Estimate by Sanaka Formula (for older subjects with low muscle mass)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Sex",
+     "Female Male"
+    ],
+    [
+     "Age",
+     "",
+     "mo yr"
+    ],
+    [
+     "Serum Creat",
+     "",
+     "gm/L gm/dL mg% mg/dL mg/mL"
+    ],
+    [
+     "Plasma Albumin",
+     "",
+     "gm/L gm/dL mg% mg/dL mg/mL"
+    ],
+    [
+     "Weight",
+     "",
+     "kg lb"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "CrCl",
+     "",
+     "L/hr mL/hr mL/min"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "CrCl = (Weight * ((MultFactor * PlasmaAlbumin) + AddFactor)) / (100 * SerumCreat)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Creatinine Clearance Estimate by Sanaka Formula (for older subjects with low muscle mass)",
+ "equation": "> CrCl = (Weight * ((MultFactor * PlasmaAlbumin) + AddFactor)) / (100 * SerumCreat)",
+ "fx_names": [
+  "CreatinineCl_Sanaka_fx"
+ ],
+ "fx_name": "CreatinineCl_Sanaka_fx",
+ "fx_body": "{\n\nwith(document.CreatinineCl_Sanaka_form){\n\n\ndoCalc = true;\nrbchk = false;\nif (Sex_radio[0].checked){ rbchk = true;\nMult_Factor = 13; Add_Factor = 29;\n}\nif (Sex_radio[1].checked){ rbchk = true;\nMult_Factor = 19; Add_Factor = 32;\n}\nif (!rbchk) doCalc = false;\nparam_value = parseFloat(Age_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Age_unit.options[Age_unit.selectedIndex].value.split('|');\nAge = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Serum_Creat_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Serum_Creat_unit.options[Serum_Creat_unit.selectedIndex].value.split('|');\nSerum_Creat = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Plasma_Albumin_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Plasma_Albumin_unit.options[Plasma_Albumin_unit.selectedIndex].value.split('|');\nPlasma_Albumin = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Weight_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Weight_unit.options[Weight_unit.selectedIndex].value.split('|');\nWeight = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nCrCl =  (Weight * ((Mult_Factor * Plasma_Albumin) + Add_Factor)) / (100 * Serum_Creat);\n\nunit_parts = CrCl_unit.options[CrCl_unit.selectedIndex].value.split('|');\nif (doCalc) CrCl_param.value = fixDP((CrCl - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.CreatinineCl_Sanaka_form){\n\nif (Age_param.value && isNaN(Age_param.value)){ clrValue(Age_param); alertNaN('Age'); }\nif (Age_param.value && (Age < (60 - 0.00001))) {\nAge = 0;\nclrValue(Age_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Age is 60 yr.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Age_param.value && Age > 92) {\nclrValue(Age_param);\nclrResults();\nAge = 0;\ndoCalc = false;\n alert(\"The maximum value for Age is 92 yr.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Serum_Creat_param.value && isNaN(Serum_Creat_param.value)){ clrValue(Serum_Creat_param); alertNaN('Serum Creat'); }\nif (Plasma_Albumin_param.value && isNaN(Plasma_Albumin_param.value)){ clrValue(Plasma_Albumin_param); alertNaN('Plasma Albumin'); }\nif (Weight_param.value && isNaN(Weight_param.value)){ clrValue(Weight_param); alertNaN('Weight'); }\nif (Weight_param.value && (Weight < (24 - 0.00001))) {\nWeight = 0;\nclrValue(Weight_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Weight is 24 kg.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Weight_param.value && Weight > 61) {\nclrValue(Weight_param);\nclrResults();\nWeight = 0;\ndoCalc = false;\n alert(\"The maximum value for Weight is 61 kg.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

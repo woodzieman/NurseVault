@@ -1,0 +1,264 @@
+{
+ "file": "GlasgowComaScale.htm",
+ "stem": "GlasgowComaScale",
+ "fields": [
+  {
+   "kind": "radio",
+   "group": "cc1",
+   "id": "cc1",
+   "label": "cc1",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc2",
+   "id": "cc2",
+   "label": "cc2",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    },
+    {
+     "value": "Option 5",
+     "score": "Option 5",
+     "label": "Option 5"
+    },
+    {
+     "value": "Option 6",
+     "score": "Option 6",
+     "label": "Option 6"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc3",
+   "id": "cc3",
+   "label": "cc3",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    },
+    {
+     "value": "Option 5",
+     "score": "Option 5",
+     "label": "Option 5"
+    },
+    {
+     "value": "Option 6",
+     "score": "Option 6",
+     "label": "Option 6"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Glasgow Coma Scale"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Eye Opening"
+    ],
+    [
+     "",
+     "",
+     "Spontaneous (4 points)"
+    ],
+    [
+     "",
+     "",
+     "To verbal command (3 points)"
+    ],
+    [
+     "",
+     "",
+     "To pain (2 points)"
+    ],
+    [
+     "",
+     "",
+     "None (1 point)"
+    ],
+    [
+     "Best Motor Response"
+    ],
+    [
+     "",
+     "",
+     "Obeys verbal command (6 points)"
+    ],
+    [
+     "",
+     "",
+     "Localizes painful stimuli (5 points)"
+    ],
+    [
+     "",
+     "",
+     "Flexion withdrawl from painful stimuli (4 points)"
+    ],
+    [
+     "",
+     "",
+     "Decorticate response to painful stimuli (3 points)"
+    ],
+    [
+     "",
+     "",
+     "Decerebrate response to painful stimuli (2 points)"
+    ],
+    [
+     "",
+     "",
+     "None (1 point)"
+    ],
+    [
+     "Best Verbal Response"
+    ],
+    [
+     "",
+     "",
+     "Oriented conversation (5 points)"
+    ],
+    [
+     "",
+     "",
+     "Disoriented conversation (4 points)"
+    ],
+    [
+     "",
+     "",
+     "Inappropriate words (3 points)"
+    ],
+    [
+     "",
+     "",
+     "Incomprehensible words (3 points)"
+    ],
+    [
+     "",
+     "",
+     "Incomprehensible sounds (2 points)"
+    ],
+    [
+     "",
+     "",
+     "None (1 point)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "Glasgow Coma Scale"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "15 Points:",
+     "Normal"
+    ],
+    [
+     "3 to 14 Points:",
+     "Abnormal"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Glasgow Coma Scale",
+ "fx_names": [
+  "GlasgowComaScale_fx"
+ ],
+ "fx_name": "GlasgowComaScale_fx",
+ "fx_body": "{\nwith(document.GlasgowComaScale_form){\n\nScore = 0.0;\ndoCalc = true;\n\nrbchk = false;\nif (cc1[0].checked){\nrbchk = true; Score = Score + 4; \n}\nif (cc1[1].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc1[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc1[3].checked){\nrbchk = true; Score = Score + 1; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc2[0].checked){\nrbchk = true; Score = Score + 6; \n}\nif (cc2[1].checked){\nrbchk = true; Score = Score + 5; \n}\nif (cc2[2].checked){\nrbchk = true; Score = Score + 4; \n}\nif (cc2[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc2[4].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc2[5].checked){\nrbchk = true; Score = Score + 1; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc3[0].checked){\nrbchk = true; Score = Score + 5; \n}\nif (cc3[1].checked){\nrbchk = true; Score = Score + 4; \n}\nif (cc3[2].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc3[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc3[4].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc3[5].checked){\nrbchk = true; Score = Score + 1; \n}\nif (!rbchk) doCalc = false;\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.GlasgowComaScale_form.cctotal.value = '';\n}\n\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 15) && (Score <= 15)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nGlasgow Coma Scale: 15 Points: Normal';\ncalctxt += '\\n\\nGlasgow Coma Scale: 15 Points: Normal';\nxmltxt += '\\n<Result_Interpretation>Glasgow Coma Scale: 15 Points: Normal<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 3) && (Score <= 14)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nGlasgow Coma Scale: 3 to 14 Points: Abnormal';\ncalctxt += '\\n\\nGlasgow Coma Scale: 3 to 14 Points: Abnormal';\nxmltxt += '\\n<Result_Interpretation>Glasgow Coma Scale: 3 to 14 Points: Abnormal<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

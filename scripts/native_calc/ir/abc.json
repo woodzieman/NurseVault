@@ -1,0 +1,404 @@
+{
+ "file": "abc.htm",
+ "stem": "abc",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Age",
+   "label": "Age",
+   "unit_options": [
+    {
+     "value": "0.0833333333333333|0|mo",
+     "label": "mo",
+     "selected": false
+    },
+    {
+     "value": "1|0|yr",
+     "label": "yr",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Urea",
+   "label": "Urea",
+   "unit_options": [
+    {
+     "value": "0.1665|0|mg/dL_Urea",
+     "label": "mg/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mmol/L_Urea",
+     "label": "mmol/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Albumin",
+   "label": "Albumin",
+   "unit_options": [
+    {
+     "value": "1|0|g/L_Alb",
+     "label": "g/L",
+     "selected": true
+    },
+    {
+     "value": "10|0|g/dL_Alb",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|gm/L_Alb",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "10|0|gm/dL_Alb",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg/L_Alb",
+     "label": "mg/L",
+     "selected": false
+    },
+    {
+     "value": "0.01|0|mg/dL_Alb",
+     "label": "mg/dL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Creatinine",
+   "label": "Creatinine",
+   "unit_options": [
+    {
+     "value": "1|0|mcmol/L_Cr",
+     "label": "mcmol/L",
+     "selected": true
+    },
+    {
+     "value": "88.4|0|mg/dL_Cr",
+     "label": "mg/dL",
+     "selected": false
+    },
+    {
+     "value": "1000|0|mmol/L_Cr",
+     "label": "mmol/L",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "ASA_Score",
+   "label": "ASA Score",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": false
+    },
+    {
+     "value": "1|0|count",
+     "label": "count",
+     "selected": false
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|logit",
+     "label": "logit",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": false
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": true
+    },
+    {
+     "value": "1|0|",
+     "label": "[No Unit]",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Altered_Mental_Status_radio",
+   "id": "Altered_Mental_Status",
+   "label": "Altered Mental Status",
+   "options": [
+    {
+     "value": "No",
+     "score": "0",
+     "label": "No"
+    },
+    {
+     "value": "Yes",
+     "score": "2",
+     "label": "Yes"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Cirrhosis_radio",
+   "id": "Cirrhosis",
+   "label": "Cirrhosis",
+   "options": [
+    {
+     "value": "No",
+     "score": "0",
+     "label": "No"
+    },
+    {
+     "value": "Yes",
+     "score": "2",
+     "label": "Yes"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Metastatic_Cancer_radio",
+   "id": "Metastatic_Cancer",
+   "label": "Metastatic Cancer",
+   "options": [
+    {
+     "value": "No",
+     "score": "0",
+     "label": "No"
+    },
+    {
+     "value": "Yes",
+     "score": "4",
+     "label": "Yes"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "ABC_Score",
+   "label": "ABC Score",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": false
+    },
+    {
+     "value": "1|0|count",
+     "label": "count",
+     "selected": false
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|logit",
+     "label": "logit",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": true
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    },
+    {
+     "value": "1|0|",
+     "label": "[No Unit]",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "ABC Score for Prediction of 30-Day Mortality in Acute GI Bleeding"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Age",
+     "",
+     "mo yr"
+    ],
+    [
+     "Urea",
+     "",
+     "mg/dL mmol/L"
+    ],
+    [
+     "Albumin",
+     "",
+     "g/L g/dL gm/L gm/dL mg/L mg/dL"
+    ],
+    [
+     "Creatinine",
+     "",
+     "mcmol/L mg/dL mmol/L"
+    ],
+    [
+     "Altered Mental Status",
+     "No (0)"
+    ],
+    [
+     "",
+     "Yes (2)"
+    ],
+    [
+     "Cirrhosis",
+     "No (0)"
+    ],
+    [
+     "",
+     "Yes (2)"
+    ],
+    [
+     "Metastatic Cancer",
+     "No (0)"
+    ],
+    [
+     "",
+     "Yes (4)"
+    ],
+    [
+     "ASA Score",
+     "",
+     "# count index logit none number points score [No Unit]"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "ABC Score",
+     "",
+     "# count index logit none number points score [No Unit]"
+    ],
+    [
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "ABC Score Interpretation"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "0 to 3 points:",
+     "0.7% 30-day mortality"
+    ],
+    [
+     "4 to 7 points:",
+     "9.3% 30-mortality"
+    ],
+    [
+     "8 to 18 points:",
+     "34% 30-day mortality"
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "rows": [
+    [
+     "ABC Score = Age Factor + Urea Factor + Albumin Factor + Creatinine Factor + Altered Mental Status + Cirrhosis + Metastatic Cancer + ASA Factor"
+    ]
+   ]
+  },
+  {
+   "index": 6,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. EBMcalc is NOT a medical device. EBMcalc NEVER stores cookies or other persistent data in user's browsers. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2025 EBMcalc, LLC [Build 278333 v25.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "ABC Score for Prediction of 30-Day Mortality in Acute GI Bleeding",
+ "equation": "> ABC Score = Age Factor + Urea Factor + Albumin Factor + Creatinine Factor + Altered Mental Status + Cirrhosis + Metastatic Cancer + ASA Factor",
+ "fx_names": [
+  "ABC_fx"
+ ],
+ "fx_name": "ABC_fx",
+ "fx_body": "{\n\nwith(document.ABC_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Age_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Age_unit.options[Age_unit.selectedIndex].value.split('|');\nAge = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Urea_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Urea_unit.options[Urea_unit.selectedIndex].value.split('|');\nUrea = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Albumin_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Albumin_unit.options[Albumin_unit.selectedIndex].value.split('|');\nAlbumin = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Creatinine_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Creatinine_unit.options[Creatinine_unit.selectedIndex].value.split('|');\nCreatinine = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nrbchk = false;\nif (Altered_Mental_Status_radio[0].checked){ rbchk = true; Altered_Mental_Status = 0;  }\nif (Altered_Mental_Status_radio[1].checked){ rbchk = true; Altered_Mental_Status = 2;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (Cirrhosis_radio[0].checked){ rbchk = true; Cirrhosis = 0;  }\nif (Cirrhosis_radio[1].checked){ rbchk = true; Cirrhosis = 2;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (Metastatic_Cancer_radio[0].checked){ rbchk = true; Metastatic_Cancer = 0;  }\nif (Metastatic_Cancer_radio[1].checked){ rbchk = true; Metastatic_Cancer = 4;  }\nif (!rbchk) doCalc = false;\nparam_value = parseFloat(ASA_Score_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = ASA_Score_unit.options[ASA_Score_unit.selectedIndex].value.split('|');\nASA_Score = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = 0;\n\nif (Age>=75){\nAge_Factor = 2;\n}\nelse \nif (Age>=60){\nAge_Factor = 1;\n}\nelse{\nAge_Factor = 0;\n}\n\nif (Urea>10){\nUrea_Factor = 1;\n}\nelse{\nUrea_Factor = 0;\n}\n\nif (Albumin<30){\nAlbumin_Factor = 2;\n}\nelse{\nAlbumin_Factor = 0;\n}\n\nif (Creatinine>150){\nCreatinine_Factor = 2;\n}\nelse \nif (Creatinine>=100){\nCreatinine_Factor = 1;\n}\nelse{\nCreatinine_Factor = 0;\n}\n\nif (ASA_Score>=4){\nASA_Factor = 3;\n}\nelse \nif (ASA_Score>=3){\nASA_Factor = 1;\n}\nelse{\nASA_Factor = 0;\n}\nABC_Score =  Age_Factor + Urea_Factor + Albumin_Factor + Creatinine_Factor + Altered_Mental_Status + Cirrhosis + Metastatic_Cancer + ASA_Factor;\n\nunit_parts = ABC_Score_unit.options[ABC_Score_unit.selectedIndex].value.split('|');\nif (doCalc) ABC_Score_param.value = fixDP((ABC_Score - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\nif (doCalc){\nrrclr();\nif ((ABC_Score >= 0) && (ABC_Score <= 3)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nABC Score Interpretation: 0 to 3 points: 0.7% 30-day mortality';\ncalctxt += '\\n\\nABC Score Interpretation: 0 to 3 points: 0.7% 30-day mortality';\nxmltxt += '\\n<Result_Interpretation>ABC Score Interpretation: 0 to 3 points: 0.7% 30-day mortality<\\/Result_Interpretation>\\n';\n}\nif ((ABC_Score >= 4) && (ABC_Score <= 7)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nABC Score Interpretation: 4 to 7 points: 9.3% 30-mortality';\ncalctxt += '\\n\\nABC Score Interpretation: 4 to 7 points: 9.3% 30-mortality';\nxmltxt += '\\n<Result_Interpretation>ABC Score Interpretation: 4 to 7 points: 9.3% 30-mortality<\\/Result_Interpretation>\\n';\n}\nif ((ABC_Score >= 8) && (ABC_Score <= 18)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nABC Score Interpretation: 8 to 18 points: 34% 30-day mortality';\ncalctxt += '\\n\\nABC Score Interpretation: 8 to 18 points: 34% 30-day mortality';\nxmltxt += '\\n<Result_Interpretation>ABC Score Interpretation: 8 to 18 points: 34% 30-day mortality<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n\n\n}\n\n\nif (doCalc) document.getElementById('inputchk').innerHTML = '';\nelse document.getElementById('inputchk').innerHTML = inputchktxt;\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.ABC_form){\n\nif (Age_param.value && isNaN(Age_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Age_param); }\nif (Urea_param.value && isNaN(Urea_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Urea_param); }\nif (Albumin_param.value && isNaN(Albumin_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Albumin_param); }\nif (Creatinine_param.value && isNaN(Creatinine_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Creatinine_param); }\nif (ASA_Score_param.value && isNaN(ASA_Score_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', ASA_Score_param); }\nif (ASA_Score_param.value && (ASA_Score < (0 - 0.00001))) {\nASA_Score = 0;\n aDelay(\"The minimum value for ASA Score is 0 score.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", ASA_Score_param);\n}\n\nif (ASA_Score_param.value && ASA_Score > 5) {\nASA_Score = 0;\n aDelay(\"The maximum value for ASA Score is 5 score.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", ASA_Score_param);\n}\n\n\n\n}\n\n}"
+ }
+}

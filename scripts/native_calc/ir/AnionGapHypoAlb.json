@@ -1,0 +1,258 @@
+{
+ "file": "AnionGapHypoAlb.htm",
+ "stem": "AnionGapHypoAlb",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Na",
+   "label": "Na",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Cl",
+   "label": "Cl",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "HCO3",
+   "label": "HCO3",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Normal_Alb",
+   "label": "Normal Alb",
+   "unit_options": [
+    {
+     "value": "1|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|gm/dL",
+     "label": "gm/dL",
+     "selected": true
+    },
+    {
+     "value": "1e-06|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg/dL",
+     "label": "mg/dL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "1e-07|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Observed_Alb",
+   "label": "Observed Alb",
+   "unit_options": [
+    {
+     "value": "1|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|gm/dL",
+     "label": "gm/dL",
+     "selected": true
+    },
+    {
+     "value": "1e-06|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg/dL",
+     "label": "mg/dL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "1e-07|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Anion_Gap",
+   "label": "Anion Gap",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Adjusted_Gap",
+   "label": "Adjusted Gap",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Anion Gap in Hypoalbumin States"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Na",
+     "",
+     "mEq/L"
+    ],
+    [
+     "Cl",
+     "",
+     "mEq/L"
+    ],
+    [
+     "HCO3",
+     "",
+     "mEq/L"
+    ],
+    [
+     "Normal Alb",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ],
+    [
+     "Observed Alb",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Anion Gap",
+     "",
+     "mEq/L"
+    ],
+    [
+     "Adjusted Gap",
+     "",
+     "mEq/L"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "AnionGap = Na - Cl - HCO3"
+    ],
+    [
+     "AdjustedGap = AnionGap + 2.5 * (NormalAlb - ObservedAlb)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Anion Gap in Hypoalbumin States",
+ "equation": "> AnionGap = Na - Cl - HCO3 AdjustedGap = AnionGap + 2.5 * (NormalAlb - ObservedAlb)",
+ "fx_names": [
+  "AnionGapHypoAlb_fx"
+ ],
+ "fx_name": "AnionGapHypoAlb_fx",
+ "fx_body": "{\n\nwith(document.AnionGapHypoAlb_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Na_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Na_unit.options[Na_unit.selectedIndex].value.split('|');\nNa = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Cl_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Cl_unit.options[Cl_unit.selectedIndex].value.split('|');\nCl = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(HCO3_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = HCO3_unit.options[HCO3_unit.selectedIndex].value.split('|');\nHCO3 = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Normal_Alb_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Normal_Alb_unit.options[Normal_Alb_unit.selectedIndex].value.split('|');\nNormal_Alb = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Observed_Alb_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Observed_Alb_unit.options[Observed_Alb_unit.selectedIndex].value.split('|');\nObserved_Alb = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nAnion_Gap =  Na - Cl - HCO3;\n\nunit_parts = Anion_Gap_unit.options[Anion_Gap_unit.selectedIndex].value.split('|');\nif (doCalc) Anion_Gap_param.value = fixDP((Anion_Gap - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nAdjusted_Gap =  Anion_Gap + 2.5 * (Normal_Alb - Observed_Alb);\n\nunit_parts = Adjusted_Gap_unit.options[Adjusted_Gap_unit.selectedIndex].value.split('|');\nif (doCalc) Adjusted_Gap_param.value = fixDP((Adjusted_Gap - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.AnionGapHypoAlb_form){\n\nif (Na_param.value && isNaN(Na_param.value)){ clrValue(Na_param); alertNaN('Na'); }\nif (Cl_param.value && isNaN(Cl_param.value)){ clrValue(Cl_param); alertNaN('Cl'); }\nif (HCO3_param.value && isNaN(HCO3_param.value)){ clrValue(HCO3_param); alertNaN('HCO3'); }\nif (Normal_Alb_param.value && isNaN(Normal_Alb_param.value)){ clrValue(Normal_Alb_param); alertNaN('Normal Alb'); }\nif (Normal_Alb_param.value && (Normal_Alb < (0 - 0.00001))) {\nNormal_Alb = 0;\nclrValue(Normal_Alb_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Normal Alb is 0 gm/dL.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Normal_Alb_param.value && Normal_Alb > 20) {\nclrValue(Normal_Alb_param);\nclrResults();\nNormal_Alb = 0;\ndoCalc = false;\n alert(\"The maximum value for Normal Alb is 20 gm/dL.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Observed_Alb_param.value && isNaN(Observed_Alb_param.value)){ clrValue(Observed_Alb_param); alertNaN('Observed Alb'); }\nif (Observed_Alb_param.value && (Observed_Alb < (0 - 0.00001))) {\nObserved_Alb = 0;\nclrValue(Observed_Alb_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Observed Alb is 0 gm/dL.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Observed_Alb_param.value && Observed_Alb > 20) {\nclrValue(Observed_Alb_param);\nclrResults();\nObserved_Alb = 0;\ndoCalc = false;\n alert(\"The maximum value for Observed Alb is 20 gm/dL.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

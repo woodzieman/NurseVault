@@ -1,0 +1,293 @@
+{
+ "file": "CSFProtein.htm",
+ "stem": "CSFProtein",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Protein_CSF",
+   "label": "Protein CSF",
+   "unit_options": [
+    {
+     "value": "1000|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "0.0001|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Protein_Serum",
+   "label": "Protein Serum",
+   "unit_options": [
+    {
+     "value": "1|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|gm/dL",
+     "label": "gm/dL",
+     "selected": true
+    },
+    {
+     "value": "1e-06|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg/dL",
+     "label": "mg/dL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "1e-07|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "HCT",
+   "label": "HCT",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "RBC_CSF",
+   "label": "RBC CSF",
+   "unit_options": [
+    {
+     "value": "1|0|/mm^3",
+     "label": "/mm^3",
+     "selected": true
+    },
+    {
+     "value": "1000000|0|million/mm^3",
+     "label": "million/mm^3",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "RBC_Blood",
+   "label": "RBC Blood",
+   "unit_options": [
+    {
+     "value": "1e-06|0|/mm^3",
+     "label": "/mm^3",
+     "selected": false
+    },
+    {
+     "value": "1|0|million/mm^3",
+     "label": "million/mm^3",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Protein",
+   "label": "Protein",
+   "unit_options": [
+    {
+     "value": "1000|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "0.0001|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "CSF Protein Concentration Correction in Blood Contaminated CSF"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Protein CSF",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ],
+    [
+     "Protein Serum",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ],
+    [
+     "HCT",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "RBC CSF",
+     "",
+     "/mm^3 million/mm^3"
+    ],
+    [
+     "RBC Blood",
+     "",
+     "/mm^3 million/mm^3"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Protein",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Protein = ProteinCSF - (ProteinSerum * 1000 * (1 - HCT / 100) * RBCCSF / (RBCBlood * 1e6))"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "CSF Protein Concentration Correction in Blood Contaminated CSF",
+ "equation": "> Protein = ProteinCSF - (ProteinSerum * 1000 * (1 - HCT / 100) * RBCCSF / (RBCBlood * 1e6))",
+ "fx_names": [
+  "CSFProtein_fx"
+ ],
+ "fx_name": "CSFProtein_fx",
+ "fx_body": "{\n\nwith(document.CSFProtein_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Protein_CSF_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Protein_CSF_unit.options[Protein_CSF_unit.selectedIndex].value.split('|');\nProtein_CSF = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Protein_Serum_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Protein_Serum_unit.options[Protein_Serum_unit.selectedIndex].value.split('|');\nProtein_Serum = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(HCT_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = HCT_unit.options[HCT_unit.selectedIndex].value.split('|');\nHCT = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(RBC_CSF_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = RBC_CSF_unit.options[RBC_CSF_unit.selectedIndex].value.split('|');\nRBC_CSF = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(RBC_Blood_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = RBC_Blood_unit.options[RBC_Blood_unit.selectedIndex].value.split('|');\nRBC_Blood = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nProtein =  Protein_CSF - (Protein_Serum * 1000 * (1 - HCT / 100) * RBC_CSF / (RBC_Blood * 1e6));\n\nunit_parts = Protein_unit.options[Protein_unit.selectedIndex].value.split('|');\nif (doCalc) Protein_param.value = fixDP((Protein - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.CSFProtein_form){\n\nif (Protein_CSF_param.value && isNaN(Protein_CSF_param.value)){ clrValue(Protein_CSF_param); alertNaN('Protein CSF'); }\nif (Protein_Serum_param.value && isNaN(Protein_Serum_param.value)){ clrValue(Protein_Serum_param); alertNaN('Protein Serum'); }\nif (HCT_param.value && isNaN(HCT_param.value)){ clrValue(HCT_param); alertNaN('HCT'); }\nif (RBC_CSF_param.value && isNaN(RBC_CSF_param.value)){ clrValue(RBC_CSF_param); alertNaN('RBC CSF'); }\nif (RBC_Blood_param.value && isNaN(RBC_Blood_param.value)){ clrValue(RBC_Blood_param); alertNaN('RBC Blood'); }\n\n\n}\n\n}"
+ }
+}

@@ -1,0 +1,252 @@
+{
+ "file": "AscitesAlbGradient.htm",
+ "stem": "AscitesAlbGradient",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Serum_Albumin",
+   "label": "Serum Albumin",
+   "unit_options": [
+    {
+     "value": "1|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|gm/dL",
+     "label": "gm/dL",
+     "selected": true
+    },
+    {
+     "value": "1e-06|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg/dL",
+     "label": "mg/dL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "1e-07|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Ascites_Albumin",
+   "label": "Ascites Albumin",
+   "unit_options": [
+    {
+     "value": "1|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|gm/dL",
+     "label": "gm/dL",
+     "selected": true
+    },
+    {
+     "value": "1e-06|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg/dL",
+     "label": "mg/dL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "1e-07|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "SAAG",
+   "label": "SAAG",
+   "unit_options": [
+    {
+     "value": "1|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|gm/dL",
+     "label": "gm/dL",
+     "selected": true
+    },
+    {
+     "value": "1e-06|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg/dL",
+     "label": "mg/dL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "1e-07|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Ascites Albumin Gradient"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Serum Albumin",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ],
+    [
+     "Ascites Albumin",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "SAAG",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "",
+     "SAAG Interpretation"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "SAAG (gm/dL)",
+     "Consistent with carcinomatosis, tuberculosis, pancreatitis, serositis, or nephrosis"
+    ],
+    [
+     "SAAG (gm/dL) >=1.1:",
+     "Consistent with portal hypertension, CHF or Budd-Chiari syndrome"
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "rows": [
+    [
+     "SAAG = SerumAlbumin - AscitesAlbumin"
+    ]
+   ]
+  },
+  {
+   "index": 6,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Ascites Albumin Gradient",
+ "equation": "> SAAG = SerumAlbumin - AscitesAlbumin",
+ "fx_names": [
+  "AscitesAlbGradient_fx"
+ ],
+ "fx_name": "AscitesAlbGradient_fx",
+ "fx_body": "{\n\nwith(document.AscitesAlbGradient_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Serum_Albumin_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Serum_Albumin_unit.options[Serum_Albumin_unit.selectedIndex].value.split('|');\nSerum_Albumin = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Ascites_Albumin_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Ascites_Albumin_unit.options[Ascites_Albumin_unit.selectedIndex].value.split('|');\nAscites_Albumin = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nSAAG =  Serum_Albumin - Ascites_Albumin;\n\nunit_parts = SAAG_unit.options[SAAG_unit.selectedIndex].value.split('|');\nif (doCalc) SAAG_param.value = fixDP((SAAG - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\nif (doCalc){\nrrclr();\nif (SAAG <1.1){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nSAAG Interpretation: <1.1 SAAG (gm/dL): Consistent with carcinomatosis, tuberculosis, pancreatitis, serositis, or nephrosis';\ncalctxt += '\\n\\nSAAG Interpretation: <1.1 SAAG (gm/dL): Consistent with carcinomatosis, tuberculosis, pancreatitis, serositis, or nephrosis';\nxmltxt += '\\n<Result_Interpretation>SAAG Interpretation: &lt;1.1 SAAG (gm/dL): Consistent with carcinomatosis, tuberculosis, pancreatitis, serositis, or nephrosis<\\/Result_Interpretation>\\n';\n}\nif (SAAG >=1.1){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nSAAG Interpretation: >=1.1 SAAG (gm/dL):  Consistent with portal hypertension, CHF or Budd-Chiari syndrome';\ncalctxt += '\\n\\nSAAG Interpretation: >=1.1 SAAG (gm/dL):  Consistent with portal hypertension, CHF or Budd-Chiari syndrome';\nxmltxt += '\\n<Result_Interpretation>SAAG Interpretation: &gt;=1.1 SAAG (gm/dL):  Consistent with portal hypertension, CHF or Budd-Chiari syndrome<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.AscitesAlbGradient_form){\n\nif (Serum_Albumin_param.value && isNaN(Serum_Albumin_param.value)){ clrValue(Serum_Albumin_param); alertNaN('Serum Albumin'); }\nif (Ascites_Albumin_param.value && isNaN(Ascites_Albumin_param.value)){ clrValue(Ascites_Albumin_param); alertNaN('Ascites Albumin'); }\n\n\n}\n\n}"
+ }
+}

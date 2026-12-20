@@ -1,0 +1,825 @@
+{
+ "file": "NIHStrokeScore.htm",
+ "stem": "NIHStrokeScore",
+ "fields": [
+  {
+   "kind": "radio",
+   "group": "cc1",
+   "id": "cc1",
+   "label": "cc1",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc2",
+   "id": "cc2",
+   "label": "cc2",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc3",
+   "id": "cc3",
+   "label": "cc3",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc4",
+   "id": "cc4",
+   "label": "cc4",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc5",
+   "id": "cc5",
+   "label": "cc5",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc6",
+   "id": "cc6",
+   "label": "cc6",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc7",
+   "id": "cc7",
+   "label": "cc7",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    },
+    {
+     "value": "Option 5",
+     "score": "Option 5",
+     "label": "Option 5"
+    },
+    {
+     "value": "Option 6",
+     "score": "Option 6",
+     "label": "Option 6"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc8",
+   "id": "cc8",
+   "label": "cc8",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    },
+    {
+     "value": "Option 5",
+     "score": "Option 5",
+     "label": "Option 5"
+    },
+    {
+     "value": "Option 6",
+     "score": "Option 6",
+     "label": "Option 6"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc9",
+   "id": "cc9",
+   "label": "cc9",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    },
+    {
+     "value": "Option 5",
+     "score": "Option 5",
+     "label": "Option 5"
+    },
+    {
+     "value": "Option 6",
+     "score": "Option 6",
+     "label": "Option 6"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc10",
+   "id": "cc10",
+   "label": "cc10",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    },
+    {
+     "value": "Option 5",
+     "score": "Option 5",
+     "label": "Option 5"
+    },
+    {
+     "value": "Option 6",
+     "score": "Option 6",
+     "label": "Option 6"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc11",
+   "id": "cc11",
+   "label": "cc11",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc12",
+   "id": "cc12",
+   "label": "cc12",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc13",
+   "id": "cc13",
+   "label": "cc13",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc14",
+   "id": "cc14",
+   "label": "cc14",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc15",
+   "id": "cc15",
+   "label": "cc15",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    }
+   ]
+  }
+ ],
+ "outputs": [],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "NIH Stroke Score"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Level of Consciousness"
+    ],
+    [
+     "",
+     "",
+     "Alert (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Not alert, but arousable with minimal stimulation (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Not alert, requires repeated stimulation to attend (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Coma (3 points)"
+    ],
+    [
+     "Patient Knows Month and Own Age"
+    ],
+    [
+     "",
+     "",
+     "Answers both correctly (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Answers one correctly (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Both incorrect (2 points)"
+    ],
+    [
+     "Patient Opens and Close Eyes on Command"
+    ],
+    [
+     "",
+     "",
+     "Obeys both correctly (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Obeys one correctly (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Both incorrect (2 points)"
+    ],
+    [
+     "Best Gaze (only horizontal eye movement)"
+    ],
+    [
+     "",
+     "",
+     "Normal (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Partial gaze palsy (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Forced deviation (2 points)"
+    ],
+    [
+     "Visual Field testing"
+    ],
+    [
+     "",
+     "",
+     "No visual field loss (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Partial hemianopia (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Complete hemianopia (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Bilateral hemianopia (blind including cortical blindness) (3 points)"
+    ],
+    [
+     "Facial Paresis (Ask patient to show teeth or raise eyebrows and close eye"
+    ],
+    [
+     "",
+     "",
+     "Normal symmetrical movement (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Minor paralysis (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Partial paralysis (total or near total paralysis of lower face) (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Complete paralysis of one or both sides (3 points)"
+    ],
+    [
+     "Motor Function of Right Arm"
+    ],
+    [
+     "",
+     "",
+     "Normal (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Drift (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Some effort against gravity (2 points)"
+    ],
+    [
+     "",
+     "",
+     "No effort against gravity (3 points)"
+    ],
+    [
+     "",
+     "",
+     "No movement (4 points)"
+    ],
+    [
+     "",
+     "* (0 points)\" />",
+     "Untestable * (0 points)"
+    ],
+    [
+     "Motor Function of Left Arm"
+    ],
+    [
+     "",
+     "",
+     "Normal (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Drift (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Some effort against gravity (2 points)"
+    ],
+    [
+     "",
+     "",
+     "No effort against gravity (3 points)"
+    ],
+    [
+     "",
+     "",
+     "No movement (4 points)"
+    ],
+    [
+     "",
+     "* (0 points)\" />",
+     "Untestable * (0 points)"
+    ],
+    [
+     "Motor Function of Right Leg"
+    ],
+    [
+     "",
+     "",
+     "Normal (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Drift (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Some effort against gravity (2 points)"
+    ],
+    [
+     "",
+     "",
+     "No effort against gravity (3 points)"
+    ],
+    [
+     "",
+     "",
+     "No movement (4 points)"
+    ],
+    [
+     "",
+     "* (0 points)\" />",
+     "Untestable * (0 points)"
+    ],
+    [
+     "Motor Function of Left Leg"
+    ],
+    [
+     "",
+     "",
+     "Normal (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Drift (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Some effort against gravity (2 points)"
+    ],
+    [
+     "",
+     "",
+     "No effort against gravity (3 points)"
+    ],
+    [
+     "",
+     "",
+     "No movement (4 points)"
+    ],
+    [
+     "",
+     "* (0 points)\" />",
+     "Untestable * (0 points)"
+    ],
+    [
+     "Limb Ataxia"
+    ],
+    [
+     "",
+     "",
+     "None (0 points)"
+    ],
+    [
+     "",
+     "",
+     "One limb (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Two Limbs (2 points)"
+    ],
+    [
+     "Sensory by Pinprick"
+    ],
+    [
+     "",
+     "",
+     "Normal (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Mild to moderate decrease in sensation (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Severe to total sensory loss (2 points)"
+    ],
+    [
+     "Language"
+    ],
+    [
+     "",
+     "",
+     "No aphasia (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Mild - Moderate aphasia (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Severe aphasia (2 points)"
+    ],
+    [
+     "",
+     "",
+     "No speech production (3 points)"
+    ],
+    [
+     "Dysarthria"
+    ],
+    [
+     "",
+     "",
+     "None (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Mild - Moderate slurring (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Severe (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Intubated or other physical impediment to testing (0 points)"
+    ],
+    [
+     "Extinction and Inattention"
+    ],
+    [
+     "",
+     "",
+     "Normal (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Inattention or extinction to bilateral simultaneous stimulation in one of the sensory modalities (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Severe hemi-inattention or hemi-inattention to more than one modality (2 points)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "NIH Stroke Score",
+ "fx_names": [
+  "NIHStrokeScore_fx"
+ ],
+ "fx_name": "NIHStrokeScore_fx",
+ "fx_body": "{\nwith(document.NIHStrokeScore_form){\n\nScore = 0.0;\ndoCalc = true;\n\nrbchk = false;\nif (cc1[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc1[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc1[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc1[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc2[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc2[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc2[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc3[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc3[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc3[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc4[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc4[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc4[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc5[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc5[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc5[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc5[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc6[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc6[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc6[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc6[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc7[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc7[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc7[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc7[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc7[4].checked){\nrbchk = true; Score = Score + 4; \n}\nif (cc7[5].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc8[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc8[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc8[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc8[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc8[4].checked){\nrbchk = true; Score = Score + 4; \n}\nif (cc8[5].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc9[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc9[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc9[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc9[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc9[4].checked){\nrbchk = true; Score = Score + 4; \n}\nif (cc9[5].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc10[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc10[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc10[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc10[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc10[4].checked){\nrbchk = true; Score = Score + 4; \n}\nif (cc10[5].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc11[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc11[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc11[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc12[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc12[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc12[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc13[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc13[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc13[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc13[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc14[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc14[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc14[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc14[3].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc15[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc15[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc15[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (!rbchk) doCalc = false;\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.NIHStrokeScore_form.cctotal.value = '';\n}\n\n\n\n}\n}",
+ "helpers": {}
+}

@@ -1,0 +1,185 @@
+{
+ "file": "MedsScore.htm",
+ "stem": "MedsScore",
+ "fields": [
+  {
+   "kind": "checkbox",
+   "id": "cc1",
+   "label": "cc1"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc2",
+   "label": "cc2"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc3",
+   "label": "cc3"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc4",
+   "label": "cc4"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc5",
+   "label": "cc5"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc6",
+   "label": "cc6"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc7",
+   "label": "cc7"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc8",
+   "label": "cc8"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc9",
+   "label": "cc9"
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_4"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_5"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "MEDS Score: Mortality in ER Sepsis"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "",
+     "",
+     "Terminal illness with possible death in 1 month (6 points)"
+    ],
+    [
+     "",
+     "",
+     "Hypoxia or tachypnea (3 points)"
+    ],
+    [
+     "",
+     "",
+     "Shock from sepsis (3 points)"
+    ],
+    [
+     "",
+     "",
+     "Platelet count below 150,000 (3 points)"
+    ],
+    [
+     "",
+     "5% of WBC (3 points)\" />",
+     "Granulocytic bands >5% of WBC (3 points)"
+    ],
+    [
+     "",
+     "",
+     "Patient older than 65 years old (3 points)"
+    ],
+    [
+     "",
+     "",
+     "Lower respiratory infection (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Patient is from a nursing home (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Mental status is altered (2 points)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "Mortality risk"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "0 to 4 points:",
+     "0.9 - 1.1%"
+    ],
+    [
+     "5 to 7 points:",
+     "2 - 4.4%"
+    ],
+    [
+     "8 to 12 points:",
+     "7.8 - 9.3%"
+    ],
+    [
+     "12 to 15 points:",
+     "16.1 - 20.2%"
+    ],
+    [
+     "16 to 27 points:",
+     "38 - 50%"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "MEDS Score: Mortality in ER Sepsis",
+ "fx_names": [
+  "MedsScore_fx"
+ ],
+ "fx_name": "MedsScore_fx",
+ "fx_body": "{\nwith(document.MedsScore_form){\n\nScore = 0.0;\ndoCalc = true;\n\nif (cc1.checked){\nScore = Score + 6;\n}\nif (cc2.checked){\nScore = Score + 3;\n}\nif (cc3.checked){\nScore = Score + 3;\n}\nif (cc4.checked){\nScore = Score + 3;\n}\nif (cc5.checked){\nScore = Score + 3;\n}\nif (cc6.checked){\nScore = Score + 3;\n}\nif (cc7.checked){\nScore = Score + 2;\n}\nif (cc8.checked){\nScore = Score + 2;\n}\nif (cc9.checked){\nScore = Score + 2;\n}\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.MedsScore_form.cctotal.value = '';\n}\n\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 0) && (Score <= 4)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nMortality risk: 0 to 4 points: 0.9 - 1.1%';\ncalctxt += '\\n\\nMortality risk: 0 to 4 points: 0.9 - 1.1%';\nxmltxt += '\\n<Result_Interpretation>Mortality risk: 0 to 4 points: 0.9 - 1.1%<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 5) && (Score <= 7)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nMortality risk: 5 to 7 points: 2 - 4.4%';\ncalctxt += '\\n\\nMortality risk: 5 to 7 points: 2 - 4.4%';\nxmltxt += '\\n<Result_Interpretation>Mortality risk: 5 to 7 points: 2 - 4.4%<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 8) && (Score <= 12)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nMortality risk: 8 to 12 points: 7.8 - 9.3%';\ncalctxt += '\\n\\nMortality risk: 8 to 12 points: 7.8 - 9.3%';\nxmltxt += '\\n<Result_Interpretation>Mortality risk: 8 to 12 points: 7.8 - 9.3%<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 12) && (Score <= 15)){ document.getElementById('rr1_4').bgColor = '#8ab2be';\ninterptxt = '\\n\\nMortality risk: 12 to 15 points: 16.1 - 20.2%';\ncalctxt += '\\n\\nMortality risk: 12 to 15 points: 16.1 - 20.2%';\nxmltxt += '\\n<Result_Interpretation>Mortality risk: 12 to 15 points: 16.1 - 20.2%<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 16) && (Score <= 27)){ document.getElementById('rr1_5').bgColor = '#8ab2be';\ninterptxt = '\\n\\nMortality risk: 16 to 27 points: 38 - 50%';\ncalctxt += '\\n\\nMortality risk: 16 to 27 points: 38 - 50%';\nxmltxt += '\\n<Result_Interpretation>Mortality risk: 16 to 27 points: 38 - 50%<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

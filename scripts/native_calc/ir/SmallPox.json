@@ -1,0 +1,31 @@
+{
+ "file": "SmallPox.htm",
+ "stem": "SmallPox",
+ "fields": [],
+ "outputs": [],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Smallpox Risk Assessment (CDC version 1.0, 2002) TreeCalc \u00ae"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Smallpox Risk Assessment (CDC version 1.0, 2002) TreeCalc \u00ae",
+ "fx_names": [],
+ "fx_name": null,
+ "helpers": {}
+}

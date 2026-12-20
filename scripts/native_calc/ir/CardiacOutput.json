@@ -1,0 +1,470 @@
+{
+ "file": "CardiacOutput.htm",
+ "stem": "CardiacOutput",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "O2_Consumption",
+   "label": "O2 Consumption",
+   "unit_options": [
+    {
+     "value": "1000|0|L/min",
+     "label": "L/min",
+     "selected": false
+    },
+    {
+     "value": "60000|0|L/sec",
+     "label": "L/sec",
+     "selected": false
+    },
+    {
+     "value": "0.01666666667|0|mL/hr",
+     "label": "mL/hr",
+     "selected": false
+    },
+    {
+     "value": "1|0|mL/min",
+     "label": "mL/min",
+     "selected": true
+    },
+    {
+     "value": "60|0|mL/sec",
+     "label": "mL/sec",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Hgb",
+   "label": "Hgb",
+   "unit_options": [
+    {
+     "value": "1|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|gm/dL",
+     "label": "gm/dL",
+     "selected": true
+    },
+    {
+     "value": "1e-06|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg/dL",
+     "label": "mg/dL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "1e-07|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "O2Sat",
+   "label": "O2Sat",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "PaO2",
+   "label": "PaO2",
+   "unit_options": [
+    {
+     "value": "0.00750063755419211|0|Pascal",
+     "label": "Pascal",
+     "selected": false
+    },
+    {
+     "value": "760.002100178515|0|atm",
+     "label": "atm",
+     "selected": false
+    },
+    {
+     "value": "750.063755419211|0|bar",
+     "label": "bar",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|cmH2O",
+     "label": "cmH2O",
+     "selected": false
+    },
+    {
+     "value": "10|0|cmHg",
+     "label": "cmHg",
+     "selected": false
+    },
+    {
+     "value": "22.4199156928339|0|ftH2O",
+     "label": "ftH2O",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|gm/sqcm",
+     "label": "gm/sqcm",
+     "selected": false
+    },
+    {
+     "value": "1.86832630773616|0|inH2O",
+     "label": "inH2O",
+     "selected": false
+    },
+    {
+     "value": "25.4000840071406|0|inHg",
+     "label": "inHg",
+     "selected": false
+    },
+    {
+     "value": "7.50063755419211|0|kPa",
+     "label": "kPa",
+     "selected": false
+    },
+    {
+     "value": "0.750063755419211|0|mbar",
+     "label": "mbar",
+     "selected": false
+    },
+    {
+     "value": "1|0|mmHg",
+     "label": "mmHg",
+     "selected": true
+    },
+    {
+     "value": "51.7150957831416|0|psi",
+     "label": "psi",
+     "selected": false
+    },
+    {
+     "value": "1|0|torr",
+     "label": "torr",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "O2vSat",
+   "label": "O2vSat",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "PvO2",
+   "label": "PvO2",
+   "unit_options": [
+    {
+     "value": "0.00750063755419211|0|Pascal",
+     "label": "Pascal",
+     "selected": false
+    },
+    {
+     "value": "760.002100178515|0|atm",
+     "label": "atm",
+     "selected": false
+    },
+    {
+     "value": "750.063755419211|0|bar",
+     "label": "bar",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|cmH2O",
+     "label": "cmH2O",
+     "selected": false
+    },
+    {
+     "value": "10|0|cmHg",
+     "label": "cmHg",
+     "selected": false
+    },
+    {
+     "value": "22.4199156928339|0|ftH2O",
+     "label": "ftH2O",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|gm/sqcm",
+     "label": "gm/sqcm",
+     "selected": false
+    },
+    {
+     "value": "1.86832630773616|0|inH2O",
+     "label": "inH2O",
+     "selected": false
+    },
+    {
+     "value": "25.4000840071406|0|inHg",
+     "label": "inHg",
+     "selected": false
+    },
+    {
+     "value": "7.50063755419211|0|kPa",
+     "label": "kPa",
+     "selected": false
+    },
+    {
+     "value": "0.750063755419211|0|mbar",
+     "label": "mbar",
+     "selected": false
+    },
+    {
+     "value": "1|0|mmHg",
+     "label": "mmHg",
+     "selected": true
+    },
+    {
+     "value": "51.7150957831416|0|psi",
+     "label": "psi",
+     "selected": false
+    },
+    {
+     "value": "1|0|torr",
+     "label": "torr",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "CaO2",
+   "label": "CaO2",
+   "unit_options": [
+    {
+     "value": "10|0|Vol%",
+     "label": "Vol%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mL/L",
+     "label": "mL/L",
+     "selected": true
+    },
+    {
+     "value": "10|0|mL/dL",
+     "label": "mL/dL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "CvO2",
+   "label": "CvO2",
+   "unit_options": [
+    {
+     "value": "10|0|Vol%",
+     "label": "Vol%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mL/L",
+     "label": "mL/L",
+     "selected": true
+    },
+    {
+     "value": "10|0|mL/dL",
+     "label": "mL/dL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "CO",
+   "label": "CO",
+   "unit_options": [
+    {
+     "value": "1|0|L/min",
+     "label": "L/min",
+     "selected": true
+    },
+    {
+     "value": "60|0|L/sec",
+     "label": "L/sec",
+     "selected": false
+    },
+    {
+     "value": "1.666666667e-05|0|mL/hr",
+     "label": "mL/hr",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mL/min",
+     "label": "mL/min",
+     "selected": false
+    },
+    {
+     "value": "0.06|0|mL/sec",
+     "label": "mL/sec",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Cardiac Output"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "O2 Consumption",
+     "",
+     "L/min L/sec mL/hr mL/min mL/sec"
+    ],
+    [
+     "Hgb",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ],
+    [
+     "O2Sat",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "PaO2",
+     "",
+     "Pascal atm bar cmH2O cmHg ftH2O gm/sqcm inH2O inHg kPa mbar mmHg psi torr"
+    ],
+    [
+     "O2vSat",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "PvO2",
+     "",
+     "Pascal atm bar cmH2O cmHg ftH2O gm/sqcm inH2O inHg kPa mbar mmHg psi torr"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "CaO2",
+     "",
+     "Vol% mL/L mL/dL"
+    ],
+    [
+     "CvO2",
+     "",
+     "Vol% mL/L mL/dL"
+    ],
+    [
+     "CO",
+     "",
+     "L/min L/sec mL/hr mL/min mL/sec"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "CaO2 = ( Hgb * 13.4 * O2Sat / 100 ) + ( PaO2 * 0.031 )"
+    ],
+    [
+     "CvO2 = ( Hgb * 13.4 * O2vSat / 100 ) + ( PvO2 * 0.031 )"
+    ],
+    [
+     "CO = O2Consumption / (CaO2 - CvO2)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Cardiac Output",
+ "equation": "> CaO2 = ( Hgb * 13.4 * O2Sat / 100 ) + ( PaO2 * 0.031 ) CvO2 = ( Hgb * 13.4 * O2vSat / 100 ) + ( PvO2 * 0.031 ) CO = O2Consumption / (CaO2 - CvO2)",
+ "fx_names": [
+  "CardiacOutput_fx"
+ ],
+ "fx_name": "CardiacOutput_fx",
+ "fx_body": "{\n\nwith(document.CardiacOutput_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(O2_Consumption_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = O2_Consumption_unit.options[O2_Consumption_unit.selectedIndex].value.split('|');\nO2_Consumption = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Hgb_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Hgb_unit.options[Hgb_unit.selectedIndex].value.split('|');\nHgb = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(O2Sat_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = O2Sat_unit.options[O2Sat_unit.selectedIndex].value.split('|');\nO2Sat = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(PaO2_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = PaO2_unit.options[PaO2_unit.selectedIndex].value.split('|');\nPaO2 = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(O2vSat_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = O2vSat_unit.options[O2vSat_unit.selectedIndex].value.split('|');\nO2vSat = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(PvO2_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = PvO2_unit.options[PvO2_unit.selectedIndex].value.split('|');\nPvO2 = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nCaO2 =  ( Hgb * 13.4 * O2Sat / 100 ) + ( PaO2 * 0.031 );\n\nunit_parts = CaO2_unit.options[CaO2_unit.selectedIndex].value.split('|');\nif (doCalc) CaO2_param.value = fixDP((CaO2 - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nCvO2 =  ( Hgb * 13.4 * O2vSat / 100 ) + ( PvO2 * 0.031 );\n\nunit_parts = CvO2_unit.options[CvO2_unit.selectedIndex].value.split('|');\nif (doCalc) CvO2_param.value = fixDP((CvO2 - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nCO =  O2_Consumption / (CaO2 - CvO2);\n\nunit_parts = CO_unit.options[CO_unit.selectedIndex].value.split('|');\nif (doCalc) CO_param.value = fixDP((CO - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.CardiacOutput_form){\n\nif (O2_Consumption_param.value && isNaN(O2_Consumption_param.value)){ clrValue(O2_Consumption_param); alertNaN('O2 Consumption'); }\nif (Hgb_param.value && isNaN(Hgb_param.value)){ clrValue(Hgb_param); alertNaN('Hgb'); }\nif (O2Sat_param.value && isNaN(O2Sat_param.value)){ clrValue(O2Sat_param); alertNaN('O2Sat'); }\nif (PaO2_param.value && isNaN(PaO2_param.value)){ clrValue(PaO2_param); alertNaN('PaO2'); }\nif (O2vSat_param.value && isNaN(O2vSat_param.value)){ clrValue(O2vSat_param); alertNaN('O2vSat'); }\nif (PvO2_param.value && isNaN(PvO2_param.value)){ clrValue(PvO2_param); alertNaN('PvO2'); }\n\n\n}\n\n}"
+ }
+}

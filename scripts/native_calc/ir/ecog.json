@@ -1,0 +1,168 @@
+{
+ "file": "ecog.htm",
+ "stem": "ecog",
+ "fields": [
+  {
+   "kind": "radio",
+   "group": "Scale_radio",
+   "id": "Scale",
+   "label": "Scale",
+   "options": [
+    {
+     "value": " Fully active; no performance restrictions",
+     "score": "0",
+     "label": "Fully active; no performance restrictions"
+    },
+    {
+     "value": " Strenuous physical activity restricted; fully ambulatory and able to carry out light work",
+     "score": "1",
+     "label": "Strenuous physical activity restricted; fully ambulatory and able to carry out light work"
+    },
+    {
+     "value": " Capable of all self-care but unable to carry out any work activities. Up and about >50 percent of waking hours",
+     "score": "2",
+     "label": "Capable of all self-care but unable to carry out any work activities"
+    },
+    {
+     "value": " Capable of only limited self-care; confined to bed or chair >50 percent of waking hours",
+     "score": "3",
+     "label": "Capable of only limited self-care; confined to bed or chair >50 percent of waking hours"
+    },
+    {
+     "value": " Completely disabled; cannot carry out any self-care; totally confined to bed or chair",
+     "score": "4",
+     "label": "Completely disabled; cannot carry out any self-care; totally confined to bed or chair"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "ECOG_Performance_Status",
+   "label": "ECOG Performance Status",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": false
+    },
+    {
+     "value": "1|0|count",
+     "label": "count",
+     "selected": false
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|logit",
+     "label": "logit",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": true
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    },
+    {
+     "value": "1|0|",
+     "label": "[No Unit]",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "ECOG Performance Status"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "",
+     "",
+     ""
+    ],
+    [
+     "Scale",
+     "Fully active; no performance restrictions"
+    ],
+    [
+     "",
+     "Strenuous physical activity restricted; fully ambulatory and able to carry out light work"
+    ],
+    [
+     "",
+     "50 percent of waking hours|2\" onclick=\"ECOG_fx();\" aria-label=\"This button selects an option for the variable: Scale. The variable option is Capable of all self-care but unable to carry out any work activities. Up and about >50 percent of waking hours.\"> Capable of all self-care but unable to carry out any work activities. Up and about >50 percent of waking hours"
+    ],
+    [
+     "",
+     "50 percent of waking hours|3\" onclick=\"ECOG_fx();\" aria-label=\"This button selects an option for the variable: Scale. The variable option is Capable of only limited self-care; confined to bed or chair >50 percent of waking hours.\"> Capable of only limited self-care; confined to bed or chair >50 percent of waking hours"
+    ],
+    [
+     "",
+     "Completely disabled; cannot carry out any self-care; totally confined to bed or chair"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "ECOG Performance Status",
+     "",
+     "# count index logit none number points score [No Unit]"
+    ],
+    [
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. EBMcalc is NOT a medical device. EBMcalc NEVER stores cookies or other persistent data in user's browsers. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2026 EBMcalc, LLC [Build 279814 v26.1]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "ECOG Performance Status",
+ "fx_names": [
+  "ECOG_fx"
+ ],
+ "fx_name": "ECOG_fx",
+ "fx_body": "{\n\nwith(document.ECOG_form){\n\n\ndoCalc = true;\nrbchk = false;\nif (Scale_radio[0].checked){ rbchk = true; Scale = 0;  }\nif (Scale_radio[1].checked){ rbchk = true; Scale = 1;  }\nif (Scale_radio[2].checked){ rbchk = true; Scale = 2;  }\nif (Scale_radio[3].checked){ rbchk = true; Scale = 3;  }\nif (Scale_radio[4].checked){ rbchk = true; Scale = 4;  }\nif (!rbchk) doCalc = false;\ndp = 0;\nECOG_Performance_Status =  Scale;\n\nunit_parts = ECOG_Performance_Status_unit.options[ECOG_Performance_Status_unit.selectedIndex].value.split('|');\nif (doCalc) ECOG_Performance_Status_param.value = fixDP((ECOG_Performance_Status - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\nif (doCalc) document.getElementById('inputchk').innerHTML = '';\nelse document.getElementById('inputchk').innerHTML = inputchktxt;\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.ECOG_form){\n\n\n\n}\n\n}"
+ }
+}

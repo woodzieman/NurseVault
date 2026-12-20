@@ -1,0 +1,250 @@
+{
+ "file": "AtrialFibCHADSVASc.htm",
+ "stem": "AtrialFibCHADSVASc",
+ "fields": [
+  {
+   "kind": "checkbox",
+   "id": "cc1",
+   "label": "cc1"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc2",
+   "label": "cc2"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc3",
+   "label": "cc3"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc4",
+   "label": "cc4"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc5",
+   "label": "cc5"
+  },
+  {
+   "kind": "radio",
+   "group": "cc6",
+   "id": "cc6",
+   "label": "cc6",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc7",
+   "id": "cc7",
+   "label": "cc7",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_4"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_5"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_6"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_7"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_8"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_9"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_10"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Atrial Fibrillation CHA(2)DS(2)-VASc Score for Stroke Risk"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Clinical Features"
+    ],
+    [
+     "",
+     "",
+     "Congestive heart failure / LV dysfunction (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Hypertension (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Diabetes Mellitus (1 point)"
+    ],
+    [
+     "",
+     "",
+     "History of stroke, TIA or thromboembolism (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Vascular disese (history of MI, PVD or aortic atherosclerosis) (1 point)"
+    ],
+    [
+     "Age"
+    ],
+    [
+     "",
+     "",
+     "65-74 years old (1 point)"
+    ],
+    [
+     "",
+     "",
+     "\u226575 years old (2 points)"
+    ],
+    [
+     "Sex"
+    ],
+    [
+     "",
+     "",
+     "Female (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Male (0 points)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "Adjusted Stroke Rate"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "0 points:",
+     "0% per year"
+    ],
+    [
+     "1 point:",
+     "1.3% per year"
+    ],
+    [
+     "2 points:",
+     "2.2% per year"
+    ],
+    [
+     "3 points:",
+     "3.2% per year"
+    ],
+    [
+     "4 points:",
+     "4% per year"
+    ],
+    [
+     "5 points:",
+     "6.7% per year"
+    ],
+    [
+     "6 points:",
+     "9.8% per year"
+    ],
+    [
+     "7 points:",
+     "9.6% per year"
+    ],
+    [
+     "8 points:",
+     "6.7% per year"
+    ],
+    [
+     "9 points:",
+     "15.2% per year"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Atrial Fibrillation CHA(2)DS(2)-VASc Score for Stroke Risk",
+ "fx_names": [
+  "AtrialFibCHADSVASc_fx"
+ ],
+ "fx_name": "AtrialFibCHADSVASc_fx",
+ "fx_body": "{\nwith(document.AtrialFibCHADSVASc_form){\n\nScore = 0.0;\ndoCalc = true;\n\nif (cc1.checked){\nScore = Score + 1;\n}\nif (cc2.checked){\nScore = Score + 1;\n}\nif (cc3.checked){\nScore = Score + 1;\n}\nif (cc4.checked){\nScore = Score + 2;\n}\nif (cc5.checked){\nScore = Score + 1;\n}\nrbchk = false;\nif (cc6[0].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc6[1].checked){\nrbchk = true; Score = Score + 2; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc7[0].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc7[1].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.AtrialFibCHADSVASc_form.cctotal.value = '';\n}\n\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 0) && (Score <= 0)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nAdjusted Stroke Rate: 0 points: 0% per year';\ncalctxt += '\\n\\nAdjusted Stroke Rate: 0 points: 0% per year';\nxmltxt += '\\n<Result_Interpretation>Adjusted Stroke Rate: 0 points: 0% per year<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 1) && (Score <= 1)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nAdjusted Stroke Rate: 1 point: 1.3% per year';\ncalctxt += '\\n\\nAdjusted Stroke Rate: 1 point: 1.3% per year';\nxmltxt += '\\n<Result_Interpretation>Adjusted Stroke Rate: 1 point: 1.3% per year<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 2) && (Score <= 2)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nAdjusted Stroke Rate: 2 points: 2.2% per year';\ncalctxt += '\\n\\nAdjusted Stroke Rate: 2 points: 2.2% per year';\nxmltxt += '\\n<Result_Interpretation>Adjusted Stroke Rate: 2 points: 2.2% per year<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 3) && (Score <= 3)){ document.getElementById('rr1_4').bgColor = '#8ab2be';\ninterptxt = '\\n\\nAdjusted Stroke Rate: 3 points: 3.2% per year';\ncalctxt += '\\n\\nAdjusted Stroke Rate: 3 points: 3.2% per year';\nxmltxt += '\\n<Result_Interpretation>Adjusted Stroke Rate: 3 points: 3.2% per year<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 4) && (Score <= 4)){ document.getElementById('rr1_5').bgColor = '#8ab2be';\ninterptxt = '\\n\\nAdjusted Stroke Rate: 4 points: 4% per year';\ncalctxt += '\\n\\nAdjusted Stroke Rate: 4 points: 4% per year';\nxmltxt += '\\n<Result_Interpretation>Adjusted Stroke Rate: 4 points: 4% per year<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 5) && (Score <= 5)){ document.getElementById('rr1_6').bgColor = '#8ab2be';\ninterptxt = '\\n\\nAdjusted Stroke Rate: 5 points: 6.7% per year';\ncalctxt += '\\n\\nAdjusted Stroke Rate: 5 points: 6.7% per year';\nxmltxt += '\\n<Result_Interpretation>Adjusted Stroke Rate: 5 points: 6.7% per year<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 6) && (Score <= 6)){ document.getElementById('rr1_7').bgColor = '#8ab2be';\ninterptxt = '\\n\\nAdjusted Stroke Rate: 6 points: 9.8% per year';\ncalctxt += '\\n\\nAdjusted Stroke Rate: 6 points: 9.8% per year';\nxmltxt += '\\n<Result_Interpretation>Adjusted Stroke Rate: 6 points: 9.8% per year<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 7) && (Score <= 7)){ document.getElementById('rr1_8').bgColor = '#8ab2be';\ninterptxt = '\\n\\nAdjusted Stroke Rate: 7 points: 9.6% per year';\ncalctxt += '\\n\\nAdjusted Stroke Rate: 7 points: 9.6% per year';\nxmltxt += '\\n<Result_Interpretation>Adjusted Stroke Rate: 7 points: 9.6% per year<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 8) && (Score <= 8)){ document.getElementById('rr1_9').bgColor = '#8ab2be';\ninterptxt = '\\n\\nAdjusted Stroke Rate: 8 points: 6.7% per year';\ncalctxt += '\\n\\nAdjusted Stroke Rate: 8 points: 6.7% per year';\nxmltxt += '\\n<Result_Interpretation>Adjusted Stroke Rate: 8 points: 6.7% per year<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 9) && (Score <= 9)){ document.getElementById('rr1_10').bgColor = '#8ab2be';\ninterptxt = '\\n\\nAdjusted Stroke Rate: 9 points: 15.2% per year';\ncalctxt += '\\n\\nAdjusted Stroke Rate: 9 points: 15.2% per year';\nxmltxt += '\\n<Result_Interpretation>Adjusted Stroke Rate: 9 points: 15.2% per year<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

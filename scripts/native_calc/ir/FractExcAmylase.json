@@ -1,0 +1,231 @@
+{
+ "file": "FractExcAmylase.htm",
+ "stem": "FractExcAmylase",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Urine_Amylase",
+   "label": "Urine Amylase",
+   "unit_options": [
+    {
+     "value": "1|0|u/L",
+     "label": "u/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Plasma_Creat",
+   "label": "Plasma Creat",
+   "unit_options": [
+    {
+     "value": "1000|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "0.0001|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Plasma_Amylase",
+   "label": "Plasma Amylase",
+   "unit_options": [
+    {
+     "value": "1|0|u/L",
+     "label": "u/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Urine_Creat",
+   "label": "Urine Creat",
+   "unit_options": [
+    {
+     "value": "1000|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "0.0001|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "FE_Amylase",
+   "label": "FE Amylase",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Fractional Excretion of Amylase (Amylase to creatinine clearance ratio)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Urine Amylase",
+     "",
+     "u/L"
+    ],
+    [
+     "Plasma Creat",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ],
+    [
+     "Plasma Amylase",
+     "",
+     "u/L"
+    ],
+    [
+     "Urine Creat",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "FE Amylase",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "FEAmylase = 100 * (UrineAmylase * PlasmaCreat) / (PlasmaAmylase * UrineCreat)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Fractional Excretion of Amylase (Amylase to creatinine clearance ratio)",
+ "equation": "> FEAmylase = 100 * (UrineAmylase * PlasmaCreat) / (PlasmaAmylase * UrineCreat)",
+ "fx_names": [
+  "FractExcAmylase_fx"
+ ],
+ "fx_name": "FractExcAmylase_fx",
+ "fx_body": "{\n\nwith(document.FractExcAmylase_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Urine_Amylase_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Urine_Amylase_unit.options[Urine_Amylase_unit.selectedIndex].value.split('|');\nUrine_Amylase = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Plasma_Creat_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Plasma_Creat_unit.options[Plasma_Creat_unit.selectedIndex].value.split('|');\nPlasma_Creat = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Plasma_Amylase_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Plasma_Amylase_unit.options[Plasma_Amylase_unit.selectedIndex].value.split('|');\nPlasma_Amylase = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Urine_Creat_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Urine_Creat_unit.options[Urine_Creat_unit.selectedIndex].value.split('|');\nUrine_Creat = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nFE_Amylase =  100 * (Urine_Amylase * Plasma_Creat) / (Plasma_Amylase * Urine_Creat);\n\nunit_parts = FE_Amylase_unit.options[FE_Amylase_unit.selectedIndex].value.split('|');\nif (doCalc) FE_Amylase_param.value = fixDP((FE_Amylase - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.FractExcAmylase_form){\n\nif (Urine_Amylase_param.value && isNaN(Urine_Amylase_param.value)){ clrValue(Urine_Amylase_param); alertNaN('Urine Amylase'); }\nif (Plasma_Creat_param.value && isNaN(Plasma_Creat_param.value)){ clrValue(Plasma_Creat_param); alertNaN('Plasma Creat'); }\nif (Plasma_Amylase_param.value && isNaN(Plasma_Amylase_param.value)){ clrValue(Plasma_Amylase_param); alertNaN('Plasma Amylase'); }\nif (Urine_Creat_param.value && isNaN(Urine_Creat_param.value)){ clrValue(Urine_Creat_param); alertNaN('Urine Creat'); }\n\n\n}\n\n}"
+ }
+}

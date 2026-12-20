@@ -1,0 +1,197 @@
+{
+ "file": "Transferrin.htm",
+ "stem": "Transferrin",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Fe",
+   "label": "Fe",
+   "unit_options": [
+    {
+     "value": "1000000|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "100000|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": true
+    },
+    {
+     "value": "1000|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1000|0|mg/dL",
+     "label": "mg/dL",
+     "selected": false
+    },
+    {
+     "value": "100000|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "TIBC",
+   "label": "TIBC",
+   "unit_options": [
+    {
+     "value": "1000000|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "100000|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": true
+    },
+    {
+     "value": "1000|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1000|0|mg/dL",
+     "label": "mg/dL",
+     "selected": false
+    },
+    {
+     "value": "100000|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "TS",
+   "label": "TS",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Transferrin Saturation"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Fe",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ],
+    [
+     "TIBC",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "TS",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "TS = (Fe / TIBC) * 100"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Transferrin Saturation",
+ "equation": "> TS = (Fe / TIBC) * 100",
+ "fx_names": [
+  "Transferrin_fx"
+ ],
+ "fx_name": "Transferrin_fx",
+ "fx_body": "{\n\nwith(document.Transferrin_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Fe_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Fe_unit.options[Fe_unit.selectedIndex].value.split('|');\nFe = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(TIBC_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = TIBC_unit.options[TIBC_unit.selectedIndex].value.split('|');\nTIBC = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nTS =  (Fe / TIBC) * 100;\n\nunit_parts = TS_unit.options[TS_unit.selectedIndex].value.split('|');\nif (doCalc) TS_param.value = fixDP((TS - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.Transferrin_form){\n\nif (Fe_param.value && isNaN(Fe_param.value)){ clrValue(Fe_param); alertNaN('Fe'); }\nif (TIBC_param.value && isNaN(TIBC_param.value)){ clrValue(TIBC_param); alertNaN('TIBC'); }\n\n\n}\n\n}"
+ }
+}

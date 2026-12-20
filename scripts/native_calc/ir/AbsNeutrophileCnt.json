@@ -1,0 +1,154 @@
+{
+ "file": "AbsNeutrophileCnt.htm",
+ "stem": "AbsNeutrophileCnt",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "WBC",
+   "label": "WBC",
+   "unit_options": [
+    {
+     "value": "1|0|10^3/microL",
+     "label": "10^3/microL",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Segs",
+   "label": "Segs",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Bands",
+   "label": "Bands",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "ANC",
+   "label": "ANC",
+   "unit_options": [
+    {
+     "value": "1|0|10^3/microL",
+     "label": "10^3/microL",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Absolute Neutrophil Count"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "WBC",
+     "",
+     "10^3/microL"
+    ],
+    [
+     "Segs",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Bands",
+     "",
+     "% fraction ratio"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "ANC",
+     "",
+     "10^3/microL"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "ANC = WBC * ((Segs/100) + (Bands/100))"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Absolute Neutrophil Count",
+ "equation": "> ANC = WBC * ((Segs/100) + (Bands/100))",
+ "fx_names": [
+  "AbsNeutrophileCnt_fx"
+ ],
+ "fx_name": "AbsNeutrophileCnt_fx",
+ "fx_body": "{\n\nwith(document.AbsNeutrophileCnt_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(WBC_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = WBC_unit.options[WBC_unit.selectedIndex].value.split('|');\nWBC = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Segs_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Segs_unit.options[Segs_unit.selectedIndex].value.split('|');\nSegs = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Bands_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Bands_unit.options[Bands_unit.selectedIndex].value.split('|');\nBands = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nANC =  WBC * ((Segs/100) + (Bands/100));\n\nunit_parts = ANC_unit.options[ANC_unit.selectedIndex].value.split('|');\nif (doCalc) ANC_param.value = fixDP((ANC - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.AbsNeutrophileCnt_form){\n\nif (WBC_param.value && isNaN(WBC_param.value)){ clrValue(WBC_param); alertNaN('WBC'); }\nif (Segs_param.value && isNaN(Segs_param.value)){ clrValue(Segs_param); alertNaN('Segs'); }\nif (Bands_param.value && isNaN(Bands_param.value)){ clrValue(Bands_param); alertNaN('Bands'); }\n\n\n}\n\n}"
+ }
+}

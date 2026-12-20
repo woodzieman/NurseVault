@@ -1,0 +1,154 @@
+{
+ "file": "HepatitisCriteria.htm",
+ "stem": "HepatitisCriteria",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Prothrombin_Time",
+   "label": "Prothrombin Time",
+   "unit_options": [
+    {
+     "value": "3600|0|hr",
+     "label": "hr",
+     "selected": false
+    },
+    {
+     "value": "60|0|min",
+     "label": "min",
+     "selected": false
+    },
+    {
+     "value": "1|0|sec",
+     "label": "sec",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Control_Prothrombin_Time",
+   "label": "Control Prothrombin Time",
+   "unit_options": [
+    {
+     "value": "3600|0|hr",
+     "label": "hr",
+     "selected": false
+    },
+    {
+     "value": "60|0|min",
+     "label": "min",
+     "selected": false
+    },
+    {
+     "value": "1|0|sec",
+     "label": "sec",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Bilirubin",
+   "label": "Bilirubin",
+   "unit_options": [
+    {
+     "value": "0.0584795321637427|0|mcmol/L_Bili",
+     "label": "mcmol/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%_Bili",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL_Bili",
+     "label": "mg/dL",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Index",
+   "label": "Index",
+   "unit_options": []
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Hepatitis Discriminant Function for Corticosteroid Therapy in Alcoholic Hepatitis"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Prothrombin Time",
+     "",
+     "hr min sec"
+    ],
+    [
+     "Control Prothrombin Time",
+     "",
+     "hr min sec"
+    ],
+    [
+     "Bilirubin",
+     "",
+     "mcmol/L mg% mg/dL"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Index",
+     ""
+    ],
+    [
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Index = 4.6 * (ProthrombinTime - ControlProthrombinTime) + Bilirubin"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Hepatitis Discriminant Function for Corticosteroid Therapy in Alcoholic Hepatitis",
+ "equation": "> Index = 4.6 * (ProthrombinTime - ControlProthrombinTime) + Bilirubin",
+ "fx_names": [
+  "HepatitisCriteria_fx"
+ ],
+ "fx_name": "HepatitisCriteria_fx",
+ "fx_body": "{\n\nwith(document.HepatitisCriteria_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Prothrombin_Time_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Prothrombin_Time_unit.options[Prothrombin_Time_unit.selectedIndex].value.split('|');\nProthrombin_Time = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Control_Prothrombin_Time_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Control_Prothrombin_Time_unit.options[Control_Prothrombin_Time_unit.selectedIndex].value.split('|');\nControl_Prothrombin_Time = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Bilirubin_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Bilirubin_unit.options[Bilirubin_unit.selectedIndex].value.split('|');\nBilirubin = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = 0;\nIndex =  4.6 * (Prothrombin_Time - Control_Prothrombin_Time) + Bilirubin;\n\nif (doCalc) Index_param.value = fixDP(Index, dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.HepatitisCriteria_form){\n\nif (Prothrombin_Time_param.value && isNaN(Prothrombin_Time_param.value)){ clrValue(Prothrombin_Time_param); alertNaN('Prothrombin Time'); }\nif (Control_Prothrombin_Time_param.value && isNaN(Control_Prothrombin_Time_param.value)){ clrValue(Control_Prothrombin_Time_param); alertNaN('Control Prothrombin Time'); }\nif (Bilirubin_param.value && isNaN(Bilirubin_param.value)){ clrValue(Bilirubin_param); alertNaN('Bilirubin'); }\n\n\n}\n\n}"
+ }
+}

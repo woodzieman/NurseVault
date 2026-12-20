@@ -1,0 +1,187 @@
+{
+ "file": "UrinaryProteinExcretion.htm",
+ "stem": "UrinaryProteinExcretion",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Spot_Urine_Protein",
+   "label": "Spot Urine Protein",
+   "unit_options": [
+    {
+     "value": "1000|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "0.0001|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Spot_Urine_Creat",
+   "label": "Spot Urine Creat",
+   "unit_options": [
+    {
+     "value": "1000|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "0.0001|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Protein_Excreted",
+   "label": "Protein Excreted",
+   "unit_options": [
+    {
+     "value": "1|0|gm/day",
+     "label": "gm/day",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Urinary Protein Excretion Estimation"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Spot Urine Protein",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ],
+    [
+     "Spot Urine Creat",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Protein Excreted",
+     "",
+     "gm/day"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "ProteinExcreted = SpotUrineProtein / SpotUrineCreat"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Urinary Protein Excretion Estimation",
+ "equation": "> ProteinExcreted = SpotUrineProtein / SpotUrineCreat",
+ "fx_names": [
+  "UrinaryProteinExcretion_fx"
+ ],
+ "fx_name": "UrinaryProteinExcretion_fx",
+ "fx_body": "{\n\nwith(document.UrinaryProteinExcretion_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Spot_Urine_Protein_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Spot_Urine_Protein_unit.options[Spot_Urine_Protein_unit.selectedIndex].value.split('|');\nSpot_Urine_Protein = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Spot_Urine_Creat_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Spot_Urine_Creat_unit.options[Spot_Urine_Creat_unit.selectedIndex].value.split('|');\nSpot_Urine_Creat = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nProtein_Excreted =  Spot_Urine_Protein / Spot_Urine_Creat;\n\nunit_parts = Protein_Excreted_unit.options[Protein_Excreted_unit.selectedIndex].value.split('|');\nif (doCalc) Protein_Excreted_param.value = fixDP((Protein_Excreted - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.UrinaryProteinExcretion_form){\n\nif (Spot_Urine_Protein_param.value && isNaN(Spot_Urine_Protein_param.value)){ clrValue(Spot_Urine_Protein_param); alertNaN('Spot Urine Protein'); }\nif (Spot_Urine_Creat_param.value && isNaN(Spot_Urine_Creat_param.value)){ clrValue(Spot_Urine_Creat_param); alertNaN('Spot Urine Creat'); }\n\n\n}\n\n}"
+ }
+}

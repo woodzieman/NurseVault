@@ -1,0 +1,147 @@
+{
+ "file": "AndrogenDef.htm",
+ "stem": "AndrogenDef",
+ "fields": [
+  {
+   "kind": "checkbox",
+   "id": "cc1",
+   "label": "Major Criteria"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc2",
+   "label": "Major Criteria"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc3",
+   "label": "Minor Criteria"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc4",
+   "label": "Minor Criteria"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc5",
+   "label": "Minor Criteria"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc6",
+   "label": "Minor Criteria"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc7",
+   "label": "Minor Criteria"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc8",
+   "label": "Minor Criteria"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc9",
+   "label": "Minor Criteria"
+  }
+ ],
+ "outputs": [],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Androgen Deficiency in Aging Males (ADAM) Screener"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "",
+     "Consider Testing for Possible Androgen Deficiency: 1 Major Criteria and 0 Minor Criteria"
+    ],
+    [
+     "",
+     "Consider Testing for Possible Androgen Deficiency: 0 Major Criteria and 3 Minor Criteria"
+    ],
+    [
+     ""
+    ],
+    [
+     "Major Criteria"
+    ],
+    [
+     "",
+     "",
+     "Decreased libido"
+    ],
+    [
+     "",
+     "",
+     "Decrease in erection strength"
+    ],
+    [
+     "Minor Criteria"
+    ],
+    [
+     "",
+     "",
+     "Decrease in strength, endurance or both"
+    ],
+    [
+     "",
+     "",
+     "Loss of body height"
+    ],
+    [
+     "",
+     "",
+     "Decreased enjoyment of life"
+    ],
+    [
+     "",
+     "",
+     "Sadness, grumpiness, or both"
+    ],
+    [
+     "",
+     "",
+     "Recent deterioration in the ability to play sports"
+    ],
+    [
+     "",
+     "",
+     "Tendency to fall asleep after dinner"
+    ],
+    [
+     "",
+     "",
+     "Recent deterioration in work performance"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Androgen Deficiency in Aging Males (ADAM) Screener",
+ "fx_names": [
+  "AndrogenDef_fx"
+ ],
+ "fx_name": "AndrogenDef_fx",
+ "fx_body": "{\n\nwith(document.AndrogenDef_form){\n\nmcResult = \"Insufficient\";\n\nsetScore0 = 0;\nsetScore1 = 0;\n\nif (cc1.checked){ setScore0 = setScore0 + 1;\n}\nif (cc2.checked){ setScore0 = setScore0 + 1;\n}\nif (cc3.checked){ setScore1 = setScore1 + 1;\n}\nif (cc4.checked){ setScore1 = setScore1 + 1;\n}\nif (cc5.checked){ setScore1 = setScore1 + 1;\n}\nif (cc6.checked){ setScore1 = setScore1 + 1;\n}\nif (cc7.checked){ setScore1 = setScore1 + 1;\n}\nif (cc8.checked){ setScore1 = setScore1 + 1;\n}\nif (cc9.checked){ setScore1 = setScore1 + 1;\n}\nif (setScore0 >= 1 && setScore1 >= 0) mcResult = \"Consider Testing for Possible Androgen Deficiency\";\nif (setScore0 >= 0 && setScore1 >= 3) mcResult = \"Consider Testing for Possible Androgen Deficiency\";\nmccriteria.value = mcResult + ' with:\\r\\n' + setScore0 + \" Major Criteria \\r\\n\" + setScore1 + \" Minor Criteria \\r\\n\";\ndocument.getElementById('mccriteriadiv').ariaLabel = 'Interpretation: ' + mccriteria.value;\n\n\n}\n\n}",
+ "helpers": {}
+}

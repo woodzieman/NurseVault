@@ -1,0 +1,490 @@
+{
+ "file": "epworthsleepscale.htm",
+ "stem": "epworthsleepscale",
+ "fields": [
+  {
+   "kind": "radio",
+   "group": "cc1",
+   "id": "cc1",
+   "label": "cc1",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc2",
+   "id": "cc2",
+   "label": "cc2",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc3",
+   "id": "cc3",
+   "label": "cc3",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc4",
+   "id": "cc4",
+   "label": "cc4",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc5",
+   "id": "cc5",
+   "label": "cc5",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc6",
+   "id": "cc6",
+   "label": "cc6",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc7",
+   "id": "cc7",
+   "label": "cc7",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc8",
+   "id": "cc8",
+   "label": "cc8",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Epworth Sleepiness Scale (ESS)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Rate situations associated with sleepiness:"
+    ],
+    [
+     "Sitting and reading"
+    ],
+    [
+     "",
+     "",
+     "No chance of dozing (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Slight chance of dozing (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Moderate chance of dozing (2 points)"
+    ],
+    [
+     "",
+     "",
+     "High chance of dozing (3 points)"
+    ],
+    [
+     "Watching television"
+    ],
+    [
+     "",
+     "",
+     "No chance of dozing (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Slight chance of dozing (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Moderate chance of dozing (2 points)"
+    ],
+    [
+     "",
+     "",
+     "High chance of dozing (3 points)"
+    ],
+    [
+     "Sitting inactive in a public place"
+    ],
+    [
+     "",
+     "",
+     "No chance of dozing (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Slight chance of dozing (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Moderate chance of dozing (2 points)"
+    ],
+    [
+     "",
+     "",
+     "High chance of dozing (3 points)"
+    ],
+    [
+     "Sitting for an hour as a passenger in a car"
+    ],
+    [
+     "",
+     "",
+     "No chance of dozing (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Slight chance of dozing (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Moderate chance of dozing (2 points)"
+    ],
+    [
+     "",
+     "",
+     "High chance of dozing (3 points)"
+    ],
+    [
+     "Lying down in the afternoon to rest"
+    ],
+    [
+     "",
+     "",
+     "No chance of dozing (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Slight chance of dozing (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Moderate chance of dozing (2 points)"
+    ],
+    [
+     "",
+     "",
+     "High chance of dozing (3 points)"
+    ],
+    [
+     "Sitting and talking to another person"
+    ],
+    [
+     "",
+     "",
+     "No chance of dozing (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Slight chance of dozing (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Moderate chance of dozing (2 points)"
+    ],
+    [
+     "",
+     "",
+     "High chance of dozing (3 points)"
+    ],
+    [
+     "Sitting quietly after a lunch (no alcohol at lunch)"
+    ],
+    [
+     "",
+     "",
+     "No chance of dozing (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Slight chance of dozing (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Moderate chance of dozing (2 points)"
+    ],
+    [
+     "",
+     "",
+     "High chance of dozing (3 points)"
+    ],
+    [
+     "Sitting in a car, stopped for a few minutes due to traffic"
+    ],
+    [
+     "",
+     "",
+     "No chance of dozing (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Slight chance of dozing (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Moderate chance of dozing (2 points)"
+    ],
+    [
+     "",
+     "",
+     "High chance of dozing (3 points)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "ESS Interpretation"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "1 to 6 points:",
+     "Normal sleep"
+    ],
+    [
+     "7 to 8 points:",
+     "Average sleepiness"
+    ],
+    [
+     "9 to 24 points:",
+     "Abnormal (possibly pathologic) sleepiness"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Epworth Sleepiness Scale (ESS)",
+ "fx_names": [
+  "EpworthSleepScale_fx"
+ ],
+ "fx_name": "EpworthSleepScale_fx",
+ "fx_body": "{\nwith(document.EpworthSleepScale_form){\n\nScore = 0.0;\ndoCalc = true;\n\nrbchk = false;\nif (cc1[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc1[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc1[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc1[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc2[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc2[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc2[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc2[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc3[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc3[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc3[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc3[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc4[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc4[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc4[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc4[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc5[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc5[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc5[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc5[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc6[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc6[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc6[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc6[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc7[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc7[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc7[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc7[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc8[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc8[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc8[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc8[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (!rbchk) doCalc = false;\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.EpworthSleepScale_form.cctotal.value = '';\n}\n\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 1) && (Score <= 6)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nESS Interpretation: 1 to 6 points: Normal sleep';\ncalctxt += '\\n\\nESS Interpretation: 1 to 6 points: Normal sleep';\nxmltxt += '\\n<Result_Interpretation>ESS Interpretation: 1 to 6 points: Normal sleep<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 7) && (Score <= 8)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nESS Interpretation: 7 to 8 points: Average sleepiness';\ncalctxt += '\\n\\nESS Interpretation: 7 to 8 points: Average sleepiness';\nxmltxt += '\\n<Result_Interpretation>ESS Interpretation: 7 to 8 points: Average sleepiness<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 9) && (Score <= 24)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nESS Interpretation: 9 to 24 points: Abnormal (possibly pathologic) sleepiness';\ncalctxt += '\\n\\nESS Interpretation: 9 to 24 points: Abnormal (possibly pathologic) sleepiness';\nxmltxt += '\\n<Result_Interpretation>ESS Interpretation: 9 to 24 points: Abnormal (possibly pathologic) sleepiness<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

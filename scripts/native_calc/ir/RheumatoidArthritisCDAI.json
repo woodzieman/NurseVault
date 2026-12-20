@@ -1,0 +1,872 @@
+{
+ "file": "RheumatoidArthritisCDAI.htm",
+ "stem": "RheumatoidArthritisCDAI",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "PGA",
+   "label": "PGA",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": true
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": false
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "EGA",
+   "label": "EGA",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": true
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": false
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "TJC",
+   "label": "EGA",
+   "unit_options": []
+  },
+  {
+   "kind": "number",
+   "id": "SJC",
+   "label": "EGA",
+   "unit_options": []
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "EGA"
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "CDAI",
+   "label": "CDAI",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": false
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": false
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_4"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Rheumatoid Arthritis Clinical Disease Activity Index CDAI"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "PGA",
+     "",
+     "# index none number points score"
+    ],
+    [
+     "EGA",
+     "",
+     "# index none number points score"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "Tender Joint Count"
+    ],
+    [
+     "",
+     "Shoulder"
+    ],
+    [
+     ""
+    ],
+    [
+     "",
+     "Elbow"
+    ],
+    [
+     ""
+    ],
+    [
+     "",
+     "Wrist"
+    ],
+    [
+     ""
+    ],
+    [
+     "",
+     "Right hand"
+    ],
+    [
+     "",
+     "MCP 1-5 IP 1, PIP 2-5"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "",
+     "Knee"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Shoulder",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "Elbow",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "Wrist",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "Left hand",
+     ""
+    ],
+    [
+     "MCP 1-5 IP 1, PIP 2-5",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "Knee",
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Swollen Joint Count"
+    ],
+    [
+     "",
+     "Shoulder"
+    ],
+    [
+     ""
+    ],
+    [
+     "",
+     "Elbow"
+    ],
+    [
+     ""
+    ],
+    [
+     "",
+     "Wrist"
+    ],
+    [
+     ""
+    ],
+    [
+     "",
+     "Right hand"
+    ],
+    [
+     "",
+     "MCP 1-5 IP 1, PIP 2-5"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "",
+     "Knee"
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "rows": [
+    [
+     "Shoulder",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "Elbow",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "Wrist",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "Left hand",
+     ""
+    ],
+    [
+     "MCP 1-5 IP 1, PIP 2-5",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "Knee",
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 6,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "CDAI",
+     "",
+     "# index none number points score"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 7,
+   "rows": [
+    [
+     "",
+     "CDAI Interpretation"
+    ]
+   ]
+  },
+  {
+   "index": 8,
+   "rows": [
+    [
+     "CDAI",
+     "Remission"
+    ],
+    [
+     "CDAI > 2.8 and",
+     "Low Disease Activity"
+    ],
+    [
+     "CDAI > 10 and",
+     "Moderate Disease Activity"
+    ],
+    [
+     "CDAI > 22:",
+     "High Disease Activity"
+    ]
+   ]
+  },
+  {
+   "index": 9,
+   "rows": [
+    [
+     "CDAI = SJC + TJC + PGA + EGA"
+    ]
+   ]
+  },
+  {
+   "index": 10,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Rheumatoid Arthritis Clinical Disease Activity Index CDAI",
+ "equation": "> CDAI = SJC + TJC + PGA + EGA",
+ "fx_names": [
+  "RheumatoidArthritisCDAI_fx"
+ ],
+ "fx_name": "RheumatoidArthritisCDAI_fx",
+ "fx_body": "{\n\nwith(document.RheumatoidArthritisCDAI_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(PGA_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = PGA_unit.options[PGA_unit.selectedIndex].value.split('|');\nPGA = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(EGA_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = EGA_unit.options[EGA_unit.selectedIndex].value.split('|');\nEGA = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nvar TJC = 0;\nfor (jcount = 0; jcount < 28; jcount++){\nif(TJC_box[jcount].checked) TJC = TJC + 1;\n}\nTJC_param.value = TJC;\nvar SJC = 0;\nfor (jcount = 0; jcount < 28; jcount++){\nif(SJC_box[jcount].checked) SJC = SJC + 1;\n}\nSJC_param.value = SJC;\ndp = decpts.options[decpts.selectedIndex].text;\nCDAI =  SJC + TJC + PGA + EGA;\n\nunit_parts = CDAI_unit.options[CDAI_unit.selectedIndex].value.split('|');\nif (doCalc) CDAI_param.value = fixDP((CDAI - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\nif (doCalc){\nrrclr();\nif (CDAI <= 2.8){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nCDAI Interpretation: <= 2.8 CDAI: Remission';\ncalctxt += '\\n\\nCDAI Interpretation: <= 2.8 CDAI: Remission';\nxmltxt += '\\n<Result_Interpretation>CDAI Interpretation: &lt;= 2.8 CDAI: Remission<\\/Result_Interpretation>\\n';\n}\nif ((CDAI > 2.8) && (CDAI <= 10)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nCDAI Interpretation: > 2.8 and <= 10 CDAI: Low Disease Activity';\ncalctxt += '\\n\\nCDAI Interpretation: > 2.8 and <= 10 CDAI: Low Disease Activity';\nxmltxt += '\\n<Result_Interpretation>CDAI Interpretation: &gt; 2.8 and &lt;= 10 CDAI: Low Disease Activity<\\/Result_Interpretation>\\n';\n}\nif ((CDAI > 10) && (CDAI <= 22)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nCDAI Interpretation: > 10 and <= 22 CDAI: Moderate Disease Activity';\ncalctxt += '\\n\\nCDAI Interpretation: > 10 and <= 22 CDAI: Moderate Disease Activity';\nxmltxt += '\\n<Result_Interpretation>CDAI Interpretation: &gt; 10 and &lt;= 22 CDAI: Moderate Disease Activity<\\/Result_Interpretation>\\n';\n}\nif (CDAI > 22){ document.getElementById('rr1_4').bgColor = '#8ab2be';\ninterptxt = '\\n\\nCDAI Interpretation: > 22 CDAI: High Disease Activity';\ncalctxt += '\\n\\nCDAI Interpretation: > 22 CDAI: High Disease Activity';\nxmltxt += '\\n<Result_Interpretation>CDAI Interpretation: &gt; 22 CDAI: High Disease Activity<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.RheumatoidArthritisCDAI_form){\n\nif (PGA_param.value && isNaN(PGA_param.value)){ clrValue(PGA_param); alertNaN('PGA'); }\nif (PGA_param.value && (PGA < (0 - 0.00001))) {\nPGA = 0;\nclrValue(PGA_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for PGA is 0 #.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (PGA_param.value && PGA > 10) {\nclrValue(PGA_param);\nclrResults();\nPGA = 0;\ndoCalc = false;\n alert(\"The maximum value for PGA is 10 #.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (EGA_param.value && isNaN(EGA_param.value)){ clrValue(EGA_param); alertNaN('EGA'); }\nif (EGA_param.value && (EGA < (0 - 0.00001))) {\nEGA = 0;\nclrValue(EGA_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for EGA is 0 #.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (EGA_param.value && EGA > 10) {\nclrValue(EGA_param);\nclrResults();\nEGA = 0;\ndoCalc = false;\n alert(\"The maximum value for EGA is 10 #.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "file": "PosPredValueData.htm",
+ "stem": "PosPredValueData",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "True_Pos",
+   "label": "True Pos",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": true
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": false
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "False_Pos",
+   "label": "False Pos",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": true
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": false
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Pos_Pred_Value",
+   "label": "Pos Pred Value",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Positive Predictive Value from Raw Data"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "True Pos",
+     "",
+     "# index none number points score"
+    ],
+    [
+     "False Pos",
+     "",
+     "# index none number points score"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Pos Pred Value",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "PosPredValue = 100 * TruePos / (TruePos + FalsePos)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Positive Predictive Value from Raw Data",
+ "equation": "> PosPredValue = 100 * TruePos / (TruePos + FalsePos)",
+ "fx_names": [
+  "PosPredValueData_fx"
+ ],
+ "fx_name": "PosPredValueData_fx",
+ "fx_body": "{\n\nwith(document.PosPredValueData_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(True_Pos_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = True_Pos_unit.options[True_Pos_unit.selectedIndex].value.split('|');\nTrue_Pos = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(False_Pos_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = False_Pos_unit.options[False_Pos_unit.selectedIndex].value.split('|');\nFalse_Pos = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nPos_Pred_Value =  100 * True_Pos / (True_Pos + False_Pos);\n\nunit_parts = Pos_Pred_Value_unit.options[Pos_Pred_Value_unit.selectedIndex].value.split('|');\nif (doCalc) Pos_Pred_Value_param.value = fixDP((Pos_Pred_Value - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.PosPredValueData_form){\n\nif (True_Pos_param.value && isNaN(True_Pos_param.value)){ clrValue(True_Pos_param); alertNaN('True Pos'); }\nif (False_Pos_param.value && isNaN(False_Pos_param.value)){ clrValue(False_Pos_param); alertNaN('False Pos'); }\n\n\n}\n\n}"
+ }
+}

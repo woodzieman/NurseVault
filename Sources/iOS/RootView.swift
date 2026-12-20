@@ -50,6 +50,7 @@ struct RootView: View {
         case labs
         case codeBlue
         case aiAssistant
+        case needHelp
     }
 
     /// Reference tabs the user has visited. Their views are built lazily on
@@ -60,6 +61,10 @@ struct RootView: View {
     /// The last document chosen from universal search. Fallback resolution
     /// for OS versions whose SDK can't map a URI back to a managed object.
     @State private var pendingDoc: VaultDoc?
+    /// A Code Blue algorithm deep-linked from the "I Need Help" tab: switching
+    /// to the Code Blue tab pushes its detail (mirrors the `pendingItem`
+    /// pattern; CodeBlueView clears it via `onInitialAlgorithmOpened`).
+    @State private var pendingCodeBlueAlgorithm: CodeBlueAlgorithm?
     /// A Siri route that arrived while the reference libraries were still
     /// loading; applied when the last library finishes (cold-launch case).
     @State private var pendingRouteRetry: ReferenceRoute?
@@ -97,6 +102,9 @@ struct RootView: View {
         case clinicalCalculators
         /// Grounded AI assistant powered by the bundled MedGemma 2 model.
         case aiAssistant
+        /// Emergency support: scene-assessment wizard + emergency tiles that
+        /// deep-link into the Code Blue algorithms (v5.14.0).
+        case needHelp
     }
 
     /// Wrapper so a section can drive a sheet (`item:` requires Identifiable).
@@ -185,7 +193,8 @@ struct RootView: View {
                 ("merck", .merckManual),
                 ("dsm", .dsmManual),
                 ("labs", .labs),
-                ("codeblue", .codeBlue)
+                ("codeblue", .codeBlue),
+                ("needhelp", .needHelp)
             ]
             Task { @MainActor in
                 try? await Task.sleep(for: .milliseconds(500))
@@ -225,6 +234,7 @@ struct RootView: View {
             case "labs": selection = .labs
             case "codeblue": selection = .codeBlue
             case "clinicalcalculators": selection = .clinicalCalculators
+            case "needhelp": selection = .needHelp
             default: break
             }
     }
@@ -268,7 +278,9 @@ struct RootView: View {
                 UniversalSearchResultsView(
                     searchText: $localSearchText,
                     results: sm.results,
-                    isLoadingLibraries: sm.isLoadingLibraries
+                    isLoadingLibraries: sm.isLoadingLibraries,
+                    scope: sm.scope,
+                    onClearScope: { searchManager?.scope = .all }
                 ) { result in
                     handleSearchResultSelection(result)
                 }
@@ -490,6 +502,9 @@ struct RootView: View {
             Label("Code Blue", systemImage: "cross.vial")
                 .tag(SidebarItem.codeBlue)
 
+            Label("I Need Help", systemImage: "cross.circle")
+                .tag(SidebarItem.needHelp)
+
             Label("AI Assistant", systemImage: "brain.head.profile")
                 .tag(SidebarItem.aiAssistant)
 
@@ -634,14 +649,15 @@ struct RootView: View {
                 // Unresolvable folder name: fall back to a text search.
                 localSearchText = folderName
             }
-        case .search(let query):
+        case .search(let query, let scope):
             // Mirrors typing into the search field: at 2+ characters the
             // results view takes over the detail column (onChange above).
             localSearchText = query
             // An identical query would not fire onChange(of:
             // localSearchText) — drive the manager directly so the route
-            // always runs the search (audit 3rd-pass finding 7).
-            searchManager?.searchText = query
+            // always runs the search (audit 3rd-pass finding 7). The
+            // scoped variant (§A-R1) sets scope + query in one run.
+            searchManager?.apply(query: query, scope: scope)
         case .section(let section):
             selection = sidebarItem(for: section)
         case .calculator:
@@ -655,6 +671,12 @@ struct RootView: View {
         }
     }
 
+    /// Deep-links a Code Blue algorithm from another tab ("I Need Help").
+    private func openAlgorithmInCodeBlue(_ algorithm: CodeBlueAlgorithm) {
+        pendingCodeBlueAlgorithm = algorithm
+        selection = .codeBlue
+    }
+
     private func sidebarItem(for section: ReferenceRouteSection) -> SidebarItem {
         switch section {
         case .drugReference: .drugReference
@@ -665,6 +687,7 @@ struct RootView: View {
         case .labs: .labs
         case .codeBlue: .codeBlue
         case .aiAssistant: .aiAssistant
+        case .needHelp: .needHelp
         }
     }
 
@@ -687,6 +710,8 @@ struct RootView: View {
             return .codeBlue
         case .aiAssistant:
             return .aiAssistant
+        case .needHelp:
+            return .needHelp
         case .all, .section(_), .searchResults, .none:
             return nil
         }
@@ -732,11 +757,16 @@ struct RootView: View {
         case .labs:
             LabsView()
         case .codeBlue:
-            CodeBlueView()
+            CodeBlueView(
+                initialAlgorithm: tab == activeReferenceTab ? pendingCodeBlueAlgorithm : nil,
+                onInitialAlgorithmOpened: { pendingCodeBlueAlgorithm = nil }
+            )
         case .clinicalCalculators:
             ClinicalCalculatorListView()
         case .aiAssistant:
             AIAssistantView()
+        case .needHelp:
+            NeedHelpView(onOpenAlgorithm: openAlgorithmInCodeBlue)
         }
     }
 

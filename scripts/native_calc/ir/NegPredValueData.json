@@ -1,0 +1,177 @@
+{
+ "file": "NegPredValueData.htm",
+ "stem": "NegPredValueData",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "True_Neg",
+   "label": "True Neg",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": true
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": false
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "False_Neg",
+   "label": "False Neg",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": true
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": false
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Neg_Pred_Value",
+   "label": "Neg Pred Value",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Negative Predictive Value from Raw Data"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "True Neg",
+     "",
+     "# index none number points score"
+    ],
+    [
+     "False Neg",
+     "",
+     "# index none number points score"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Neg Pred Value",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "NegPredValue = 100 * TrueNeg / (TrueNeg + FalseNeg)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Negative Predictive Value from Raw Data",
+ "equation": "> NegPredValue = 100 * TrueNeg / (TrueNeg + FalseNeg)",
+ "fx_names": [
+  "NegPredValueData_fx"
+ ],
+ "fx_name": "NegPredValueData_fx",
+ "fx_body": "{\n\nwith(document.NegPredValueData_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(True_Neg_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = True_Neg_unit.options[True_Neg_unit.selectedIndex].value.split('|');\nTrue_Neg = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(False_Neg_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = False_Neg_unit.options[False_Neg_unit.selectedIndex].value.split('|');\nFalse_Neg = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nNeg_Pred_Value =  100 * True_Neg / (True_Neg + False_Neg);\n\nunit_parts = Neg_Pred_Value_unit.options[Neg_Pred_Value_unit.selectedIndex].value.split('|');\nif (doCalc) Neg_Pred_Value_param.value = fixDP((Neg_Pred_Value - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.NegPredValueData_form){\n\nif (True_Neg_param.value && isNaN(True_Neg_param.value)){ clrValue(True_Neg_param); alertNaN('True Neg'); }\nif (False_Neg_param.value && isNaN(False_Neg_param.value)){ clrValue(False_Neg_param); alertNaN('False Neg'); }\n\n\n}\n\n}"
+ }
+}

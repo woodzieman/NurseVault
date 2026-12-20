@@ -1,0 +1,177 @@
+{
+ "file": "Likelihood.htm",
+ "stem": "Likelihood",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Sensitivity",
+   "label": "Sensitivity",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": true
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Specificity",
+   "label": "Specificity",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": true
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "LR_Pos",
+   "label": "LR Pos",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "LR_Neg",
+   "label": "LR Neg",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Likelihood Ratio MultiCalc"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Sensitivity",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Specificity",
+     "",
+     "% fraction ratio"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "LR Pos",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "LR Neg",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "LRPos = Sensitivity / (1-Specificity)"
+    ],
+    [
+     "LRNeg = (1-Sensitivity) / Specificity"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Likelihood Ratio MultiCalc",
+ "equation": "> LRPos = Sensitivity / (1-Specificity) LRNeg = (1-Sensitivity) / Specificity",
+ "fx_names": [
+  "Likelihood_fx"
+ ],
+ "fx_name": "Likelihood_fx",
+ "fx_body": "{\n\nwith(document.Likelihood_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Sensitivity_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Sensitivity_unit.options[Sensitivity_unit.selectedIndex].value.split('|');\nSensitivity = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Specificity_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Specificity_unit.options[Specificity_unit.selectedIndex].value.split('|');\nSpecificity = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nLR_Pos =  Sensitivity / (1-Specificity);\n\nunit_parts = LR_Pos_unit.options[LR_Pos_unit.selectedIndex].value.split('|');\nif (doCalc) LR_Pos_param.value = fixDP((LR_Pos - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nLR_Neg =  (1-Sensitivity) / Specificity;\n\nunit_parts = LR_Neg_unit.options[LR_Neg_unit.selectedIndex].value.split('|');\nif (doCalc) LR_Neg_param.value = fixDP((LR_Neg - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.Likelihood_form){\n\nif (Sensitivity_param.value && isNaN(Sensitivity_param.value)){ clrValue(Sensitivity_param); alertNaN('Sensitivity'); }\nif (Sensitivity_param.value && (Sensitivity < (0 - 0.00001))) {\nSensitivity = 0;\nclrValue(Sensitivity_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Sensitivity is 0 fraction.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Sensitivity_param.value && Sensitivity > 1) {\nclrValue(Sensitivity_param);\nclrResults();\nSensitivity = 0;\ndoCalc = false;\n alert(\"The maximum value for Sensitivity is 1 fraction.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Specificity_param.value && isNaN(Specificity_param.value)){ clrValue(Specificity_param); alertNaN('Specificity'); }\nif (Specificity_param.value && (Specificity < (0 - 0.00001))) {\nSpecificity = 0;\nclrValue(Specificity_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Specificity is 0 fraction.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Specificity_param.value && Specificity > 1) {\nclrValue(Specificity_param);\nclrResults();\nSpecificity = 0;\ndoCalc = false;\n alert(\"The maximum value for Specificity is 1 fraction.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

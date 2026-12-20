@@ -1,0 +1,202 @@
+{
+ "file": "PaO2_FIO2Ratio.htm",
+ "stem": "PaO2_FIO2Ratio",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "p_aO2",
+   "label": "p aO2",
+   "unit_options": [
+    {
+     "value": "0.00750063755419211|0|Pascal",
+     "label": "Pascal",
+     "selected": false
+    },
+    {
+     "value": "760.002100178515|0|atm",
+     "label": "atm",
+     "selected": false
+    },
+    {
+     "value": "750.063755419211|0|bar",
+     "label": "bar",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|cmH2O",
+     "label": "cmH2O",
+     "selected": false
+    },
+    {
+     "value": "10|0|cmHg",
+     "label": "cmHg",
+     "selected": false
+    },
+    {
+     "value": "22.4199156928339|0|ftH2O",
+     "label": "ftH2O",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|gm/sqcm",
+     "label": "gm/sqcm",
+     "selected": false
+    },
+    {
+     "value": "1.86832630773616|0|inH2O",
+     "label": "inH2O",
+     "selected": false
+    },
+    {
+     "value": "25.4000840071406|0|inHg",
+     "label": "inHg",
+     "selected": false
+    },
+    {
+     "value": "7.50063755419211|0|kPa",
+     "label": "kPa",
+     "selected": false
+    },
+    {
+     "value": "0.750063755419211|0|mbar",
+     "label": "mbar",
+     "selected": false
+    },
+    {
+     "value": "1|0|mmHg",
+     "label": "mmHg",
+     "selected": true
+    },
+    {
+     "value": "51.7150957831416|0|psi",
+     "label": "psi",
+     "selected": false
+    },
+    {
+     "value": "1|0|torr",
+     "label": "torr",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "FIO2",
+   "label": "FIO2",
+   "unit_options": [
+    {
+     "value": "0.01|0|%O2",
+     "label": "%O2",
+     "selected": false
+    },
+    {
+     "value": "1|0|fractionO2",
+     "label": "fractionO2",
+     "selected": true
+    },
+    {
+     "value": "0.03|0.21|litresO2",
+     "label": "litresO2",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "p_aO2_FIO2_Ratio",
+   "label": "p aO2 FIO2 Ratio",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "paO2 / FIO2 Ratio (for MODS Calculation)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "p aO2",
+     "",
+     "Pascal atm bar cmH2O cmHg ftH2O gm/sqcm inH2O inHg kPa mbar mmHg psi torr"
+    ],
+    [
+     "FIO2",
+     "",
+     "%O2 fractionO2 litresO2"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "p aO2 FIO2 Ratio",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "paO2FIO2Ratio = paO2 / FIO2"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "paO2 / FIO2 Ratio (for MODS Calculation)",
+ "equation": "> paO2FIO2Ratio = paO2 / FIO2",
+ "fx_names": [
+  "PaO2_FIO2Ratio_fx"
+ ],
+ "fx_name": "PaO2_FIO2Ratio_fx",
+ "fx_body": "{\n\nwith(document.PaO2_FIO2Ratio_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(p_aO2_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = p_aO2_unit.options[p_aO2_unit.selectedIndex].value.split('|');\np_aO2 = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(FIO2_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = FIO2_unit.options[FIO2_unit.selectedIndex].value.split('|');\nFIO2 = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\np_aO2_FIO2_Ratio =  p_aO2 / FIO2;\n\nunit_parts = p_aO2_FIO2_Ratio_unit.options[p_aO2_FIO2_Ratio_unit.selectedIndex].value.split('|');\nif (doCalc) p_aO2_FIO2_Ratio_param.value = fixDP((p_aO2_FIO2_Ratio - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.PaO2_FIO2Ratio_form){\n\nif (p_aO2_param.value && isNaN(p_aO2_param.value)){ clrValue(p_aO2_param); alertNaN('p aO2'); }\nif (FIO2_param.value && isNaN(FIO2_param.value)){ clrValue(FIO2_param); alertNaN('FIO2'); }\nif (FIO2_param.value && (FIO2 < (0 - 0.00001))) {\nFIO2 = 0;\nclrValue(FIO2_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for FIO2 is 0 fractionO2.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (FIO2_param.value && FIO2 > 1) {\nclrValue(FIO2_param);\nclrResults();\nFIO2 = 0;\ndoCalc = false;\n alert(\"The maximum value for FIO2 is 1 fractionO2.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

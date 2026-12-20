@@ -1,0 +1,276 @@
+{
+ "file": "QSOFA.htm",
+ "stem": "QSOFA",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Glasgow_Coma_Score",
+   "label": "Glasgow Coma Score",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": false
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": true
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Systolic_BP",
+   "label": "Systolic BP",
+   "unit_options": [
+    {
+     "value": "0.00750063755419211|0|Pascal",
+     "label": "Pascal",
+     "selected": false
+    },
+    {
+     "value": "760.002100178515|0|atm",
+     "label": "atm",
+     "selected": false
+    },
+    {
+     "value": "750.063755419211|0|bar",
+     "label": "bar",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|cmH2O",
+     "label": "cmH2O",
+     "selected": false
+    },
+    {
+     "value": "10|0|cmHg",
+     "label": "cmHg",
+     "selected": false
+    },
+    {
+     "value": "22.4199156928339|0|ftH2O",
+     "label": "ftH2O",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|gm/sqcm",
+     "label": "gm/sqcm",
+     "selected": false
+    },
+    {
+     "value": "1.86832630773616|0|inH2O",
+     "label": "inH2O",
+     "selected": false
+    },
+    {
+     "value": "25.4000840071406|0|inHg",
+     "label": "inHg",
+     "selected": false
+    },
+    {
+     "value": "7.50063755419211|0|kPa",
+     "label": "kPa",
+     "selected": false
+    },
+    {
+     "value": "0.750063755419211|0|mbar",
+     "label": "mbar",
+     "selected": false
+    },
+    {
+     "value": "1|0|mmHg",
+     "label": "mmHg",
+     "selected": true
+    },
+    {
+     "value": "51.7150957831416|0|psi",
+     "label": "psi",
+     "selected": false
+    },
+    {
+     "value": "1|0|torr",
+     "label": "torr",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Respiratory_Rate",
+   "label": "Respiratory Rate",
+   "unit_options": [
+    {
+     "value": "1|0|breaths/min",
+     "label": "breaths/min",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "qSOFA_Score",
+   "label": "qSOFA Score",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": false
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": true
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Sequential Organ Failure Assessment (Quick): qSOFA Score"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Glasgow Coma Score",
+     "",
+     "# index none number points score"
+    ],
+    [
+     "Systolic BP",
+     "",
+     "Pascal atm bar cmH2O cmHg ftH2O gm/sqcm inH2O inHg kPa mbar mmHg psi torr"
+    ],
+    [
+     "Respiratory Rate",
+     "",
+     "breaths/min"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "qSOFA Score",
+     "",
+     "# index none number points score"
+    ],
+    [
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "",
+     "qSOFA Interpretation"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "2 to 3 points:",
+     "High risk"
+    ],
+    [
+     "0 to 1 point:",
+     "Not high risk"
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "rows": [
+    [
+     "qSOFAScore = gcsp + rrp + sysbpp"
+    ]
+   ]
+  },
+  {
+   "index": 6,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Sequential Organ Failure Assessment (Quick): qSOFA Score",
+ "equation": "> qSOFAScore = gcsp + rrp + sysbpp",
+ "fx_names": [
+  "QSOFA_fx"
+ ],
+ "fx_name": "QSOFA_fx",
+ "fx_body": "{\n\nwith(document.QSOFA_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Glasgow_Coma_Score_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Glasgow_Coma_Score_unit.options[Glasgow_Coma_Score_unit.selectedIndex].value.split('|');\nGlasgow_Coma_Score = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Systolic_BP_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Systolic_BP_unit.options[Systolic_BP_unit.selectedIndex].value.split('|');\nSystolic_BP = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Respiratory_Rate_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Respiratory_Rate_unit.options[Respiratory_Rate_unit.selectedIndex].value.split('|');\nRespiratory_Rate = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = 0;\nvar gcs_p = 0; var rr_p = 0; var sysbp_p = 0;\nif (Glasgow_Coma_Score < 15) gcs_p = 1;\nelse gcs_p = 0;\nif (Respiratory_Rate >= 22) rr_p = 1;\nelse rr_p = 0;\nif (Systolic_BP <= 100) sysbp_p = 1;\nqSOFA_Score =   gcs_p + rr_p + sysbp_p;\n\nunit_parts = qSOFA_Score_unit.options[qSOFA_Score_unit.selectedIndex].value.split('|');\nif (doCalc) qSOFA_Score_param.value = fixDP((qSOFA_Score - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\nif (doCalc){\nrrclr();\nif ((qSOFA_Score >= 2) && (qSOFA_Score <= 3)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nqSOFA Interpretation: 2 to 3 points: High risk';\ncalctxt += '\\n\\nqSOFA Interpretation: 2 to 3 points: High risk';\nxmltxt += '\\n<Result_Interpretation>qSOFA Interpretation: 2 to 3 points: High risk<\\/Result_Interpretation>\\n';\n}\nif ((qSOFA_Score >= 0) && (qSOFA_Score <= 1)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nqSOFA Interpretation: 0 to 1 point: Not high risk';\ncalctxt += '\\n\\nqSOFA Interpretation: 0 to 1 point: Not high risk';\nxmltxt += '\\n<Result_Interpretation>qSOFA Interpretation: 0 to 1 point: Not high risk<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.QSOFA_form){\n\nif (Glasgow_Coma_Score_param.value && isNaN(Glasgow_Coma_Score_param.value)){ clrValue(Glasgow_Coma_Score_param); alertNaN('Glasgow Coma Score'); }\nif (Glasgow_Coma_Score_param.value && (Glasgow_Coma_Score < (1 - 0.00001))) {\nGlasgow_Coma_Score = 0;\nclrValue(Glasgow_Coma_Score_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Glasgow Coma Score is 1 points.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Glasgow_Coma_Score_param.value && Glasgow_Coma_Score > 15) {\nclrValue(Glasgow_Coma_Score_param);\nclrResults();\nGlasgow_Coma_Score = 0;\ndoCalc = false;\n alert(\"The maximum value for Glasgow Coma Score is 15 points.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Systolic_BP_param.value && isNaN(Systolic_BP_param.value)){ clrValue(Systolic_BP_param); alertNaN('Systolic BP'); }\nif (Respiratory_Rate_param.value && isNaN(Respiratory_Rate_param.value)){ clrValue(Respiratory_Rate_param); alertNaN('Respiratory Rate'); }\n\n\n}\n\n}"
+ }
+}

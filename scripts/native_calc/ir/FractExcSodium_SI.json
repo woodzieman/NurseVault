@@ -1,0 +1,181 @@
+{
+ "file": "FractExcSodium_SI.htm",
+ "stem": "FractExcSodium_SI",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Urine_Na",
+   "label": "Urine Na",
+   "unit_options": [
+    {
+     "value": "0.001|0|mcmol/L",
+     "label": "mcmol/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|mmol/L",
+     "label": "mmol/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Serum_Na",
+   "label": "Serum Na",
+   "unit_options": [
+    {
+     "value": "0.001|0|mcmol/L",
+     "label": "mcmol/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|mmol/L",
+     "label": "mmol/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Urine_Cr",
+   "label": "Urine Cr",
+   "unit_options": [
+    {
+     "value": "1|0|mcmol/L",
+     "label": "mcmol/L",
+     "selected": true
+    },
+    {
+     "value": "1000|0|mmol/L",
+     "label": "mmol/L",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Serum_Cr",
+   "label": "Serum Cr",
+   "unit_options": [
+    {
+     "value": "1|0|mcmol/L",
+     "label": "mcmol/L",
+     "selected": true
+    },
+    {
+     "value": "1000|0|mmol/L",
+     "label": "mmol/L",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "FENa",
+   "label": "FENa",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Fractional Excretion of Sodium (SI units)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Urine Na",
+     "",
+     "mcmol/L mmol/L"
+    ],
+    [
+     "Serum Na",
+     "",
+     "mcmol/L mmol/L"
+    ],
+    [
+     "Urine Cr",
+     "",
+     "mcmol/L mmol/L"
+    ],
+    [
+     "Serum Cr",
+     "",
+     "mcmol/L mmol/L"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "FENa",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "FENa = (UrineNa / SerumNa) / (UrineCr / SerumCr) * 100"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Fractional Excretion of Sodium (SI units)",
+ "equation": "> FENa = (UrineNa / SerumNa) / (UrineCr / SerumCr) * 100",
+ "fx_names": [
+  "FractExcSodium_SI_fx"
+ ],
+ "fx_name": "FractExcSodium_SI_fx",
+ "fx_body": "{\n\nwith(document.FractExcSodium_SI_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Urine_Na_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Urine_Na_unit.options[Urine_Na_unit.selectedIndex].value.split('|');\nUrine_Na = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Serum_Na_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Serum_Na_unit.options[Serum_Na_unit.selectedIndex].value.split('|');\nSerum_Na = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Urine_Cr_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Urine_Cr_unit.options[Urine_Cr_unit.selectedIndex].value.split('|');\nUrine_Cr = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Serum_Cr_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Serum_Cr_unit.options[Serum_Cr_unit.selectedIndex].value.split('|');\nSerum_Cr = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nFENa =  (Urine_Na / Serum_Na) / (Urine_Cr / Serum_Cr) * 100;\n\nunit_parts = FENa_unit.options[FENa_unit.selectedIndex].value.split('|');\nif (doCalc) FENa_param.value = fixDP((FENa - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.FractExcSodium_SI_form){\n\nif (Urine_Na_param.value && isNaN(Urine_Na_param.value)){ clrValue(Urine_Na_param); alertNaN('Urine Na'); }\nif (Serum_Na_param.value && isNaN(Serum_Na_param.value)){ clrValue(Serum_Na_param); alertNaN('Serum Na'); }\nif (Urine_Cr_param.value && isNaN(Urine_Cr_param.value)){ clrValue(Urine_Cr_param); alertNaN('Urine Cr'); }\nif (Serum_Cr_param.value && isNaN(Serum_Cr_param.value)){ clrValue(Serum_Cr_param); alertNaN('Serum Cr'); }\n\n\n}\n\n}"
+ }
+}

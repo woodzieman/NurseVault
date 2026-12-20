@@ -1,0 +1,847 @@
+{
+ "file": "RheumatoidArthritisDAS28.htm",
+ "stem": "RheumatoidArthritisDAS28",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "ESR",
+   "label": "ESR",
+   "unit_options": [
+    {
+     "value": "1|0|mm/hr",
+     "label": "mm/hr",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "GH",
+   "label": "GH",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": true
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": false
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "TJC",
+   "label": "GH",
+   "unit_options": []
+  },
+  {
+   "kind": "number",
+   "id": "SJC",
+   "label": "GH",
+   "unit_options": []
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "GH"
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "DAS_28",
+   "label": "DAS 28",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": false
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": false
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_4"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Rheumatoid Arthritis Disease Activity Score DAS-28"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "ESR",
+     "",
+     "mm/hr"
+    ],
+    [
+     "GH",
+     "",
+     "# index none number points score"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "Tender Joint Count"
+    ],
+    [
+     "",
+     "Shoulder"
+    ],
+    [
+     ""
+    ],
+    [
+     "",
+     "Elbow"
+    ],
+    [
+     ""
+    ],
+    [
+     "",
+     "Wrist"
+    ],
+    [
+     ""
+    ],
+    [
+     "",
+     "Right hand"
+    ],
+    [
+     "",
+     "MCP 1-5 IP 1, PIP 2-5"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "",
+     "Knee"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Shoulder",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "Elbow",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "Wrist",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "Left hand",
+     ""
+    ],
+    [
+     "MCP 1-5 IP 1, PIP 2-5",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "Knee",
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Swollen Joint Count"
+    ],
+    [
+     "",
+     "Shoulder"
+    ],
+    [
+     ""
+    ],
+    [
+     "",
+     "Elbow"
+    ],
+    [
+     ""
+    ],
+    [
+     "",
+     "Wrist"
+    ],
+    [
+     ""
+    ],
+    [
+     "",
+     "Right hand"
+    ],
+    [
+     "",
+     "MCP 1-5 IP 1, PIP 2-5"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "",
+     "Knee"
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "rows": [
+    [
+     "Shoulder",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "Elbow",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "Wrist",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "Left hand",
+     ""
+    ],
+    [
+     "MCP 1-5 IP 1, PIP 2-5",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "Knee",
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 6,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "DAS 28",
+     "",
+     "# index none number points score"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 7,
+   "rows": [
+    [
+     "",
+     "DAS 28 Interpretation"
+    ]
+   ]
+  },
+  {
+   "index": 8,
+   "rows": [
+    [
+     "DAS28",
+     "Remission"
+    ],
+    [
+     "DAS28 >= 2.6 and",
+     "Low Disease Activity"
+    ],
+    [
+     "DAS28 > 3.2 and",
+     "Moderate Disease Activity"
+    ],
+    [
+     "DAS28 > 5.1:",
+     "High Disease Activity"
+    ]
+   ]
+  },
+  {
+   "index": 9,
+   "rows": [
+    [
+     "DAS28 = ( 0.56 * sqr(TJC)) + (0.28 * sqr(SJC)) + ( 0.7 * ln(ESR)) + (0.014 * GH)"
+    ]
+   ]
+  },
+  {
+   "index": 10,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Rheumatoid Arthritis Disease Activity Score DAS-28",
+ "equation": "> DAS28 = ( 0.56 * sqr(TJC)) + (0.28 * sqr(SJC)) + ( 0.7 * ln(ESR)) + (0.014 * GH)",
+ "fx_names": [
+  "RheumatoidArthritisDAS28_fx"
+ ],
+ "fx_name": "RheumatoidArthritisDAS28_fx",
+ "fx_body": "{\n\nwith(document.RheumatoidArthritisDAS28_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(ESR_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = ESR_unit.options[ESR_unit.selectedIndex].value.split('|');\nESR = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(GH_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = GH_unit.options[GH_unit.selectedIndex].value.split('|');\nGH = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nvar TJC = 0;\nfor (jcount = 0; jcount < 28; jcount++){\nif(TJC_box[jcount].checked) TJC = TJC + 1;\n}\nTJC_param.value = TJC;\nvar SJC = 0;\nfor (jcount = 0; jcount < 28; jcount++){\nif(SJC_box[jcount].checked) SJC = SJC + 1;\n}\nSJC_param.value = SJC;\ndp = decpts.options[decpts.selectedIndex].text;\nDAS_28 =  ( 0.56 * sqr(TJC)) + (0.28 * sqr(SJC)) + ( 0.7 * ln(ESR)) + (0.014 * GH);\n\nunit_parts = DAS_28_unit.options[DAS_28_unit.selectedIndex].value.split('|');\nif (doCalc) DAS_28_param.value = fixDP((DAS_28 - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\nif (doCalc){\nrrclr();\nif (DAS_28 < 2.6){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nDAS 28 Interpretation: < 2.6 DAS28: Remission';\ncalctxt += '\\n\\nDAS 28 Interpretation: < 2.6 DAS28: Remission';\nxmltxt += '\\n<Result_Interpretation>DAS 28 Interpretation: &lt; 2.6 DAS28: Remission<\\/Result_Interpretation>\\n';\n}\nif ((DAS_28 >= 2.6) && (DAS_28 <= 3.2)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nDAS 28 Interpretation: >= 2.6 and <= 3.2 DAS28: Low Disease Activity';\ncalctxt += '\\n\\nDAS 28 Interpretation: >= 2.6 and <= 3.2 DAS28: Low Disease Activity';\nxmltxt += '\\n<Result_Interpretation>DAS 28 Interpretation: &gt;= 2.6 and &lt;= 3.2 DAS28: Low Disease Activity<\\/Result_Interpretation>\\n';\n}\nif ((DAS_28 > 3.2) && (DAS_28 <= 5.1)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nDAS 28 Interpretation: > 3.2 and <= 5.1 DAS28: Moderate Disease Activity';\ncalctxt += '\\n\\nDAS 28 Interpretation: > 3.2 and <= 5.1 DAS28: Moderate Disease Activity';\nxmltxt += '\\n<Result_Interpretation>DAS 28 Interpretation: &gt; 3.2 and &lt;= 5.1 DAS28: Moderate Disease Activity<\\/Result_Interpretation>\\n';\n}\nif (DAS_28 > 5.1){ document.getElementById('rr1_4').bgColor = '#8ab2be';\ninterptxt = '\\n\\nDAS 28 Interpretation: > 5.1 DAS28: High Disease Activity';\ncalctxt += '\\n\\nDAS 28 Interpretation: > 5.1 DAS28: High Disease Activity';\nxmltxt += '\\n<Result_Interpretation>DAS 28 Interpretation: &gt; 5.1 DAS28: High Disease Activity<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.RheumatoidArthritisDAS28_form){\n\nif (ESR_param.value && isNaN(ESR_param.value)){ clrValue(ESR_param); alertNaN('ESR'); }\nif (ESR_param.value && (ESR < (1 - 0.00001))) {\nESR = 0;\nclrValue(ESR_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for ESR is 1 mm/hr.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (ESR_param.value && ESR > 200) {\nclrValue(ESR_param);\nclrResults();\nESR = 0;\ndoCalc = false;\n alert(\"The maximum value for ESR is 200 mm/hr.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (GH_param.value && isNaN(GH_param.value)){ clrValue(GH_param); alertNaN('GH'); }\nif (GH_param.value && (GH < (0 - 0.00001))) {\nGH = 0;\nclrValue(GH_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for GH is 0 #.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (GH_param.value && GH > 100) {\nclrValue(GH_param);\nclrResults();\nGH = 0;\ndoCalc = false;\n alert(\"The maximum value for GH is 100 #.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

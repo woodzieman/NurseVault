@@ -1,0 +1,115 @@
+{
+ "file": "LeanBodyWgtM.htm",
+ "stem": "LeanBodyWgtM",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Height",
+   "label": "Height",
+   "unit_options": [
+    {
+     "value": "1|0|cm",
+     "label": "cm",
+     "selected": true
+    },
+    {
+     "value": "2.54|0|in",
+     "label": "in",
+     "selected": false
+    },
+    {
+     "value": "100|0|m",
+     "label": "m",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "LBW",
+   "label": "LBW",
+   "unit_options": [
+    {
+     "value": "1|0|kg",
+     "label": "kg",
+     "selected": true
+    },
+    {
+     "value": "0.45359237|0|lb",
+     "label": "lb",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Lean Body Weight (Male)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Height",
+     "",
+     "cm in m"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "LBW",
+     "",
+     "kg lb"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "LBW[kg] = (0.73 * Height[cm]) - 59.42"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Lean Body Weight (Male)",
+ "equation": "> LBW[kg] = (0.73 * Height[cm]) - 59.42",
+ "fx_names": [
+  "LeanBodyWgtM_fx"
+ ],
+ "fx_name": "LeanBodyWgtM_fx",
+ "fx_body": "{\n\nwith(document.LeanBodyWgtM_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Height_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Height_unit.options[Height_unit.selectedIndex].value.split('|');\nHeight = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nLBW =  (0.73 * Height) - 59.42;\n\nunit_parts = LBW_unit.options[LBW_unit.selectedIndex].value.split('|');\nif (doCalc) LBW_param.value = fixDP((LBW - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.LeanBodyWgtM_form){\n\nif (Height_param.value && isNaN(Height_param.value)){ clrValue(Height_param); alertNaN('Height'); }\n\n\n}\n\n}"
+ }
+}

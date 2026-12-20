@@ -1,0 +1,188 @@
+{
+ "file": "BodyMassIndex.htm",
+ "stem": "BodyMassIndex",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Height",
+   "label": "Height",
+   "unit_options": [
+    {
+     "value": "0.393700787401575|0|cm",
+     "label": "cm",
+     "selected": false
+    },
+    {
+     "value": "1|0|in",
+     "label": "in",
+     "selected": true
+    },
+    {
+     "value": "39.3700787401575|0|m",
+     "label": "m",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Weight",
+   "label": "Weight",
+   "unit_options": [
+    {
+     "value": "2.20462262184878|0|kg",
+     "label": "kg",
+     "selected": false
+    },
+    {
+     "value": "1|0|lb",
+     "label": "lb",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "BMI",
+   "label": "BMI",
+   "unit_options": []
+  },
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_4"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_5"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_6"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Body Mass Index (Quetelet's index)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Height",
+     "",
+     "cm in m"
+    ],
+    [
+     "Weight",
+     "",
+     "kg lb"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "BMI",
+     "",
+     "kg/m 2"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "",
+     "Body Mass Index Interpretation"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "BMI",
+     "Below normal weight"
+    ],
+    [
+     "BMI >= 18.5 and",
+     "Normal weight"
+    ],
+    [
+     "BMI >= 25 and",
+     "Overweight"
+    ],
+    [
+     "BMI >= 30 and",
+     "Class I Obesity"
+    ],
+    [
+     "BMI >= 35 and",
+     "Class II Obesity"
+    ],
+    [
+     "BMI >= 40:",
+     "Class III Obesity"
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "rows": [
+    [
+     "BMI = (Weight/2.205) / (Height/39.37) 2"
+    ]
+   ]
+  },
+  {
+   "index": 6,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Body Mass Index (Quetelet's index)",
+ "equation": "> BMI = (Weight/2.205) / (Height/39.37) 2",
+ "fx_names": [
+  "BodyMassIndex_fx"
+ ],
+ "fx_name": "BodyMassIndex_fx",
+ "fx_body": "{\n\nwith(document.BodyMassIndex_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Height_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Height_unit.options[Height_unit.selectedIndex].value.split('|');\nHeight = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Weight_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Weight_unit.options[Weight_unit.selectedIndex].value.split('|');\nWeight = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nBMI =  (Weight/2.205) / power((Height/39.37), 2);\n\nif (doCalc) BMI_param.value = fixDP(BMI, dp);\n\n\n\n\nif (doCalc){\nrrclr();\nif (BMI < 18.5){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nBody Mass Index Interpretation: < 18.5 BMI: Below normal weight';\ncalctxt += '\\n\\nBody Mass Index Interpretation: < 18.5 BMI: Below normal weight';\nxmltxt += '\\n<Result_Interpretation>Body Mass Index Interpretation: &lt; 18.5 BMI: Below normal weight<\\/Result_Interpretation>\\n';\n}\nif ((BMI >= 18.5) && (BMI < 25)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nBody Mass Index Interpretation: >= 18.5 and < 25 BMI: Normal weight';\ncalctxt += '\\n\\nBody Mass Index Interpretation: >= 18.5 and < 25 BMI: Normal weight';\nxmltxt += '\\n<Result_Interpretation>Body Mass Index Interpretation: &gt;= 18.5 and &lt; 25 BMI: Normal weight<\\/Result_Interpretation>\\n';\n}\nif ((BMI >= 25) && (BMI < 30)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nBody Mass Index Interpretation: >= 25 and < 30 BMI: Overweight';\ncalctxt += '\\n\\nBody Mass Index Interpretation: >= 25 and < 30 BMI: Overweight';\nxmltxt += '\\n<Result_Interpretation>Body Mass Index Interpretation: &gt;= 25 and &lt; 30 BMI: Overweight<\\/Result_Interpretation>\\n';\n}\nif ((BMI >= 30) && (BMI < 35)){ document.getElementById('rr1_4').bgColor = '#8ab2be';\ninterptxt = '\\n\\nBody Mass Index Interpretation: >= 30 and < 35 BMI:  Class I Obesity';\ncalctxt += '\\n\\nBody Mass Index Interpretation: >= 30 and < 35 BMI:  Class I Obesity';\nxmltxt += '\\n<Result_Interpretation>Body Mass Index Interpretation: &gt;= 30 and &lt; 35 BMI:  Class I Obesity<\\/Result_Interpretation>\\n';\n}\nif ((BMI >= 35) && (BMI < 40)){ document.getElementById('rr1_5').bgColor = '#8ab2be';\ninterptxt = '\\n\\nBody Mass Index Interpretation: >= 35 and < 40 BMI: Class II Obesity';\ncalctxt += '\\n\\nBody Mass Index Interpretation: >= 35 and < 40 BMI: Class II Obesity';\nxmltxt += '\\n<Result_Interpretation>Body Mass Index Interpretation: &gt;= 35 and &lt; 40 BMI: Class II Obesity<\\/Result_Interpretation>\\n';\n}\nif (BMI >= 40){ document.getElementById('rr1_6').bgColor = '#8ab2be';\ninterptxt = '\\n\\nBody Mass Index Interpretation: >= 40 BMI: Class III Obesity';\ncalctxt += '\\n\\nBody Mass Index Interpretation: >= 40 BMI: Class III Obesity';\nxmltxt += '\\n<Result_Interpretation>Body Mass Index Interpretation: &gt;= 40 BMI: Class III Obesity<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.BodyMassIndex_form){\n\nif (Height_param.value && isNaN(Height_param.value)){ clrValue(Height_param); alertNaN('Height'); }\nif (Weight_param.value && isNaN(Weight_param.value)){ clrValue(Weight_param); alertNaN('Weight'); }\n\n\n}\n\n}"
+ }
+}

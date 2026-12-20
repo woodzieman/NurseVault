@@ -1,0 +1,131 @@
+{
+ "file": "SodiumHyperglycemiaKatz.htm",
+ "stem": "SodiumHyperglycemiaKatz",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Measured_Sodium",
+   "label": "Measured Sodium",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L_Na",
+     "label": "mEq/L",
+     "selected": true
+    },
+    {
+     "value": "1|0|mmol/L_Na",
+     "label": "mmol/L",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Glucose",
+   "label": "Glucose",
+   "unit_options": [
+    {
+     "value": "1|0|mg/dL_Glu",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "18.018018018018|0|mmol/L_Glu",
+     "label": "mmol/L",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Corrected_Sodium",
+   "label": "Corrected Sodium",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L_Na",
+     "label": "mEq/L",
+     "selected": true
+    },
+    {
+     "value": "1|0|mmol/L_Na",
+     "label": "mmol/L",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "Sodium Correction in Hyperglycemia (Katz 1973)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Measured Sodium",
+     "",
+     "mEq/L mmol/L"
+    ],
+    [
+     "Glucose",
+     "",
+     "mg/dL mmol/L"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Corrected Sodium",
+     "",
+     "mEq/L mmol/L"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "CorrectedSodium = MeasuredSodium + 0.016 * (Glucose - 100)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. EBMcalc is NOT a medical device. EBMcalc NEVER stores cookies or other persistent data in user's browsers. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2025 EBMcalc, LLC [Build 278771 v25.4]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Sodium Correction in Hyperglycemia (Katz 1973)",
+ "equation": "> CorrectedSodium = MeasuredSodium + 0.016 * (Glucose - 100)",
+ "fx_names": [
+  "SodiumHyperglycemiaKatz_fx"
+ ],
+ "fx_name": "SodiumHyperglycemiaKatz_fx",
+ "fx_body": "{\n\nwith(document.SodiumHyperglycemiaKatz_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Measured_Sodium_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Measured_Sodium_unit.options[Measured_Sodium_unit.selectedIndex].value.split('|');\nMeasured_Sodium = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Glucose_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Glucose_unit.options[Glucose_unit.selectedIndex].value.split('|');\nGlucose = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nCorrected_Sodium =  Measured_Sodium + 0.016 * (Glucose - 100);\n\nunit_parts = Corrected_Sodium_unit.options[Corrected_Sodium_unit.selectedIndex].value.split('|');\nif (doCalc) Corrected_Sodium_param.value = fixDP((Corrected_Sodium - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\nif (doCalc) document.getElementById('inputchk').innerHTML = '';\nelse document.getElementById('inputchk').innerHTML = inputchktxt;\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.SodiumHyperglycemiaKatz_form){\n\nif (Measured_Sodium_param.value && isNaN(Measured_Sodium_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Measured_Sodium_param); }\nif (Glucose_param.value && isNaN(Glucose_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Glucose_param); }\n\n\n}\n\n}"
+ }
+}

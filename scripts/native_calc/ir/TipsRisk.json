@@ -1,0 +1,366 @@
+{
+ "file": "TipsRisk.htm",
+ "stem": "TipsRisk",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Creat",
+   "label": "Creat",
+   "unit_options": [
+    {
+     "value": "1000|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "0.0001|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Bili",
+   "label": "Bili",
+   "unit_options": [
+    {
+     "value": "1000|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "0.0001|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "INR",
+   "label": "INR",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Cause_radio",
+   "id": "Cause",
+   "label": "Cause",
+   "options": [
+    {
+     "value": "Alcoholic or Cholestatic",
+     "score": "0",
+     "label": "Alcoholic or Cholestatic"
+    },
+    {
+     "value": "Viral or other liver disese",
+     "score": "1",
+     "label": "Viral or other liver disese"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Days_radio",
+   "id": "Days",
+   "label": "Days",
+   "options": [
+    {
+     "value": "1",
+     "score": "0.990",
+     "label": "1"
+    },
+    {
+     "value": "7",
+     "score": "0.966",
+     "label": "7"
+    },
+    {
+     "value": "30",
+     "score": "0.860",
+     "label": "30"
+    },
+    {
+     "value": "90",
+     "score": "0.707",
+     "label": "90"
+    },
+    {
+     "value": "183",
+     "score": "0.621",
+     "label": "183"
+    },
+    {
+     "value": "365",
+     "score": "0.551",
+     "label": "365"
+    },
+    {
+     "value": "730",
+     "score": "0.428",
+     "label": "730"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Risk_Score",
+   "label": "Risk Score",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": false
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": false
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Survival",
+   "label": "Survival",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "TIPS Risk predictor / Survival predictor (Transjugular Intrahepatic Portosystemic Shunt)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Creat",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ],
+    [
+     "Bili",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ],
+    [
+     "INR",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Cause",
+     "Alcoholic or Cholestatic (0)"
+    ],
+    [
+     "",
+     "Viral or other liver disese (1)"
+    ],
+    [
+     "Days",
+     "1 (0.990)"
+    ],
+    [
+     "",
+     "7 (0.966)"
+    ],
+    [
+     "",
+     "30 (0.860)"
+    ],
+    [
+     "",
+     "90 (0.707)"
+    ],
+    [
+     "",
+     "183 (0.621)"
+    ],
+    [
+     "",
+     "365 (0.551)"
+    ],
+    [
+     "",
+     "730 (0.428)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Risk Score",
+     "",
+     "# index none number points score"
+    ],
+    [
+     "Survival",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "RiskScore = (0.957 * ln(Creat)) + (0.378 * ln(Bili)) + (1.12 * ln(INR)) + (0.643 * Cause)"
+    ],
+    [
+     "Survival = Days e (RiskScore-1.127)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "TIPS Risk predictor / Survival predictor (Transjugular Intrahepatic Portosystemic Shunt)",
+ "equation": "> RiskScore = (0.957 * ln(Creat)) + (0.378 * ln(Bili)) + (1.12 * ln(INR)) + (0.643 * Cause) Survival = Days e (RiskScore-1.127)",
+ "fx_names": [
+  "TipsRisk_fx"
+ ],
+ "fx_name": "TipsRisk_fx",
+ "fx_body": "{\n\nwith(document.TipsRisk_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Creat_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Creat_unit.options[Creat_unit.selectedIndex].value.split('|');\nCreat = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Bili_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Bili_unit.options[Bili_unit.selectedIndex].value.split('|');\nBili = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(INR_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = INR_unit.options[INR_unit.selectedIndex].value.split('|');\nINR = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nrbchk = false;\nif (Cause_radio[0].checked){ rbchk = true; Cause = 0;  }\nif (Cause_radio[1].checked){ rbchk = true; Cause = 1;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (Days_radio[0].checked){ rbchk = true; Days = 0.990;  }\nif (Days_radio[1].checked){ rbchk = true; Days = 0.966;  }\nif (Days_radio[2].checked){ rbchk = true; Days = 0.860;  }\nif (Days_radio[3].checked){ rbchk = true; Days = 0.707;  }\nif (Days_radio[4].checked){ rbchk = true; Days = 0.621;  }\nif (Days_radio[5].checked){ rbchk = true; Days = 0.551;  }\nif (Days_radio[6].checked){ rbchk = true; Days = 0.428;  }\nif (!rbchk) doCalc = false;\ndp = decpts.options[decpts.selectedIndex].text;\nRisk_Score =  (0.957 * ln(Creat)) + (0.378 * ln(Bili)) + (1.12 * ln(INR)) + (0.643 * Cause);\n\nunit_parts = Risk_Score_unit.options[Risk_Score_unit.selectedIndex].value.split('|');\nif (doCalc) Risk_Score_param.value = fixDP((Risk_Score - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nSurvival =  power(Days, eTo(Risk_Score - 1.127));\n\nunit_parts = Survival_unit.options[Survival_unit.selectedIndex].value.split('|');\nif (doCalc) Survival_param.value = fixDP((Survival - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.TipsRisk_form){\n\nif (Creat_param.value && isNaN(Creat_param.value)){ clrValue(Creat_param); alertNaN('Creat'); }\nif (Bili_param.value && isNaN(Bili_param.value)){ clrValue(Bili_param); alertNaN('Bili'); }\nif (INR_param.value && isNaN(INR_param.value)){ clrValue(INR_param); alertNaN('INR'); }\n\n\n}\n\n}"
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "file": "qtintervalcorrection.htm",
+ "stem": "qtintervalcorrection",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "QT_Interval",
+   "label": "QT Interval",
+   "unit_options": [
+    {
+     "value": "0.001|0|msec",
+     "label": "msec",
+     "selected": false
+    },
+    {
+     "value": "1|0|sec",
+     "label": "sec",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Heart_Rate",
+   "label": "Heart Rate",
+   "unit_options": [
+    {
+     "value": "1|0|bpm",
+     "label": "bpm",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "RR_Interval",
+   "label": "RR Interval",
+   "unit_options": [
+    {
+     "value": "0.001|0|msec",
+     "label": "msec",
+     "selected": false
+    },
+    {
+     "value": "1|0|sec",
+     "label": "sec",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "QTI_Corrected",
+   "label": "QTI Corrected",
+   "unit_options": [
+    {
+     "value": "0.001|0|msec",
+     "label": "msec",
+     "selected": false
+    },
+    {
+     "value": "1|0|sec",
+     "label": "sec",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "QT Interval Correction (EKG)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "QT Interval",
+     "",
+     "msec sec"
+    ],
+    [
+     "Heart Rate",
+     "",
+     "bpm"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "RR Interval",
+     "",
+     "msec sec"
+    ],
+    [
+     "QTI Corrected",
+     "",
+     "msec sec"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ],
+    [
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "RRInterval = 60 / HeartRate"
+    ],
+    [
+     "QTICorrected = QTInterval / sqr(RRInterval)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. EBMcalc is NOT a medical device. EBMcalc NEVER stores cookies or other persistent data in user's browsers. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2025 Foundation Internet Services [Build 275671 v25.1]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "QT Interval Correction (EKG)",
+ "equation": "> RRInterval = 60 / HeartRate QTICorrected = QTInterval / sqr(RRInterval)",
+ "fx_names": [
+  "QTIntervalCorrection_fx"
+ ],
+ "fx_name": "QTIntervalCorrection_fx",
+ "fx_body": "{\n\nwith(document.QTIntervalCorrection_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(QT_Interval_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = QT_Interval_unit.options[QT_Interval_unit.selectedIndex].value.split('|');\nQT_Interval = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Heart_Rate_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Heart_Rate_unit.options[Heart_Rate_unit.selectedIndex].value.split('|');\nHeart_Rate = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nRR_Interval =  60 / Heart_Rate;\n\nunit_parts = RR_Interval_unit.options[RR_Interval_unit.selectedIndex].value.split('|');\nif (doCalc) RR_Interval_param.value = fixDP((RR_Interval - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nQTI_Corrected =  QT_Interval / sqr(RR_Interval);\n\nunit_parts = QTI_Corrected_unit.options[QTI_Corrected_unit.selectedIndex].value.split('|');\nif (doCalc) QTI_Corrected_param.value = fixDP((QTI_Corrected - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\nif (doCalc) document.getElementById('inputchk').innerHTML = '';\nelse document.getElementById('inputchk').innerHTML = inputchktxt;\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.QTIntervalCorrection_form){\n\nif (QT_Interval_param.value && isNaN(QT_Interval_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', QT_Interval_param); }\nif (Heart_Rate_param.value && isNaN(Heart_Rate_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Heart_Rate_param); }\n\n\n}\n\n}"
+ }
+}

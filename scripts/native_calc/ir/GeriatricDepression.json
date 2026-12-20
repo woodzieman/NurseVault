@@ -1,0 +1,547 @@
+{
+ "file": "GeriatricDepression.htm",
+ "stem": "GeriatricDepression",
+ "fields": [
+  {
+   "kind": "radio",
+   "group": "cc1",
+   "id": "cc1",
+   "label": "cc1",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc2",
+   "id": "cc2",
+   "label": "cc2",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc3",
+   "id": "cc3",
+   "label": "cc3",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc4",
+   "id": "cc4",
+   "label": "cc4",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc5",
+   "id": "cc5",
+   "label": "cc5",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc6",
+   "id": "cc6",
+   "label": "cc6",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc7",
+   "id": "cc7",
+   "label": "cc7",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc8",
+   "id": "cc8",
+   "label": "cc8",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc9",
+   "id": "cc9",
+   "label": "cc9",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc10",
+   "id": "cc10",
+   "label": "cc10",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc11",
+   "id": "cc11",
+   "label": "cc11",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc12",
+   "id": "cc12",
+   "label": "cc12",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc13",
+   "id": "cc13",
+   "label": "cc13",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc14",
+   "id": "cc14",
+   "label": "cc14",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc15",
+   "id": "cc15",
+   "label": "cc15",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Geriatric Depression Scale"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Choose the best answer for how you felt over the past week:"
+    ],
+    [
+     "Are you basically satisfied with your life?"
+    ],
+    [
+     "",
+     "",
+     "Yes (0 points)"
+    ],
+    [
+     "",
+     "",
+     "No (1 point)"
+    ],
+    [
+     "Have you dropped many of your activities and interests?"
+    ],
+    [
+     "",
+     "",
+     "Yes (1 point)"
+    ],
+    [
+     "",
+     "",
+     "No (0 points)"
+    ],
+    [
+     "Do you feel your life is empty?"
+    ],
+    [
+     "",
+     "",
+     "Yes (1 point)"
+    ],
+    [
+     "",
+     "",
+     "No (0 points)"
+    ],
+    [
+     "Do you often get bored?"
+    ],
+    [
+     "",
+     "",
+     "Yes (1 point)"
+    ],
+    [
+     "",
+     "",
+     "No (0 points)"
+    ],
+    [
+     "Are you in good spirits most of the time?"
+    ],
+    [
+     "",
+     "",
+     "Yes (0 points)"
+    ],
+    [
+     "",
+     "",
+     "No (1 point)"
+    ],
+    [
+     "Are you afraid something bad is going to happen to you?"
+    ],
+    [
+     "",
+     "",
+     "Yes (1 point)"
+    ],
+    [
+     "",
+     "",
+     "No (0 points)"
+    ],
+    [
+     "Do you feel happy most of the time?"
+    ],
+    [
+     "",
+     "",
+     "Yes (0 points)"
+    ],
+    [
+     "",
+     "",
+     "No (1 point)"
+    ],
+    [
+     "Do you often feel helpless?"
+    ],
+    [
+     "",
+     "",
+     "Yes (1 point)"
+    ],
+    [
+     "",
+     "",
+     "No (0 points)"
+    ],
+    [
+     "Do you prefer to stay home, rather than going out and doing new things?"
+    ],
+    [
+     "",
+     "",
+     "Yes (1 point)"
+    ],
+    [
+     "",
+     "",
+     "No (0 points)"
+    ],
+    [
+     "Do you feel you have more problems with memory than most?"
+    ],
+    [
+     "",
+     "",
+     "Yes (1 point)"
+    ],
+    [
+     "",
+     "",
+     "No (0 points)"
+    ],
+    [
+     "Do you think it is wonderful to be alive now?"
+    ],
+    [
+     "",
+     "",
+     "Yes (0 points)"
+    ],
+    [
+     "",
+     "",
+     "No (1 point)"
+    ],
+    [
+     "Do you feel pretty worthless the way you are now?"
+    ],
+    [
+     "",
+     "",
+     "Yes (1 point)"
+    ],
+    [
+     "",
+     "",
+     "No (0 points)"
+    ],
+    [
+     "Do you feel full of energy?"
+    ],
+    [
+     "",
+     "",
+     "Yes (0 points)"
+    ],
+    [
+     "",
+     "",
+     "No (1 point)"
+    ],
+    [
+     "Do you feel that your situation is hopeless?"
+    ],
+    [
+     "",
+     "",
+     "Yes (1 point)"
+    ],
+    [
+     "",
+     "",
+     "No (0 points)"
+    ],
+    [
+     "Do you think that most people are better off than you?"
+    ],
+    [
+     "",
+     "",
+     "Yes (1 point)"
+    ],
+    [
+     "",
+     "",
+     "No (0 points)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "Depression Scale"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "10 to 15 Points:",
+     "Depression likely present"
+    ],
+    [
+     "6 to 9 Points:",
+     "Depression possible"
+    ],
+    [
+     "0 to 5 Points:",
+     "Depression unlikely"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Geriatric Depression Scale",
+ "fx_names": [
+  "GeriatricDepression_fx"
+ ],
+ "fx_name": "GeriatricDepression_fx",
+ "fx_body": "{\nwith(document.GeriatricDepression_form){\n\nScore = 0.0;\ndoCalc = true;\n\nrbchk = false;\nif (cc1[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc1[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc2[0].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc2[1].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc3[0].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc3[1].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc4[0].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc4[1].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc5[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc5[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc6[0].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc6[1].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc7[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc7[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc8[0].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc8[1].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc9[0].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc9[1].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc10[0].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc10[1].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc11[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc11[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc12[0].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc12[1].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc13[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc13[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc14[0].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc14[1].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc15[0].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc15[1].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.GeriatricDepression_form.cctotal.value = '';\n}\n\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 10) && (Score <= 15)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nDepression Scale: 10 to 15 Points: Depression likely present';\ncalctxt += '\\n\\nDepression Scale: 10 to 15 Points: Depression likely present';\nxmltxt += '\\n<Result_Interpretation>Depression Scale: 10 to 15 Points: Depression likely present<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 6) && (Score <= 9)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nDepression Scale: 6 to 9 Points: Depression possible';\ncalctxt += '\\n\\nDepression Scale: 6 to 9 Points: Depression possible';\nxmltxt += '\\n<Result_Interpretation>Depression Scale: 6 to 9 Points: Depression possible<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 0) && (Score <= 5)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nDepression Scale: 0 to 5 Points: Depression unlikely';\ncalctxt += '\\n\\nDepression Scale: 0 to 5 Points: Depression unlikely';\nxmltxt += '\\n<Result_Interpretation>Depression Scale: 0 to 5 Points: Depression unlikely<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

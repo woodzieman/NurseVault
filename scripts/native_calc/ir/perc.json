@@ -1,0 +1,151 @@
+{
+ "file": "perc.htm",
+ "stem": "perc",
+ "fields": [
+  {
+   "kind": "checkbox",
+   "id": "cc1",
+   "label": "cc1"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc2",
+   "label": "cc2"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc3",
+   "label": "cc3"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc4",
+   "label": "cc4"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc5",
+   "label": "cc5"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc6",
+   "label": "cc6"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc7",
+   "label": "cc7"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc8",
+   "label": "cc8"
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "PERC Rule for the Assessment of Possible Pulmonary Embolism"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "",
+     "",
+     "Age \u226550 years old (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Heart rate \u2265100 beats per minute (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Arterial oxygen saturation less than 95% (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Swelling of a single leg (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Hemoptysis (1 point)"
+    ],
+    [
+     "",
+     "",
+     "History of recent surgery or trauma (1 point)"
+    ],
+    [
+     "",
+     "",
+     "History of venous thromboembolic disease: DVT or PE (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Use of estrogen hormone (1 point)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "PERC Score Interpretation"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "0 points:",
+     "Low risk of pulmonary embolism"
+    ],
+    [
+     "1 to 8 points:",
+     "Increased risk of pulmonary embolism"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. EBMcalc is NOT a medical device. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2024 Foundation Internet Services [Build 273966 v24.4]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "PERC Rule for the Assessment of Possible Pulmonary Embolism",
+ "fx_names": [
+  "PERC_fx"
+ ],
+ "fx_name": "PERC_fx",
+ "fx_body": "{\nwith(document.PERC_form){\n\nScore = 0.0;\ndoCalc = true;\n\nif (cc1.checked){\nScore = Score + 1;\n}\nif (cc2.checked){\nScore = Score + 1;\n}\nif (cc3.checked){\nScore = Score + 1;\n}\nif (cc4.checked){\nScore = Score + 1;\n}\nif (cc5.checked){\nScore = Score + 1;\n}\nif (cc6.checked){\nScore = Score + 1;\n}\nif (cc7.checked){\nScore = Score + 1;\n}\nif (cc8.checked){\nScore = Score + 1;\n}\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.PERC_form.cctotal.value = '';\n}\n\nif (doCalc) document.getElementById('inputchk').innerHTML = '';\nelse document.getElementById('inputchk').innerHTML = inputchktxt;\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 0) && (Score <= 0)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nPERC Score Interpretation: 0 points: Low risk of pulmonary embolism';\ncalctxt += '\\n\\nPERC Score Interpretation: 0 points: Low risk of pulmonary embolism';\nxmltxt += '\\n<Result_Interpretation>PERC Score Interpretation: 0 points: Low risk of pulmonary embolism<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 1) && (Score <= 8)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nPERC Score Interpretation: 1 to 8 points: Increased risk of pulmonary embolism';\ncalctxt += '\\n\\nPERC Score Interpretation: 1 to 8 points: Increased risk of pulmonary embolism';\nxmltxt += '\\n<Result_Interpretation>PERC Score Interpretation: 1 to 8 points: Increased risk of pulmonary embolism<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

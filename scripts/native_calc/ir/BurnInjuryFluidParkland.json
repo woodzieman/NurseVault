@@ -1,0 +1,181 @@
+{
+ "file": "BurnInjuryFluidParkland.htm",
+ "stem": "BurnInjuryFluidParkland",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Weight",
+   "label": "Weight",
+   "unit_options": [
+    {
+     "value": "1|0|kg",
+     "label": "kg",
+     "selected": true
+    },
+    {
+     "value": "0.45359237|0|lb",
+     "label": "lb",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Percent_Nonsuperficial_Burn_Area",
+   "label": "Percent Nonsuperficial Burn Area",
+   "unit_options": []
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Total_Crystalloid_For_First_24_Hours",
+   "label": "Total Crystalloid For First 24 Hours",
+   "unit_options": [
+    {
+     "value": "1000|0|L",
+     "label": "L",
+     "selected": false
+    },
+    {
+     "value": "1|0|mL",
+     "label": "mL",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Rate_First_8_Hours",
+   "label": "Rate First 8 Hours",
+   "unit_options": [
+    {
+     "value": "999.99999982|0|L/hr",
+     "label": "L/hr",
+     "selected": false
+    },
+    {
+     "value": "1|0|mL/hr",
+     "label": "mL/hr",
+     "selected": true
+    },
+    {
+     "value": "59.999999988|0|mL/min",
+     "label": "mL/min",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Rate_Next_16_Hours",
+   "label": "Rate Next 16 Hours",
+   "unit_options": [
+    {
+     "value": "999.99999982|0|L/hr",
+     "label": "L/hr",
+     "selected": false
+    },
+    {
+     "value": "1|0|mL/hr",
+     "label": "mL/hr",
+     "selected": true
+    },
+    {
+     "value": "59.999999988|0|mL/min",
+     "label": "mL/min",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Burn Injury Fluid Resuscitation, Adult (Parkland crystalloid estimate)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Weight",
+     "",
+     "kg lb"
+    ],
+    [
+     "Percent Nonsuperficial Burn Area",
+     "",
+     "Percent"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Total Crystalloid For First 24 Hours",
+     "",
+     "L mL"
+    ],
+    [
+     ""
+    ],
+    [
+     "Rate First 8 Hours",
+     "",
+     "L/hr mL/hr mL/min"
+    ],
+    [
+     "Rate Next 16 Hours",
+     "",
+     "L/hr mL/hr mL/min"
+    ],
+    [
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "TotalCrystalloidForFirst24Hours = 4 * Weight * PercentNonsuperficialBurnArea"
+    ],
+    [
+     "RateFirst8Hours = TotalCrystalloidForFirst24Hours / 16"
+    ],
+    [
+     "RateNext16Hours = TotalCrystalloidForFirst24Hours / 32"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Burn Injury Fluid Resuscitation, Adult (Parkland crystalloid estimate)",
+ "equation": "> TotalCrystalloidForFirst24Hours = 4 * Weight * PercentNonsuperficialBurnArea RateFirst8Hours = TotalCrystalloidForFirst24Hours / 16 RateNext16Hours = TotalCrystalloidForFirst24Hours / 32",
+ "fx_names": [
+  "BurnInjuryFluidParkland_fx"
+ ],
+ "fx_name": "BurnInjuryFluidParkland_fx",
+ "fx_body": "{\n\nwith(document.BurnInjuryFluidParkland_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Weight_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Weight_unit.options[Weight_unit.selectedIndex].value.split('|');\nWeight = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Percent_Nonsuperficial_Burn_Area_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nPercent_Nonsuperficial_Burn_Area = param_value;\ndp = 0;\nTotal_Crystalloid_For_First_24_Hours =  4 * Weight * Percent_Nonsuperficial_Burn_Area;\n\nunit_parts = Total_Crystalloid_For_First_24_Hours_unit.options[Total_Crystalloid_For_First_24_Hours_unit.selectedIndex].value.split('|');\nif (doCalc) Total_Crystalloid_For_First_24_Hours_param.value = fixDP((Total_Crystalloid_For_First_24_Hours - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nRate_First_8_Hours =  Total_Crystalloid_For_First_24_Hours / 16;\n\nunit_parts = Rate_First_8_Hours_unit.options[Rate_First_8_Hours_unit.selectedIndex].value.split('|');\nif (doCalc) Rate_First_8_Hours_param.value = fixDP((Rate_First_8_Hours - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nRate_Next_16_Hours =  Total_Crystalloid_For_First_24_Hours / 32;\n\nunit_parts = Rate_Next_16_Hours_unit.options[Rate_Next_16_Hours_unit.selectedIndex].value.split('|');\nif (doCalc) Rate_Next_16_Hours_param.value = fixDP((Rate_Next_16_Hours - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.BurnInjuryFluidParkland_form){\n\nif (Weight_param.value && isNaN(Weight_param.value)){ clrValue(Weight_param); alertNaN('Weight'); }\nif (Percent_Nonsuperficial_Burn_Area_param.value && isNaN(Percent_Nonsuperficial_Burn_Area_param.value)){ clrValue(Percent_Nonsuperficial_Burn_Area_param); alertNaN('Percent Nonsuperficial Burn Area'); }\nif (Percent_Nonsuperficial_Burn_Area_param.value && (Percent_Nonsuperficial_Burn_Area < (1 - 0.00001))) {\nPercent_Nonsuperficial_Burn_Area = 0;\nclrValue(Percent_Nonsuperficial_Burn_Area_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Percent Nonsuperficial Burn Area is 1 Percent.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Percent_Nonsuperficial_Burn_Area_param.value && Percent_Nonsuperficial_Burn_Area > 100) {\nclrValue(Percent_Nonsuperficial_Burn_Area_param);\nclrResults();\nPercent_Nonsuperficial_Burn_Area = 0;\ndoCalc = false;\n alert(\"The maximum value for Percent Nonsuperficial Burn Area is 100 Percent.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

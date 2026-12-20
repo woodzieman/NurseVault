@@ -1,0 +1,173 @@
+{
+ "file": "TIMI_UA_NSTEMI.htm",
+ "stem": "TIMI_UA_NSTEMI",
+ "fields": [
+  {
+   "kind": "checkbox",
+   "id": "cc1",
+   "label": "cc1"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc2",
+   "label": "cc2"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc3",
+   "label": "cc3"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc4",
+   "label": "cc4"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc5",
+   "label": "cc5"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc6",
+   "label": "cc6"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc7",
+   "label": "cc7"
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_4"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_5"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_6"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Thrombolysis in Myocardial Infarction (TIMI) Score for Unstable Angina Non ST Elevation Myocardial Infarction"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "",
+     "",
+     "Age \u226565 (1 point)"
+    ],
+    [
+     "",
+     "",
+     "3 or more CAD risk factors (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Known CAD with more than 50% stenosis (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Aspirin use in the past 7 days (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Severe angina in the preceeding 24 hours (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Elevated cardiac markers (1 point)"
+    ],
+    [
+     "",
+     "",
+     "ST deviation greater than 0.5 mm (1 point)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "TIMI Score and 2 week Death / MI Risk ** Death / MI / Urgent Revasc Risk Interpretation"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "0 to 1 Point:",
+     "3% ** 5%"
+    ],
+    [
+     "2 Points:",
+     "3% ** 8%"
+    ],
+    [
+     "3 Points:",
+     "5% ** 13%"
+    ],
+    [
+     "4 Points:",
+     "7% ** 20%"
+    ],
+    [
+     "5 Points:",
+     "12% ** 26%"
+    ],
+    [
+     "6 to 7 Points:",
+     "19% ** 41%"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Thrombolysis in Myocardial Infarction (TIMI) Score for Unstable Angina Non ST Elevation Myocardial Infarction",
+ "fx_names": [
+  "TIMI_UA_NSTEMI_fx"
+ ],
+ "fx_name": "TIMI_UA_NSTEMI_fx",
+ "fx_body": "{\nwith(document.TIMI_UA_NSTEMI_form){\n\nScore = 0.0;\ndoCalc = true;\n\nif (cc1.checked){\nScore = Score + 1;\n}\nif (cc2.checked){\nScore = Score + 1;\n}\nif (cc3.checked){\nScore = Score + 1;\n}\nif (cc4.checked){\nScore = Score + 1;\n}\nif (cc5.checked){\nScore = Score + 1;\n}\nif (cc6.checked){\nScore = Score + 1;\n}\nif (cc7.checked){\nScore = Score + 1;\n}\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.TIMI_UA_NSTEMI_form.cctotal.value = '';\n}\n\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 0) && (Score <= 1)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nTIMI Score and 2 week Death / MI Risk ** Death / MI / Urgent Revasc Risk Interpretation: 0 to 1 Point: 3% ** 5%';\ncalctxt += '\\n\\nTIMI Score and 2 week Death / MI Risk ** Death / MI / Urgent Revasc Risk Interpretation: 0 to 1 Point: 3% ** 5%';\nxmltxt += '\\n<Result_Interpretation>TIMI Score and 2 week Death / MI Risk ** Death / MI / Urgent Revasc Risk Interpretation: 0 to 1 Point: 3% ** 5%<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 2) && (Score <= 2)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nTIMI Score and 2 week Death / MI Risk ** Death / MI / Urgent Revasc Risk Interpretation: 2 Points: 3% ** 8%';\ncalctxt += '\\n\\nTIMI Score and 2 week Death / MI Risk ** Death / MI / Urgent Revasc Risk Interpretation: 2 Points: 3% ** 8%';\nxmltxt += '\\n<Result_Interpretation>TIMI Score and 2 week Death / MI Risk ** Death / MI / Urgent Revasc Risk Interpretation: 2 Points: 3% ** 8%<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 3) && (Score <= 3)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nTIMI Score and 2 week Death / MI Risk ** Death / MI / Urgent Revasc Risk Interpretation: 3 Points: 5% ** 13%';\ncalctxt += '\\n\\nTIMI Score and 2 week Death / MI Risk ** Death / MI / Urgent Revasc Risk Interpretation: 3 Points: 5% ** 13%';\nxmltxt += '\\n<Result_Interpretation>TIMI Score and 2 week Death / MI Risk ** Death / MI / Urgent Revasc Risk Interpretation: 3 Points: 5% ** 13%<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 4) && (Score <= 4)){ document.getElementById('rr1_4').bgColor = '#8ab2be';\ninterptxt = '\\n\\nTIMI Score and 2 week Death / MI Risk ** Death / MI / Urgent Revasc Risk Interpretation: 4 Points: 7% ** 20%';\ncalctxt += '\\n\\nTIMI Score and 2 week Death / MI Risk ** Death / MI / Urgent Revasc Risk Interpretation: 4 Points: 7% ** 20%';\nxmltxt += '\\n<Result_Interpretation>TIMI Score and 2 week Death / MI Risk ** Death / MI / Urgent Revasc Risk Interpretation: 4 Points: 7% ** 20%<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 5) && (Score <= 5)){ document.getElementById('rr1_5').bgColor = '#8ab2be';\ninterptxt = '\\n\\nTIMI Score and 2 week Death / MI Risk ** Death / MI / Urgent Revasc Risk Interpretation: 5 Points: 12% ** 26%';\ncalctxt += '\\n\\nTIMI Score and 2 week Death / MI Risk ** Death / MI / Urgent Revasc Risk Interpretation: 5 Points: 12% ** 26%';\nxmltxt += '\\n<Result_Interpretation>TIMI Score and 2 week Death / MI Risk ** Death / MI / Urgent Revasc Risk Interpretation: 5 Points: 12% ** 26%<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 6) && (Score <= 7)){ document.getElementById('rr1_6').bgColor = '#8ab2be';\ninterptxt = '\\n\\nTIMI Score and 2 week Death / MI Risk ** Death / MI / Urgent Revasc Risk Interpretation: 6 to 7 Points: 19% ** 41%';\ncalctxt += '\\n\\nTIMI Score and 2 week Death / MI Risk ** Death / MI / Urgent Revasc Risk Interpretation: 6 to 7 Points: 19% ** 41%';\nxmltxt += '\\n<Result_Interpretation>TIMI Score and 2 week Death / MI Risk ** Death / MI / Urgent Revasc Risk Interpretation: 6 to 7 Points: 19% ** 41%<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

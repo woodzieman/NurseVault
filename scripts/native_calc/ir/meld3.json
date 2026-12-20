@@ -1,0 +1,415 @@
+{
+ "file": "meld3.htm",
+ "stem": "meld3",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Bilirubin",
+   "label": "Bilirubin",
+   "unit_options": [
+    {
+     "value": "0.0584795321637427|0|mcmol/L_Bili",
+     "label": "mcmol/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%_Bili",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL_Bili",
+     "label": "mg/dL",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Creatinine",
+   "label": "Creatinine",
+   "unit_options": [
+    {
+     "value": "0.0113122171945701|0|mcmol/L_Cr",
+     "label": "mcmol/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL_Cr",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "11.3122171945701|0|mmol/L_Cr",
+     "label": "mmol/L",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "INR",
+   "label": "INR",
+   "unit_options": [
+    {
+     "value": "1|0|-",
+     "label": "-",
+     "selected": false
+    },
+    {
+     "value": "1|0|INR",
+     "label": "INR",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio_INR",
+     "label": "ratio",
+     "selected": true
+    },
+    {
+     "value": "1|0|",
+     "label": "[No Unit]",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Sodium",
+   "label": "Sodium",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L_Na",
+     "label": "mEq/L",
+     "selected": true
+    },
+    {
+     "value": "1|0|mmol/L_Na",
+     "label": "mmol/L",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Albumin",
+   "label": "Albumin",
+   "unit_options": [
+    {
+     "value": "0.1|0|g/L_Alb",
+     "label": "g/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|g/dL_Alb",
+     "label": "g/dL",
+     "selected": true
+    },
+    {
+     "value": "0.1|0|gm/L_Alb",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|gm/dL_Alb",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "0.0001|0|mg/L_Alb",
+     "label": "mg/L",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mg/dL_Alb",
+     "label": "mg/dL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Sex_radio",
+   "id": "Sex",
+   "label": "Sex",
+   "options": [
+    {
+     "value": "Female",
+     "score": "1.33",
+     "label": "Female"
+    },
+    {
+     "value": "Male",
+     "score": "0",
+     "label": "Male"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "MELD3",
+   "label": "MELD 3.0 Score",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": false
+    },
+    {
+     "value": "1|0|count",
+     "label": "count",
+     "selected": false
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|logit",
+     "label": "logit",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": true
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    },
+    {
+     "value": "1|0|",
+     "label": "[No Unit]",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "S90",
+   "label": "90-Day Survival Estimation",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|percent",
+     "label": "percent",
+     "selected": false
+    },
+    {
+     "value": "100|0|rate",
+     "label": "rate",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "S60",
+   "label": "60-Day Survival Estimation",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|percent",
+     "label": "percent",
+     "selected": false
+    },
+    {
+     "value": "100|0|rate",
+     "label": "rate",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "S30",
+   "label": "30-Day Survival Estimation",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|percent",
+     "label": "percent",
+     "selected": false
+    },
+    {
+     "value": "100|0|rate",
+     "label": "rate",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "MELD 3.0 Score Including Serum Albumin"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Sex",
+     "Female (1.33)"
+    ],
+    [
+     "",
+     "Male (0)"
+    ],
+    [
+     "Bilirubin",
+     "",
+     "mcmol/L mg% mg/dL"
+    ],
+    [
+     "Creatinine",
+     "",
+     "mcmol/L mg/dL mmol/L"
+    ],
+    [
+     "INR",
+     "",
+     "- INR ratio [No Unit]"
+    ],
+    [
+     "Sodium",
+     "",
+     "mEq/L mmol/L"
+    ],
+    [
+     "Albumin",
+     "",
+     "g/L g/dL gm/L gm/dL mg/L mg/dL"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "MELD 3.0 Score",
+     "",
+     "# count index logit none number points score [No Unit]"
+    ],
+    [
+     "90-Day Survival Estimation",
+     "",
+     "% fraction percent rate ratio"
+    ],
+    [
+     "60-Day Survival Estimation",
+     "",
+     "% fraction percent rate ratio"
+    ],
+    [
+     "30-Day Survival Estimation",
+     "",
+     "% fraction percent rate ratio"
+    ],
+    [
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "MELD 3.0 Score = Math.round(Sex + (4.56 * ln(Bilirubin)) + (0.82 * (137 - Sodium)) - (0.24 * (137 - Sodium) * ln(Bilirubin)) + (9.09 * ln(INR)) + (11.14 * ln(Creatinine)) + (1.85 * (3.5 - Albumin)) - (1.83 * (3.5 - Albumin) * ln(Creatinine)) + 6)"
+    ],
+    [
+     "90-Day Survival Estimation = 100 * 0.946 e (0.17698*MELD 3.0 Score-3.56)"
+    ],
+    [
+     "60-Day Survival Estimation = 100 * 0.963 e (0.17698*MELD 3.0 Score-3.56)"
+    ],
+    [
+     "30-Day Survival Estimation = 100 * 0.981 e (0.17698*MELD 3.0 Score-3.56)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. EBMcalc is NOT a medical device. EBMcalc NEVER stores cookies or other persistent data in user's browsers. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2026 EBMcalc, LLC [Build 279814 v26.1]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "MELD 3.0 Score Including Serum Albumin",
+ "equation": "> MELD 3.0 Score = Math.round(Sex + (4.56 * ln(Bilirubin)) + (0.82 * (137 - Sodium)) - (0.24 * (137 - Sodium) * ln(Bilirubin)) + (9.09 * ln(INR)) + (11.14 * ln(Creatinine)) + (1.85 * (3.5 - Albumin)) - (1.83 * (3.5 - Albumin) * ln(Creatinine)) + 6) 90-Day Survival Estimation = 100 * 0.946 e (0.17698*MELD 3.0 Score-3.56) 60-Day Survival Estimation = 100 * 0.963 e (0.17698*MELD 3.0 Score-3.56) 30-Day Survival Estimation = 100 * 0.981 e (0.17698*MELD 3.0 Score-3.56)",
+ "fx_names": [
+  "MELD3_fx"
+ ],
+ "fx_name": "MELD3_fx",
+ "fx_body": "{\n\nwith(document.MELD3_form){\n\n\ndoCalc = true;\nrbchk = false;\nif (Sex_radio[0].checked){ rbchk = true; Sex = 1.33;  }\nif (Sex_radio[1].checked){ rbchk = true; Sex = 0;  }\nif (!rbchk) doCalc = false;\nparam_value = parseFloat(Bilirubin_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Bilirubin_unit.options[Bilirubin_unit.selectedIndex].value.split('|');\nBilirubin = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Creatinine_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Creatinine_unit.options[Creatinine_unit.selectedIndex].value.split('|');\nCreatinine = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(INR_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = INR_unit.options[INR_unit.selectedIndex].value.split('|');\nINR = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Sodium_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Sodium_unit.options[Sodium_unit.selectedIndex].value.split('|');\nSodium = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Albumin_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Albumin_unit.options[Albumin_unit.selectedIndex].value.split('|');\nAlbumin = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = 1;\nif (Bilirubin < 1) Bilirubin = 1;\nif (Creatinine < 1) Creatinine = 1;\nif (Creatinine > 3) Creatinine = 3;\nif (INR < 1) INR = 1;\nif (Sodium < 125) Sodium = 125;\nif (Sodium > 137) Sodium = 137;\nif (Albumin < 1.5) Albumin = 1.5;\nif (Albumin > 3.5) Albumin = 3.5;\nMELD3 =  Math.round(Sex + (4.56 * ln(Bilirubin)) + (0.82 * (137 - Sodium)) - (0.24 * (137 - Sodium) * ln(Bilirubin)) +  (9.09 * ln(INR)) + (11.14 * ln(Creatinine)) + (1.85 * (3.5 - Albumin)) - (1.83 * (3.5 - Albumin) * ln(Creatinine)) + 6);\n\nunit_parts = MELD3_unit.options[MELD3_unit.selectedIndex].value.split('|');\nif (doCalc) MELD3_param.value = fixDP((MELD3 - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nS90 =  100 * power(0.946,eTo(0.17698 * MELD3 - 3.56));\n\nunit_parts = S90_unit.options[S90_unit.selectedIndex].value.split('|');\nif (doCalc) S90_param.value = fixDP((S90 - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nS60 =  100 * power(0.963,eTo(0.17698 * MELD3 - 3.56));\n\nunit_parts = S60_unit.options[S60_unit.selectedIndex].value.split('|');\nif (doCalc) S60_param.value = fixDP((S60 - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nS30 =  100 * power(0.981,eTo(0.17698 * MELD3 - 3.56));\n\nunit_parts = S30_unit.options[S30_unit.selectedIndex].value.split('|');\nif (doCalc) S30_param.value = fixDP((S30 - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\nif (doCalc) document.getElementById('inputchk').innerHTML = '';\nelse document.getElementById('inputchk').innerHTML = inputchktxt;\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.MELD3_form){\n\nif (Bilirubin_param.value && isNaN(Bilirubin_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Bilirubin_param); }\nif (Creatinine_param.value && isNaN(Creatinine_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Creatinine_param); }\nif (INR_param.value && isNaN(INR_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', INR_param); }\nif (Sodium_param.value && isNaN(Sodium_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Sodium_param); }\nif (Albumin_param.value && isNaN(Albumin_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Albumin_param); }\n\n\n}\n\n}"
+ }
+}

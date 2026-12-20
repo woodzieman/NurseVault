@@ -1,0 +1,344 @@
+{
+ "file": "Kt_V_Formulae_Multi.htm",
+ "stem": "Kt_V_Formulae_Multi",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "BUN_Pre",
+   "label": "BUN Pre",
+   "unit_options": [
+    {
+     "value": "1000|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": true
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": false
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "0.0001|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "BUN_Post",
+   "label": "BUN Post",
+   "unit_options": [
+    {
+     "value": "1000|0|g/dL",
+     "label": "g/dL",
+     "selected": false
+    },
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mcg/dL",
+     "label": "mcg/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": true
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": false
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    },
+    {
+     "value": "0.0001|0|ng/mL",
+     "label": "ng/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Hours",
+   "label": "Hours",
+   "unit_options": [
+    {
+     "value": "1|0|hr",
+     "label": "hr",
+     "selected": true
+    },
+    {
+     "value": "0.0166666666666667|0|min",
+     "label": "min",
+     "selected": false
+    },
+    {
+     "value": "0.000277777777777778|0|sec",
+     "label": "sec",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "UF_Vol",
+   "label": "UF Vol",
+   "unit_options": [
+    {
+     "value": "1|0|L",
+     "label": "L",
+     "selected": true
+    },
+    {
+     "value": "1e-15|0|fL",
+     "label": "fL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mL",
+     "label": "mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Weight_Post",
+   "label": "Weight Post",
+   "unit_options": [
+    {
+     "value": "0.001|0|gm",
+     "label": "gm",
+     "selected": false
+    },
+    {
+     "value": "1|0|kg",
+     "label": "kg",
+     "selected": true
+    },
+    {
+     "value": "0.45359237|0|lb",
+     "label": "lb",
+     "selected": false
+    },
+    {
+     "value": "1e-06|0|mg",
+     "label": "mg",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "KtV_Daugirdas",
+   "label": "Kt/V Daugirdas",
+   "unit_options": []
+  },
+  {
+   "kind": "field",
+   "id": "KtV_Lowrie",
+   "label": "Kt/V Lowrie",
+   "unit_options": []
+  },
+  {
+   "kind": "field",
+   "id": "KtV_Keshaviah",
+   "label": "Kt/V Keshaviah",
+   "unit_options": []
+  },
+  {
+   "kind": "field",
+   "id": "KtV_Barth",
+   "label": "Kt/V Barth",
+   "unit_options": []
+  },
+  {
+   "kind": "field",
+   "id": "KtV_Basile",
+   "label": "Kt/V Basile",
+   "unit_options": []
+  },
+  {
+   "kind": "field",
+   "id": "KtV_Jindal",
+   "label": "Kt/V Jindal",
+   "unit_options": []
+  },
+  {
+   "kind": "field",
+   "id": "KtV_Kerr",
+   "label": "Kt/V Kerr",
+   "unit_options": []
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Kt/V Dialysis Dose Formulae MultiCalc"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "BUN Pre",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ],
+    [
+     "BUN Post",
+     "",
+     "g/dL gm/L gm/dL mcg/dL mg% mg/dL mg/mL ng/mL"
+    ],
+    [
+     "Hours",
+     "",
+     "hr min sec"
+    ],
+    [
+     "UF Vol",
+     "",
+     "L fL mL"
+    ],
+    [
+     "Weight Post",
+     "",
+     "gm kg lb mg"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Kt/V Daugirdas",
+     ""
+    ],
+    [
+     "Kt/V Lowrie",
+     ""
+    ],
+    [
+     "Kt/V Keshaviah",
+     ""
+    ],
+    [
+     "Kt/V Barth",
+     ""
+    ],
+    [
+     "Kt/V Basile",
+     ""
+    ],
+    [
+     "Kt/V Jindal",
+     ""
+    ],
+    [
+     "Kt/V Kerr",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Kt/VDaugirdas = -ln((BUNPost / BUNPre) - (0.008 * Hours)) + ((4 - (3.5 * BUNPost / BUNPre)) * UFVol / WeightPost)"
+    ],
+    [
+     "Kt/VLowrie = ln( BUNPre / BUNPost)"
+    ],
+    [
+     "Kt/VKeshaviah = 1.162 * ln( BUNPre / BUNPost)"
+    ],
+    [
+     "Kt/VBarth = 3.1 * ((BUNPre - BUNPost) / BUNPre) - 0.66"
+    ],
+    [
+     "Kt/VBasile = 2.3 * ((BUNPre - BUNPost) / BUNPre) - 0.284"
+    ],
+    [
+     "Kt/VJindal = 4 * ((BUNPre - BUNPost) / BUNPre) - 1.2"
+    ],
+    [
+     "Kt/VKerr = 4.2 * ((BUNPre - BUNPost) / BUNPre) - 1.48"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Kt/V Dialysis Dose Formulae MultiCalc",
+ "equation": "> Kt/VDaugirdas = -ln((BUNPost / BUNPre) - (0.008 * Hours)) + ((4 - (3.5 * BUNPost / BUNPre)) * UFVol / WeightPost) Kt/VLowrie = ln( BUNPre / BUNPost) Kt/VKeshaviah = 1.162 * ln( BUNPre / BUNPost) Kt/VBarth = 3.1 * ((BUNPre - BUNPost) / BUNPre) - 0.66 Kt/VBasile = 2.3 * ((BUNPre - BUNPost) / BUNPre) - 0.284 Kt/VJindal = 4 * ((BUNPre - BUNPost) / BUNPre) - 1.2 Kt/VKerr = 4.2 * ((BUNPre - BUNPost) / BUNPre) - 1.48",
+ "fx_names": [
+  "Kt_V_Formulae_Multi_fx"
+ ],
+ "fx_name": "Kt_V_Formulae_Multi_fx",
+ "fx_body": "{\n\nwith(document.Kt_V_Formulae_Multi_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(BUN_Pre_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = BUN_Pre_unit.options[BUN_Pre_unit.selectedIndex].value.split('|');\nBUN_Pre = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(BUN_Post_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = BUN_Post_unit.options[BUN_Post_unit.selectedIndex].value.split('|');\nBUN_Post = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Hours_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Hours_unit.options[Hours_unit.selectedIndex].value.split('|');\nHours = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(UF_Vol_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = UF_Vol_unit.options[UF_Vol_unit.selectedIndex].value.split('|');\nUF_Vol = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Weight_Post_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Weight_Post_unit.options[Weight_Post_unit.selectedIndex].value.split('|');\nWeight_Post = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nKtV_Daugirdas =  -ln((BUN_Post / BUN_Pre) - (0.008 * Hours)) + ((4 - (3.5 * BUN_Post / BUN_Pre)) * UF_Vol / Weight_Post);\n\nif (doCalc) KtV_Daugirdas_param.value = fixDP(KtV_Daugirdas, dp);\n\n\n\nKtV_Lowrie =  ln( BUN_Pre / BUN_Post);\n\nif (doCalc) KtV_Lowrie_param.value = fixDP(KtV_Lowrie, dp);\n\n\n\nKtV_Keshaviah =  1.162 * ln( BUN_Pre / BUN_Post);\n\nif (doCalc) KtV_Keshaviah_param.value = fixDP(KtV_Keshaviah, dp);\n\n\n\nKtV_Barth =  3.1 * ((BUN_Pre - BUN_Post) / BUN_Pre) - 0.66;\n\nif (doCalc) KtV_Barth_param.value = fixDP(KtV_Barth, dp);\n\n\n\nKtV_Basile =  2.3 * ((BUN_Pre - BUN_Post) / BUN_Pre) - 0.284;\n\nif (doCalc) KtV_Basile_param.value = fixDP(KtV_Basile, dp);\n\n\n\nKtV_Jindal =  4 * ((BUN_Pre - BUN_Post) / BUN_Pre) - 1.2;\n\nif (doCalc) KtV_Jindal_param.value = fixDP(KtV_Jindal, dp);\n\n\n\nKtV_Kerr =  4.2 * ((BUN_Pre - BUN_Post) / BUN_Pre) - 1.48;\n\nif (doCalc) KtV_Kerr_param.value = fixDP(KtV_Kerr, dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.Kt_V_Formulae_Multi_form){\n\nif (BUN_Pre_param.value && isNaN(BUN_Pre_param.value)){ clrValue(BUN_Pre_param); alertNaN('BUN Pre'); }\nif (BUN_Post_param.value && isNaN(BUN_Post_param.value)){ clrValue(BUN_Post_param); alertNaN('BUN Post'); }\nif (Hours_param.value && isNaN(Hours_param.value)){ clrValue(Hours_param); alertNaN('Hours'); }\nif (UF_Vol_param.value && isNaN(UF_Vol_param.value)){ clrValue(UF_Vol_param); alertNaN('UF Vol'); }\nif (Weight_Post_param.value && isNaN(Weight_Post_param.value)){ clrValue(Weight_Post_param); alertNaN('Weight Post'); }\n\n\n}\n\n}"
+ }
+}

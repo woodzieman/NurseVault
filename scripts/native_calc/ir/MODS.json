@@ -1,0 +1,741 @@
+{
+ "file": "MODS.htm",
+ "stem": "MODS",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "PaO2",
+   "label": "PaO2",
+   "unit_options": [
+    {
+     "value": "0.00750063755419211|0|Pascal",
+     "label": "Pascal",
+     "selected": false
+    },
+    {
+     "value": "760.002100178515|0|atm",
+     "label": "atm",
+     "selected": false
+    },
+    {
+     "value": "750.063755419211|0|bar",
+     "label": "bar",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|cmH2O",
+     "label": "cmH2O",
+     "selected": false
+    },
+    {
+     "value": "10|0|cmHg",
+     "label": "cmHg",
+     "selected": false
+    },
+    {
+     "value": "22.4199156928339|0|ftH2O",
+     "label": "ftH2O",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|gm/sqcm",
+     "label": "gm/sqcm",
+     "selected": false
+    },
+    {
+     "value": "1.86832630773616|0|inH2O",
+     "label": "inH2O",
+     "selected": false
+    },
+    {
+     "value": "25.4000840071406|0|inHg",
+     "label": "inHg",
+     "selected": false
+    },
+    {
+     "value": "7.50063755419211|0|kPa",
+     "label": "kPa",
+     "selected": false
+    },
+    {
+     "value": "0.750063755419211|0|mbar",
+     "label": "mbar",
+     "selected": false
+    },
+    {
+     "value": "1|0|mmHg",
+     "label": "mmHg",
+     "selected": true
+    },
+    {
+     "value": "51.7150957831416|0|psi",
+     "label": "psi",
+     "selected": false
+    },
+    {
+     "value": "1|0|torr",
+     "label": "torr",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "FIO2",
+   "label": "FIO2",
+   "unit_options": [
+    {
+     "value": "1|0|%O2",
+     "label": "%O2",
+     "selected": true
+    },
+    {
+     "value": "100|0|fractionO2",
+     "label": "fractionO2",
+     "selected": false
+    },
+    {
+     "value": "3|21|litresO2",
+     "label": "litresO2",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Central_Venous_Pressure",
+   "label": "Central Venous Pressure",
+   "unit_options": [
+    {
+     "value": "0.00750063755419211|0|Pascal",
+     "label": "Pascal",
+     "selected": false
+    },
+    {
+     "value": "760.002100178515|0|atm",
+     "label": "atm",
+     "selected": false
+    },
+    {
+     "value": "750.063755419211|0|bar",
+     "label": "bar",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|cmH2O",
+     "label": "cmH2O",
+     "selected": false
+    },
+    {
+     "value": "10|0|cmHg",
+     "label": "cmHg",
+     "selected": false
+    },
+    {
+     "value": "22.4199156928339|0|ftH2O",
+     "label": "ftH2O",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|gm/sqcm",
+     "label": "gm/sqcm",
+     "selected": false
+    },
+    {
+     "value": "1.86832630773616|0|inH2O",
+     "label": "inH2O",
+     "selected": false
+    },
+    {
+     "value": "25.4000840071406|0|inHg",
+     "label": "inHg",
+     "selected": false
+    },
+    {
+     "value": "7.50063755419211|0|kPa",
+     "label": "kPa",
+     "selected": false
+    },
+    {
+     "value": "0.750063755419211|0|mbar",
+     "label": "mbar",
+     "selected": false
+    },
+    {
+     "value": "1|0|mmHg",
+     "label": "mmHg",
+     "selected": true
+    },
+    {
+     "value": "51.7150957831416|0|psi",
+     "label": "psi",
+     "selected": false
+    },
+    {
+     "value": "1|0|torr",
+     "label": "torr",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Mean_Arterial_Pressure",
+   "label": "Mean Arterial Pressure",
+   "unit_options": [
+    {
+     "value": "0.00750063755419211|0|Pascal",
+     "label": "Pascal",
+     "selected": false
+    },
+    {
+     "value": "760.002100178515|0|atm",
+     "label": "atm",
+     "selected": false
+    },
+    {
+     "value": "750.063755419211|0|bar",
+     "label": "bar",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|cmH2O",
+     "label": "cmH2O",
+     "selected": false
+    },
+    {
+     "value": "10|0|cmHg",
+     "label": "cmHg",
+     "selected": false
+    },
+    {
+     "value": "22.4199156928339|0|ftH2O",
+     "label": "ftH2O",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|gm/sqcm",
+     "label": "gm/sqcm",
+     "selected": false
+    },
+    {
+     "value": "1.86832630773616|0|inH2O",
+     "label": "inH2O",
+     "selected": false
+    },
+    {
+     "value": "25.4000840071406|0|inHg",
+     "label": "inHg",
+     "selected": false
+    },
+    {
+     "value": "7.50063755419211|0|kPa",
+     "label": "kPa",
+     "selected": false
+    },
+    {
+     "value": "0.750063755419211|0|mbar",
+     "label": "mbar",
+     "selected": false
+    },
+    {
+     "value": "1|0|mmHg",
+     "label": "mmHg",
+     "selected": true
+    },
+    {
+     "value": "51.7150957831416|0|psi",
+     "label": "psi",
+     "selected": false
+    },
+    {
+     "value": "1|0|torr",
+     "label": "torr",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Heart_Rate",
+   "label": "Heart Rate",
+   "unit_options": [
+    {
+     "value": "1|0|beats/min",
+     "label": "beats/min",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Platelets",
+   "label": "Platelets",
+   "unit_options": [
+    {
+     "value": "0.001|0|#/mcL",
+     "label": "#/mcL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|#/microL",
+     "label": "#/microL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|/mcL",
+     "label": "/mcL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|/microL",
+     "label": "/microL",
+     "selected": false
+    },
+    {
+     "value": "1|0|10E+9/L",
+     "label": "10E+9/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|Mill/mcl",
+     "label": "Mill/mcl",
+     "selected": false
+    },
+    {
+     "value": "1|0|Thous/mcL",
+     "label": "Thous/mcL",
+     "selected": false
+    },
+    {
+     "value": "1|0|X10E+09/L",
+     "label": "X10E+09/L",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|cells/mcL",
+     "label": "cells/mcL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|cells/microL",
+     "label": "cells/microL",
+     "selected": false
+    },
+    {
+     "value": "1|0|x10(3)/mcL",
+     "label": "x10(3)/mcL",
+     "selected": true
+    },
+    {
+     "value": "1|0|x10(3)/microL",
+     "label": "x10(3)/microL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|x10(6)/L",
+     "label": "x10(6)/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|x10(6)/mcL",
+     "label": "x10(6)/mcL",
+     "selected": false
+    },
+    {
+     "value": "1000|0|x10(6)/microL",
+     "label": "x10(6)/microL",
+     "selected": false
+    },
+    {
+     "value": "1|0|x10(9)/L",
+     "label": "x10(9)/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|x1000/mm3",
+     "label": "x1000/mm3",
+     "selected": false
+    },
+    {
+     "value": "1|0|x10^3/mcL",
+     "label": "x10^3/mcL",
+     "selected": false
+    },
+    {
+     "value": "1|0|x10^3/microL",
+     "label": "x10^3/microL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|x10^6/L",
+     "label": "x10^6/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|x10^6/mcL",
+     "label": "x10^6/mcL",
+     "selected": false
+    },
+    {
+     "value": "1000|0|x10^6/microL",
+     "label": "x10^6/microL",
+     "selected": false
+    },
+    {
+     "value": "1|0|x10^9/L",
+     "label": "x10^9/L",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Bilirubin",
+   "label": "Bilirubin",
+   "unit_options": [
+    {
+     "value": "1|0|mcmol/L_Bili",
+     "label": "mcmol/L",
+     "selected": true
+    },
+    {
+     "value": "17.1|0|mg%_Bili",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "17.1|0|mg/dL_Bili",
+     "label": "mg/dL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Creatinine",
+   "label": "Creatinine",
+   "unit_options": [
+    {
+     "value": "1|0|mcmol/L_Cr",
+     "label": "mcmol/L",
+     "selected": true
+    },
+    {
+     "value": "88.4|0|mg%_Cr",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "88.4|0|mg/dL_Cr",
+     "label": "mg/dL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Glasgow_Coma_Score",
+   "label": "Glasgow Coma Score",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": false
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": true
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "pafi",
+   "label": "PaO 2 /FIO 2",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "pahr",
+   "label": "Pressure Adjusted Heart Rate",
+   "unit_options": [
+    {
+     "value": "1|0|beats/min",
+     "label": "beats/min",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "MODS_Score",
+   "label": "MODS Score",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": false
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": true
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_4"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_5"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_6"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_7"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Multiple Organ Dysfunction Score (MODS)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "PaO2",
+     "",
+     "Pascal atm bar cmH2O cmHg ftH2O gm/sqcm inH2O inHg kPa mbar mmHg psi torr"
+    ],
+    [
+     "FIO2",
+     "",
+     "%O2 fractionO2 litresO2"
+    ],
+    [
+     "Central Venous Pressure",
+     "",
+     "Pascal atm bar cmH2O cmHg ftH2O gm/sqcm inH2O inHg kPa mbar mmHg psi torr"
+    ],
+    [
+     "Mean Arterial Pressure",
+     "",
+     "Pascal atm bar cmH2O cmHg ftH2O gm/sqcm inH2O inHg kPa mbar mmHg psi torr"
+    ],
+    [
+     "Heart Rate",
+     "",
+     "beats/min"
+    ],
+    [
+     "Platelets",
+     "",
+     "#/mcL #/microL /mcL /microL 10E+9/L Mill/mcl Thous/mcL X10E+09/L cells/mcL cells/microL x10(3)/mcL x10(3)/microL x10(6)/L x10(6)/mcL x10(6)/microL x10(9)/L x1000/mm3 x10^3/mcL x10^3/microL x10^6/L x10^6/mcL x10^6/microL x10^9/L"
+    ],
+    [
+     "Bilirubin",
+     "",
+     "mcmol/L mg% mg/dL"
+    ],
+    [
+     "Creatinine",
+     "",
+     "mcmol/L mg% mg/dL"
+    ],
+    [
+     "Glasgow Coma Score",
+     "",
+     "# index none number points score"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "PaO 2 /FIO 2",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Pressure Adjusted Heart Rate",
+     "",
+     "beats/min"
+    ],
+    [
+     "MODS Score",
+     "",
+     "# index none number points score"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "",
+     "MODS Score"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "0 points:",
+     "ICU Mort 0%, Hosp Mort 0%, ICU Stay 2 Days"
+    ],
+    [
+     "1 to 4 points:",
+     "ICU Mort 1-2%, Hosp Mort 7%, ICU Stay 3 Days"
+    ],
+    [
+     "5 to 8 points:",
+     "ICU Mort 3-5%, Hosp Mort 16%, ICU Stay 6 Days"
+    ],
+    [
+     "9 to 12 points:",
+     "ICU Mort 25%, Hosp Mort 50%, ICU Stay 10 Days"
+    ],
+    [
+     "13 to 16 points:",
+     "ICU Mort 50%, Hosp Mort 70%, ICU Stay 17 Days"
+    ],
+    [
+     "17 to 20 points:",
+     "ICU Mort 75%, Hosp Mort 82%, ICU Stay 21 Days"
+    ],
+    [
+     "21 to 24 points:",
+     "ICU Mort 100%, Hosp Mort 100%"
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "rows": [
+    [
+     "PaO 2 /FIO 2 = 100 * PaO2 / FIO2"
+    ],
+    [
+     "Pressure Adjusted Heart Rate = HeartRate * CentralVenousPressure / MeanArterialPressure"
+    ],
+    [
+     "MODSScore = PaO 2 /FIO 2 p + plateletsp + bilip + Pressure Adjusted Heart Ratep + renalp + gcsp"
+    ]
+   ]
+  },
+  {
+   "index": 6,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Multiple Organ Dysfunction Score (MODS)",
+ "equation": "> PaO 2 /FIO 2 = 100 * PaO2 / FIO2 Pressure Adjusted Heart Rate = HeartRate * CentralVenousPressure / MeanArterialPressure MODSScore = PaO 2 /FIO 2 p + plateletsp + bilip + Pressure Adjusted Heart Ratep + renalp + gcsp",
+ "fx_names": [
+  "MODS_fx"
+ ],
+ "fx_name": "MODS_fx",
+ "fx_body": "{\n\nwith(document.MODS_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(PaO2_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = PaO2_unit.options[PaO2_unit.selectedIndex].value.split('|');\nPaO2 = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(FIO2_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = FIO2_unit.options[FIO2_unit.selectedIndex].value.split('|');\nFIO2 = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Central_Venous_Pressure_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Central_Venous_Pressure_unit.options[Central_Venous_Pressure_unit.selectedIndex].value.split('|');\nCentral_Venous_Pressure = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Mean_Arterial_Pressure_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Mean_Arterial_Pressure_unit.options[Mean_Arterial_Pressure_unit.selectedIndex].value.split('|');\nMean_Arterial_Pressure = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Heart_Rate_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Heart_Rate_unit.options[Heart_Rate_unit.selectedIndex].value.split('|');\nHeart_Rate = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Platelets_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Platelets_unit.options[Platelets_unit.selectedIndex].value.split('|');\nPlatelets = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Bilirubin_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Bilirubin_unit.options[Bilirubin_unit.selectedIndex].value.split('|');\nBilirubin = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Creatinine_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Creatinine_unit.options[Creatinine_unit.selectedIndex].value.split('|');\nCreatinine = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Glasgow_Coma_Score_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Glasgow_Coma_Score_unit.options[Glasgow_Coma_Score_unit.selectedIndex].value.split('|');\nGlasgow_Coma_Score = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\n\nif (Platelets>120){\nplatelets_p = 0;\n}\nelse \nif (Platelets>=81){\nplatelets_p = 1;\n}\nelse \nif (Platelets>=51){\nplatelets_p = 2;\n}\nelse \nif (Platelets>=21){\nplatelets_p = 3;\n}\nelse{ platelets_p = 4;\n}\nif (Bilirubin<=20){\nbili_p = 0;\n}\nelse \nif (Bilirubin<61){\nbili_p = 1;\n}\nelse \nif (Bilirubin<121){\nbili_p = 2;\n}\nelse \nif (Bilirubin<=240){\nbili_p = 3;\n}\nelse{ bili_p = 4;\n}\nif (Creatinine<=100){\nrenal_p = 0;\n}\nelse \nif (Creatinine<201){\nrenal_p = 1;\n}\nelse \nif (Creatinine<351){\nrenal_p = 2;\n}\nelse \nif (Creatinine<=500){\nrenal_p = 3;\n}\nelse{ renal_p = 4;\n}\nif (Glasgow_Coma_Score>14){\ngcs_p = 0;\n}\nelse \nif (Glasgow_Coma_Score>12){\ngcs_p = 1;\n}\nelse \nif (Glasgow_Coma_Score>9){\ngcs_p = 2;\n}\nelse \nif (Glasgow_Coma_Score>6){\ngcs_p = 3;\n}\nelse{ gcs_p = 4;\n}var pafi = 0; var pafi_p = 0; var pahr = 0; var pahr_p = 0;\npafi =  100 * PaO2 / FIO2;\n\nunit_parts = pafi_unit.options[pafi_unit.selectedIndex].value.split('|');\nif (doCalc) pafi_param.value = fixDP((pafi - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nif (pafi > 300) pafi_p = 0;\nelse if (pafi >= 226) pafi_p = 1;\nelse if (pafi >= 226) pafi_p = 1;\nelse if (pafi >= 151) pafi_p = 2;\nelse if (pafi >= 76) pafi_p = 3;\nelse pafi_p = 4;\npahr =  Heart_Rate * Central_Venous_Pressure / Mean_Arterial_Pressure;\n\nunit_parts = pahr_unit.options[pahr_unit.selectedIndex].value.split('|');\nif (doCalc) pahr_param.value = fixDP((pahr - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nif (pahr > 30) pahr_p = 4;\nelse if (pahr > 20) pahr_p = 3;\nelse if (pahr > 15) pahr_p = 2;\nelse if (pahr > 10) pahr_p = 1;\nelse pahr_p = 0;\nMODS_Score =  pafi_p + platelets_p + bili_p + pahr_p + renal_p + gcs_p;\n\nunit_parts = MODS_Score_unit.options[MODS_Score_unit.selectedIndex].value.split('|');\nif (doCalc) MODS_Score_param.value = fixDP((MODS_Score - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\nif (doCalc){\nrrclr();\nif ((MODS_Score >= 0) && (MODS_Score <= 0)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nMODS Score: 0 points: ICU Mort 0%, Hosp Mort 0%, ICU Stay 2 Days';\ncalctxt += '\\n\\nMODS Score: 0 points: ICU Mort 0%, Hosp Mort 0%, ICU Stay 2 Days';\nxmltxt += '\\n<Result_Interpretation>MODS Score: 0 points: ICU Mort 0%, Hosp Mort 0%, ICU Stay 2 Days<\\/Result_Interpretation>\\n';\n}\nif ((MODS_Score >= 1) && (MODS_Score <= 4)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nMODS Score: 1 to 4 points:  ICU Mort 1-2%, Hosp Mort 7%, ICU Stay 3 Days';\ncalctxt += '\\n\\nMODS Score: 1 to 4 points:  ICU Mort 1-2%, Hosp Mort 7%, ICU Stay 3 Days';\nxmltxt += '\\n<Result_Interpretation>MODS Score: 1 to 4 points:  ICU Mort 1-2%, Hosp Mort 7%, ICU Stay 3 Days<\\/Result_Interpretation>\\n';\n}\nif ((MODS_Score >= 5) && (MODS_Score <= 8)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nMODS Score: 5 to 8 points:  ICU Mort 3-5%, Hosp Mort 16%, ICU Stay 6 Days';\ncalctxt += '\\n\\nMODS Score: 5 to 8 points:  ICU Mort 3-5%, Hosp Mort 16%, ICU Stay 6 Days';\nxmltxt += '\\n<Result_Interpretation>MODS Score: 5 to 8 points:  ICU Mort 3-5%, Hosp Mort 16%, ICU Stay 6 Days<\\/Result_Interpretation>\\n';\n}\nif ((MODS_Score >= 9) && (MODS_Score <= 12)){ document.getElementById('rr1_4').bgColor = '#8ab2be';\ninterptxt = '\\n\\nMODS Score: 9 to 12 points:  ICU Mort 25%, Hosp Mort 50%, ICU Stay 10 Days';\ncalctxt += '\\n\\nMODS Score: 9 to 12 points:  ICU Mort 25%, Hosp Mort 50%, ICU Stay 10 Days';\nxmltxt += '\\n<Result_Interpretation>MODS Score: 9 to 12 points:  ICU Mort 25%, Hosp Mort 50%, ICU Stay 10 Days<\\/Result_Interpretation>\\n';\n}\nif ((MODS_Score >= 13) && (MODS_Score <= 16)){ document.getElementById('rr1_5').bgColor = '#8ab2be';\ninterptxt = '\\n\\nMODS Score: 13 to 16 points:  ICU Mort 50%, Hosp Mort 70%, ICU Stay 17 Days';\ncalctxt += '\\n\\nMODS Score: 13 to 16 points:  ICU Mort 50%, Hosp Mort 70%, ICU Stay 17 Days';\nxmltxt += '\\n<Result_Interpretation>MODS Score: 13 to 16 points:  ICU Mort 50%, Hosp Mort 70%, ICU Stay 17 Days<\\/Result_Interpretation>\\n';\n}\nif ((MODS_Score >= 17) && (MODS_Score <= 20)){ document.getElementById('rr1_6').bgColor = '#8ab2be';\ninterptxt = '\\n\\nMODS Score: 17 to 20 points:  ICU Mort 75%, Hosp Mort 82%, ICU Stay 21 Days';\ncalctxt += '\\n\\nMODS Score: 17 to 20 points:  ICU Mort 75%, Hosp Mort 82%, ICU Stay 21 Days';\nxmltxt += '\\n<Result_Interpretation>MODS Score: 17 to 20 points:  ICU Mort 75%, Hosp Mort 82%, ICU Stay 21 Days<\\/Result_Interpretation>\\n';\n}\nif ((MODS_Score >= 21) && (MODS_Score <= 24)){ document.getElementById('rr1_7').bgColor = '#8ab2be';\ninterptxt = '\\n\\nMODS Score: 21 to 24 points:  ICU Mort 100%, Hosp Mort 100%';\ncalctxt += '\\n\\nMODS Score: 21 to 24 points:  ICU Mort 100%, Hosp Mort 100%';\nxmltxt += '\\n<Result_Interpretation>MODS Score: 21 to 24 points:  ICU Mort 100%, Hosp Mort 100%<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.MODS_form){\n\nif (PaO2_param.value && isNaN(PaO2_param.value)){ clrValue(PaO2_param); alertNaN('PaO2'); }\nif (FIO2_param.value && isNaN(FIO2_param.value)){ clrValue(FIO2_param); alertNaN('FIO2'); }\nif (FIO2_param.value && (FIO2 < (0 - 0.00001))) {\nFIO2 = 0;\nclrValue(FIO2_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for FIO2 is 0 %O2.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (FIO2_param.value && FIO2 > 100) {\nclrValue(FIO2_param);\nclrResults();\nFIO2 = 0;\ndoCalc = false;\n alert(\"The maximum value for FIO2 is 100 %O2.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Central_Venous_Pressure_param.value && isNaN(Central_Venous_Pressure_param.value)){ clrValue(Central_Venous_Pressure_param); alertNaN('Central Venous Pressure'); }\nif (Mean_Arterial_Pressure_param.value && isNaN(Mean_Arterial_Pressure_param.value)){ clrValue(Mean_Arterial_Pressure_param); alertNaN('Mean Arterial Pressure'); }\nif (Heart_Rate_param.value && isNaN(Heart_Rate_param.value)){ clrValue(Heart_Rate_param); alertNaN('Heart Rate'); }\nif (Platelets_param.value && isNaN(Platelets_param.value)){ clrValue(Platelets_param); alertNaN('Platelets'); }\nif (Bilirubin_param.value && isNaN(Bilirubin_param.value)){ clrValue(Bilirubin_param); alertNaN('Bilirubin'); }\nif (Creatinine_param.value && isNaN(Creatinine_param.value)){ clrValue(Creatinine_param); alertNaN('Creatinine'); }\nif (Glasgow_Coma_Score_param.value && isNaN(Glasgow_Coma_Score_param.value)){ clrValue(Glasgow_Coma_Score_param); alertNaN('Glasgow Coma Score'); }\nif (Glasgow_Coma_Score_param.value && (Glasgow_Coma_Score < (1 - 0.00001))) {\nGlasgow_Coma_Score = 0;\nclrValue(Glasgow_Coma_Score_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Glasgow Coma Score is 1 points.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Glasgow_Coma_Score_param.value && Glasgow_Coma_Score > 15) {\nclrValue(Glasgow_Coma_Score_param);\nclrResults();\nGlasgow_Coma_Score = 0;\ndoCalc = false;\n alert(\"The maximum value for Glasgow Coma Score is 15 points.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

@@ -27,6 +27,7 @@ public enum ReferenceRouteSection: String, CaseIterable, Hashable, Sendable {
     case labs
     case codeBlue
     case aiAssistant
+    case needHelp
 
     /// Short title used in Siri/Shortcuts suggestions.
     public var suggestionTitle: String {
@@ -39,6 +40,7 @@ public enum ReferenceRouteSection: String, CaseIterable, Hashable, Sendable {
         case .labs: "Lab Values"
         case .codeBlue: "Code Blue"
         case .aiAssistant: "AI Assistant"
+        case .needHelp: "I Need Help"
         }
     }
 }

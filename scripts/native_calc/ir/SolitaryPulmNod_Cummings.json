@@ -1,0 +1,472 @@
+{
+ "file": "SolitaryPulmNod_Cummings.htm",
+ "stem": "SolitaryPulmNod_Cummings",
+ "fields": [
+  {
+   "kind": "select",
+   "id": "Patient_age_pulldown",
+   "label": "Patient age",
+   "options": [
+    {
+     "value": "0.05",
+     "label": "20 to 29 years old (0.05)",
+     "selected": false
+    },
+    {
+     "value": "0.24",
+     "label": "30 to 39 years old (0.24)",
+     "selected": false
+    },
+    {
+     "value": "0.94",
+     "label": "40 to 49 years old (0.94)",
+     "selected": false
+    },
+    {
+     "value": "1.9",
+     "label": "50 to 59 years old (1.9)",
+     "selected": false
+    },
+    {
+     "value": "2.64",
+     "label": "60 to 69 years old (2.64)",
+     "selected": false
+    },
+    {
+     "value": "4.16",
+     "label": "\u226570 years old (4.16)",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "Nodule_size_pulldown",
+   "label": "Nodule size",
+   "options": [
+    {
+     "value": "0.52",
+     "label": "0 to 1 cm (0.52)",
+     "selected": false
+    },
+    {
+     "value": "0.74",
+     "label": "1.1 to 2 cm (0.74)",
+     "selected": false
+    },
+    {
+     "value": "3.67",
+     "label": "2.1 to 3 cm (3.67)",
+     "selected": false
+    },
+    {
+     "value": "5.23",
+     "label": ">3 cm (5.23)",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "Edge_on_CXR_pulldown",
+   "label": "Edge on CXR",
+   "options": [
+    {
+     "value": "0.36",
+     "label": "Well defined, smooth (0.36)",
+     "selected": false
+    },
+    {
+     "value": "1.27",
+     "label": "Well defined, lobular (1.27)",
+     "selected": false
+    },
+    {
+     "value": "2.51",
+     "label": "Ill defined (2.51)",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "Tomographic_appearance_pulldown",
+   "label": "Tomographic appearance",
+   "options": [
+    {
+     "value": "1",
+     "label": "Not available (1)",
+     "selected": false
+    },
+    {
+     "value": "37.2",
+     "label": "Malignant (37.2)",
+     "selected": false
+    },
+    {
+     "value": "0.73",
+     "label": "Intermediate (0.73)",
+     "selected": false
+    },
+    {
+     "value": "0",
+     "label": "Benign (0)",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "Edge_by_CT_pulldown",
+   "label": "Edge by CT",
+   "options": [
+    {
+     "value": "1",
+     "label": "Not available (1)",
+     "selected": false
+    },
+    {
+     "value": "0.3",
+     "label": "Smooth (0.3)",
+     "selected": false
+    },
+    {
+     "value": "0.74",
+     "label": "Lobulated (0.74)",
+     "selected": false
+    },
+    {
+     "value": "5.54",
+     "label": "Irregular/spicular (5.54)",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "Calcification_on_tomography_pulldown",
+   "label": "Calcification on tomography",
+   "options": [
+    {
+     "value": "1",
+     "label": "Not available (1)",
+     "selected": false
+    },
+    {
+     "value": "0",
+     "label": "Calcified (0)",
+     "selected": false
+    },
+    {
+     "value": "1.5",
+     "label": "Noncalcified (1.5)",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "Calcification_on_CT_pulldown",
+   "label": "Calcification on CT",
+   "options": [
+    {
+     "value": "1",
+     "label": "Not available (1)",
+     "selected": false
+    },
+    {
+     "value": "0.07",
+     "label": "In phantom (benign) (0.07)",
+     "selected": false
+    },
+    {
+     "value": "2.2",
+     "label": "In phantom (2.2)",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "Growth_rate_pulldown",
+   "label": "Growth rate",
+   "options": [
+    {
+     "value": "1",
+     "label": "Not available (1)",
+     "selected": false
+    },
+    {
+     "value": "0",
+     "label": "<7 days (0)",
+     "selected": false
+    },
+    {
+     "value": "3.4",
+     "label": "7 to 465 days (3.4)",
+     "selected": false
+    },
+    {
+     "value": "0.01",
+     "label": ">465 days (0.01)",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "Location_pulldown",
+   "label": "Location",
+   "options": [
+    {
+     "value": "0.66",
+     "label": "Lower lobe (0.66)",
+     "selected": false
+    },
+    {
+     "value": "1.22",
+     "label": "Upper or middle lobe (1.22)",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "Max_cavity_wall_thickness_pulldown",
+   "label": "Max cavity wall thickness",
+   "options": [
+    {
+     "value": "1",
+     "label": "Not available (1)",
+     "selected": false
+    },
+    {
+     "value": "0.07",
+     "label": "\u22644 mm (0.07)",
+     "selected": false
+    },
+    {
+     "value": "0.72",
+     "label": "5 to 15 mm (0.72)",
+     "selected": false
+    },
+    {
+     "value": "37.97",
+     "label": "\u226516 mm (37.97)",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "Smoking_history_pulldown",
+   "label": "Smoking history",
+   "options": [
+    {
+     "value": "0.19",
+     "label": "Never smoker (0.19)",
+     "selected": false
+    },
+    {
+     "value": "2.27",
+     "label": "Current cigarette smoker (2.27)",
+     "selected": false
+    },
+    {
+     "value": "1",
+     "label": "Pipe or cigar smoker (1)",
+     "selected": false
+    },
+    {
+     "value": "0.92",
+     "label": "Ex-cigarette smoker (0.92)",
+     "selected": false
+    },
+    {
+     "value": "0.55",
+     "label": "Ex pipe or cigar smoker (0.55)",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "Hemoptysis_pulldown",
+   "label": "Hemoptysis",
+   "options": [
+    {
+     "value": "1",
+     "label": "No (1)",
+     "selected": false
+    },
+    {
+     "value": "5.08",
+     "label": "Yes (5.08)",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "Previous_malignancy_pulldown",
+   "label": "Previous malignancy",
+   "options": [
+    {
+     "value": "1",
+     "label": "No (1)",
+     "selected": false
+    },
+    {
+     "value": "4.95",
+     "label": "Yes (4.95)",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Post_test_odds",
+   "label": "Post test odds",
+   "unit_options": []
+  },
+  {
+   "kind": "field",
+   "id": "Cancer_probability",
+   "label": "Cancer probability",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Solitary pulmonary nodule malignancy risk (Cummings prediction model: Bayesian approach)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Patient age 20 to 29 years old (0.05) 30 to 39 years old (0.24) 40 to 49 years old (0.94) 50 to 59 years old (1.9) 60 to 69 years old (2.64) \u226570 years old (4.16)"
+    ],
+    [
+     "Nodule size 0 to 1 cm (0.52) 1.1 to 2 cm (0.74) 2.1 to 3 cm (3.67) >3 cm (5.23)"
+    ],
+    [
+     "Edge on CXR Well defined, smooth (0.36) Well defined, lobular (1.27) Ill defined (2.51)"
+    ],
+    [
+     "Tomographic appearance Not available (1) Malignant (37.2) Intermediate (0.73) Benign (0)"
+    ],
+    [
+     "Edge by CT Not available (1) Smooth (0.3) Lobulated (0.74) Irregular/spicular (5.54)"
+    ],
+    [
+     "Calcification on tomography Not available (1) Calcified (0) Noncalcified (1.5)"
+    ],
+    [
+     "Calcification on CT Not available (1) In phantom (benign) (0.07) In phantom (2.2)"
+    ],
+    [
+     "Growth rate Not available (1) 7 to 465 days (3.4) >465 days (0.01)"
+    ],
+    [
+     "Location Lower lobe (0.66) Upper or middle lobe (1.22)"
+    ],
+    [
+     "Max cavity wall thickness Not available (1) \u22644 mm (0.07) 5 to 15 mm (0.72) \u226516 mm (37.97)"
+    ],
+    [
+     "Smoking history Never smoker (0.19) Current cigarette smoker (2.27) Pipe or cigar smoker (1) Ex-cigarette smoker (0.92) Ex pipe or cigar smoker (0.55)"
+    ],
+    [
+     "Hemoptysis No (1) Yes (5.08)"
+    ],
+    [
+     "Previous malignancy No (1) Yes (4.95)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Post test odds",
+     ""
+    ],
+    [
+     "Cancer probability",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Post test odds = 0.28 * Patient age * Nodule size * Edge on CXR * Tomographic appearance * Edge by CT * Calcification on tomography * Calcification on CT * Growth rate * Location * Max cavity wall thickness * Smoking history * Hemoptysis * Previous malignancy"
+    ],
+    [
+     "Posttestodds = 0.28 * Patientage * Nodulesize * EdgeonCXR * Tomographicappearance * EdgebyCT * Calcificationontomography * CalcificationonCT * Growthrate * Location * Maxcavitywallthickness * Smokinghistory * Hemoptysis * Previousmalignancy"
+    ],
+    [
+     "Cancer probability = 100 * Post test odds / (1 + Post test odds)"
+    ],
+    [
+     "Cancerprobability = 100 * Posttestodds / (1 + Posttestodds)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Solitary pulmonary nodule malignancy risk (Cummings prediction model: Bayesian approach)",
+ "equation": "> Post test odds = 0.28 * Patient age * Nodule size * Edge on CXR * Tomographic appearance * Edge by CT * Calcification on tomography * Calcification on CT * Growth rate * Location * Max cavity wall thickness * Smoking history * Hemoptysis * Previous malignancy Posttestodds = 0.28 * Patientage * Nodulesize * EdgeonCXR * Tomographicappearance * EdgebyCT * Calcificationontomography * CalcificationonCT * Growthrate * Location * Maxcavitywallthickness * Smokinghistory * Hemoptysis * Previousmalignancy Cancer probability = 100 * Post test odds / (1 + Post test odds) Cancerprobability = 100 * Posttestodds / (1 + Posttestodds)",
+ "fx_names": [
+  "SolitaryPulmNod_Cummings_fx"
+ ],
+ "fx_name": "SolitaryPulmNod_Cummings_fx",
+ "fx_body": "{\n\nwith(document.SolitaryPulmNod_Cummings_form){\n\n\ndoCalc = true;\nif (Patient_age_pulldown.options[Patient_age_pulldown.selectedIndex].value != ''){\nPatient_age = parseFloat(Patient_age_pulldown.options[Patient_age_pulldown.selectedIndex].value); }\nelse { doCalc = false; clrResults(); };\nif (Nodule_size_pulldown.options[Nodule_size_pulldown.selectedIndex].value != ''){\nNodule_size = parseFloat(Nodule_size_pulldown.options[Nodule_size_pulldown.selectedIndex].value); }\nelse { doCalc = false; clrResults(); };\nif (Edge_on_CXR_pulldown.options[Edge_on_CXR_pulldown.selectedIndex].value != ''){\nEdge_on_CXR = parseFloat(Edge_on_CXR_pulldown.options[Edge_on_CXR_pulldown.selectedIndex].value); }\nelse { doCalc = false; clrResults(); };\nif (Tomographic_appearance_pulldown.options[Tomographic_appearance_pulldown.selectedIndex].value != ''){\nTomographic_appearance = parseFloat(Tomographic_appearance_pulldown.options[Tomographic_appearance_pulldown.selectedIndex].value); }\nelse { doCalc = false; clrResults(); };\nif (Edge_by_CT_pulldown.options[Edge_by_CT_pulldown.selectedIndex].value != ''){\nEdge_by_CT = parseFloat(Edge_by_CT_pulldown.options[Edge_by_CT_pulldown.selectedIndex].value); }\nelse { doCalc = false; clrResults(); };\nif (Calcification_on_tomography_pulldown.options[Calcification_on_tomography_pulldown.selectedIndex].value != ''){\nCalcification_on_tomography = parseFloat(Calcification_on_tomography_pulldown.options[Calcification_on_tomography_pulldown.selectedIndex].value); }\nelse { doCalc = false; clrResults(); };\nif (Calcification_on_CT_pulldown.options[Calcification_on_CT_pulldown.selectedIndex].value != ''){\nCalcification_on_CT = parseFloat(Calcification_on_CT_pulldown.options[Calcification_on_CT_pulldown.selectedIndex].value); }\nelse { doCalc = false; clrResults(); };\nif (Growth_rate_pulldown.options[Growth_rate_pulldown.selectedIndex].value != ''){\nGrowth_rate = parseFloat(Growth_rate_pulldown.options[Growth_rate_pulldown.selectedIndex].value); }\nelse { doCalc = false; clrResults(); };\nif (Location_pulldown.options[Location_pulldown.selectedIndex].value != ''){\nLocation = parseFloat(Location_pulldown.options[Location_pulldown.selectedIndex].value); }\nelse { doCalc = false; clrResults(); };\nif (Max_cavity_wall_thickness_pulldown.options[Max_cavity_wall_thickness_pulldown.selectedIndex].value != ''){\nMax_cavity_wall_thickness = parseFloat(Max_cavity_wall_thickness_pulldown.options[Max_cavity_wall_thickness_pulldown.selectedIndex].value); }\nelse { doCalc = false; clrResults(); };\nif (Smoking_history_pulldown.options[Smoking_history_pulldown.selectedIndex].value != ''){\nSmoking_history = parseFloat(Smoking_history_pulldown.options[Smoking_history_pulldown.selectedIndex].value); }\nelse { doCalc = false; clrResults(); };\nif (Hemoptysis_pulldown.options[Hemoptysis_pulldown.selectedIndex].value != ''){\nHemoptysis = parseFloat(Hemoptysis_pulldown.options[Hemoptysis_pulldown.selectedIndex].value); }\nelse { doCalc = false; clrResults(); };\nif (Previous_malignancy_pulldown.options[Previous_malignancy_pulldown.selectedIndex].value != ''){\nPrevious_malignancy = parseFloat(Previous_malignancy_pulldown.options[Previous_malignancy_pulldown.selectedIndex].value); }\nelse { doCalc = false; clrResults(); };\ndp = decpts.options[decpts.selectedIndex].text;\nPost_test_odds =  0.28 * Patient_age * Nodule_size * Edge_on_CXR * Tomographic_appearance * Edge_by_CT * Calcification_on_tomography *  Calcification_on_CT * Growth_rate * Location * Max_cavity_wall_thickness * Smoking_history * Hemoptysis * Previous_malignancy;\n\nif (doCalc) Post_test_odds_param.value = fixDP(Post_test_odds, dp);\n\n\n\nCancer_probability =  100 * Post_test_odds / (1 + Post_test_odds);\n\nunit_parts = Cancer_probability_unit.options[Cancer_probability_unit.selectedIndex].value.split('|');\nif (doCalc) Cancer_probability_param.value = fixDP((Cancer_probability - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.SolitaryPulmNod_Cummings_form){\n\n\n\n}\n\n}"
+ }
+}

@@ -1,0 +1,446 @@
+{
+ "file": "GRACE2Score.htm",
+ "stem": "GRACE2Score",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Age",
+   "label": "Age",
+   "unit_options": [
+    {
+     "value": "0.0833333333333333|0|mo",
+     "label": "mo",
+     "selected": false
+    },
+    {
+     "value": "1|0|yr",
+     "label": "yr",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Heart_Rate",
+   "label": "Heart rate",
+   "unit_options": [
+    {
+     "value": "1|0|/min",
+     "label": "/min",
+     "selected": false
+    },
+    {
+     "value": "1|0|beats/min",
+     "label": "beats/min",
+     "selected": true
+    },
+    {
+     "value": "1|0|bpm",
+     "label": "bpm",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Systolic_BP",
+   "label": "Systolic BP",
+   "unit_options": [
+    {
+     "value": "0.00750063755419211|0|Pascal",
+     "label": "Pascal",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|cmH2O",
+     "label": "cmH2O",
+     "selected": false
+    },
+    {
+     "value": "0.735561538478802|0|cm[H2O]",
+     "label": "cm[H2O]",
+     "selected": false
+    },
+    {
+     "value": "1|0|mm Hg",
+     "label": "mm Hg",
+     "selected": false
+    },
+    {
+     "value": "1|0|mm/Hg",
+     "label": "mm/Hg",
+     "selected": false
+    },
+    {
+     "value": "1|0|mmHg",
+     "label": "mmHg",
+     "selected": true
+    },
+    {
+     "value": "1|0|mm[Hg]",
+     "label": "mm[Hg]",
+     "selected": false
+    },
+    {
+     "value": "1|0|torr",
+     "label": "torr",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Serum_Creatinine",
+   "label": "Serum creatinine",
+   "unit_options": [
+    {
+     "value": "0.0113122171945701|0|mcmol/L_Cr",
+     "label": "mcmol/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL_Cr",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "11.3122171945701|0|mmol/L_Cr",
+     "label": "mmol/L",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Killip_radio",
+   "id": "Killip",
+   "label": "Killip",
+   "options": [
+    {
+     "value": "Class 1: no heart failure findings",
+     "score": "0",
+     "label": "Class 1: no heart failure findings"
+    },
+    {
+     "value": "Class 2: pulmonary rales",
+     "score": "15",
+     "label": "Class 2: pulmonary rales"
+    },
+    {
+     "value": "Class 3: pulmonary edema",
+     "score": "29",
+     "label": "Class 3: pulmonary edema"
+    },
+    {
+     "value": "Class 4: cardiogenic shock",
+     "score": "44",
+     "label": "Class 4: cardiogenic shock"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Arrest_radio",
+   "id": "Arrest",
+   "label": "Cardiac arrest at presentation",
+   "options": [
+    {
+     "value": "No",
+     "score": "0",
+     "label": "No"
+    },
+    {
+     "value": "Yes",
+     "score": "30",
+     "label": "Yes"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Enzymes_radio",
+   "id": "Enzymes",
+   "label": "Elevated cardiac enzymes",
+   "options": [
+    {
+     "value": "No",
+     "score": "0",
+     "label": "No"
+    },
+    {
+     "value": "Yes",
+     "score": "13",
+     "label": "Yes"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "ST_Seg_Dev_radio",
+   "id": "ST_Seg_Dev",
+   "label": "ST-segment deviation",
+   "options": [
+    {
+     "value": "No",
+     "score": "0",
+     "label": "No"
+    },
+    {
+     "value": "Yes",
+     "score": "17",
+     "label": "Yes"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "GRACE_Score",
+   "label": "GRACE Score",
+   "unit_options": [
+    {
+     "value": "1|0|#",
+     "label": "#",
+     "selected": false
+    },
+    {
+     "value": "1|0|count",
+     "label": "count",
+     "selected": false
+    },
+    {
+     "value": "1|0|index",
+     "label": "index",
+     "selected": false
+    },
+    {
+     "value": "1|0|logit",
+     "label": "logit",
+     "selected": false
+    },
+    {
+     "value": "1|0|none",
+     "label": "none",
+     "selected": false
+    },
+    {
+     "value": "1|0|number",
+     "label": "number",
+     "selected": false
+    },
+    {
+     "value": "1|0|points",
+     "label": "points",
+     "selected": true
+    },
+    {
+     "value": "1|0|score",
+     "label": "score",
+     "selected": false
+    },
+    {
+     "value": "1|0|",
+     "label": "[No Unit]",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_4"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_5"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_6"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_7"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_8"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "GRACE 2.0 Score for Acute Coronary Syndrome Prognosis (non-linear model 2014)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Age",
+     "",
+     "mo yr"
+    ],
+    [
+     "Heart rate",
+     "",
+     "/min beats/min bpm"
+    ],
+    [
+     "Systolic BP",
+     "",
+     "Pascal cmH2O cm[H2O] mm Hg mm/Hg mmHg mm[Hg] torr"
+    ],
+    [
+     "Serum creatinine",
+     "",
+     "mcmol/L mg/dL mmol/L"
+    ],
+    [
+     "Killip",
+     "Class 1: no heart failure findings (0)"
+    ],
+    [
+     "",
+     "Class 2: pulmonary rales (15)"
+    ],
+    [
+     "",
+     "Class 3: pulmonary edema (29)"
+    ],
+    [
+     "",
+     "Class 4: cardiogenic shock (44)"
+    ],
+    [
+     "Cardiac arrest at presentation",
+     "No (0)"
+    ],
+    [
+     "",
+     "Yes (30)"
+    ],
+    [
+     "Elevated cardiac enzymes",
+     "No (0)"
+    ],
+    [
+     "",
+     "Yes (13)"
+    ],
+    [
+     "ST-segment deviation",
+     "No (0)"
+    ],
+    [
+     "",
+     "Yes (17)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "GRACE Score",
+     "",
+     "# count index logit none number points score [No Unit]"
+    ],
+    [
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "GRACE 2.0 Score and Estimation 6-Month Mortality from Admission"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "0 to 75 points:",
+     "0.2 to 1.8% Mortality"
+    ],
+    [
+     "76 to 128 points:",
+     "2 to 10% Mortality"
+    ],
+    [
+     "129 to 140 points:",
+     "11 to 15% Mortality"
+    ],
+    [
+     "141 to 149 points:",
+     "16 to 20% Mortality"
+    ],
+    [
+     "150 to 173 points:",
+     "21 to 30% Mortality"
+    ],
+    [
+     "174 to 199 points:",
+     "40 to 60% Mortality"
+    ],
+    [
+     "200 to 218 points:",
+     "70 to 80% Mortality"
+    ],
+    [
+     "219 to 306 points:",
+     "90 to 99% Mortality"
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "rows": [
+    [
+     "GRACEScore = Math.round(AgeFactor + Heart rateFactor + SystolcBPFactor + Serum creatinineFactor + Killip + Cardiac arrest at presentation + Elevated cardiac enzymes + ST-segment deviation)"
+    ]
+   ]
+  },
+  {
+   "index": 6,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. EBMcalc is NOT a medical device. EBMcalc NEVER stores cookies or other persistent data in user's browsers. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2026 EBMcalc, LLC [Build 279814 v26.1]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "GRACE 2.0 Score for Acute Coronary Syndrome Prognosis (non-linear model 2014)",
+ "equation": "> GRACEScore = Math.round(AgeFactor + Heart rateFactor + SystolcBPFactor + Serum creatinineFactor + Killip + Cardiac arrest at presentation + Elevated cardiac enzymes + ST-segment deviation)",
+ "fx_names": [
+  "GRACE2Score_fx"
+ ],
+ "fx_name": "GRACE2Score_fx",
+ "fx_body": "{\n\nwith(document.GRACE2Score_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Age_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Age_unit.options[Age_unit.selectedIndex].value.split('|');\nAge = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Heart_Rate_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Heart_Rate_unit.options[Heart_Rate_unit.selectedIndex].value.split('|');\nHeart_Rate = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Systolic_BP_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Systolic_BP_unit.options[Systolic_BP_unit.selectedIndex].value.split('|');\nSystolic_BP = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Serum_Creatinine_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Serum_Creatinine_unit.options[Serum_Creatinine_unit.selectedIndex].value.split('|');\nSerum_Creatinine = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nrbchk = false;\nif (Killip_radio[0].checked){ rbchk = true; Killip = 0;  }\nif (Killip_radio[1].checked){ rbchk = true; Killip = 15;  }\nif (Killip_radio[2].checked){ rbchk = true; Killip = 29;  }\nif (Killip_radio[3].checked){ rbchk = true; Killip = 44;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (Arrest_radio[0].checked){ rbchk = true; Arrest = 0;  }\nif (Arrest_radio[1].checked){ rbchk = true; Arrest = 30;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (Enzymes_radio[0].checked){ rbchk = true; Enzymes = 0;  }\nif (Enzymes_radio[1].checked){ rbchk = true; Enzymes = 13;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (ST_Seg_Dev_radio[0].checked){ rbchk = true; ST_Seg_Dev = 0;  }\nif (ST_Seg_Dev_radio[1].checked){ rbchk = true; ST_Seg_Dev = 17;  }\nif (!rbchk) doCalc = false;\ndp = 0;\n\nif (Age <35){\nAge_Factor = 0;\n}\nelse \nif (Age <45){\nAge_Factor = (Age - 35) * 1.8;\n}\nelse \nif (Age <55){\nAge_Factor = 18 + ((Age - 45) * 1.8);\n}\nelse \nif (Age <65){\nAge_Factor = 36 + ((Age - 55) * 1.8);\n}\nelse \nif (Age <75){\nAge_Factor = 54 + ((Age - 65) * 1.9);\n}\nelse \nif (Age <85){\nAge_Factor = 73 + ((Age - 75) * 1.8);\n}\nelse \nif (Age <90){\nAge_Factor = 91 + ((Age - 85) * 1.8);\n}\nelse{\nAge_Factor = 100;\n}\n\nif (Heart_Rate <70){\nHeart_Rate_Factor = 0;\n}\nelse \nif (Heart_Rate <80){\nHeart_Rate_Factor = (Heart_Rate - 70) * 0.3;\n}\nelse \nif (Heart_Rate <90){\nHeart_Rate_Factor = 3 + ((Heart_Rate - 80) * 0.2);\n}\nelse \nif (Heart_Rate <100){\nHeart_Rate_Factor = 5 + ((Heart_Rate - 90) * 0.3);\n}\nelse \nif (Heart_Rate <110){\nHeart_Rate_Factor = 8 + ((Heart_Rate - 100) * 0.2);\n}\nelse \nif (Heart_Rate <150){\nHeart_Rate_Factor = 10 + ((Heart_Rate - 110) * 0.3);\n}\nelse \nif (Heart_Rate <200){\nHeart_Rate_Factor = 22 + ((Heart_Rate - 150) * 0.3);\n}\nelse{\nHeart_Rate_Factor = 34;\n}\n\nif (Systolic_BP <80){\nSystolc_BP_Factor = 40;\n}\nelse \nif (Systolic_BP <100){\nSystolc_BP_Factor = 40 - ((Systolic_BP - 80) * 0.3);\n}\nelse \nif (Systolic_BP <110){\nSystolc_BP_Factor = 34 - ((Systolic_BP - 100) * 0.3);\n}\nelse \nif (Systolic_BP <120){\nSystolc_BP_Factor = 31 - ((Systolic_BP - 110) * 0.4);\n}\nelse \nif (Systolic_BP <130){\nSystolc_BP_Factor = 27 - ((Systolic_BP - 120) * 0.3);\n}\nelse \nif (Systolic_BP <140){\nSystolc_BP_Factor = 24 - ((Systolic_BP - 130) * 0.3);\n}\nelse \nif (Systolic_BP <150){\nSystolc_BP_Factor = 20 - ((Systolic_BP - 140) * 0.4);\n}\nelse \nif (Systolic_BP <160){\nSystolc_BP_Factor = 17 - ((Systolic_BP - 150) * 0.3);\n}\nelse \nif (Systolic_BP <180){\nSystolc_BP_Factor = 14 - ((Systolic_BP - 160) * 0.3);\n}\nelse \nif (Systolic_BP <200){\nSystolc_BP_Factor = 8 - ((Systolic_BP - 180) * 0.4);\n}\nelse{\nSystolc_BP_Factor = 0;\n}\n\nif (Serum_Creatinine <0.2){\nSerum_Creatinine_Factor = Serum_Creatinine * 5;\n}\nelse \nif (Serum_Creatinine <0.4){\nSerum_Creatinine_Factor = 1 + ((Serum_Creatinine - 0.2) * 10);\n}\nelse \nif (Serum_Creatinine <0.6){\nSerum_Creatinine_Factor = 3 + ((Serum_Creatinine - 0.4) * 5);\n}\nelse \nif (Serum_Creatinine <0.8){\nSerum_Creatinine_Factor = 4 + ((Serum_Creatinine - 0.6) * 10);\n}\nelse \nif (Serum_Creatinine <1.0){\nSerum_Creatinine_Factor = 6 + ((Serum_Creatinine - 0.8) * 5);\n}\nelse \nif (Serum_Creatinine <1.2){\nSerum_Creatinine_Factor = 7 + ((Serum_Creatinine - 1.0) * 5);\n}\nelse \nif (Serum_Creatinine <1.4){\nSerum_Creatinine_Factor = 8 + ((Serum_Creatinine - 1.2) * 10);\n}\nelse \nif (Serum_Creatinine <1.6){\nSerum_Creatinine_Factor = 10 + ((Serum_Creatinine - 1.4) * 5);\n}\nelse \nif (Serum_Creatinine <1.8){\nSerum_Creatinine_Factor = 11 + ((Serum_Creatinine - 1.6) * 10);\n}\nelse \nif (Serum_Creatinine <2.0){\nSerum_Creatinine_Factor = 13 + ((Serum_Creatinine - 1.8) * 5);\n}\nelse \nif (Serum_Creatinine <3.0){\nSerum_Creatinine_Factor = 14 + ((Serum_Creatinine - 2.0) * 7);\n}\nelse \nif (Serum_Creatinine <4.0){\nSerum_Creatinine_Factor = 21 + ((Serum_Creatinine - 3.0) * 7);\n}\nelse{\nSerum_Creatinine_Factor = 28;\n}\nGRACE_Score =  Math.round(Age_Factor + Heart_Rate_Factor + Systolc_BP_Factor + Serum_Creatinine_Factor + Killip + Arrest + Enzymes + ST_Seg_Dev);\n\nunit_parts = GRACE_Score_unit.options[GRACE_Score_unit.selectedIndex].value.split('|');\nif (doCalc) GRACE_Score_param.value = fixDP((GRACE_Score - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\nif (doCalc){\nrrclr();\nif ((GRACE_Score >= 0) && (GRACE_Score <= 75)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nGRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 0 to 75 points:  0.2 to 1.8% Mortality';\ncalctxt += '\\n\\nGRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 0 to 75 points:  0.2 to 1.8% Mortality';\nxmltxt += '\\n<Result_Interpretation>GRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 0 to 75 points:  0.2 to 1.8% Mortality<\\/Result_Interpretation>\\n';\n}\nif ((GRACE_Score >= 76) && (GRACE_Score <= 128)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nGRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 76 to 128 points: 2 to 10% Mortality';\ncalctxt += '\\n\\nGRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 76 to 128 points: 2 to 10% Mortality';\nxmltxt += '\\n<Result_Interpretation>GRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 76 to 128 points: 2 to 10% Mortality<\\/Result_Interpretation>\\n';\n}\nif ((GRACE_Score >= 129) && (GRACE_Score <= 140)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nGRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 129 to 140 points: 11 to 15% Mortality';\ncalctxt += '\\n\\nGRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 129 to 140 points: 11 to 15% Mortality';\nxmltxt += '\\n<Result_Interpretation>GRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 129 to 140 points: 11 to 15% Mortality<\\/Result_Interpretation>\\n';\n}\nif ((GRACE_Score >= 141) && (GRACE_Score <= 149)){ document.getElementById('rr1_4').bgColor = '#8ab2be';\ninterptxt = '\\n\\nGRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 141 to 149 points:  16 to 20% Mortality';\ncalctxt += '\\n\\nGRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 141 to 149 points:  16 to 20% Mortality';\nxmltxt += '\\n<Result_Interpretation>GRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 141 to 149 points:  16 to 20% Mortality<\\/Result_Interpretation>\\n';\n}\nif ((GRACE_Score >= 150) && (GRACE_Score <= 173)){ document.getElementById('rr1_5').bgColor = '#8ab2be';\ninterptxt = '\\n\\nGRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 150 to 173 points: 21 to 30% Mortality';\ncalctxt += '\\n\\nGRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 150 to 173 points: 21 to 30% Mortality';\nxmltxt += '\\n<Result_Interpretation>GRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 150 to 173 points: 21 to 30% Mortality<\\/Result_Interpretation>\\n';\n}\nif ((GRACE_Score >= 174) && (GRACE_Score <= 199)){ document.getElementById('rr1_6').bgColor = '#8ab2be';\ninterptxt = '\\n\\nGRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 174 to 199 points: 40 to 60% Mortality';\ncalctxt += '\\n\\nGRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 174 to 199 points: 40 to 60% Mortality';\nxmltxt += '\\n<Result_Interpretation>GRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 174 to 199 points: 40 to 60% Mortality<\\/Result_Interpretation>\\n';\n}\nif ((GRACE_Score >= 200) && (GRACE_Score <= 218)){ document.getElementById('rr1_7').bgColor = '#8ab2be';\ninterptxt = '\\n\\nGRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 200 to 218 points:  70 to 80% Mortality';\ncalctxt += '\\n\\nGRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 200 to 218 points:  70 to 80% Mortality';\nxmltxt += '\\n<Result_Interpretation>GRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 200 to 218 points:  70 to 80% Mortality<\\/Result_Interpretation>\\n';\n}\nif ((GRACE_Score >= 219) && (GRACE_Score <= 306)){ document.getElementById('rr1_8').bgColor = '#8ab2be';\ninterptxt = '\\n\\nGRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 219 to 306 points: 90 to 99% Mortality';\ncalctxt += '\\n\\nGRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 219 to 306 points: 90 to 99% Mortality';\nxmltxt += '\\n<Result_Interpretation>GRACE 2.0 Score and Estimation 6-Month Mortality from Admission: 219 to 306 points: 90 to 99% Mortality<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n\n\n}\n\n\nif (doCalc) document.getElementById('inputchk').innerHTML = '';\nelse document.getElementById('inputchk').innerHTML = inputchktxt;\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.GRACE2Score_form){\n\nif (Age_param.value && isNaN(Age_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Age_param); }\nif (Age_param.value && (Age < (30 - 0.00001))) {\nAge = 0;\n aDelay(\"The minimum value for Age is 30 yr.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Age_param);\n}\n\nif (Age_param.value && Age > 90) {\nAge = 0;\n aDelay(\"The maximum value for Age is 90 yr.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Age_param);\n}\n\nif (Heart_Rate_param.value && isNaN(Heart_Rate_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Heart_Rate_param); }\nif (Heart_Rate_param.value && (Heart_Rate < (0 - 0.00001))) {\nHeart_Rate = 0;\n aDelay(\"The minimum value for Heart rate is 0 beats/min.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Heart_Rate_param);\n}\n\nif (Heart_Rate_param.value && Heart_Rate > 300) {\nHeart_Rate = 0;\n aDelay(\"The maximum value for Heart rate is 300 beats/min.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Heart_Rate_param);\n}\n\nif (Systolic_BP_param.value && isNaN(Systolic_BP_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Systolic_BP_param); }\nif (Systolic_BP_param.value && (Systolic_BP < (60 - 0.00001))) {\nSystolic_BP = 0;\n aDelay(\"The minimum value for Systolic BP is 60 mmHg.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Systolic_BP_param);\n}\n\nif (Systolic_BP_param.value && Systolic_BP > 300) {\nSystolic_BP = 0;\n aDelay(\"The maximum value for Systolic BP is 300 mmHg.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Systolic_BP_param);\n}\n\nif (Serum_Creatinine_param.value && isNaN(Serum_Creatinine_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Serum_Creatinine_param); }\nif (Serum_Creatinine_param.value && (Serum_Creatinine < (0 - 0.00001))) {\nSerum_Creatinine = 0;\n aDelay(\"The minimum value for Serum creatinine is 0 mg/dL.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Serum_Creatinine_param);\n}\n\nif (Serum_Creatinine_param.value && Serum_Creatinine > 10) {\nSerum_Creatinine = 0;\n aDelay(\"The maximum value for Serum creatinine is 10 mg/dL.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Serum_Creatinine_param);\n}\n\n\n\n}\n\n}"
+ }
+}

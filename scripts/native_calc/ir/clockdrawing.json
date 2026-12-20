@@ -1,0 +1,111 @@
+{
+ "file": "clockdrawing.htm",
+ "stem": "clockdrawing",
+ "fields": [
+  {
+   "kind": "checkbox",
+   "id": "cc1",
+   "label": "cc1"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc2",
+   "label": "cc2"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc3",
+   "label": "cc3"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc4",
+   "label": "cc4"
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Clock Drawing Task (Cognitive Impairment Screening)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "",
+     "",
+     "Draws closed circle (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Draws numbers in correct position (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Correctly includes all 12 numbers (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Draws hands in correct position asked by examiner (1 point)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "CDT Score"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "4 points:",
+     "No obvious impairment"
+    ],
+    [
+     "1 to 3 points:",
+     "Possible cognitive impairment"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Clock Drawing Task (Cognitive Impairment Screening)",
+ "fx_names": [
+  "ClockDrawing_fx"
+ ],
+ "fx_name": "ClockDrawing_fx",
+ "fx_body": "{\nwith(document.ClockDrawing_form){\n\nScore = 0.0;\ndoCalc = true;\n\nif (cc1.checked){\nScore = Score + 1;\n}\nif (cc2.checked){\nScore = Score + 1;\n}\nif (cc3.checked){\nScore = Score + 1;\n}\nif (cc4.checked){\nScore = Score + 1;\n}\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.ClockDrawing_form.cctotal.value = '';\n}\n\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 4) && (Score <= 4)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nCDT Score: 4 points: No obvious impairment';\ncalctxt += '\\n\\nCDT Score: 4 points: No obvious impairment';\nxmltxt += '\\n<Result_Interpretation>CDT Score: 4 points: No obvious impairment<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 1) && (Score <= 3)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nCDT Score: 1 to 3 points: Possible cognitive impairment';\ncalctxt += '\\n\\nCDT Score: 1 to 3 points: Possible cognitive impairment';\nxmltxt += '\\n<Result_Interpretation>CDT Score: 1 to 3 points: Possible cognitive impairment<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

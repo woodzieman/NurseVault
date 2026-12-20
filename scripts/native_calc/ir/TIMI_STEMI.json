@@ -1,0 +1,246 @@
+{
+ "file": "TIMI_STEMI.htm",
+ "stem": "TIMI_STEMI",
+ "fields": [
+  {
+   "kind": "checkbox",
+   "id": "cc1",
+   "label": "cc1"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc2",
+   "label": "cc2"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc3",
+   "label": "cc3"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc4",
+   "label": "cc4"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc5",
+   "label": "cc5"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc6",
+   "label": "cc6"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc7",
+   "label": "cc7"
+  },
+  {
+   "kind": "radio",
+   "group": "cc8",
+   "id": "cc8",
+   "label": "cc8",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_4"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_5"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_6"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_7"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_8"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_9"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_10"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Thrombolysis in Myocardial Infarction (TIMI) Score for ST Elevation Acute Myocardial Infarction"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "",
+     "",
+     "DM, history of HTN or history of Angina (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Systolic blood pressure less than 100 mm Hg (3 points)"
+    ],
+    [
+     "",
+     "",
+     "Heart rate greater than 100 BPM (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Killip class II-IV (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Body weight"
+    ],
+    [
+     "",
+     "",
+     "Anterior lead ST elevation or left BBB (1 point)"
+    ],
+    [
+     "",
+     "4 hours (1 point)\" />",
+     "Time to treat more >4 hours (1 point)"
+    ],
+    [
+     "Age"
+    ],
+    [
+     "",
+     "",
+     "\u226575 years old (3 points)"
+    ],
+    [
+     "",
+     "",
+     "65-74 years old (2 points)"
+    ],
+    [
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "TIMI Risk Score Predicts 30 Day Mortality After an MI"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "0 Points:",
+     "0.8%"
+    ],
+    [
+     "1 Point:",
+     "1.6%"
+    ],
+    [
+     "2 Points:",
+     "2.2%"
+    ],
+    [
+     "3 Points:",
+     "4.4%"
+    ],
+    [
+     "4 Points:",
+     "7.3%"
+    ],
+    [
+     "5 Points:",
+     "12%"
+    ],
+    [
+     "6 Points:",
+     "16%"
+    ],
+    [
+     "7 Points:",
+     "23%"
+    ],
+    [
+     "8 Points:",
+     "27%"
+    ],
+    [
+     "9 to 14 Points:",
+     "36%"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Thrombolysis in Myocardial Infarction (TIMI) Score for ST Elevation Acute Myocardial Infarction",
+ "fx_names": [
+  "TIMI_STEMI_fx"
+ ],
+ "fx_name": "TIMI_STEMI_fx",
+ "fx_body": "{\nwith(document.TIMI_STEMI_form){\n\nScore = 0.0;\ndoCalc = true;\n\nif (cc1.checked){\nScore = Score + 1;\n}\nif (cc2.checked){\nScore = Score + 3;\n}\nif (cc3.checked){\nScore = Score + 2;\n}\nif (cc4.checked){\nScore = Score + 2;\n}\nif (cc5.checked){\nScore = Score + 1;\n}\nif (cc6.checked){\nScore = Score + 1;\n}\nif (cc7.checked){\nScore = Score + 1;\n}\nrbchk = false;\nif (cc8[0].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc8[1].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc8[2].checked){\nrbchk = true; Score = Score + 0; \n}\nif (!rbchk) doCalc = false;\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.TIMI_STEMI_form.cctotal.value = '';\n}\n\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 0) && (Score <= 0)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nTIMI Risk Score Predicts 30 Day Mortality After an MI: 0 Points: 0.8%';\ncalctxt += '\\n\\nTIMI Risk Score Predicts 30 Day Mortality After an MI: 0 Points: 0.8%';\nxmltxt += '\\n<Result_Interpretation>TIMI Risk Score Predicts 30 Day Mortality After an MI: 0 Points: 0.8%<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 1) && (Score <= 1)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nTIMI Risk Score Predicts 30 Day Mortality After an MI: 1 Point: 1.6%';\ncalctxt += '\\n\\nTIMI Risk Score Predicts 30 Day Mortality After an MI: 1 Point: 1.6%';\nxmltxt += '\\n<Result_Interpretation>TIMI Risk Score Predicts 30 Day Mortality After an MI: 1 Point: 1.6%<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 2) && (Score <= 2)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nTIMI Risk Score Predicts 30 Day Mortality After an MI: 2 Points: 2.2%';\ncalctxt += '\\n\\nTIMI Risk Score Predicts 30 Day Mortality After an MI: 2 Points: 2.2%';\nxmltxt += '\\n<Result_Interpretation>TIMI Risk Score Predicts 30 Day Mortality After an MI: 2 Points: 2.2%<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 3) && (Score <= 3)){ document.getElementById('rr1_4').bgColor = '#8ab2be';\ninterptxt = '\\n\\nTIMI Risk Score Predicts 30 Day Mortality After an MI: 3 Points: 4.4%';\ncalctxt += '\\n\\nTIMI Risk Score Predicts 30 Day Mortality After an MI: 3 Points: 4.4%';\nxmltxt += '\\n<Result_Interpretation>TIMI Risk Score Predicts 30 Day Mortality After an MI: 3 Points: 4.4%<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 4) && (Score <= 4)){ document.getElementById('rr1_5').bgColor = '#8ab2be';\ninterptxt = '\\n\\nTIMI Risk Score Predicts 30 Day Mortality After an MI: 4 Points: 7.3%';\ncalctxt += '\\n\\nTIMI Risk Score Predicts 30 Day Mortality After an MI: 4 Points: 7.3%';\nxmltxt += '\\n<Result_Interpretation>TIMI Risk Score Predicts 30 Day Mortality After an MI: 4 Points: 7.3%<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 5) && (Score <= 5)){ document.getElementById('rr1_6').bgColor = '#8ab2be';\ninterptxt = '\\n\\nTIMI Risk Score Predicts 30 Day Mortality After an MI: 5 Points: 12%';\ncalctxt += '\\n\\nTIMI Risk Score Predicts 30 Day Mortality After an MI: 5 Points: 12%';\nxmltxt += '\\n<Result_Interpretation>TIMI Risk Score Predicts 30 Day Mortality After an MI: 5 Points: 12%<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 6) && (Score <= 6)){ document.getElementById('rr1_7').bgColor = '#8ab2be';\ninterptxt = '\\n\\nTIMI Risk Score Predicts 30 Day Mortality After an MI: 6 Points: 16%';\ncalctxt += '\\n\\nTIMI Risk Score Predicts 30 Day Mortality After an MI: 6 Points: 16%';\nxmltxt += '\\n<Result_Interpretation>TIMI Risk Score Predicts 30 Day Mortality After an MI: 6 Points: 16%<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 7) && (Score <= 7)){ document.getElementById('rr1_8').bgColor = '#8ab2be';\ninterptxt = '\\n\\nTIMI Risk Score Predicts 30 Day Mortality After an MI: 7 Points: 23%';\ncalctxt += '\\n\\nTIMI Risk Score Predicts 30 Day Mortality After an MI: 7 Points: 23%';\nxmltxt += '\\n<Result_Interpretation>TIMI Risk Score Predicts 30 Day Mortality After an MI: 7 Points: 23%<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 8) && (Score <= 8)){ document.getElementById('rr1_9').bgColor = '#8ab2be';\ninterptxt = '\\n\\nTIMI Risk Score Predicts 30 Day Mortality After an MI: 8 Points: 27%';\ncalctxt += '\\n\\nTIMI Risk Score Predicts 30 Day Mortality After an MI: 8 Points: 27%';\nxmltxt += '\\n<Result_Interpretation>TIMI Risk Score Predicts 30 Day Mortality After an MI: 8 Points: 27%<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 9) && (Score <= 14)){ document.getElementById('rr1_10').bgColor = '#8ab2be';\ninterptxt = '\\n\\nTIMI Risk Score Predicts 30 Day Mortality After an MI: 9 to 14 Points: 36%';\ncalctxt += '\\n\\nTIMI Risk Score Predicts 30 Day Mortality After an MI: 9 to 14 Points: 36%';\nxmltxt += '\\n<Result_Interpretation>TIMI Risk Score Predicts 30 Day Mortality After an MI: 9 to 14 Points: 36%<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

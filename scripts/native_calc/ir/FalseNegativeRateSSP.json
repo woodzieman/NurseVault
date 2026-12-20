@@ -1,0 +1,237 @@
+{
+ "file": "FalseNegativeRateSSP.htm",
+ "stem": "FalseNegativeRateSSP",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Prevalence",
+   "label": "Prevalence",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": true
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Sensitivity",
+   "label": "Sensitivity",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": true
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "True_Pos",
+   "label": "True Pos",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "False_Neg",
+   "label": "False Neg",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Pre_Test_Odds",
+   "label": "Pre Test Odds",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "False_Neg_Rate",
+   "label": "False Neg Rate",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "False Negative Rate from Sensitivity and Prevalence"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Prevalence",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Sensitivity",
+     "",
+     "% fraction ratio"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "True Pos",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "False Neg",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Pre Test Odds",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "False Neg Rate",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "TruePos = Sensitivity * Prevalence"
+    ],
+    [
+     "FalseNeg = (1 - Sensitivity) * Prevalence"
+    ],
+    [
+     "PreTestOdds = Prevalence / (1 - Prevalence)"
+    ],
+    [
+     "FalseNegRate = 100 * FalseNeg / (TruePos + FalseNeg)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "False Negative Rate from Sensitivity and Prevalence",
+ "equation": "> TruePos = Sensitivity * Prevalence FalseNeg = (1 - Sensitivity) * Prevalence PreTestOdds = Prevalence / (1 - Prevalence) FalseNegRate = 100 * FalseNeg / (TruePos + FalseNeg)",
+ "fx_names": [
+  "FalseNegativeRateSSP_fx"
+ ],
+ "fx_name": "FalseNegativeRateSSP_fx",
+ "fx_body": "{\n\nwith(document.FalseNegativeRateSSP_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Prevalence_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Prevalence_unit.options[Prevalence_unit.selectedIndex].value.split('|');\nPrevalence = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Sensitivity_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Sensitivity_unit.options[Sensitivity_unit.selectedIndex].value.split('|');\nSensitivity = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nTrue_Pos =  Sensitivity * Prevalence;\n\nunit_parts = True_Pos_unit.options[True_Pos_unit.selectedIndex].value.split('|');\nif (doCalc) True_Pos_param.value = fixDP((True_Pos - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nFalse_Neg =  (1 - Sensitivity) * Prevalence;\n\nunit_parts = False_Neg_unit.options[False_Neg_unit.selectedIndex].value.split('|');\nif (doCalc) False_Neg_param.value = fixDP((False_Neg - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nPre_Test_Odds =  Prevalence / (1 - Prevalence);\n\nunit_parts = Pre_Test_Odds_unit.options[Pre_Test_Odds_unit.selectedIndex].value.split('|');\nif (doCalc) Pre_Test_Odds_param.value = fixDP((Pre_Test_Odds - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nFalse_Neg_Rate =  100 * False_Neg / (True_Pos + False_Neg);\n\nunit_parts = False_Neg_Rate_unit.options[False_Neg_Rate_unit.selectedIndex].value.split('|');\nif (doCalc) False_Neg_Rate_param.value = fixDP((False_Neg_Rate - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.FalseNegativeRateSSP_form){\n\nif (Prevalence_param.value && isNaN(Prevalence_param.value)){ clrValue(Prevalence_param); alertNaN('Prevalence'); }\nif (Prevalence_param.value && (Prevalence < (0 - 0.00001))) {\nPrevalence = 0;\nclrValue(Prevalence_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Prevalence is 0 fraction.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Prevalence_param.value && Prevalence > 1) {\nclrValue(Prevalence_param);\nclrResults();\nPrevalence = 0;\ndoCalc = false;\n alert(\"The maximum value for Prevalence is 1 fraction.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Sensitivity_param.value && isNaN(Sensitivity_param.value)){ clrValue(Sensitivity_param); alertNaN('Sensitivity'); }\nif (Sensitivity_param.value && (Sensitivity < (0 - 0.00001))) {\nSensitivity = 0;\nclrValue(Sensitivity_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Sensitivity is 0 fraction.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Sensitivity_param.value && Sensitivity > 1) {\nclrValue(Sensitivity_param);\nclrResults();\nSensitivity = 0;\ndoCalc = false;\n alert(\"The maximum value for Sensitivity is 1 fraction.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

@@ -1,0 +1,967 @@
+{
+ "file": "CIWA.htm",
+ "stem": "CIWA",
+ "fields": [
+  {
+   "kind": "radio",
+   "group": "cc1",
+   "id": "cc1",
+   "label": "cc1",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    },
+    {
+     "value": "Option 5",
+     "score": "Option 5",
+     "label": "Option 5"
+    },
+    {
+     "value": "Option 6",
+     "score": "Option 6",
+     "label": "Option 6"
+    },
+    {
+     "value": "Option 7",
+     "score": "Option 7",
+     "label": "Option 7"
+    },
+    {
+     "value": "Option 8",
+     "score": "Option 8",
+     "label": "Option 8"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc2",
+   "id": "cc2",
+   "label": "cc2",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    },
+    {
+     "value": "Option 5",
+     "score": "Option 5",
+     "label": "Option 5"
+    },
+    {
+     "value": "Option 6",
+     "score": "Option 6",
+     "label": "Option 6"
+    },
+    {
+     "value": "Option 7",
+     "score": "Option 7",
+     "label": "Option 7"
+    },
+    {
+     "value": "Option 8",
+     "score": "Option 8",
+     "label": "Option 8"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc3",
+   "id": "cc3",
+   "label": "cc3",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    },
+    {
+     "value": "Option 5",
+     "score": "Option 5",
+     "label": "Option 5"
+    },
+    {
+     "value": "Option 6",
+     "score": "Option 6",
+     "label": "Option 6"
+    },
+    {
+     "value": "Option 7",
+     "score": "Option 7",
+     "label": "Option 7"
+    },
+    {
+     "value": "Option 8",
+     "score": "Option 8",
+     "label": "Option 8"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc4",
+   "id": "cc4",
+   "label": "cc4",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    },
+    {
+     "value": "Option 5",
+     "score": "Option 5",
+     "label": "Option 5"
+    },
+    {
+     "value": "Option 6",
+     "score": "Option 6",
+     "label": "Option 6"
+    },
+    {
+     "value": "Option 7",
+     "score": "Option 7",
+     "label": "Option 7"
+    },
+    {
+     "value": "Option 8",
+     "score": "Option 8",
+     "label": "Option 8"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc5",
+   "id": "cc5",
+   "label": "cc5",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    },
+    {
+     "value": "Option 5",
+     "score": "Option 5",
+     "label": "Option 5"
+    },
+    {
+     "value": "Option 6",
+     "score": "Option 6",
+     "label": "Option 6"
+    },
+    {
+     "value": "Option 7",
+     "score": "Option 7",
+     "label": "Option 7"
+    },
+    {
+     "value": "Option 8",
+     "score": "Option 8",
+     "label": "Option 8"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc6",
+   "id": "cc6",
+   "label": "cc6",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    },
+    {
+     "value": "Option 5",
+     "score": "Option 5",
+     "label": "Option 5"
+    },
+    {
+     "value": "Option 6",
+     "score": "Option 6",
+     "label": "Option 6"
+    },
+    {
+     "value": "Option 7",
+     "score": "Option 7",
+     "label": "Option 7"
+    },
+    {
+     "value": "Option 8",
+     "score": "Option 8",
+     "label": "Option 8"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc7",
+   "id": "cc7",
+   "label": "cc7",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    },
+    {
+     "value": "Option 5",
+     "score": "Option 5",
+     "label": "Option 5"
+    },
+    {
+     "value": "Option 6",
+     "score": "Option 6",
+     "label": "Option 6"
+    },
+    {
+     "value": "Option 7",
+     "score": "Option 7",
+     "label": "Option 7"
+    },
+    {
+     "value": "Option 8",
+     "score": "Option 8",
+     "label": "Option 8"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc8",
+   "id": "cc8",
+   "label": "cc8",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    },
+    {
+     "value": "Option 5",
+     "score": "Option 5",
+     "label": "Option 5"
+    },
+    {
+     "value": "Option 6",
+     "score": "Option 6",
+     "label": "Option 6"
+    },
+    {
+     "value": "Option 7",
+     "score": "Option 7",
+     "label": "Option 7"
+    },
+    {
+     "value": "Option 8",
+     "score": "Option 8",
+     "label": "Option 8"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc9",
+   "id": "cc9",
+   "label": "cc9",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    },
+    {
+     "value": "Option 5",
+     "score": "Option 5",
+     "label": "Option 5"
+    },
+    {
+     "value": "Option 6",
+     "score": "Option 6",
+     "label": "Option 6"
+    },
+    {
+     "value": "Option 7",
+     "score": "Option 7",
+     "label": "Option 7"
+    },
+    {
+     "value": "Option 8",
+     "score": "Option 8",
+     "label": "Option 8"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "cc10",
+   "id": "cc10",
+   "label": "cc10",
+   "options": [
+    {
+     "value": "Option 1",
+     "score": "Option 1",
+     "label": "Option 1"
+    },
+    {
+     "value": "Option 2",
+     "score": "Option 2",
+     "label": "Option 2"
+    },
+    {
+     "value": "Option 3",
+     "score": "Option 3",
+     "label": "Option 3"
+    },
+    {
+     "value": "Option 4",
+     "score": "Option 4",
+     "label": "Option 4"
+    },
+    {
+     "value": "Option 5",
+     "score": "Option 5",
+     "label": "Option 5"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_4"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "CIWA-Ar Clinical Institute Withdrawal Assessment for Alcohol scale"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "NAUSEA AND VOMITING: Ask \"Do you feel sick to your stomach? Have you vomited?\" Observation."
+    ],
+    [
+     "",
+     "",
+     "No nausea and no vomiting (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Mild nausea with no vomiting (1 point)"
+    ],
+    [
+     "",
+     "",
+     "(2 points)"
+    ],
+    [
+     "",
+     "",
+     "(3 points)"
+    ],
+    [
+     "",
+     "",
+     "Intermittent nausea with dry heaves (4 points)"
+    ],
+    [
+     "",
+     "",
+     "(5 points)"
+    ],
+    [
+     "",
+     "",
+     "(6 points)"
+    ],
+    [
+     "",
+     "",
+     "Constant nausea, frequent dry heaves, and vomiting (7 points)"
+    ],
+    [
+     "TREMOR: Arms extended and fingers spread apart. Observation."
+    ],
+    [
+     "",
+     "",
+     "No tremor (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Not visible, but can be felt fingertip to fingertip (1 point)"
+    ],
+    [
+     "",
+     "",
+     "(2 points)"
+    ],
+    [
+     "",
+     "",
+     "(3 points)"
+    ],
+    [
+     "",
+     "",
+     "Moderate, with patient's arms extended (4 points)"
+    ],
+    [
+     "",
+     "",
+     "(5 points)"
+    ],
+    [
+     "",
+     "",
+     "(6 points)"
+    ],
+    [
+     "",
+     "",
+     "Severe, even with arms not extended (7 points)"
+    ],
+    [
+     "PAROXYSMAL SWEATS: Observation."
+    ],
+    [
+     "",
+     "",
+     "No sweat visible (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Barely perceptible sweating, palms moist (1 point)"
+    ],
+    [
+     "",
+     "",
+     "(2 points)"
+    ],
+    [
+     "",
+     "",
+     "(3 points)"
+    ],
+    [
+     "",
+     "",
+     "Beads of sweat obvious on forehead (4 points)"
+    ],
+    [
+     "",
+     "",
+     "(5 points)"
+    ],
+    [
+     "",
+     "",
+     "(6 points)"
+    ],
+    [
+     "",
+     "",
+     "Drenching sweats (7 points)"
+    ],
+    [
+     "ANXIETY: Ask \"Do you feel nervous?\" Observation."
+    ],
+    [
+     "",
+     "",
+     "No anxiety, at ease (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Mildly anxious (1 point)"
+    ],
+    [
+     "",
+     "",
+     "(2 points)"
+    ],
+    [
+     "",
+     "",
+     "(3 points)"
+    ],
+    [
+     "",
+     "",
+     "Moderately anxious, or guarded, so anxiety is inferred (4 points)"
+    ],
+    [
+     "",
+     "",
+     "(5 points)"
+    ],
+    [
+     "",
+     "",
+     "(6 points)"
+    ],
+    [
+     "",
+     "",
+     "Equivalent to acute panic states as seen in severe delirium or acute schizophrenic reactions (7 points)"
+    ],
+    [
+     "AGITATION: Observation."
+    ],
+    [
+     "",
+     "",
+     "Normal activity (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Somewhat more than normal activity (1 point)"
+    ],
+    [
+     "",
+     "",
+     "(2 points)"
+    ],
+    [
+     "",
+     "",
+     "(3 points)"
+    ],
+    [
+     "",
+     "",
+     "Moderately fidgety and restless (4 points)"
+    ],
+    [
+     "",
+     "",
+     "(5 points)"
+    ],
+    [
+     "",
+     "",
+     "(6 points)"
+    ],
+    [
+     "",
+     "",
+     "Paces back and forth during most of the interview, or constantly thrashes about (7 points)"
+    ],
+    [
+     "TACTILE DISTURBANCES: Ask \"Have you any itching, pins and needles sensations, burning sensations, numbness or do you feel bugs crawling on or under your skin?\" Observation."
+    ],
+    [
+     "",
+     "",
+     "None (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Very mild itching, pins and needles, burning or numbness (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Mild itching, pins and needles, burning or numbness (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Moderate itching, pins and needles, burning or numbness (3 points)"
+    ],
+    [
+     "",
+     "",
+     "Moderately severe hallucinations (4 points)"
+    ],
+    [
+     "",
+     "",
+     "Severe hallucinations (5 points)"
+    ],
+    [
+     "",
+     "",
+     "Extremely severe hallucinations (6 points)"
+    ],
+    [
+     "",
+     "",
+     "Continuous hallucinations (7 points)"
+    ],
+    [
+     "AUDITORY DISTURBANCES: Ask \"Are you more aware of sounds around you? Are they harsh? Do they frighten you? Are you hearing anything that is disturbing to you? Are you hearing things you know are not there?\" Observation."
+    ],
+    [
+     "",
+     "",
+     "Not present (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Very mild harshness or ability to frighten (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Mild harshness or ability to frighten (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Moderate harshness or ability to frighten (3 points)"
+    ],
+    [
+     "",
+     "",
+     "Moderately severe hallucinations (4 points)"
+    ],
+    [
+     "",
+     "",
+     "Severe hallucinations (5 points)"
+    ],
+    [
+     "",
+     "",
+     "Extremely severe hallucinations (6 points)"
+    ],
+    [
+     "",
+     "",
+     "Continuous hallucinations (7 points)"
+    ],
+    [
+     "VISUAL DISTURBANCES: Ask \"Does the light appear to be too bright? Is its color different? Does it hurt your eyes? Are you seeing anything that is disturbing to you? Are you seeing things you know are not there?\" Observation."
+    ],
+    [
+     "",
+     "",
+     "Not present (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Very mild sensitivity (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Mild sensitivity (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Moderate sensitivity (3 points)"
+    ],
+    [
+     "",
+     "",
+     "Moderately severe hallucinations (4 points)"
+    ],
+    [
+     "",
+     "",
+     "Severe hallucinations (5 points)"
+    ],
+    [
+     "",
+     "",
+     "Extremely severe hallucinations (6 points)"
+    ],
+    [
+     "",
+     "",
+     "Continuous hallucinations (7 points)"
+    ],
+    [
+     "HEADACHE, FULLNESS IN HEAD: Ask \"Does your head feel different? Does it feel as if there is a band around your head?\" Do not rate for dizziness or lightheadedness. Otherwise, rate severity."
+    ],
+    [
+     "",
+     "",
+     "Not present (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Very mild (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Mild (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Moderate (3 points)"
+    ],
+    [
+     "",
+     "",
+     "Moderately severe (4 points)"
+    ],
+    [
+     "",
+     "",
+     "Severe (5 points)"
+    ],
+    [
+     "",
+     "",
+     "Very severe (6 points)"
+    ],
+    [
+     "",
+     "",
+     "Extremely severe (7 points)"
+    ],
+    [
+     "ORIENTATION AND CLOUDING OF SENSORIUM: Ask \"What day is this? Where are you? Who am I?\" Count forward by three."
+    ],
+    [
+     "",
+     "",
+     "Oriented and can do serial additions (0 points)"
+    ],
+    [
+     "",
+     "",
+     "Cannot do serial additions or is uncertain about date (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Disoriented for date by no more than two calendar days (2 points)"
+    ],
+    [
+     "",
+     "",
+     "Disoriented for date by more than two calendar days (3 points)"
+    ],
+    [
+     "",
+     "",
+     "Disoriented for place and/or person (4 points)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "CIWA Score Interpretation"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "0 to 9 Points:",
+     "Very mild withdrawal"
+    ],
+    [
+     "10 to 15 Points:",
+     "Mild withdrawal"
+    ],
+    [
+     "16 to 20 Points:",
+     "Modest withdrawal"
+    ],
+    [
+     "21 to 67 Points:",
+     "Severe withdrawal"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "CIWA-Ar Clinical Institute Withdrawal Assessment for Alcohol scale",
+ "fx_names": [
+  "CIWA_fx"
+ ],
+ "fx_name": "CIWA_fx",
+ "fx_body": "{\nwith(document.CIWA_form){\n\nScore = 0.0;\ndoCalc = true;\n\nrbchk = false;\nif (cc1[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc1[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc1[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc1[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc1[4].checked){\nrbchk = true; Score = Score + 4; \n}\nif (cc1[5].checked){\nrbchk = true; Score = Score + 5; \n}\nif (cc1[6].checked){\nrbchk = true; Score = Score + 6; \n}\nif (cc1[7].checked){\nrbchk = true; Score = Score + 7; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc2[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc2[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc2[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc2[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc2[4].checked){\nrbchk = true; Score = Score + 4; \n}\nif (cc2[5].checked){\nrbchk = true; Score = Score + 5; \n}\nif (cc2[6].checked){\nrbchk = true; Score = Score + 6; \n}\nif (cc2[7].checked){\nrbchk = true; Score = Score + 7; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc3[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc3[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc3[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc3[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc3[4].checked){\nrbchk = true; Score = Score + 4; \n}\nif (cc3[5].checked){\nrbchk = true; Score = Score + 5; \n}\nif (cc3[6].checked){\nrbchk = true; Score = Score + 6; \n}\nif (cc3[7].checked){\nrbchk = true; Score = Score + 7; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc4[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc4[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc4[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc4[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc4[4].checked){\nrbchk = true; Score = Score + 4; \n}\nif (cc4[5].checked){\nrbchk = true; Score = Score + 5; \n}\nif (cc4[6].checked){\nrbchk = true; Score = Score + 6; \n}\nif (cc4[7].checked){\nrbchk = true; Score = Score + 7; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc5[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc5[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc5[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc5[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc5[4].checked){\nrbchk = true; Score = Score + 4; \n}\nif (cc5[5].checked){\nrbchk = true; Score = Score + 5; \n}\nif (cc5[6].checked){\nrbchk = true; Score = Score + 6; \n}\nif (cc5[7].checked){\nrbchk = true; Score = Score + 7; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc6[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc6[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc6[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc6[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc6[4].checked){\nrbchk = true; Score = Score + 4; \n}\nif (cc6[5].checked){\nrbchk = true; Score = Score + 5; \n}\nif (cc6[6].checked){\nrbchk = true; Score = Score + 6; \n}\nif (cc6[7].checked){\nrbchk = true; Score = Score + 7; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc7[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc7[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc7[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc7[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc7[4].checked){\nrbchk = true; Score = Score + 4; \n}\nif (cc7[5].checked){\nrbchk = true; Score = Score + 5; \n}\nif (cc7[6].checked){\nrbchk = true; Score = Score + 6; \n}\nif (cc7[7].checked){\nrbchk = true; Score = Score + 7; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc8[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc8[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc8[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc8[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc8[4].checked){\nrbchk = true; Score = Score + 4; \n}\nif (cc8[5].checked){\nrbchk = true; Score = Score + 5; \n}\nif (cc8[6].checked){\nrbchk = true; Score = Score + 6; \n}\nif (cc8[7].checked){\nrbchk = true; Score = Score + 7; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc9[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc9[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc9[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc9[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc9[4].checked){\nrbchk = true; Score = Score + 4; \n}\nif (cc9[5].checked){\nrbchk = true; Score = Score + 5; \n}\nif (cc9[6].checked){\nrbchk = true; Score = Score + 6; \n}\nif (cc9[7].checked){\nrbchk = true; Score = Score + 7; \n}\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (cc10[0].checked){\nrbchk = true; Score = Score + 0; \n}\nif (cc10[1].checked){\nrbchk = true; Score = Score + 1; \n}\nif (cc10[2].checked){\nrbchk = true; Score = Score + 2; \n}\nif (cc10[3].checked){\nrbchk = true; Score = Score + 3; \n}\nif (cc10[4].checked){\nrbchk = true; Score = Score + 4; \n}\nif (!rbchk) doCalc = false;\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.CIWA_form.cctotal.value = '';\n}\n\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 0) && (Score <= 9)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nCIWA Score Interpretation: 0 to 9 Points: Very mild withdrawal';\ncalctxt += '\\n\\nCIWA Score Interpretation: 0 to 9 Points: Very mild withdrawal';\nxmltxt += '\\n<Result_Interpretation>CIWA Score Interpretation: 0 to 9 Points: Very mild withdrawal<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 10) && (Score <= 15)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nCIWA Score Interpretation: 10 to 15 Points: Mild withdrawal';\ncalctxt += '\\n\\nCIWA Score Interpretation: 10 to 15 Points: Mild withdrawal';\nxmltxt += '\\n<Result_Interpretation>CIWA Score Interpretation: 10 to 15 Points: Mild withdrawal<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 16) && (Score <= 20)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nCIWA Score Interpretation: 16 to 20 Points: Modest withdrawal';\ncalctxt += '\\n\\nCIWA Score Interpretation: 16 to 20 Points: Modest withdrawal';\nxmltxt += '\\n<Result_Interpretation>CIWA Score Interpretation: 16 to 20 Points: Modest withdrawal<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 21) && (Score <= 67)){ document.getElementById('rr1_4').bgColor = '#8ab2be';\ninterptxt = '\\n\\nCIWA Score Interpretation: 21 to 67 Points: Severe withdrawal';\ncalctxt += '\\n\\nCIWA Score Interpretation: 21 to 67 Points: Severe withdrawal';\nxmltxt += '\\n<Result_Interpretation>CIWA Score Interpretation: 21 to 67 Points: Severe withdrawal<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

@@ -19,6 +19,19 @@ class UniversalSearchManager {
         }
     }
 
+    /// Active search scope (§A-R1). `.all` = every source (pre-scope
+    /// behavior); a scoped value restricts results to one reference or the
+    /// vault documents. Siri's SearchReferenceIntent sets it through
+    /// `apply(query:scope:)`.
+    var scope: SearchScope = .all {
+        didSet {
+            guard scope != oldValue, !applyingRoute else { return }
+            rerun()
+        }
+    }
+    /// True while apply(query:scope:) assigns both channels (one search run).
+    private var applyingRoute = false
+
     var results: [SearchResult] = []
     var isSearching = false
     /// True while any bundled reference library is still loading its first pass.
@@ -47,6 +60,18 @@ class UniversalSearchManager {
         performSearch(query: searchText)
     }
 
+    /// Sets query + scope and runs exactly one search — the Siri
+    /// scoped-search route path (setting the channels separately would
+    /// fire two searches, the first with stale text).
+    func apply(query: String, scope: SearchScope) {
+        applyingRoute = true
+        self.scope = scope
+        self.searchText = query
+        applyingRoute = false
+        searchTask?.cancel()
+        performSearch(query: query)
+    }
+
     private func performSearch(query rawQuery: String) {
         let query = rawQuery.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !query.isEmpty else {
@@ -56,16 +81,19 @@ class UniversalSearchManager {
 
         isSearching = true
 
-        // Name/title hits from every registered reference library.
+        // Name/title hits from every registered reference library the
+        // active scope allows (§A-R1); `.all` keeps the old behavior.
         var hits: [SearchResult] = []
-        for reference in references {
+        for reference in references where scope.allows(reference.searchScope) {
             hits.append(contentsOf: reference.nameSearchResults(for: query))
         }
 
         // User vault documents (title/content/extracted text). `docs(matching:)`
         // uses the cached, diacritic-folded index instead of re-scanning raw
         // content on the main actor per keystroke.
-        let docHits = library.docs(matching: query).map { SearchResult.document($0) }
+        let docHits = scope.allows(.documents)
+            ? library.docs(matching: query).map { SearchResult.document($0) }
+            : []
 
         results = hits + docHits
         isSearching = false

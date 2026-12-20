@@ -1,0 +1,185 @@
+{
+ "file": "MELD.htm",
+ "stem": "MELD",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Creatinine",
+   "label": "Creatinine",
+   "unit_options": [
+    {
+     "value": "0.0113122171945701|0|mcmol/L_Cr",
+     "label": "mcmol/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%_Cr",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL_Cr",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "11.3122171945701|0|mmol/L_Cr",
+     "label": "mmol/L",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Bilirubin",
+   "label": "Bilirubin",
+   "unit_options": [
+    {
+     "value": "0.0584795321637427|0|mcmol/L_Bili",
+     "label": "mcmol/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%_Bili",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL_Bili",
+     "label": "mg/dL",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "INR",
+   "label": "INR",
+   "unit_options": [
+    {
+     "value": "0.01|0|%",
+     "label": "%",
+     "selected": false
+    },
+    {
+     "value": "1|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|ratio",
+     "label": "ratio",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Hemodialysis_twice_in_week_prior_radio",
+   "id": "Hemodialysis_twice_in_week_prior",
+   "label": "Hemodialysis twice in week prior",
+   "options": [
+    {
+     "value": "Yes",
+     "score": "Yes",
+     "label": "Yes"
+    },
+    {
+     "value": "No",
+     "score": "No",
+     "label": "No"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "MELD_Score",
+   "label": "MELD Score",
+   "unit_options": []
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "MELD Score for End-Stage Liver Disease (NOT appropriate for patients under the age of 12)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Creatinine",
+     "",
+     "mcmol/L mg% mg/dL mmol/L"
+    ],
+    [
+     "Bilirubin",
+     "",
+     "mcmol/L mg% mg/dL"
+    ],
+    [
+     "INR",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     "Hemodialysis twice in week prior",
+     "Yes"
+    ],
+    [
+     "",
+     "No"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "MELD Score",
+     ""
+    ],
+    [
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "MELDScore = 10 * ((0.957 * ln(Creatinine)) + (0.378 * ln(Bilirubin)) + (1.12 * ln(INR))) + 6.43"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "MELD Score for End-Stage Liver Disease (NOT appropriate for patients under the age of 12)",
+ "equation": "> MELDScore = 10 * ((0.957 * ln(Creatinine)) + (0.378 * ln(Bilirubin)) + (1.12 * ln(INR))) + 6.43",
+ "fx_names": [
+  "MELD_fx"
+ ],
+ "fx_name": "MELD_fx",
+ "fx_body": "{\n\nwith(document.MELD_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Creatinine_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Creatinine_unit.options[Creatinine_unit.selectedIndex].value.split('|');\nCreatinine = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Bilirubin_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Bilirubin_unit.options[Bilirubin_unit.selectedIndex].value.split('|');\nBilirubin = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(INR_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = INR_unit.options[INR_unit.selectedIndex].value.split('|');\nINR = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = 0;\nif (Hemodialysis_twice_in_week_prior_radio[0].checked){\nCreatinine_param.value = '4'; Creatinine = 4;\nfor(i = 0; i < Creatinine_unit.options.length; i++){\nif (Creatinine_unit.options[i].value == '1|0|mg/dL') Creatinine_unit.selectedIndex = i;\n}}\nMELD_Score =  10 * ((0.957 * ln(Creatinine)) + (0.378 * ln(Bilirubin)) + (1.12 * ln(INR))) + 6.43;\n\nif (doCalc) MELD_Score_param.value = fixDP(MELD_Score, dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.MELD_form){\n\nif (Creatinine_param.value && isNaN(Creatinine_param.value)){ clrValue(Creatinine_param); alertNaN('Creatinine'); }\nif (Creatinine_param.value && (Creatinine < (1 - 0.00001))) {\nCreatinine = 0;\nclrValue(Creatinine_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Creatinine is 1 mg/dL.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Creatinine_param.value && Creatinine > 4) {\nclrValue(Creatinine_param);\nclrResults();\nCreatinine = 0;\ndoCalc = false;\n alert(\"The maximum value for Creatinine is 4 mg/dL.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Bilirubin_param.value && isNaN(Bilirubin_param.value)){ clrValue(Bilirubin_param); alertNaN('Bilirubin'); }\nif (Bilirubin_param.value && (Bilirubin < (1 - 0.00001))) {\nBilirubin = 0;\nclrValue(Bilirubin_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Bilirubin is 1 mg/dL.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Bilirubin_param.value && Bilirubin > 200) {\nclrValue(Bilirubin_param);\nclrResults();\nBilirubin = 0;\ndoCalc = false;\n alert(\"The maximum value for Bilirubin is 200 mg/dL.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (INR_param.value && isNaN(INR_param.value)){ clrValue(INR_param); alertNaN('INR'); }\nif (INR_param.value && (INR < (1 - 0.00001))) {\nINR = 0;\nclrValue(INR_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for INR is 1 ratio.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (INR_param.value && INR > 100) {\nclrValue(INR_param);\nclrResults();\nINR = 0;\ndoCalc = false;\n alert(\"The maximum value for INR is 100 ratio.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

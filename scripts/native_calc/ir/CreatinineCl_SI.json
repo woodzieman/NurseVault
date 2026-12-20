@@ -1,0 +1,184 @@
+{
+ "file": "CreatinineCl_SI.htm",
+ "stem": "CreatinineCl_SI",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Urine_Creat",
+   "label": "Urine Creat",
+   "unit_options": [
+    {
+     "value": "1|0|mcmol/L_Cr",
+     "label": "mcmol/L",
+     "selected": true
+    },
+    {
+     "value": "88.4|0|mg%_Cr",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "88.4|0|mg/dL_Cr",
+     "label": "mg/dL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Serum_Creat",
+   "label": "Serum Creat",
+   "unit_options": [
+    {
+     "value": "1|0|mcmol/L_Cr",
+     "label": "mcmol/L",
+     "selected": true
+    },
+    {
+     "value": "88.4|0|mg%_Cr",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "88.4|0|mg/dL_Cr",
+     "label": "mg/dL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Days_Urine_Volume",
+   "label": "Days Urine Volume",
+   "unit_options": [
+    {
+     "value": "1000|0|L",
+     "label": "L",
+     "selected": false
+    },
+    {
+     "value": "1e-12|0|fL",
+     "label": "fL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mL",
+     "label": "mL",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Creat_Clear",
+   "label": "Creat Clear",
+   "unit_options": [
+    {
+     "value": "16.6666666666667|0|L/min",
+     "label": "L/min",
+     "selected": false
+    },
+    {
+     "value": "1000|0|L/sec",
+     "label": "L/sec",
+     "selected": false
+    },
+    {
+     "value": "0.000277777777833333|0|mL/hr",
+     "label": "mL/hr",
+     "selected": false
+    },
+    {
+     "value": "0.0166666666666667|0|mL/min",
+     "label": "mL/min",
+     "selected": false
+    },
+    {
+     "value": "1|0|mL/sec",
+     "label": "mL/sec",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Creatinine Clearance (measured, SI units)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Urine Creat",
+     "",
+     "mcmol/L mg% mg/dL"
+    ],
+    [
+     "Serum Creat",
+     "",
+     "mcmol/L mg% mg/dL"
+    ],
+    [
+     "Days Urine Volume",
+     "",
+     "L fL mL"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Creat Clear",
+     "",
+     "L/min L/sec mL/hr mL/min mL/sec"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "CreatClear = UrineCreat * DaysUrineVolume / SerumCreat / 86400"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Creatinine Clearance (measured, SI units)",
+ "equation": "> CreatClear = UrineCreat * DaysUrineVolume / SerumCreat / 86400",
+ "fx_names": [
+  "CreatinineCl_SI_fx"
+ ],
+ "fx_name": "CreatinineCl_SI_fx",
+ "fx_body": "{\n\nwith(document.CreatinineCl_SI_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Urine_Creat_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Urine_Creat_unit.options[Urine_Creat_unit.selectedIndex].value.split('|');\nUrine_Creat = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Serum_Creat_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Serum_Creat_unit.options[Serum_Creat_unit.selectedIndex].value.split('|');\nSerum_Creat = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Days_Urine_Volume_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Days_Urine_Volume_unit.options[Days_Urine_Volume_unit.selectedIndex].value.split('|');\nDays_Urine_Volume = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nCreat_Clear =  Urine_Creat * Days_Urine_Volume / Serum_Creat / 86400;\n\nunit_parts = Creat_Clear_unit.options[Creat_Clear_unit.selectedIndex].value.split('|');\nif (doCalc) Creat_Clear_param.value = fixDP((Creat_Clear - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.CreatinineCl_SI_form){\n\nif (Urine_Creat_param.value && isNaN(Urine_Creat_param.value)){ clrValue(Urine_Creat_param); alertNaN('Urine Creat'); }\nif (Serum_Creat_param.value && isNaN(Serum_Creat_param.value)){ clrValue(Serum_Creat_param); alertNaN('Serum Creat'); }\nif (Days_Urine_Volume_param.value && isNaN(Days_Urine_Volume_param.value)){ clrValue(Days_Urine_Volume_param); alertNaN('Days Urine Volume'); }\n\n\n}\n\n}"
+ }
+}

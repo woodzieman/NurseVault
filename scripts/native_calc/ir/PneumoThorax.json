@@ -1,0 +1,197 @@
+{
+ "file": "PneumoThorax.htm",
+ "stem": "PneumoThorax",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Lung_Diameter",
+   "label": "Lung Diameter",
+   "unit_options": [
+    {
+     "value": "1|0|cm",
+     "label": "cm",
+     "selected": true
+    },
+    {
+     "value": "30.48|0|ft",
+     "label": "ft",
+     "selected": false
+    },
+    {
+     "value": "2.54|0|in",
+     "label": "in",
+     "selected": false
+    },
+    {
+     "value": "0.0001|0|micm",
+     "label": "micm",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|mm",
+     "label": "mm",
+     "selected": false
+    },
+    {
+     "value": "100|0|m",
+     "label": "m",
+     "selected": false
+    },
+    {
+     "value": "1e-07|0|nm",
+     "label": "nm",
+     "selected": false
+    },
+    {
+     "value": "91.44|0|yd",
+     "label": "yd",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Hemithorax_Diameter",
+   "label": "Hemithorax Diameter",
+   "unit_options": [
+    {
+     "value": "1|0|cm",
+     "label": "cm",
+     "selected": true
+    },
+    {
+     "value": "30.48|0|ft",
+     "label": "ft",
+     "selected": false
+    },
+    {
+     "value": "2.54|0|in",
+     "label": "in",
+     "selected": false
+    },
+    {
+     "value": "0.0001|0|micm",
+     "label": "micm",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|mm",
+     "label": "mm",
+     "selected": false
+    },
+    {
+     "value": "100|0|m",
+     "label": "m",
+     "selected": false
+    },
+    {
+     "value": "1e-07|0|nm",
+     "label": "nm",
+     "selected": false
+    },
+    {
+     "value": "91.44|0|yd",
+     "label": "yd",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Percent_Pneumo",
+   "label": "Percent Pneumo",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Pneumothorax Degree of Collapse"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Lung Diameter",
+     "",
+     "cm ft in micm mm m nm yd"
+    ],
+    [
+     "Hemithorax Diameter",
+     "",
+     "cm ft in micm mm m nm yd"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Percent Pneumo",
+     "",
+     "% fraction ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "PercentPneumo = 100 * (1 - (LungDiameter 3 / HemithoraxDiameter 3 ))"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Pneumothorax Degree of Collapse",
+ "equation": "> PercentPneumo = 100 * (1 - (LungDiameter 3 / HemithoraxDiameter 3 ))",
+ "fx_names": [
+  "PneumoThorax_fx"
+ ],
+ "fx_name": "PneumoThorax_fx",
+ "fx_body": "{\n\nwith(document.PneumoThorax_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Lung_Diameter_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Lung_Diameter_unit.options[Lung_Diameter_unit.selectedIndex].value.split('|');\nLung_Diameter = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Hemithorax_Diameter_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Hemithorax_Diameter_unit.options[Hemithorax_Diameter_unit.selectedIndex].value.split('|');\nHemithorax_Diameter = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nPercent_Pneumo =  100 * (1 - (power(Lung_Diameter,3) / power(Hemithorax_Diameter,3)));\n\nunit_parts = Percent_Pneumo_unit.options[Percent_Pneumo_unit.selectedIndex].value.split('|');\nif (doCalc) Percent_Pneumo_param.value = fixDP((Percent_Pneumo - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.PneumoThorax_form){\n\nif (Lung_Diameter_param.value && isNaN(Lung_Diameter_param.value)){ clrValue(Lung_Diameter_param); alertNaN('Lung Diameter'); }\nif (Hemithorax_Diameter_param.value && isNaN(Hemithorax_Diameter_param.value)){ clrValue(Hemithorax_Diameter_param); alertNaN('Hemithorax Diameter'); }\n\n\n}\n\n}"
+ }
+}

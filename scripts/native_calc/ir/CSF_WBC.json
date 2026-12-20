@@ -1,0 +1,176 @@
+{
+ "file": "CSF_WBC.htm",
+ "stem": "CSF_WBC",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "WBC_CSF",
+   "label": "WBC CSF",
+   "unit_options": [
+    {
+     "value": "1|0|/mm^3",
+     "label": "/mm^3",
+     "selected": true
+    },
+    {
+     "value": "1000000|0|million/mm^3",
+     "label": "million/mm^3",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "WBC_Blood",
+   "label": "WBC Blood",
+   "unit_options": [
+    {
+     "value": "1|0|/mm^3",
+     "label": "/mm^3",
+     "selected": true
+    },
+    {
+     "value": "1000000|0|million/mm^3",
+     "label": "million/mm^3",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "RBC_CSF",
+   "label": "RBC CSF",
+   "unit_options": [
+    {
+     "value": "1|0|/mm^3",
+     "label": "/mm^3",
+     "selected": true
+    },
+    {
+     "value": "1000000|0|million/mm^3",
+     "label": "million/mm^3",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "RBC_Blood",
+   "label": "RBC Blood",
+   "unit_options": [
+    {
+     "value": "1e-06|0|/mm^3",
+     "label": "/mm^3",
+     "selected": false
+    },
+    {
+     "value": "1|0|million/mm^3",
+     "label": "million/mm^3",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "WBC",
+   "label": "WBC",
+   "unit_options": [
+    {
+     "value": "1|0|/mm^3",
+     "label": "/mm^3",
+     "selected": true
+    },
+    {
+     "value": "1000000|0|million/mm^3",
+     "label": "million/mm^3",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "CSF WBC Correction in Blood Contaminated CSF"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "WBC CSF",
+     "",
+     "/mm^3 million/mm^3"
+    ],
+    [
+     "WBC Blood",
+     "",
+     "/mm^3 million/mm^3"
+    ],
+    [
+     "RBC CSF",
+     "",
+     "/mm^3 million/mm^3"
+    ],
+    [
+     "RBC Blood",
+     "",
+     "/mm^3 million/mm^3"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "WBC",
+     "",
+     "/mm^3 million/mm^3"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "WBC = WBCCSF - ( (WBCBlood * RBCCSF) / (RBCBlood * 1000000))"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "CSF WBC Correction in Blood Contaminated CSF",
+ "equation": "> WBC = WBCCSF - ( (WBCBlood * RBCCSF) / (RBCBlood * 1000000))",
+ "fx_names": [
+  "CSF_WBC_fx"
+ ],
+ "fx_name": "CSF_WBC_fx",
+ "fx_body": "{\n\nwith(document.CSF_WBC_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(WBC_CSF_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = WBC_CSF_unit.options[WBC_CSF_unit.selectedIndex].value.split('|');\nWBC_CSF = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(WBC_Blood_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = WBC_Blood_unit.options[WBC_Blood_unit.selectedIndex].value.split('|');\nWBC_Blood = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(RBC_CSF_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = RBC_CSF_unit.options[RBC_CSF_unit.selectedIndex].value.split('|');\nRBC_CSF = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(RBC_Blood_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = RBC_Blood_unit.options[RBC_Blood_unit.selectedIndex].value.split('|');\nRBC_Blood = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nWBC =  WBC_CSF - ( (WBC_Blood * RBC_CSF) / (RBC_Blood * 1000000));\n\nunit_parts = WBC_unit.options[WBC_unit.selectedIndex].value.split('|');\nif (doCalc) WBC_param.value = fixDP((WBC - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.CSF_WBC_form){\n\nif (WBC_CSF_param.value && isNaN(WBC_CSF_param.value)){ clrValue(WBC_CSF_param); alertNaN('WBC CSF'); }\nif (WBC_Blood_param.value && isNaN(WBC_Blood_param.value)){ clrValue(WBC_Blood_param); alertNaN('WBC Blood'); }\nif (RBC_CSF_param.value && isNaN(RBC_CSF_param.value)){ clrValue(RBC_CSF_param); alertNaN('RBC CSF'); }\nif (RBC_Blood_param.value && isNaN(RBC_Blood_param.value)){ clrValue(RBC_Blood_param); alertNaN('RBC Blood'); }\n\n\n}\n\n}"
+ }
+}

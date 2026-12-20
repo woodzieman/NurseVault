@@ -1,0 +1,172 @@
+{
+ "file": "DVTScoreWells.htm",
+ "stem": "DVTScoreWells",
+ "fields": [
+  {
+   "kind": "checkbox",
+   "id": "cc1",
+   "label": "cc1"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc2",
+   "label": "cc2"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc3",
+   "label": "cc3"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc4",
+   "label": "cc4"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc5",
+   "label": "cc5"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc6",
+   "label": "cc6"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc7",
+   "label": "cc7"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc8",
+   "label": "cc8"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc9",
+   "label": "cc9"
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "DVT Probability: Wells Score System"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Clinical Findings"
+    ],
+    [
+     "",
+     "",
+     "Paralysis, paresis or recent orthopedic casting of lower extremity (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Recently bedridden (more than 3 days) or major surgery within past 4 weeks (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Localized tenderness in deep vein system (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Swelling of entire leg (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Calf swelling 3 cm greater than other leg (measured 10 cm below the tibial tuberosity) (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Pitting edema greater in the symptomatic leg (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Collateral non varicose superficial veins (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Active cancer or cancer treated within 6 months (1 point)"
+    ],
+    [
+     "",
+     "",
+     "Alternative diagnosis more likely than DVT (Baker's cyst, cellulitis, muscle damage, superficial venous thrombosis, post phlebitic syndrome, inguinal lymphadenopathy, external venous compression) (-2 points)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "DVT Risk Score Interpretation"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "3 to 8 Points:",
+     "High probability of DVT"
+    ],
+    [
+     "1 to 2 Points:",
+     "Moderate probability"
+    ],
+    [
+     "-2 to 0 Points:",
+     "Low Probability"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "DVT Probability: Wells Score System",
+ "fx_names": [
+  "DVTScoreWells_fx"
+ ],
+ "fx_name": "DVTScoreWells_fx",
+ "fx_body": "{\nwith(document.DVTScoreWells_form){\n\nScore = 0.0;\ndoCalc = true;\n\nif (cc1.checked){\nScore = Score + 1;\n}\nif (cc2.checked){\nScore = Score + 1;\n}\nif (cc3.checked){\nScore = Score + 1;\n}\nif (cc4.checked){\nScore = Score + 1;\n}\nif (cc5.checked){\nScore = Score + 1;\n}\nif (cc6.checked){\nScore = Score + 1;\n}\nif (cc7.checked){\nScore = Score + 1;\n}\nif (cc8.checked){\nScore = Score + 1;\n}\nif (cc9.checked){\nScore = Score + -2;\n}\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.DVTScoreWells_form.cctotal.value = '';\n}\n\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 3) && (Score <= 8)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nDVT Risk Score Interpretation: 3 to 8 Points: High probability of DVT';\ncalctxt += '\\n\\nDVT Risk Score Interpretation: 3 to 8 Points: High probability of DVT';\nxmltxt += '\\n<Result_Interpretation>DVT Risk Score Interpretation: 3 to 8 Points: High probability of DVT<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 1) && (Score <= 2)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nDVT Risk Score Interpretation: 1 to 2 Points: Moderate probability';\ncalctxt += '\\n\\nDVT Risk Score Interpretation: 1 to 2 Points: Moderate probability';\nxmltxt += '\\n<Result_Interpretation>DVT Risk Score Interpretation: 1 to 2 Points: Moderate probability<\\/Result_Interpretation>\\n';\n}\nif ((Score >= -2) && (Score <= 0)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nDVT Risk Score Interpretation: -2 to 0 Points: Low Probability';\ncalctxt += '\\n\\nDVT Risk Score Interpretation: -2 to 0 Points: Low Probability';\nxmltxt += '\\n<Result_Interpretation>DVT Risk Score Interpretation: -2 to 0 Points: Low Probability<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

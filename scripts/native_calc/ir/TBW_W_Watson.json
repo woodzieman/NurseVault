@@ -1,0 +1,177 @@
+{
+ "file": "TBW_W_Watson.htm",
+ "stem": "TBW_W_Watson",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Height",
+   "label": "Height",
+   "unit_options": [
+    {
+     "value": "1|0|cm",
+     "label": "cm",
+     "selected": true
+    },
+    {
+     "value": "30.48|0|ft",
+     "label": "ft",
+     "selected": false
+    },
+    {
+     "value": "2.54|0|in",
+     "label": "in",
+     "selected": false
+    },
+    {
+     "value": "0.0001|0|micm",
+     "label": "micm",
+     "selected": false
+    },
+    {
+     "value": "0.1|0|mm",
+     "label": "mm",
+     "selected": false
+    },
+    {
+     "value": "100|0|m",
+     "label": "m",
+     "selected": false
+    },
+    {
+     "value": "1e-07|0|nm",
+     "label": "nm",
+     "selected": false
+    },
+    {
+     "value": "91.44|0|yd",
+     "label": "yd",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Weight",
+   "label": "Weight",
+   "unit_options": [
+    {
+     "value": "0.001|0|gm",
+     "label": "gm",
+     "selected": false
+    },
+    {
+     "value": "1|0|kg",
+     "label": "kg",
+     "selected": true
+    },
+    {
+     "value": "0.45359237|0|lb",
+     "label": "lb",
+     "selected": false
+    },
+    {
+     "value": "1e-06|0|mg",
+     "label": "mg",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "TBW",
+   "label": "TBW",
+   "unit_options": [
+    {
+     "value": "1|0|L",
+     "label": "L",
+     "selected": true
+    },
+    {
+     "value": "1e-15|0|fL",
+     "label": "fL",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|mL",
+     "label": "mL",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Total Body Water in Women (Watson formula)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Height",
+     "",
+     "cm ft in micm mm m nm yd"
+    ],
+    [
+     "Weight",
+     "",
+     "gm kg lb mg"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "TBW",
+     "",
+     "L fL mL"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "TBW = (0.1069 * Height) + (0.2466 * Weight) - 2.097"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Total Body Water in Women (Watson formula)",
+ "equation": "> TBW = (0.1069 * Height) + (0.2466 * Weight) - 2.097",
+ "fx_names": [
+  "TBW_W_Watson_fx"
+ ],
+ "fx_name": "TBW_W_Watson_fx",
+ "fx_body": "{\n\nwith(document.TBW_W_Watson_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Height_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Height_unit.options[Height_unit.selectedIndex].value.split('|');\nHeight = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Weight_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Weight_unit.options[Weight_unit.selectedIndex].value.split('|');\nWeight = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nTBW =  (0.1069 * Height) + (0.2466 * Weight) - 2.097;\n\nunit_parts = TBW_unit.options[TBW_unit.selectedIndex].value.split('|');\nif (doCalc) TBW_param.value = fixDP((TBW - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.TBW_W_Watson_form){\n\nif (Height_param.value && isNaN(Height_param.value)){ clrValue(Height_param); alertNaN('Height'); }\nif (Weight_param.value && isNaN(Weight_param.value)){ clrValue(Weight_param); alertNaN('Weight'); }\n\n\n}\n\n}"
+ }
+}

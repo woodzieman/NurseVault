@@ -1,0 +1,116 @@
+{
+ "file": "MaintenanceFluidChildren.htm",
+ "stem": "MaintenanceFluidChildren",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Weight",
+   "label": "Weight",
+   "unit_options": [
+    {
+     "value": "1|0|kg",
+     "label": "kg",
+     "selected": true
+    },
+    {
+     "value": "0.45359237|0|lb",
+     "label": "lb",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Fluid_Rate",
+   "label": "Fluid Rate",
+   "unit_options": [
+    {
+     "value": "999.99999982|0|L/hr",
+     "label": "L/hr",
+     "selected": false
+    },
+    {
+     "value": "1|0|mL/hr",
+     "label": "mL/hr",
+     "selected": true
+    },
+    {
+     "value": "59.999999988|0|mL/min",
+     "label": "mL/min",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Maintenance Fluid Calculation for Children"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Weight",
+     "",
+     "kg lb"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Daily Volume (mL)",
+     ""
+    ],
+    [
+     "Fluid Rate",
+     "",
+     "L/hr mL/hr mL/min"
+    ],
+    [
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "FluidRate = DailyVol / 24"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Maintenance Fluid Calculation for Children",
+ "equation": "> FluidRate = DailyVol / 24",
+ "fx_names": [
+  "MaintenanceFluidChildren_fx"
+ ],
+ "fx_name": "MaintenanceFluidChildren_fx",
+ "fx_body": "{\n\nwith(document.MaintenanceFluidChildren_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Weight_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Weight_unit.options[Weight_unit.selectedIndex].value.split('|');\nWeight = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = 0;\nif(Weight < 10) Daily_Vol = 100 * Weight;\nif((Weight >= 10) && (Weight < 20 )) Daily_Vol = 1000 + (50 * (Weight - 10));\nif(Weight >= 20) Daily_Vol = 1500 + (20 * (Weight - 20));\nif (Daily_Vol > 2400) Daily_Vol = 2400;\ndaily_vol_result.value = Math.round(10 * Daily_Vol) / 10;\nFluid_Rate =  Daily_Vol / 24;\n\nunit_parts = Fluid_Rate_unit.options[Fluid_Rate_unit.selectedIndex].value.split('|');\nif (doCalc) Fluid_Rate_param.value = fixDP((Fluid_Rate - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.MaintenanceFluidChildren_form){\n\nif (Weight_param.value && isNaN(Weight_param.value)){ clrValue(Weight_param); alertNaN('Weight'); }\nif (Weight_param.value && (Weight < (3.499 - 0.00001))) {\nWeight = 0;\nclrValue(Weight_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Weight is 3.499 kg.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Weight_param.value && Weight > 200) {\nclrValue(Weight_param);\nclrResults();\nWeight = 0;\ndoCalc = false;\n alert(\"The maximum value for Weight is 200 kg.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

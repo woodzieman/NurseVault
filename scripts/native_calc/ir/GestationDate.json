@@ -1,0 +1,1345 @@
+{
+ "file": "GestationDate.htm",
+ "stem": "GestationDate",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Crown_Rump_Length",
+   "label": "Crown Rump Length",
+   "unit_options": [
+    {
+     "value": "10|0|cm",
+     "label": "cm",
+     "selected": false
+    },
+    {
+     "value": "304.8|0|ft",
+     "label": "ft",
+     "selected": false
+    },
+    {
+     "value": "25.4|0|in",
+     "label": "in",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|micm",
+     "label": "micm",
+     "selected": false
+    },
+    {
+     "value": "1|0|mm",
+     "label": "mm",
+     "selected": true
+    },
+    {
+     "value": "1000|0|m",
+     "label": "m",
+     "selected": false
+    },
+    {
+     "value": "1e-06|0|nm",
+     "label": "nm",
+     "selected": false
+    },
+    {
+     "value": "914.4|0|yd",
+     "label": "yd",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Biparietal_Diameter",
+   "label": "Biparietal Diameter",
+   "unit_options": [
+    {
+     "value": "10|0|cm",
+     "label": "cm",
+     "selected": false
+    },
+    {
+     "value": "304.8|0|ft",
+     "label": "ft",
+     "selected": false
+    },
+    {
+     "value": "25.4|0|in",
+     "label": "in",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|micm",
+     "label": "micm",
+     "selected": false
+    },
+    {
+     "value": "1|0|mm",
+     "label": "mm",
+     "selected": true
+    },
+    {
+     "value": "1000|0|m",
+     "label": "m",
+     "selected": false
+    },
+    {
+     "value": "1e-06|0|nm",
+     "label": "nm",
+     "selected": false
+    },
+    {
+     "value": "914.4|0|yd",
+     "label": "yd",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Head_Circumference",
+   "label": "Head Circumference",
+   "unit_options": [
+    {
+     "value": "10|0|cm",
+     "label": "cm",
+     "selected": false
+    },
+    {
+     "value": "304.8|0|ft",
+     "label": "ft",
+     "selected": false
+    },
+    {
+     "value": "25.4|0|in",
+     "label": "in",
+     "selected": false
+    },
+    {
+     "value": "0.001|0|micm",
+     "label": "micm",
+     "selected": false
+    },
+    {
+     "value": "1|0|mm",
+     "label": "mm",
+     "selected": true
+    },
+    {
+     "value": "1000|0|m",
+     "label": "m",
+     "selected": false
+    },
+    {
+     "value": "1e-06|0|nm",
+     "label": "nm",
+     "selected": false
+    },
+    {
+     "value": "914.4|0|yd",
+     "label": "yd",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "current_month",
+   "label": "Current Date",
+   "options": [
+    {
+     "value": "0",
+     "label": "Jan",
+     "selected": false
+    },
+    {
+     "value": "1",
+     "label": "Feb",
+     "selected": false
+    },
+    {
+     "value": "2",
+     "label": "Mar",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "Apr",
+     "selected": false
+    },
+    {
+     "value": "4",
+     "label": "May",
+     "selected": false
+    },
+    {
+     "value": "5",
+     "label": "Jun",
+     "selected": false
+    },
+    {
+     "value": "6",
+     "label": "Jul",
+     "selected": false
+    },
+    {
+     "value": "7",
+     "label": "Aug",
+     "selected": false
+    },
+    {
+     "value": "8",
+     "label": "Sep",
+     "selected": false
+    },
+    {
+     "value": "9",
+     "label": "Oct",
+     "selected": false
+    },
+    {
+     "value": "10",
+     "label": "Nov",
+     "selected": false
+    },
+    {
+     "value": "11",
+     "label": "Dec",
+     "selected": false
+    },
+    {
+     "value": "-1",
+     "label": "MM",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "current_date",
+   "label": "Current Date",
+   "options": [
+    {
+     "value": "1",
+     "label": "1",
+     "selected": false
+    },
+    {
+     "value": "2",
+     "label": "2",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "3",
+     "selected": false
+    },
+    {
+     "value": "4",
+     "label": "4",
+     "selected": false
+    },
+    {
+     "value": "5",
+     "label": "5",
+     "selected": false
+    },
+    {
+     "value": "6",
+     "label": "6",
+     "selected": false
+    },
+    {
+     "value": "7",
+     "label": "7",
+     "selected": false
+    },
+    {
+     "value": "8",
+     "label": "8",
+     "selected": false
+    },
+    {
+     "value": "9",
+     "label": "9",
+     "selected": false
+    },
+    {
+     "value": "10",
+     "label": "10",
+     "selected": false
+    },
+    {
+     "value": "11",
+     "label": "11",
+     "selected": false
+    },
+    {
+     "value": "12",
+     "label": "12",
+     "selected": false
+    },
+    {
+     "value": "13",
+     "label": "13",
+     "selected": false
+    },
+    {
+     "value": "14",
+     "label": "14",
+     "selected": false
+    },
+    {
+     "value": "15",
+     "label": "15",
+     "selected": false
+    },
+    {
+     "value": "16",
+     "label": "16",
+     "selected": false
+    },
+    {
+     "value": "17",
+     "label": "17",
+     "selected": false
+    },
+    {
+     "value": "18",
+     "label": "18",
+     "selected": false
+    },
+    {
+     "value": "19",
+     "label": "19",
+     "selected": false
+    },
+    {
+     "value": "20",
+     "label": "20",
+     "selected": false
+    },
+    {
+     "value": "21",
+     "label": "21",
+     "selected": false
+    },
+    {
+     "value": "22",
+     "label": "22",
+     "selected": false
+    },
+    {
+     "value": "23",
+     "label": "23",
+     "selected": false
+    },
+    {
+     "value": "24",
+     "label": "24",
+     "selected": false
+    },
+    {
+     "value": "25",
+     "label": "25",
+     "selected": false
+    },
+    {
+     "value": "26",
+     "label": "26",
+     "selected": false
+    },
+    {
+     "value": "27",
+     "label": "27",
+     "selected": false
+    },
+    {
+     "value": "28",
+     "label": "28",
+     "selected": false
+    },
+    {
+     "value": "29",
+     "label": "29",
+     "selected": false
+    },
+    {
+     "value": "30",
+     "label": "30",
+     "selected": false
+    },
+    {
+     "value": "31",
+     "label": "31",
+     "selected": false
+    },
+    {
+     "value": "-1",
+     "label": "DD",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "current_year",
+   "label": "Current Date",
+   "options": [
+    {
+     "value": "2009",
+     "label": "2009",
+     "selected": false
+    },
+    {
+     "value": "2010",
+     "label": "2010",
+     "selected": false
+    },
+    {
+     "value": "2011",
+     "label": "2011",
+     "selected": false
+    },
+    {
+     "value": "2012",
+     "label": "2012",
+     "selected": false
+    },
+    {
+     "value": "2013",
+     "label": "2013",
+     "selected": false
+    },
+    {
+     "value": "2014",
+     "label": "2014",
+     "selected": false
+    },
+    {
+     "value": "2015",
+     "label": "2015",
+     "selected": false
+    },
+    {
+     "value": "2016",
+     "label": "2016",
+     "selected": false
+    },
+    {
+     "value": "2017",
+     "label": "2017",
+     "selected": false
+    },
+    {
+     "value": "2018",
+     "label": "2018",
+     "selected": false
+    },
+    {
+     "value": "2019",
+     "label": "2019",
+     "selected": false
+    },
+    {
+     "value": "2020",
+     "label": "2020",
+     "selected": false
+    },
+    {
+     "value": "2021",
+     "label": "2021",
+     "selected": false
+    },
+    {
+     "value": "2022",
+     "label": "2022",
+     "selected": false
+    },
+    {
+     "value": "2023",
+     "label": "2023",
+     "selected": false
+    },
+    {
+     "value": "2024",
+     "label": "2024",
+     "selected": false
+    },
+    {
+     "value": "2025",
+     "label": "2025",
+     "selected": false
+    },
+    {
+     "value": "2026",
+     "label": "2026",
+     "selected": false
+    },
+    {
+     "value": "2027",
+     "label": "2027",
+     "selected": false
+    },
+    {
+     "value": "2028",
+     "label": "2028",
+     "selected": false
+    },
+    {
+     "value": "2029",
+     "label": "2029",
+     "selected": false
+    },
+    {
+     "value": "2030",
+     "label": "2030",
+     "selected": false
+    },
+    {
+     "value": "-1",
+     "label": "YYYY",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "lmp_month",
+   "label": "Last Menstrual Period",
+   "options": [
+    {
+     "value": "0",
+     "label": "Jan",
+     "selected": false
+    },
+    {
+     "value": "1",
+     "label": "Feb",
+     "selected": false
+    },
+    {
+     "value": "2",
+     "label": "Mar",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "Apr",
+     "selected": false
+    },
+    {
+     "value": "4",
+     "label": "May",
+     "selected": false
+    },
+    {
+     "value": "5",
+     "label": "Jun",
+     "selected": false
+    },
+    {
+     "value": "6",
+     "label": "Jul",
+     "selected": false
+    },
+    {
+     "value": "7",
+     "label": "Aug",
+     "selected": false
+    },
+    {
+     "value": "8",
+     "label": "Sep",
+     "selected": false
+    },
+    {
+     "value": "9",
+     "label": "Oct",
+     "selected": false
+    },
+    {
+     "value": "10",
+     "label": "Nov",
+     "selected": false
+    },
+    {
+     "value": "11",
+     "label": "Dec",
+     "selected": false
+    },
+    {
+     "value": "-1",
+     "label": "MM",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "lmp_date",
+   "label": "Last Menstrual Period",
+   "options": [
+    {
+     "value": "1",
+     "label": "1",
+     "selected": false
+    },
+    {
+     "value": "2",
+     "label": "2",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "3",
+     "selected": false
+    },
+    {
+     "value": "4",
+     "label": "4",
+     "selected": false
+    },
+    {
+     "value": "5",
+     "label": "5",
+     "selected": false
+    },
+    {
+     "value": "6",
+     "label": "6",
+     "selected": false
+    },
+    {
+     "value": "7",
+     "label": "7",
+     "selected": false
+    },
+    {
+     "value": "8",
+     "label": "8",
+     "selected": false
+    },
+    {
+     "value": "9",
+     "label": "9",
+     "selected": false
+    },
+    {
+     "value": "10",
+     "label": "10",
+     "selected": false
+    },
+    {
+     "value": "11",
+     "label": "11",
+     "selected": false
+    },
+    {
+     "value": "12",
+     "label": "12",
+     "selected": false
+    },
+    {
+     "value": "13",
+     "label": "13",
+     "selected": false
+    },
+    {
+     "value": "14",
+     "label": "14",
+     "selected": false
+    },
+    {
+     "value": "15",
+     "label": "15",
+     "selected": false
+    },
+    {
+     "value": "16",
+     "label": "16",
+     "selected": false
+    },
+    {
+     "value": "17",
+     "label": "17",
+     "selected": false
+    },
+    {
+     "value": "18",
+     "label": "18",
+     "selected": false
+    },
+    {
+     "value": "19",
+     "label": "19",
+     "selected": false
+    },
+    {
+     "value": "20",
+     "label": "20",
+     "selected": false
+    },
+    {
+     "value": "21",
+     "label": "21",
+     "selected": false
+    },
+    {
+     "value": "22",
+     "label": "22",
+     "selected": false
+    },
+    {
+     "value": "23",
+     "label": "23",
+     "selected": false
+    },
+    {
+     "value": "24",
+     "label": "24",
+     "selected": false
+    },
+    {
+     "value": "25",
+     "label": "25",
+     "selected": false
+    },
+    {
+     "value": "26",
+     "label": "26",
+     "selected": false
+    },
+    {
+     "value": "27",
+     "label": "27",
+     "selected": false
+    },
+    {
+     "value": "28",
+     "label": "28",
+     "selected": false
+    },
+    {
+     "value": "29",
+     "label": "29",
+     "selected": false
+    },
+    {
+     "value": "30",
+     "label": "30",
+     "selected": false
+    },
+    {
+     "value": "31",
+     "label": "31",
+     "selected": false
+    },
+    {
+     "value": "-1",
+     "label": "DD",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "lmp_year",
+   "label": "Last Menstrual Period",
+   "options": [
+    {
+     "value": "2009",
+     "label": "2009",
+     "selected": false
+    },
+    {
+     "value": "2010",
+     "label": "2010",
+     "selected": false
+    },
+    {
+     "value": "2011",
+     "label": "2011",
+     "selected": false
+    },
+    {
+     "value": "2012",
+     "label": "2012",
+     "selected": false
+    },
+    {
+     "value": "2013",
+     "label": "2013",
+     "selected": false
+    },
+    {
+     "value": "2014",
+     "label": "2014",
+     "selected": false
+    },
+    {
+     "value": "2015",
+     "label": "2015",
+     "selected": false
+    },
+    {
+     "value": "2016",
+     "label": "2016",
+     "selected": false
+    },
+    {
+     "value": "2017",
+     "label": "2017",
+     "selected": false
+    },
+    {
+     "value": "2018",
+     "label": "2018",
+     "selected": false
+    },
+    {
+     "value": "2019",
+     "label": "2019",
+     "selected": false
+    },
+    {
+     "value": "2020",
+     "label": "2020",
+     "selected": false
+    },
+    {
+     "value": "2021",
+     "label": "2021",
+     "selected": false
+    },
+    {
+     "value": "2022",
+     "label": "2022",
+     "selected": false
+    },
+    {
+     "value": "2023",
+     "label": "2023",
+     "selected": false
+    },
+    {
+     "value": "2024",
+     "label": "2024",
+     "selected": false
+    },
+    {
+     "value": "2025",
+     "label": "2025",
+     "selected": false
+    },
+    {
+     "value": "2026",
+     "label": "2026",
+     "selected": false
+    },
+    {
+     "value": "2027",
+     "label": "2027",
+     "selected": false
+    },
+    {
+     "value": "2028",
+     "label": "2028",
+     "selected": false
+    },
+    {
+     "value": "2029",
+     "label": "2029",
+     "selected": false
+    },
+    {
+     "value": "2030",
+     "label": "2030",
+     "selected": false
+    },
+    {
+     "value": "-1",
+     "label": "YYYY",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "us_month",
+   "label": "Ultrasound Date",
+   "options": [
+    {
+     "value": "0",
+     "label": "Jan",
+     "selected": false
+    },
+    {
+     "value": "1",
+     "label": "Feb",
+     "selected": false
+    },
+    {
+     "value": "2",
+     "label": "Mar",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "Apr",
+     "selected": false
+    },
+    {
+     "value": "4",
+     "label": "May",
+     "selected": false
+    },
+    {
+     "value": "5",
+     "label": "Jun",
+     "selected": false
+    },
+    {
+     "value": "6",
+     "label": "Jul",
+     "selected": false
+    },
+    {
+     "value": "7",
+     "label": "Aug",
+     "selected": false
+    },
+    {
+     "value": "8",
+     "label": "Sep",
+     "selected": false
+    },
+    {
+     "value": "9",
+     "label": "Oct",
+     "selected": false
+    },
+    {
+     "value": "10",
+     "label": "Nov",
+     "selected": false
+    },
+    {
+     "value": "11",
+     "label": "Dec",
+     "selected": false
+    },
+    {
+     "value": "-1",
+     "label": "MM",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "us_date",
+   "label": "Ultrasound Date",
+   "options": [
+    {
+     "value": "1",
+     "label": "1",
+     "selected": false
+    },
+    {
+     "value": "2",
+     "label": "2",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "3",
+     "selected": false
+    },
+    {
+     "value": "4",
+     "label": "4",
+     "selected": false
+    },
+    {
+     "value": "5",
+     "label": "5",
+     "selected": false
+    },
+    {
+     "value": "6",
+     "label": "6",
+     "selected": false
+    },
+    {
+     "value": "7",
+     "label": "7",
+     "selected": false
+    },
+    {
+     "value": "8",
+     "label": "8",
+     "selected": false
+    },
+    {
+     "value": "9",
+     "label": "9",
+     "selected": false
+    },
+    {
+     "value": "10",
+     "label": "10",
+     "selected": false
+    },
+    {
+     "value": "11",
+     "label": "11",
+     "selected": false
+    },
+    {
+     "value": "12",
+     "label": "12",
+     "selected": false
+    },
+    {
+     "value": "13",
+     "label": "13",
+     "selected": false
+    },
+    {
+     "value": "14",
+     "label": "14",
+     "selected": false
+    },
+    {
+     "value": "15",
+     "label": "15",
+     "selected": false
+    },
+    {
+     "value": "16",
+     "label": "16",
+     "selected": false
+    },
+    {
+     "value": "17",
+     "label": "17",
+     "selected": false
+    },
+    {
+     "value": "18",
+     "label": "18",
+     "selected": false
+    },
+    {
+     "value": "19",
+     "label": "19",
+     "selected": false
+    },
+    {
+     "value": "20",
+     "label": "20",
+     "selected": false
+    },
+    {
+     "value": "21",
+     "label": "21",
+     "selected": false
+    },
+    {
+     "value": "22",
+     "label": "22",
+     "selected": false
+    },
+    {
+     "value": "23",
+     "label": "23",
+     "selected": false
+    },
+    {
+     "value": "24",
+     "label": "24",
+     "selected": false
+    },
+    {
+     "value": "25",
+     "label": "25",
+     "selected": false
+    },
+    {
+     "value": "26",
+     "label": "26",
+     "selected": false
+    },
+    {
+     "value": "27",
+     "label": "27",
+     "selected": false
+    },
+    {
+     "value": "28",
+     "label": "28",
+     "selected": false
+    },
+    {
+     "value": "29",
+     "label": "29",
+     "selected": false
+    },
+    {
+     "value": "30",
+     "label": "30",
+     "selected": false
+    },
+    {
+     "value": "31",
+     "label": "31",
+     "selected": false
+    },
+    {
+     "value": "-1",
+     "label": "DD",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "us_year",
+   "label": "Ultrasound Date",
+   "options": [
+    {
+     "value": "2009",
+     "label": "2009",
+     "selected": false
+    },
+    {
+     "value": "2010",
+     "label": "2010",
+     "selected": false
+    },
+    {
+     "value": "2011",
+     "label": "2011",
+     "selected": false
+    },
+    {
+     "value": "2012",
+     "label": "2012",
+     "selected": false
+    },
+    {
+     "value": "2013",
+     "label": "2013",
+     "selected": false
+    },
+    {
+     "value": "2014",
+     "label": "2014",
+     "selected": false
+    },
+    {
+     "value": "2015",
+     "label": "2015",
+     "selected": false
+    },
+    {
+     "value": "2016",
+     "label": "2016",
+     "selected": false
+    },
+    {
+     "value": "2017",
+     "label": "2017",
+     "selected": false
+    },
+    {
+     "value": "2018",
+     "label": "2018",
+     "selected": false
+    },
+    {
+     "value": "2019",
+     "label": "2019",
+     "selected": false
+    },
+    {
+     "value": "2020",
+     "label": "2020",
+     "selected": false
+    },
+    {
+     "value": "2021",
+     "label": "2021",
+     "selected": false
+    },
+    {
+     "value": "2022",
+     "label": "2022",
+     "selected": false
+    },
+    {
+     "value": "2023",
+     "label": "2023",
+     "selected": false
+    },
+    {
+     "value": "2024",
+     "label": "2024",
+     "selected": false
+    },
+    {
+     "value": "2025",
+     "label": "2025",
+     "selected": false
+    },
+    {
+     "value": "2026",
+     "label": "2026",
+     "selected": false
+    },
+    {
+     "value": "2027",
+     "label": "2027",
+     "selected": false
+    },
+    {
+     "value": "2028",
+     "label": "2028",
+     "selected": false
+    },
+    {
+     "value": "2029",
+     "label": "2029",
+     "selected": false
+    },
+    {
+     "value": "2030",
+     "label": "2030",
+     "selected": false
+    },
+    {
+     "value": "-1",
+     "label": "YYYY",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "outputs": [],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Pregnancy Gestation by LMP and Ultrasound Biometry"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Current Date",
+     "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec MM 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 DD 2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027 2028 2029 2030 YYYY"
+    ],
+    [
+     "Last Menstrual Period",
+     "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec MM 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 DD 2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027 2028 2029 2030 YYYY"
+    ],
+    [
+     "Ultrasound Estimation:"
+    ],
+    [
+     "Ultrasound Date",
+     "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec MM 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 DD 2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027 2028 2029 2030 YYYY"
+    ],
+    [
+     "1st Trimester Measurement"
+    ],
+    [
+     "Crown Rump Length",
+     "",
+     "cm ft in micm mm m nm yd"
+    ],
+    [
+     "2nd and 3rd Trimester Measurements"
+    ],
+    [
+     "Biparietal Diameter",
+     "",
+     "cm ft in micm mm m nm yd"
+    ],
+    [
+     "Head Circumference",
+     "",
+     "cm ft in micm mm m nm yd"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Gestation by LMP",
+     ""
+    ],
+    [
+     "EDC by LMP",
+     ""
+    ],
+    [
+     "Gestation by CRL",
+     ""
+    ],
+    [
+     "EDC by CRL",
+     ""
+    ],
+    [
+     "Gestation by BPD",
+     ""
+    ],
+    [
+     "EDC by BPD",
+     ""
+    ],
+    [
+     "Gestation by HC",
+     ""
+    ],
+    [
+     "EDC by HC",
+     ""
+    ],
+    [
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Pregnancy Gestation by LMP and Ultrasound Biometry",
+ "fx_names": [
+  "GestationDate_fx"
+ ],
+ "fx_name": "GestationDate_fx",
+ "fx_body": "{\n\nwith(document.GestationDate_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Crown_Rump_Length_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Crown_Rump_Length_unit.options[Crown_Rump_Length_unit.selectedIndex].value.split('|');\nCrown_Rump_Length = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Biparietal_Diameter_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Biparietal_Diameter_unit.options[Biparietal_Diameter_unit.selectedIndex].value.split('|');\nBiparietal_Diameter = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Head_Circumference_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Head_Circumference_unit.options[Head_Circumference_unit.selectedIndex].value.split('|');\nHead_Circumference = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = 0;\nmonthname = new Array('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec');\ncurrent_time = new Date;\nlmp_time = new Date;\nus_time = new Date;\nedc_lmp = new Date;\nedc_bpd = new Date;\nedc_hc = new Date;\nedc_crl = new Date;\nvar current_month_value = parseFloat(current_month.options[current_month.selectedIndex].value);\nvar current_date_value = parseFloat(current_date.options[current_date.selectedIndex].value);\nvar current_year_value = parseFloat(current_year.options[current_year.selectedIndex].value);\nif ((current_month_value == 1) && (current_date_value > 28)){\nif ((current_year_value % 4) == 0){ current_date_value = 29; current_date.selectedIndex = 28; }\nelse{ current_date_value = 28; current_date.selectedIndex = 27; };\n}\nif (((current_month_value == 3) || (current_month_value == 5) || (current_month_value == 8) || (current_month_value == 10)) && (current_date_value > 30)){ current_date_value = 30; current_date.selectedIndex = 29; };\ncurrent_time.setFullYear(current_year_value);\ncurrent_time.setMonth(current_month_value, current_date_value);\ncurrent_time.setHours(12);\nvar lmp_month_value = parseFloat(lmp_month.options[lmp_month.selectedIndex].value);\nvar lmp_date_value = parseFloat(lmp_date.options[lmp_date.selectedIndex].value);\nvar lmp_year_value = parseFloat(lmp_year.options[lmp_year.selectedIndex].value);\nif ((lmp_month_value == 1) && (lmp_date_value > 28)){\nif ((lmp_year_value % 4) == 0){ lmp_date_value = 29; lmp_date.selectedIndex = 28; }\nelse{ lmp_date_value = 28; lmp_date.selectedIndex = 27; };\n}\nif (((lmp_month_value == 3) || (lmp_month_value == 5) || (lmp_month_value == 8) || (lmp_month_value == 10)) && (lmp_date_value > 30)){ lmp_date_value = 30; lmp_date.selectedIndex = 29; };\nlmp_time.setFullYear(lmp_year_value);\nlmp_time.setMonth(lmp_month_value, lmp_date_value);\nlmp_time.setHours(12);\nedc_lmp.setTime(lmp_time.getTime() + 24192000000);\nlmpmillis = current_time.getTime() - lmp_time.getTime();\nlmpweeks = fixDP(lmpmillis / 604800000, 1);\nif ((lmp_year_value >= 0) && (lmp_month_value >= 0) && (lmp_date_value >= 0)){\ngest_lmp.value = lmpweeks + ' weeks';\nedc_lmp_result.value = monthname[edc_lmp.getMonth()] + ' ' + edc_lmp.getDate() + ', ' + edc_lmp.getFullYear(); }\nelse { gest_lmp.value = ''; edc_lmp_result.value = ''; }\nvar us_month_value = parseFloat(us_month.options[us_month.selectedIndex].value);\nvar us_date_value = parseFloat(us_date.options[us_date.selectedIndex].value);\nvar us_year_value = parseFloat(us_year.options[us_year.selectedIndex].value);\nif ((us_month_value == 1) && (us_date_value > 28)){\nif ((us_year_value % 4) == 0){ us_date_value = 29; us_date.selectedIndex = 28; }\nelse{ us_date_value = 28; us_date.selectedIndex = 27; };\n}\nif (((us_month_value == 3) || (us_month_value == 5) || (us_month_value == 8) || (us_month_value == 10)) && (us_date_value > 30)){ us_date_value = 30; us_date.selectedIndex = 29; };\nus_time.setFullYear(us_year_value);\nus_time.setMonth(us_month_value, us_date_value);\nus_time.setHours(12);\nif (Biparietal_Diameter && (us_year_value >= 0) && (us_month_value >= 0) && (us_date_value >= 0)){\nbpddays = (2 * Biparietal_Diameter) + 44.2;\nbpdweeks = fixDP(bpddays / 7, 1);\ngest_bpd.value = bpdweeks + ' weeks';\nedc_bpd.setTime(us_time.getTime() - (bpddays * 86400000 ) + 24192000000);\nedc_bpd_result.value = monthname[edc_bpd.getMonth()] + ' ' + edc_bpd.getDate() + ', ' + edc_bpd.getFullYear();\n}\nelse { gest_bpd.value = ''; edc_bpd_result.value = '';};\nif (Head_Circumference && (us_year_value >= 0) && (us_month_value >= 0) && (us_date_value >= 0)){\nhcdays = 7 * eTo(1.854 + (.010451 * Head_Circumference) - (.000029919 * power(Head_Circumference,2)) + .000000043156 * power(Head_Circumference,3));\nhcweeks = fixDP(hcdays / 7, 1);\ngest_hc.value = hcweeks + ' weeks';\nedc_hc.setTime(us_time.getTime() - (hcdays * 86400000 ) + 24192000000);\nedc_hc_result.value = monthname[edc_hc.getMonth()] + ' ' + edc_hc.getDate() + ', ' + edc_hc.getFullYear();\n}\nelse { gest_hc.value = ''; edc_hc_result.value = '';};\nif (Crown_Rump_Length && (us_year_value >= 0) && (us_month_value >= 0) && (us_date_value >= 0)){\ncrldays = 7 * (5.2876 + (0.1584 * Crown_Rump_Length) - (0.0007 * power(Crown_Rump_Length, 2)));\ncrlweeks = fixDP(crldays / 7, 1);\ngest_crl.value = crlweeks + ' weeks';\nedc_crl.setTime(us_time.getTime() - (crldays * 86400000 ) + 24192000000);\nedc_crl_result.value = monthname[edc_crl.getMonth()] + ' ' + edc_crl.getDate() + ', ' + edc_crl.getFullYear();\n}\nelse { gest_crl.value = ''; edc_crl_result.value = '';};\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.GestationDate_form){\n\nif (Crown_Rump_Length_param.value && isNaN(Crown_Rump_Length_param.value)){ clrValue(Crown_Rump_Length_param); alertNaN('Crown Rump Length'); }\nif (Crown_Rump_Length_param.value && (Crown_Rump_Length < (0 - 0.00001))) {\nCrown_Rump_Length = 0;\nclrValue(Crown_Rump_Length_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Crown Rump Length is 0 mm.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Crown_Rump_Length_param.value && Crown_Rump_Length > 100) {\nclrValue(Crown_Rump_Length_param);\nclrResults();\nCrown_Rump_Length = 0;\ndoCalc = false;\n alert(\"The maximum value for Crown Rump Length is 100 mm.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Biparietal_Diameter_param.value && isNaN(Biparietal_Diameter_param.value)){ clrValue(Biparietal_Diameter_param); alertNaN('Biparietal Diameter'); }\nif (Head_Circumference_param.value && isNaN(Head_Circumference_param.value)){ clrValue(Head_Circumference_param); alertNaN('Head Circumference'); }\nif (Head_Circumference_param.value && (Head_Circumference < (80 - 0.00001))) {\nHead_Circumference = 0;\nclrValue(Head_Circumference_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Head Circumference is 80 mm.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Head_Circumference_param.value && Head_Circumference > 330) {\nclrValue(Head_Circumference_param);\nclrResults();\nHead_Circumference = 0;\ndoCalc = false;\n alert(\"The maximum value for Head Circumference is 330 mm.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "file": "Length.htm",
+ "stem": "Length",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "from",
+   "label": "from",
+   "unit_options": [
+    {
+     "value": "Pull-Down|0|1|0",
+     "label": "Pull-Down",
+     "selected": true
+    },
+    {
+     "value": "centimetre|1e-2|0",
+     "label": "centimetre",
+     "selected": false
+    },
+    {
+     "value": "foot (US, survey)|0.3048006096|0",
+     "label": "foot (US, survey)",
+     "selected": false
+    },
+    {
+     "value": "inch|2.54e-2|0",
+     "label": "inch",
+     "selected": false
+    },
+    {
+     "value": "metre|1|0",
+     "label": "metre",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "to",
+   "label": "to",
+   "unit_options": [
+    {
+     "value": "Pull-Down|0|1|0",
+     "label": "Pull-Down",
+     "selected": true
+    },
+    {
+     "value": "centimetre|1e-2|0",
+     "label": "centimetre",
+     "selected": false
+    },
+    {
+     "value": "foot (US, survey)|0.3048006096|0",
+     "label": "foot (US, survey)",
+     "selected": false
+    },
+    {
+     "value": "inch|2.54e-2|0",
+     "label": "inch",
+     "selected": false
+    },
+    {
+     "value": "metre|1|0",
+     "label": "metre",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Length Unit Conversions"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "FROM:"
+    ],
+    [
+     "",
+     "Pull-Down centimetre foot (US, survey) inch metre"
+    ],
+    [
+     "TO:"
+    ],
+    [
+     "",
+     "Pull-Down centimetre foot (US, survey) inch metre"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "centimetre",
+     "X",
+     "1e-2",
+     "=",
+     "metre"
+    ],
+    [
+     "foot (US, survey)",
+     "X",
+     "0.3048006096",
+     "=",
+     "metre"
+    ],
+    [
+     "inch",
+     "X",
+     "2.54e-2",
+     "=",
+     "metre"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Length Unit Conversions",
+ "fx_names": [],
+ "fx_name": null,
+ "helpers": {
+  "unitConvert": "{\nwith (document.Length_form){\n\nif ((to_unit.selectedIndex == 0) || (from_unit.selectedIndex == 0)){ to_param.value = ''; return; }\n\nif (from_param.value && isNaN(from_param.value)){ clrValue(from_param); alertNaN('From Value'); return;}\nif (from_param.value && (parseFloat(from_param.value) < 0)){ clrValue(from_param); alert('Negative values are not allowed'); return;}\n\nif (from_param.value > ''){\nunitcode = from_unit.options[from_unit.selectedIndex].value;\ncodeparts = unitcode.split('|');\nfrommult = parseFloat(codeparts[1]);\nfromadd = parseFloat(codeparts[2]);\n\nunitcode = to_unit.options[to_unit.selectedIndex].value;\ncodeparts = unitcode.split('|');\ntomult = parseFloat(codeparts[1]);\ntoadd = parseFloat(codeparts[2]);\n\nfromvalue = parseFloat(from_param.value);\ntovalue = ((fromvalue * frommult + fromadd) - toadd) / tomult;\nshowToValue();\n}}}",
+  "showToValue": "{\nwith (document.Length_form){\nto_param.value = fixDP(tovalue, dp);\n}}",
+  "setDecPts": "{\nwith (document.Length_form){\ndp = decpts.options[decpts.selectedIndex].text;\nunitConvert();\n}}"
+ }
+}

@@ -1,0 +1,214 @@
+{
+ "file": "Friedewald.htm",
+ "stem": "Friedewald",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Total_Chol",
+   "label": "Total Chol",
+   "unit_options": [
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "HDL",
+   "label": "HDL",
+   "unit_options": [
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Triglyceride",
+   "label": "Triglyceride",
+   "unit_options": [
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "LDL",
+   "label": "LDL",
+   "unit_options": [
+    {
+     "value": "100|0|gm/L",
+     "label": "gm/L",
+     "selected": false
+    },
+    {
+     "value": "1000|0|gm/dL",
+     "label": "gm/dL",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg%",
+     "label": "mg%",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/dL",
+     "label": "mg/dL",
+     "selected": true
+    },
+    {
+     "value": "100|0|mg/mL",
+     "label": "mg/mL",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Friedewald Equation for Low Density Lipoprotein (LDL-C)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Total Chol",
+     "",
+     "gm/L gm/dL mg% mg/dL mg/mL"
+    ],
+    [
+     "HDL",
+     "",
+     "gm/L gm/dL mg% mg/dL mg/mL"
+    ],
+    [
+     "Triglyceride",
+     "",
+     "gm/L gm/dL mg% mg/dL mg/mL"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "LDL",
+     "",
+     "gm/L gm/dL mg% mg/dL mg/mL"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "LDL = TotalChol - (Triglyceride / 5) - HDL"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Friedewald Equation for Low Density Lipoprotein (LDL-C)",
+ "equation": "> LDL = TotalChol - (Triglyceride / 5) - HDL",
+ "fx_names": [
+  "Friedewald_fx"
+ ],
+ "fx_name": "Friedewald_fx",
+ "fx_body": "{\n\nwith(document.Friedewald_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Total_Chol_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Total_Chol_unit.options[Total_Chol_unit.selectedIndex].value.split('|');\nTotal_Chol = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(HDL_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = HDL_unit.options[HDL_unit.selectedIndex].value.split('|');\nHDL = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Triglyceride_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Triglyceride_unit.options[Triglyceride_unit.selectedIndex].value.split('|');\nTriglyceride = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nLDL =  Total_Chol - (Triglyceride / 5) - HDL;\n\nunit_parts = LDL_unit.options[LDL_unit.selectedIndex].value.split('|');\nif (doCalc) LDL_param.value = fixDP((LDL - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.Friedewald_form){\n\nif (Total_Chol_param.value && isNaN(Total_Chol_param.value)){ clrValue(Total_Chol_param); alertNaN('Total Chol'); }\nif (HDL_param.value && isNaN(HDL_param.value)){ clrValue(HDL_param); alertNaN('HDL'); }\nif (Triglyceride_param.value && isNaN(Triglyceride_param.value)){ clrValue(Triglyceride_param); alertNaN('Triglyceride'); }\nif (Triglyceride_param.value && (Triglyceride < (0 - 0.00001))) {\nTriglyceride = 0;\nclrValue(Triglyceride_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Triglyceride is 0 mg/dL.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Triglyceride_param.value && Triglyceride > 400) {\nclrValue(Triglyceride_param);\nclrResults();\nTriglyceride = 0;\ndoCalc = false;\n alert(\"The maximum value for Triglyceride is 400 mg/dL.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}

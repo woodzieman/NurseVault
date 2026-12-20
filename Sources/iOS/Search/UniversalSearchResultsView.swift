@@ -1,4 +1,5 @@
 import SwiftUI
+import NurseVaultCore
 
 struct UniversalSearchResultsView: View {
     /// The shared query text. On iPhone the sidebar's field slides off screen
@@ -7,6 +8,10 @@ struct UniversalSearchResultsView: View {
     @Binding var searchText: String
     let results: [SearchResult]
     let isLoadingLibraries: Bool
+    /// Active scope (§A-R1). `.all` hides the chip; a scoped Siri search
+    /// shows one tap back to every source.
+    let scope: SearchScope
+    let onClearScope: () -> Void
     let onSelect: (SearchResult) -> Void
 
     var body: some View {
@@ -14,6 +19,19 @@ struct UniversalSearchResultsView: View {
             #if os(iOS)
             VaultSearchField(text: $searchText, focusesOnAppear: true)
             #endif
+            if scope != .all {
+                // Scoped Siri search (§A-R1): one tap back to every source.
+                HStack {
+                    Label("Scoped to \(scope.suggestionTitle)",
+                          systemImage: "line.3.horizontal.decrease.circle")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Button("Show all", action: onClearScope)
+                        .buttonStyle(.borderless)
+                }
+                .padding(.horizontal)
+            }
             resultList
         }
         .navigationTitle("Search Results")

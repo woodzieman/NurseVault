@@ -1,0 +1,86 @@
+{
+ "file": "GlycemicAssessment.htm",
+ "stem": "GlycemicAssessment",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "H1",
+   "label": "A1C (DCCT)",
+   "unit_options": []
+  },
+  {
+   "kind": "number",
+   "id": "H2",
+   "label": "A1C (IFCC, SI units)",
+   "unit_options": []
+  },
+  {
+   "kind": "number",
+   "id": "AG",
+   "label": "Estimated average glucose",
+   "unit_options": []
+  },
+  {
+   "kind": "number",
+   "id": "AGS",
+   "label": "Estimated average glucose (SI units)",
+   "unit_options": []
+  }
+ ],
+ "outputs": [],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Glycemic Assessment"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "A1C (DCCT)",
+     "",
+     "percent"
+    ],
+    [
+     "A1C (IFCC, SI units)",
+     "",
+     "mmol/mol"
+    ],
+    [
+     "Estimated average glucose",
+     "",
+     "mg/dL"
+    ],
+    [
+     "Estimated average glucose (SI units)",
+     "",
+     "mmol/L"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Glycemic Assessment",
+ "fx_names": [
+  "GlycemicAssessment_fx"
+ ],
+ "fx_name": "GlycemicAssessment_fx",
+ "fx_body": "{\n\ncurrenttimeout = self.setTimeout('minMaxCheck();', 3000);\n\nwith(document.GlycemicAssessment_form){\n\nif (currentvar == 'H1'){\nif (H1_param.value.indexOf(',') >= 0){ H1_param.value = ''; doCalc = false; alert('Comma character not allowed'); }\nparam_value = parseFloat(H1_param.value);\nif (isNaN(param_value)){param_value = ''; clrResults(); return;}\nH1 = param_value;\n\nH2 = 10.929 * (H1 - 2.15);\nH2_param.value = fixDP(H2,1);\n\nAG = (28.7 * H1) - 46.7;\nAG_param.value = fixDP(AG,1);\n\nAGS = AG / 18.015;\nAGS_param.value = fixDP(AGS,1);\n\n}\n\nif (currentvar == 'H2'){\nif (H2_param.value.indexOf(',') >= 0){ H2_param.value = ''; doCalc = false; alert('Comma character not allowed'); }\nparam_value = parseFloat(H2_param.value);\nif (isNaN(param_value)){param_value = \"\"; clrResults(); return;}\nH2 = param_value;\n\nH1 = (H2 / 10.929) + 2.15;\nH1_param.value = fixDP(H1,1);\n\nAG = (28.7 * H1) - 46.7;\nAG_param.value = fixDP(AG,1);\n \nAGS = AG / 18.015;\nAGS_param.value = fixDP(AGS,1);\n\n}\n\nif (currentvar == 'AG'){\nif (AG_param.value.indexOf(',') >= 0){ AG_param.value = ''; doCalc = false; alert('Comma character not allowed'); }\nparam_value = parseFloat(AG_param.value);\nif (isNaN(param_value)){param_value = \"\"; clrResults(); return;}\nAG = param_value;\n\nH1 = (AG + 46.7) / 28.7;\nH1_param.value = fixDP(H1,1);\n\nH2 = 10.929 * (H1 - 2.15);\nH2_param.value = fixDP(H2,1);\n\nAGS = AG / 18.015;\nAGS_param.value = fixDP(AGS,1);\n\n\n}\n\n\nif (currentvar == 'AGS'){\nif (AGS_param.value.indexOf(',') >= 0){ AGS_param.value = ''; doCalc = false; alert('Comma character not allowed'); }\nparam_value = parseFloat(AGS_param.value);\nif (isNaN(param_value)){param_value = \"\"; clrResults(); return;}\nAGS = param_value;\n\nAG = AGS * 18.015;\nAG_param.value = fixDP(AG,1);\n\nH1 = (AG +46.7) / 28.7;\nH1_param.value = fixDP(H1,1);\n\nH2 = 10.929 * (H1 - 2.15);\nH2_param.value = fixDP(H2,1);\n\n}\n\n}\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\n\nif (currenttimeout) self.clearTimeout(currenttimeout);\n\nwith(document.GlycemicAssessment_form){\n\nif (H1_param.value && H1_param.value > 100) {\nclrResults();\ndoCalc = false;\nalert(\"The maximum value or result for A1C (DCCT) is 100%.\");\n}\n\n}\n\n}"
+ }
+}

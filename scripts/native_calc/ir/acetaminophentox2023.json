@@ -1,0 +1,131 @@
+{
+ "file": "acetaminophentox2023.htm",
+ "stem": "acetaminophentox2023",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Time_After_Ingestion",
+   "label": "Time After Ingestion",
+   "unit_options": [
+    {
+     "value": "24|0|Days",
+     "label": "Days",
+     "selected": false
+    },
+    {
+     "value": "1|0|Hours",
+     "label": "Hours",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Acetaminophen_Level",
+   "label": "Acetaminophen Level",
+   "unit_options": [
+    {
+     "value": "1|0|mcg/mL_acet",
+     "label": "mcg/mL",
+     "selected": true
+    },
+    {
+     "value": "0.151057401812689|0|mcmol/L_acet",
+     "label": "mcmol/L",
+     "selected": false
+    },
+    {
+     "value": "1|0|mg/L_acet",
+     "label": "mg/L",
+     "selected": false
+    },
+    {
+     "value": "10|0|mg/dL_acet",
+     "label": "mg/dL",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "Acetaminophen (Paracetamol) Toxicity Assessment (Revised 2023)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Time After Ingestion",
+     "",
+     "Days Hours"
+    ],
+    [
+     "Acetaminophen Level",
+     "",
+     "mcg/mL mcmol/L mg/L mg/dL"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "",
+     "",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "",
+     "",
+     ""
+    ],
+    [
+     ""
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "ToxLevel = fixDP(e (5.703782-((TimeAfterIngestion-4)*0.1732868)) ,1)"
+    ],
+    [
+     "RxLevel = fixDP(ToxLevel - (0.5 * ToxLevel),1)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. EBMcalc is NOT a medical device. EBMcalc NEVER stores cookies or other persistent data in user's browsers. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2025 EBMcalc, LLC [Build 276615 v25.1]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Acetaminophen (Paracetamol) Toxicity Assessment (Revised 2023)",
+ "equation": "> ToxLevel = fixDP(e (5.703782-((TimeAfterIngestion-4)*0.1732868)) ,1) RxLevel = fixDP(ToxLevel - (0.5 * ToxLevel),1)",
+ "fx_names": [
+  "AcetaminophenTox2023_fx"
+ ],
+ "fx_name": "AcetaminophenTox2023_fx",
+ "fx_body": "{\n\nwith(document.AcetaminophenTox2023_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Time_After_Ingestion_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Time_After_Ingestion_unit.options[Time_After_Ingestion_unit.selectedIndex].value.split('|');\nTime_After_Ingestion = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Acetaminophen_Level_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Acetaminophen_Level_unit.options[Acetaminophen_Level_unit.selectedIndex].value.split('|');\nAcetaminophen_Level = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = 1;\nToxLevel =  fixDP(eTo(5.703782 - ((Time_After_Ingestion - 4) * 0.1732868)),1);\n\nRxLevel =  fixDP(ToxLevel - (0.5 * ToxLevel),1);\n\ndocument.getElementById('ttxt').innerHTML = '';\nif(doCalc){\nRxLevelSI = fixDP(RxLevel * 6.62, 1); ToxLevelSI = fixDP(ToxLevel * 6.62, 1); RxLevel = fixDP(RxLevel,1); ToxLevel = fixDP(ToxLevel,1);\nif( acetUnit.options[acetUnit.selectedIndex].text.indexOf('mol') > 0 ){\nRxLevelTxt = RxLevelSI + \" mcmol/L [\" + RxLevel + \" mcg/mL]\";\nToxLevelTxt = ToxLevelSI + \" mcmol/L [\" + ToxLevel + \" mcg/mL]\";\n}\nelse{\nRxLevelTxt = RxLevel + \" mcg/mL [\" + RxLevelSI + \" mcmol/L]\";\nToxLevelTxt = ToxLevel + \" mcg/mL [\" + ToxLevelSI + \" mcmol/L]\";\n}\nif(Acetaminophen_Level < RxLevel){\nresultInterp1 = \"At \" + fixDP(Time_After_Ingestion,1) + \" hours after ingestion the subject's acetaminophen level is less than the treatment threshold of \" + RxLevelTxt + \".<br>&nbsp;<br> Some patients may still require treatment with acetylcysteine (eg, ingestion of an extended-release acetaminophen product); consultation with a poison control center or clinical toxicologist is highly recommended.\";\nresultInterp2 = \"Because the high-risk threshold at this hour is \" + ToxLevelTxt + \", there is lower risk of significant toxicity.\";\ndocument.getElementById('ttxt').innerHTML = resultInterp1 + '<br>&nbsp;<br>' + resultInterp2;\ndocument.getElementById('ttxt').ariaLabel = resultInterp1 + ' ' + resultInterp2;\n}\nif((Acetaminophen_Level >= RxLevel) && (Acetaminophen_Level < ToxLevel)){\nresultInterp1 = \"At \" + fixDP(Time_After_Ingestion,1) + \" hours after ingestion the subject's acetaminophen level is GREATER than the treatment threshold of \" + RxLevelTxt + \"; treatment with acetylcysteine should be initiated for this overdose.\";\nresultInterp2 = \"Because the high-risk threshold at this hour is \" + ToxLevelTxt + \", there is a lower risk of significant toxicity.\";\ndocument.getElementById('ttxt').innerHTML = resultInterp1 + '<br>&nbsp;<br>' + resultInterp2;\ndocument.getElementById('ttxt').ariaLabel = resultInterp1 + ' ' + resultInterp2;\n}\nif(Acetaminophen_Level >= ToxLevel){\nresultInterp1 = \"At \" + fixDP(Time_After_Ingestion,1) + \" hours after ingestion the subject's acetaminophen level is GREATER than the treatment threshold of \" + RxLevelTxt + \"; treatment with acetylcysteine should be initiated for this overdose.\";\nresultInterp2 = \"Because the high-risk threshold at this hour is \" + ToxLevelTxt + \", there is a high risk of SERIOUS TOXICITY.<br>&nbsp;<br>An increased dose of acetylcysteine may be appropriate. Consultation with a poison control center or clinical toxicologist is highly recommended.\";\ndocument.getElementById('ttxt').innerHTML = resultInterp1 + '<br>&nbsp;<br>' + resultInterp2;\ndocument.getElementById('ttxt').ariaLabel = resultInterp1 + ' ' + resultInterp2;\n}\n}\n\n\n}\n\n\nif (doCalc) document.getElementById('inputchk').innerHTML = '';\nelse document.getElementById('inputchk').innerHTML = inputchktxt;\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.AcetaminophenTox2023_form){\n\nif (Time_After_Ingestion_param.value && isNaN(Time_After_Ingestion_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Time_After_Ingestion_param); }\nif (Time_After_Ingestion_param.value && (Time_After_Ingestion < (4 - 0.00001))) {\nTime_After_Ingestion = 0;\n aDelay(\"The minimum value for Time After Ingestion is 4 Hours.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Time_After_Ingestion_param);\n}\n\nif (Time_After_Ingestion_param.value && Time_After_Ingestion > 24) {\nTime_After_Ingestion = 0;\n aDelay(\"The maximum value for Time After Ingestion is 24 Hours.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Time_After_Ingestion_param);\n}\n\nif (Acetaminophen_Level_param.value && isNaN(Acetaminophen_Level_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Acetaminophen_Level_param); }\n\n\n}\n\n}"
+ }
+}

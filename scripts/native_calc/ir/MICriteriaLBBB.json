@@ -1,0 +1,141 @@
+{
+ "file": "MICriteriaLBBB.htm",
+ "stem": "MICriteriaLBBB",
+ "fields": [
+  {
+   "kind": "checkbox",
+   "id": "cc1",
+   "label": "cc1"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc2",
+   "label": "cc2"
+  },
+  {
+   "kind": "checkbox",
+   "id": "cc3",
+   "label": "cc3"
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "div",
+   "id": "rr1_1"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_2"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_3"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_4"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_5"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_6"
+  },
+  {
+   "kind": "div",
+   "id": "rr1_7"
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "M.I. Criteria for Likelyhood in Chest Pain with LBBB"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "",
+     "",
+     "ST Elevation \u22651 mm concordant with QRS axis (5 points)"
+    ],
+    [
+     "",
+     "",
+     "ST depression \u22651 mm in V1, V2 or V3 (3 points)"
+    ],
+    [
+     "",
+     "",
+     "ST Elevation \u22655 mm discordant with QRS axis (2 points)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "",
+     "M.I. Criteria"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "10 Points:",
+     "100 % MI"
+    ],
+    [
+     "8 Points:",
+     "92 % MI"
+    ],
+    [
+     "7 Points:",
+     "93 % MI"
+    ],
+    [
+     "5 Points:",
+     "88 % MI"
+    ],
+    [
+     "3 Points:",
+     "66 % MI"
+    ],
+    [
+     "2 Points:",
+     "50 % MI"
+    ],
+    [
+     "0 Points:",
+     "16 % MI"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "M.I. Criteria for Likelyhood in Chest Pain with LBBB",
+ "fx_names": [
+  "MICriteriaLBBB_fx"
+ ],
+ "fx_name": "MICriteriaLBBB_fx",
+ "fx_body": "{\nwith(document.MICriteriaLBBB_form){\n\nScore = 0.0;\ndoCalc = true;\n\nif (cc1.checked){\nScore = Score + 5;\n}\nif (cc2.checked){\nScore = Score + 3;\n}\nif (cc3.checked){\nScore = Score + 2;\n}\nif (doCalc){\ncctotal.value = Score;\nif (cctotal.value == 'NaN') cctotal.value = '';\n}\nelse{\nScore = null;\ncctotal.value = '';\nif (typeof rrclr == 'function') { rrclr(); };\ndocument.MICriteriaLBBB_form.cctotal.value = '';\n}\n\n\n\n\nif (doCalc){\nrrclr();\nif ((Score >= 10) && (Score <= 10)){ document.getElementById('rr1_1').bgColor = '#8ab2be';\ninterptxt = '\\n\\nM.I. Criteria: 10 Points: 100 % MI';\ncalctxt += '\\n\\nM.I. Criteria: 10 Points: 100 % MI';\nxmltxt += '\\n<Result_Interpretation>M.I. Criteria: 10 Points: 100 % MI<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 8) && (Score <= 8)){ document.getElementById('rr1_2').bgColor = '#8ab2be';\ninterptxt = '\\n\\nM.I. Criteria: 8 Points: 92 % MI';\ncalctxt += '\\n\\nM.I. Criteria: 8 Points: 92 % MI';\nxmltxt += '\\n<Result_Interpretation>M.I. Criteria: 8 Points: 92 % MI<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 7) && (Score <= 7)){ document.getElementById('rr1_3').bgColor = '#8ab2be';\ninterptxt = '\\n\\nM.I. Criteria: 7 Points: 93 % MI';\ncalctxt += '\\n\\nM.I. Criteria: 7 Points: 93 % MI';\nxmltxt += '\\n<Result_Interpretation>M.I. Criteria: 7 Points: 93 % MI<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 5) && (Score <= 5)){ document.getElementById('rr1_4').bgColor = '#8ab2be';\ninterptxt = '\\n\\nM.I. Criteria: 5 Points: 88 % MI';\ncalctxt += '\\n\\nM.I. Criteria: 5 Points: 88 % MI';\nxmltxt += '\\n<Result_Interpretation>M.I. Criteria: 5 Points: 88 % MI<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 3) && (Score <= 3)){ document.getElementById('rr1_5').bgColor = '#8ab2be';\ninterptxt = '\\n\\nM.I. Criteria: 3 Points: 66 % MI';\ncalctxt += '\\n\\nM.I. Criteria: 3 Points: 66 % MI';\nxmltxt += '\\n<Result_Interpretation>M.I. Criteria: 3 Points: 66 % MI<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 2) && (Score <= 2)){ document.getElementById('rr1_6').bgColor = '#8ab2be';\ninterptxt = '\\n\\nM.I. Criteria: 2 Points: 50 % MI';\ncalctxt += '\\n\\nM.I. Criteria: 2 Points: 50 % MI';\nxmltxt += '\\n<Result_Interpretation>M.I. Criteria: 2 Points: 50 % MI<\\/Result_Interpretation>\\n';\n}\nif ((Score >= 0) && (Score <= 0)){ document.getElementById('rr1_7').bgColor = '#8ab2be';\ninterptxt = '\\n\\nM.I. Criteria: 0 Points: 16 % MI';\ncalctxt += '\\n\\nM.I. Criteria: 0 Points: 16 % MI';\nxmltxt += '\\n<Result_Interpretation>M.I. Criteria: 0 Points: 16 % MI<\\/Result_Interpretation>\\n';\n}\ndocument.getElementById('rr1_tag').ariaLabel = interptxt;\ninterptxt = '';\n\n\n}\n}\n}",
+ "helpers": {}
+}

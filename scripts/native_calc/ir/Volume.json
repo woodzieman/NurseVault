@@ -1,0 +1,230 @@
+{
+ "file": "Volume.htm",
+ "stem": "Volume",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "from",
+   "label": "from",
+   "unit_options": [
+    {
+     "value": "Pull-Down|0|1|0",
+     "label": "Pull-Down",
+     "selected": true
+    },
+    {
+     "value": "fluid ounce (US)|2.957352956e-2|0",
+     "label": "fluid ounce (US)",
+     "selected": false
+    },
+    {
+     "value": "gallon (US, liquid)|3.785411784|0",
+     "label": "gallon (US, liquid)",
+     "selected": false
+    },
+    {
+     "value": "litre (1964)|1|0",
+     "label": "litre (1964)",
+     "selected": false
+    },
+    {
+     "value": "microlitre|1e-6|0",
+     "label": "microlitre",
+     "selected": false
+    },
+    {
+     "value": "millilitre|1e-3|0",
+     "label": "millilitre",
+     "selected": false
+    },
+    {
+     "value": "pint (US, liquid)|4.731764730e-1|0",
+     "label": "pint (US, liquid)",
+     "selected": false
+    },
+    {
+     "value": "quart (US, liquid)|9.463529460e-1|0",
+     "label": "quart (US, liquid)",
+     "selected": false
+    },
+    {
+     "value": "tablespoon (US)|1.478677e-2|0",
+     "label": "tablespoon (US)",
+     "selected": false
+    },
+    {
+     "value": "teaspoon (US)|4.928922e-3|0",
+     "label": "teaspoon (US)",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "to",
+   "label": "to",
+   "unit_options": [
+    {
+     "value": "Pull-Down|0|1|0",
+     "label": "Pull-Down",
+     "selected": true
+    },
+    {
+     "value": "fluid ounce (US)|2.957352956e-2|0",
+     "label": "fluid ounce (US)",
+     "selected": false
+    },
+    {
+     "value": "gallon (US, liquid)|3.785411784|0",
+     "label": "gallon (US, liquid)",
+     "selected": false
+    },
+    {
+     "value": "litre (1964)|1|0",
+     "label": "litre (1964)",
+     "selected": false
+    },
+    {
+     "value": "microlitre|1e-6|0",
+     "label": "microlitre",
+     "selected": false
+    },
+    {
+     "value": "millilitre|1e-3|0",
+     "label": "millilitre",
+     "selected": false
+    },
+    {
+     "value": "pint (US, liquid)|4.731764730e-1|0",
+     "label": "pint (US, liquid)",
+     "selected": false
+    },
+    {
+     "value": "quart (US, liquid)|9.463529460e-1|0",
+     "label": "quart (US, liquid)",
+     "selected": false
+    },
+    {
+     "value": "tablespoon (US)|1.478677e-2|0",
+     "label": "tablespoon (US)",
+     "selected": false
+    },
+    {
+     "value": "teaspoon (US)|4.928922e-3|0",
+     "label": "teaspoon (US)",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Volume Unit Conversions"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "FROM:"
+    ],
+    [
+     "",
+     "Pull-Down fluid ounce (US) gallon (US, liquid) litre (1964) microlitre millilitre pint (US, liquid) quart (US, liquid) tablespoon (US) teaspoon (US)"
+    ],
+    [
+     "TO:"
+    ],
+    [
+     "",
+     "Pull-Down fluid ounce (US) gallon (US, liquid) litre (1964) microlitre millilitre pint (US, liquid) quart (US, liquid) tablespoon (US) teaspoon (US)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     "fluid ounce (US)",
+     "X",
+     "2.957352956e-2",
+     "=",
+     "litre (1964)"
+    ],
+    [
+     "gallon (US, liquid)",
+     "X",
+     "3.785411784",
+     "=",
+     "litre (1964)"
+    ],
+    [
+     "microlitre",
+     "X",
+     "1e-6",
+     "=",
+     "litre (1964)"
+    ],
+    [
+     "millilitre",
+     "X",
+     "1e-3",
+     "=",
+     "litre (1964)"
+    ],
+    [
+     "pint (US, liquid)",
+     "X",
+     "4.731764730e-1",
+     "=",
+     "litre (1964)"
+    ],
+    [
+     "quart (US, liquid)",
+     "X",
+     "9.463529460e-1",
+     "=",
+     "litre (1964)"
+    ],
+    [
+     "tablespoon (US)",
+     "X",
+     "1.478677e-2",
+     "=",
+     "litre (1964)"
+    ],
+    [
+     "teaspoon (US)",
+     "X",
+     "4.928922e-3",
+     "=",
+     "litre (1964)"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Volume Unit Conversions",
+ "fx_names": [],
+ "fx_name": null,
+ "helpers": {
+  "unitConvert": "{\nwith (document.Volume_form){\n\nif ((to_unit.selectedIndex == 0) || (from_unit.selectedIndex == 0)){ to_param.value = ''; return; }\n\nif (from_param.value && isNaN(from_param.value)){ clrValue(from_param); alertNaN('From Value'); return;}\nif (from_param.value && (parseFloat(from_param.value) < 0)){ clrValue(from_param); alert('Negative values are not allowed'); return;}\n\nif (from_param.value > ''){\nunitcode = from_unit.options[from_unit.selectedIndex].value;\ncodeparts = unitcode.split('|');\nfrommult = parseFloat(codeparts[1]);\nfromadd = parseFloat(codeparts[2]);\n\nunitcode = to_unit.options[to_unit.selectedIndex].value;\ncodeparts = unitcode.split('|');\ntomult = parseFloat(codeparts[1]);\ntoadd = parseFloat(codeparts[2]);\n\nfromvalue = parseFloat(from_param.value);\ntovalue = ((fromvalue * frommult + fromadd) - toadd) / tomult;\nshowToValue();\n}}}",
+  "showToValue": "{\nwith (document.Volume_form){\nto_param.value = fixDP(tovalue, dp);\n}}",
+  "setDecPts": "{\nwith (document.Volume_form){\ndp = decpts.options[decpts.selectedIndex].text;\nunitConvert();\n}}"
+ }
+}

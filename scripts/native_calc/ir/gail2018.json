@@ -1,0 +1,1167 @@
+{
+ "file": "gail2018.htm",
+ "stem": "gail2018",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Age",
+   "label": "Age",
+   "unit_options": [
+    {
+     "value": "0.0833333333333333|0|mo",
+     "label": "mo",
+     "selected": false
+    },
+    {
+     "value": "1|0|yr",
+     "label": "yr",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "NBiop_radio",
+   "id": "NBiop",
+   "label": "Number of prior breast biopsies (NBiop)",
+   "options": [
+    {
+     "value": "No biopsies",
+     "score": "0",
+     "label": "No biopsies"
+    },
+    {
+     "value": "1 biopsy",
+     "score": "1",
+     "label": "1 biopsy"
+    },
+    {
+     "value": "2 or more biopsies",
+     "score": "2",
+     "label": "2 or more biopsies"
+    },
+    {
+     "value": "Unknown",
+     "score": "0",
+     "label": "Unknown"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "HyperPlasia_radio",
+   "id": "HyperPlasia",
+   "label": "Biopsies with atypical hyperplasia (HyperPlasia)",
+   "options": [
+    {
+     "value": "No",
+     "score": "-0.0725707",
+     "label": "No"
+    },
+    {
+     "value": "Yes",
+     "score": "0.5988365",
+     "label": "Yes"
+    },
+    {
+     "value": "Unknown",
+     "score": "0",
+     "label": "Unknown"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "AgeMen_radio",
+   "id": "AgeMen",
+   "label": "Age at menarche (AgeMen)",
+   "options": [
+    {
+     "value": "7 to 11 years old",
+     "score": "2",
+     "label": "7 to 11 years old"
+    },
+    {
+     "value": "12 to 13 years old",
+     "score": "1",
+     "label": "12 to 13 years old"
+    },
+    {
+     "value": "14 years or older",
+     "score": "0",
+     "label": "14 years or older"
+    },
+    {
+     "value": "Unknown",
+     "score": "0",
+     "label": "Unknown"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "Age1st_radio",
+   "id": "Age1st",
+   "label": "Age at first live birth (Age1st)",
+   "options": [
+    {
+     "value": "<20 years old",
+     "score": "0",
+     "label": "<20 years old"
+    },
+    {
+     "value": "20 to 24 years old",
+     "score": "1",
+     "label": "20 to 24 years old"
+    },
+    {
+     "value": "25 to 29 years old",
+     "score": "2",
+     "label": "25 to 29 years old"
+    },
+    {
+     "value": "30 or more years old",
+     "score": "3",
+     "label": "30 or more years old"
+    },
+    {
+     "value": "Nulliparous",
+     "score": "2",
+     "label": "Nulliparous"
+    },
+    {
+     "value": "Unknown",
+     "score": "0",
+     "label": "Unknown"
+    }
+   ]
+  },
+  {
+   "kind": "radio",
+   "group": "NRels_radio",
+   "id": "NRels",
+   "label": "First-degree relatives with breast cancer (NRels)",
+   "options": [
+    {
+     "value": "None",
+     "score": "0",
+     "label": "None"
+    },
+    {
+     "value": "1 relative",
+     "score": "1",
+     "label": "1 relative"
+    },
+    {
+     "value": "2 or more relatives",
+     "score": "2",
+     "label": "2 or more relatives"
+    },
+    {
+     "value": "Unknown",
+     "score": "0",
+     "label": "Unknown"
+    }
+   ]
+  },
+  {
+   "kind": "select",
+   "id": "REN_pulldown",
+   "label": "Race/ethnicity/nativity (REN)",
+   "options": [
+    {
+     "value": "",
+     "label": "Pull down to select",
+     "selected": false
+    },
+    {
+     "value": "1",
+     "label": "White non-Hispanic (1)",
+     "selected": false
+    },
+    {
+     "value": "2",
+     "label": "African American (2)",
+     "selected": false
+    },
+    {
+     "value": "3",
+     "label": "Hispanic US Born (3)",
+     "selected": false
+    },
+    {
+     "value": "4",
+     "label": "Hispanic foreign born (4)",
+     "selected": false
+    },
+    {
+     "value": "5",
+     "label": "American Indian or Alaskan native (5)",
+     "selected": false
+    },
+    {
+     "value": "6",
+     "label": "Chinese American (6)",
+     "selected": false
+    },
+    {
+     "value": "7",
+     "label": "Japanese American (7)",
+     "selected": false
+    },
+    {
+     "value": "8",
+     "label": "Filipino American (8)",
+     "selected": false
+    },
+    {
+     "value": "9",
+     "label": "Hawaiian (9)",
+     "selected": false
+    },
+    {
+     "value": "10",
+     "label": "Other Pacific Islander American (10)",
+     "selected": false
+    },
+    {
+     "value": "11",
+     "label": "Other Asian American (11)",
+     "selected": false
+    },
+    {
+     "value": "5",
+     "label": "Other race/ethnicity American (5)",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "RRisk",
+   "label": "Relative risk when less than 50 years old",
+   "unit_options": []
+  },
+  {
+   "kind": "field",
+   "id": "RRisk50",
+   "label": "Relative risk when 50 or more years old",
+   "unit_options": []
+  },
+  {
+   "kind": "field",
+   "id": "R5AVG",
+   "label": "Average 5-year risk of breast cancer",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|percent",
+     "label": "percent",
+     "selected": false
+    },
+    {
+     "value": "100|0|rate",
+     "label": "rate",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "RLAVG",
+   "label": "Average lifetime risk of breast cancer",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|percent",
+     "label": "percent",
+     "selected": false
+    },
+    {
+     "value": "100|0|rate",
+     "label": "rate",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "Risk5",
+   "label": "Patient 5-year risk of breast cancer",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|percent",
+     "label": "percent",
+     "selected": false
+    },
+    {
+     "value": "100|0|rate",
+     "label": "rate",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  },
+  {
+   "kind": "field",
+   "id": "RiskLife",
+   "label": "Patient lifetime risk of breast cancer",
+   "unit_options": [
+    {
+     "value": "1|0|%",
+     "label": "%",
+     "selected": true
+    },
+    {
+     "value": "100|0|fraction",
+     "label": "fraction",
+     "selected": false
+    },
+    {
+     "value": "1|0|percent",
+     "label": "percent",
+     "selected": false
+    },
+    {
+     "value": "100|0|rate",
+     "label": "rate",
+     "selected": false
+    },
+    {
+     "value": "100|0|ratio",
+     "label": "ratio",
+     "selected": false
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "Breast cancer risk assessment by Gail Model (2018)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Age",
+     "",
+     "mo yr"
+    ],
+    [
+     "Race/ethnicity/nativity (REN)",
+     "Pull down to select White non-Hispanic (1) African American (2) Hispanic US Born (3) Hispanic foreign born (4) American Indian or Alaskan native (5) Chinese American (6) Japanese American (7) Filipino American (8) Hawaiian (9) Other Pacific Islander American (10) Other Asian American (11) Other race/ethnicity American (5)"
+    ],
+    [
+     "Number of prior breast biopsies (NBiop)",
+     "No biopsies (0)"
+    ],
+    [
+     "",
+     "1 biopsy (1)"
+    ],
+    [
+     "",
+     "2 or more biopsies (2)"
+    ],
+    [
+     "",
+     "Unknown (0)"
+    ],
+    [
+     "Biopsies with atypical hyperplasia (HyperPlasia)",
+     "No (-0.0725707)"
+    ],
+    [
+     "",
+     "Yes (0.5988365)"
+    ],
+    [
+     "",
+     "Unknown (0)"
+    ],
+    [
+     "Age at menarche (AgeMen)",
+     "7 to 11 years old (2)"
+    ],
+    [
+     "",
+     "12 to 13 years old (1)"
+    ],
+    [
+     "",
+     "14 years or older (0)"
+    ],
+    [
+     "",
+     "Unknown (0)"
+    ],
+    [
+     "Age at first live birth (Age1st)",
+     ""
+    ],
+    [
+     "",
+     "20 to 24 years old (1)"
+    ],
+    [
+     "",
+     "25 to 29 years old (2)"
+    ],
+    [
+     "",
+     "30 or more years old (3)"
+    ],
+    [
+     "",
+     "Nulliparous (2)"
+    ],
+    [
+     "",
+     "Unknown (0)"
+    ],
+    [
+     "First-degree relatives with breast cancer (NRels)",
+     "None (0)"
+    ],
+    [
+     "",
+     "1 relative (1)"
+    ],
+    [
+     "",
+     "2 or more relatives (2)"
+    ],
+    [
+     "",
+     "Unknown (0)"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Relative risk when less than 50 years old",
+     "",
+     ""
+    ],
+    [
+     "Relative risk when 50 or more years old",
+     "",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "Average 5-year risk of breast cancer",
+     "",
+     "% fraction percent rate ratio"
+    ],
+    [
+     "Average lifetime risk of breast cancer",
+     "",
+     "% fraction percent rate ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Patient 5-year risk of breast cancer",
+     "",
+     "% fraction percent rate ratio"
+    ],
+    [
+     "Patient lifetime risk of breast cancer",
+     "",
+     "% fraction percent rate ratio"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "LogRR= (NBiop * NBdata[RENBeta]) + (AgeMen * AMdata[RENBeta]) + (Age1st * AFdata[RENBeta]) + (NRels * NRdata[RENBeta]) + (Age1st * NRels * AFNRdata[RENBeta]) + HyperPlasia"
+    ],
+    [
+     "LogRR50 = LogRR + (NBiop * A50NBdata[RENBeta])"
+    ],
+    [
+     "RRisk = e (LogRR)"
+    ],
+    [
+     "RRisk50 = e (LogRR50)"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Variable",
+     "White",
+     "AfrnAmrcn",
+     "HispUSBorn",
+     "HispForgnBorn",
+     "NativAmrcn",
+     "AsianAmrcn"
+    ],
+    [
+     "NBiop",
+     "0.529264",
+     "0.182212",
+     "0.097078",
+     "0.479862",
+     "0.529264",
+     "0.552636"
+    ],
+    [
+     "AgeMen",
+     "0.094010",
+     "0.267253",
+     "0",
+     "0.259392",
+     "0.094010",
+     "0.074993"
+    ],
+    [
+     "Age1st",
+     "0.218626",
+     "0",
+     "0.231837",
+     "0.466925",
+     "0.218626",
+     "0.276383"
+    ],
+    [
+     "NRels",
+     "0.958303",
+     "0.475724",
+     "0.166685",
+     "0.907668",
+     "0.958303",
+     "0.791856"
+    ],
+    [
+     "A50*NBiop",
+     "-0.288042",
+     "-0.111941",
+     "0",
+     "0",
+     "-0.288042",
+     "0"
+    ],
+    [
+     "Age1st*NRels",
+     "-0.190811",
+     "0",
+     "0",
+     "0",
+     "-0.190811",
+     "0"
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "rows": [
+    [
+     "Age",
+     "White",
+     "AfrnAmrcn",
+     "HispUSBorn",
+     "HispForgnBorn",
+     "NativAmrcn",
+     "AsianAmrcn"
+    ],
+    [
+     "Age",
+     "0.578841",
+     "0.729499",
+     "0.749295",
+     "0.428865",
+     "0.578841",
+     "0.475198"
+    ],
+    [
+     "Age \u226550",
+     "0.578841",
+     "0.743971",
+     "0.778215",
+     "0.450352",
+     "0.578841",
+     "0.503164"
+    ]
+   ]
+  },
+  {
+   "index": 6,
+   "rows": [
+    [
+     "AgeGrp",
+     "Ages",
+     "White",
+     "AfrnAmrcn",
+     "HispUSBorn",
+     "HispForgnBorn",
+     "NativAmrcn",
+     "Chinese",
+     "Japanese",
+     "Filipino",
+     "Hawaiian",
+     "OtrPacIsl",
+     "OtrAsian",
+     "WhiteAvg"
+    ],
+    [
+     "1",
+     "20-24",
+     "0.0000100",
+     "0.0000270",
+     "0.0000166",
+     "0.0000102",
+     "0.0000100",
+     "0.0000041",
+     "0.0000000",
+     "0.0000075",
+     "0.0000451",
+     "0.0000000",
+     "0.0000124",
+     "0.0000122"
+    ],
+    [
+     "2",
+     "25-29",
+     "0.0000760",
+     "0.0001130",
+     "0.0000741",
+     "0.0000531",
+     "0.0000760",
+     "0.0000459",
+     "0.0000995",
+     "0.0000811",
+     "0.0000986",
+     "0.0000715",
+     "0.0000595",
+     "0.0000741"
+    ],
+    [
+     "3",
+     "30-34",
+     "0.0002660",
+     "0.0003109",
+     "0.0002740",
+     "0.0001578",
+     "0.0002660",
+     "0.0001883",
+     "0.0002870",
+     "0.0002275",
+     "0.0003400",
+     "0.0002888",
+     "0.0001843",
+     "0.0002297"
+    ],
+    [
+     "4",
+     "35-39",
+     "0.0006610",
+     "0.0006764",
+     "0.0006099",
+     "0.0003602",
+     "0.0006610",
+     "0.0004929",
+     "0.0005453",
+     "0.0005498",
+     "0.0008526",
+     "0.0006023",
+     "0.0004547",
+     "0.0005649"
+    ],
+    [
+     "5",
+     "40-44",
+     "0.0012650",
+     "0.0011944",
+     "0.0012225",
+     "0.0007617",
+     "0.0012650",
+     "0.0009136",
+     "0.0011522",
+     "0.0011294",
+     "0.0016686",
+     "0.0007556",
+     "0.0007913",
+     "0.0011645"
+    ],
+    [
+     "6",
+     "45-49",
+     "0.0018660",
+     "0.0018739",
+     "0.0019027",
+     "0.0011599",
+     "0.0018660",
+     "0.0014715",
+     "0.0018592",
+     "0.0018139",
+     "0.0025527",
+     "0.0007664",
+     "0.0010485",
+     "0.0019525"
+    ],
+    [
+     "7",
+     "50-54",
+     "0.0022110",
+     "0.0024150",
+     "0.0023142",
+     "0.0014111",
+     "0.0022110",
+     "0.0014213",
+     "0.0026063",
+     "0.0022237",
+     "0.0033218",
+     "0.0018931",
+     "0.0013725",
+     "0.0026154"
+    ],
+    [
+     "8",
+     "55-59",
+     "0.0027210",
+     "0.0029111",
+     "0.0028357",
+     "0.0017245",
+     "0.0027210",
+     "0.0019709",
+     "0.0032218",
+     "0.0026803",
+     "0.0053730",
+     "0.0023656",
+     "0.0014955",
+     "0.0030279"
+    ],
+    [
+     "9",
+     "60-64",
+     "0.0033480",
+     "0.0031013",
+     "0.0031144",
+     "0.0020619",
+     "0.0033480",
+     "0.0016747",
+     "0.0040070",
+     "0.0028912",
+     "0.0052378",
+     "0.0028439",
+     "0.0016467",
+     "0.0036757"
+    ],
+    [
+     "10",
+     "65-69",
+     "0.0039230",
+     "0.0036656",
+     "0.0030794",
+     "0.0023603",
+     "0.0039230",
+     "0.0018216",
+     "0.0035217",
+     "0.0025344",
+     "0.0055817",
+     "0.0029209",
+     "0.0014784",
+     "0.0042029"
+    ],
+    [
+     "11",
+     "70-74",
+     "0.0041780",
+     "0.0039313",
+     "0.0033344",
+     "0.0025575",
+     "0.0041780",
+     "0.0018345",
+     "0.0035930",
+     "0.0024572",
+     "0.0056774",
+     "0.0023304",
+     "0.0012160",
+     "0.0047308"
+    ],
+    [
+     "12",
+     "75-79",
+     "0.0044390",
+     "0.0040895",
+     "0.0035082",
+     "0.0028227",
+     "0.0044390",
+     "0.0019199",
+     "0.0035893",
+     "0.0022866",
+     "0.0065134",
+     "0.0020363",
+     "0.0010677",
+     "0.0049425"
+    ],
+    [
+     "13",
+     "80-84",
+     "0.0044210",
+     "0.0039679",
+     "0.0025308",
+     "0.0028295",
+     "0.0044210",
+     "0.0022334",
+     "0.0035385",
+     "0.0018148",
+     "0.0038895",
+     "0.0014827",
+     "0.0013761",
+     "0.0047976"
+    ],
+    [
+     "14",
+     "85-89",
+     "0.0041090",
+     "0.0036371",
+     "0.0020414",
+     "0.0025868",
+     "0.0041090",
+     "0.0022473",
+     "0.0020516",
+     "0.0017509",
+     "0.0029491",
+     "0.0010122",
+     "0.0006616",
+     "0.0040106"
+    ]
+   ]
+  },
+  {
+   "index": 7,
+   "rows": [
+    [
+     "AgeGrp",
+     "Ages",
+     "White",
+     "AfrnAmrcn",
+     "HispUSBorn",
+     "HispForgnBorn",
+     "NativAmrcn",
+     "Chinese",
+     "Japanese",
+     "Filipino",
+     "Hawaiian",
+     "OtrPacIsl",
+     "OtrAsian",
+     "WhiteAvg"
+    ],
+    [
+     "1",
+     "20-24",
+     "0.0004930",
+     "0.0007435",
+     "0.0003561",
+     "0.0003129",
+     "0.0004930",
+     "0.0002106",
+     "0.0001736",
+     "0.0002291",
+     "0.0005635",
+     "0.0004655",
+     "0.0002126",
+     "0.0004412"
+    ],
+    [
+     "2",
+     "25-29",
+     "0.0005310",
+     "0.0010170",
+     "0.0004038",
+     "0.0002908",
+     "0.0005310",
+     "0.0001926",
+     "0.0002958",
+     "0.0002630",
+     "0.0003696",
+     "0.0006005",
+     "0.0002422",
+     "0.0005254"
+    ],
+    [
+     "3",
+     "30-34",
+     "0.0006250",
+     "0.0014594",
+     "0.0005281",
+     "0.0003515",
+     "0.0006250",
+     "0.0002444",
+     "0.0002283",
+     "0.0003148",
+     "0.0010199",
+     "0.0008511",
+     "0.0003016",
+     "0.0006746"
+    ],
+    [
+     "4",
+     "35-39",
+     "0.0008250",
+     "0.0021593",
+     "0.0008875",
+     "0.0004943",
+     "0.0008250",
+     "0.0003179",
+     "0.0003632",
+     "0.0003945",
+     "0.0012340",
+     "0.0014783",
+     "0.0003691",
+     "0.0009092"
+    ],
+    [
+     "5",
+     "40-44",
+     "0.0013070",
+     "0.0031508",
+     "0.0013987",
+     "0.0007807",
+     "0.0013070",
+     "0.0004733",
+     "0.0005906",
+     "0.0006476",
+     "0.0020983",
+     "0.0019315",
+     "0.0005430",
+     "0.0012534"
+    ],
+    [
+     "6",
+     "45-49",
+     "0.0021810",
+     "0.0044878",
+     "0.0020769",
+     "0.0012840",
+     "0.0021810",
+     "0.0008003",
+     "0.0010861",
+     "0.0011702",
+     "0.0029829",
+     "0.0038666",
+     "0.0008939",
+     "0.0019570"
+    ],
+    [
+     "7",
+     "50-54",
+     "0.0036550",
+     "0.0063228",
+     "0.0030912",
+     "0.0020325",
+     "0.0036550",
+     "0.0012175",
+     "0.0018600",
+     "0.0018094",
+     "0.0054024",
+     "0.0049249",
+     "0.0015152",
+     "0.0032984"
+    ],
+    [
+     "8",
+     "55-59",
+     "0.0058520",
+     "0.0096304",
+     "0.0046960",
+     "0.0034533",
+     "0.0058520",
+     "0.0020998",
+     "0.0032166",
+     "0.0026142",
+     "0.0095915",
+     "0.0081771",
+     "0.0025747",
+     "0.0054622"
+    ],
+    [
+     "9",
+     "60-64",
+     "0.0094390",
+     "0.0147182",
+     "0.0076050",
+     "0.0058674",
+     "0.0094390",
+     "0.0034369",
+     "0.0047194",
+     "0.0044833",
+     "0.0163155",
+     "0.0086382",
+     "0.0043244",
+     "0.0091035"
+    ],
+    [
+     "10",
+     "65-69",
+     "0.0150280",
+     "0.0211630",
+     "0.0120555",
+     "0.0096888",
+     "0.0150280",
+     "0.0060974",
+     "0.0085353",
+     "0.0073937",
+     "0.0201522",
+     "0.0189747",
+     "0.0074196",
+     "0.0141854"
+    ],
+    [
+     "11",
+     "70-74",
+     "0.0238390",
+     "0.0326604",
+     "0.0193805",
+     "0.0154429",
+     "0.0238390",
+     "0.0106645",
+     "0.0124335",
+     "0.0122331",
+     "0.0273548",
+     "0.0292576",
+     "0.0132518",
+     "0.0225935"
+    ],
+    [
+     "12",
+     "75-79",
+     "0.0388320",
+     "0.0456409",
+     "0.0288386",
+     "0.0254675",
+     "0.0388320",
+     "0.0201487",
+     "0.0202302",
+     "0.0211271",
+     "0.0504470",
+     "0.0384090",
+     "0.0222914",
+     "0.0361146"
+    ],
+    [
+     "13",
+     "80-84",
+     "0.0668280",
+     "0.0683519",
+     "0.0429634",
+     "0.0448037",
+     "0.0668280",
+     "0.0379908",
+     "0.0377255",
+     "0.0379370",
+     "0.0722620",
+     "0.0528696",
+     "0.0417466",
+     "0.0613626"
+    ],
+    [
+     "14",
+     "85-89",
+     "0.1449080",
+     "0.1327126",
+     "0.0740349",
+     "0.1125678",
+     "0.1449080",
+     "0.0983339",
+     "0.1061491",
+     "0.0851385",
+     "0.1458445",
+     "0.0747457",
+     "0.0874858",
+     "0.1420663"
+    ]
+   ]
+  },
+  {
+   "index": 8,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. EBMcalc is NOT a medical device. EBMcalc NEVER stores cookies or other persistent data in user's browsers. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2026 EBMcalc, LLC [Build 279814 v26.1]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Breast cancer risk assessment by Gail Model (2018)",
+ "equation": "> LogRR= (NBiop * NBdata[RENBeta]) + (AgeMen * AMdata[RENBeta]) + (Age1st * AFdata[RENBeta]) + (NRels * NRdata[RENBeta]) + (Age1st * NRels * AFNRdata[RENBeta]) + HyperPlasia LogRR50 = LogRR + (NBiop * A50NBdata[RENBeta]) RRisk = e (LogRR) RRisk50 = e (LogRR50)",
+ "fx_names": [
+  "Gail2018_fx"
+ ],
+ "fx_name": "Gail2018_fx",
+ "fx_body": "{\n\nwith(document.Gail2018_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Age_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Age_unit.options[Age_unit.selectedIndex].value.split('|');\nAge = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nif (REN_pulldown.options[REN_pulldown.selectedIndex].value != ''){\nREN = parseFloat(REN_pulldown.options[REN_pulldown.selectedIndex].value); }\nelse { doCalc = false; clrResults(); };\nrbchk = false;\nif (NBiop_radio[0].checked){ rbchk = true; NBiop = 0;  }\nif (NBiop_radio[1].checked){ rbchk = true; NBiop = 1;  }\nif (NBiop_radio[2].checked){ rbchk = true; NBiop = 2;  }\nif (NBiop_radio[3].checked){ rbchk = true; NBiop = 0;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (HyperPlasia_radio[0].checked){ rbchk = true; HyperPlasia = -0.0725707;  }\nif (HyperPlasia_radio[1].checked){ rbchk = true; HyperPlasia = 0.5988365;  }\nif (HyperPlasia_radio[2].checked){ rbchk = true; HyperPlasia = 0;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (AgeMen_radio[0].checked){ rbchk = true; AgeMen = 2;  }\nif (AgeMen_radio[1].checked){ rbchk = true; AgeMen = 1;  }\nif (AgeMen_radio[2].checked){ rbchk = true; AgeMen = 0;  }\nif (AgeMen_radio[3].checked){ rbchk = true; AgeMen = 0;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (Age1st_radio[0].checked){ rbchk = true; Age1st = 0;  }\nif (Age1st_radio[1].checked){ rbchk = true; Age1st = 1;  }\nif (Age1st_radio[2].checked){ rbchk = true; Age1st = 2;  }\nif (Age1st_radio[3].checked){ rbchk = true; Age1st = 3;  }\nif (Age1st_radio[4].checked){ rbchk = true; Age1st = 2;  }\nif (Age1st_radio[5].checked){ rbchk = true; Age1st = 0;  }\nif (!rbchk) doCalc = false;\nrbchk = false;\nif (NRels_radio[0].checked){ rbchk = true; NRels = 0;  }\nif (NRels_radio[1].checked){ rbchk = true; NRels = 1;  }\nif (NRels_radio[2].checked){ rbchk = true; NRels = 2;  }\nif (NRels_radio[3].checked){ rbchk = true; NRels = 0;  }\nif (!rbchk) doCalc = false;\ndp = decpts.options[decpts.selectedIndex].text;\nif (NBiop == 0){ HyperPlasia_radio[2].checked = true; HyperPlasia = 0; }\nif ((REN == 3) || (REN == 4)) if (NBiop == 2) NBiop = 1;\nif (REN == 2) if (AgeMen == 2) AgeMen = 1;\nif ((REN == 3) || (REN == 4)){\nif (Age1st == 2) Age1st = 1;\nif (Age1st == 3) Age1st = 2;\n}\nif ((REN == 3) || (REN == 4) || (REN >=6)) if (NRels == 2) NRels = 1;\nREN_Beta = REN;\nif (REN > 6) REN_Beta = 6;\nLogRR =  (NBiop * NB_data[REN_Beta]) + (AgeMen * AM_data[REN_Beta]) + (Age1st * AF_data[REN_Beta]) + (NRels * NR_data[REN_Beta]) + (Age1st * NRels * AFNR_data[REN_Beta]) + HyperPlasia;\n\nLogRR50 =  LogRR + (NBiop * A50NB_data[REN_Beta]);\n\nRRisk =  eTo(LogRR);\n\nif (doCalc) RRisk_param.value = fixDP(RRisk, dp);\n\n\n\nRRisk50 =  eTo(LogRR50);\n\nif (doCalc) RRisk50_param.value = fixDP(RRisk50, dp);\n\n\n\nif ((REN == 1) || (REN == 5)){\nR5A = absRisk(Age, Age + 5, 12, 5, RRisk, RRisk50, 1);\nRLA = absRisk(Age, 90, 12, 5, RRisk, RRisk50, 1);\n}\nelse{\nR5A = absRisk(Age, Age + 5, REN, REN_Beta, RRisk, RRisk50, 1);\nRLA = absRisk(Age, 90, REN, REN_Beta, RRisk, RRisk50, 1);\n}\nR5AVG =  R5A;\n\nunit_parts = R5AVG_unit.options[R5AVG_unit.selectedIndex].value.split('|');\nif (doCalc) R5AVG_param.value = fixDP((R5AVG - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nRLAVG =  RLA;\n\nunit_parts = RLAVG_unit.options[RLAVG_unit.selectedIndex].value.split('|');\nif (doCalc) RLAVG_param.value = fixDP((RLAVG - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nRisk5 =  absRisk(Age, Age + 5, REN, REN_Beta, RRisk, RRisk50, 0);\n\nunit_parts = Risk5_unit.options[Risk5_unit.selectedIndex].value.split('|');\nif (doCalc) Risk5_param.value = fixDP((Risk5 - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\nRiskLife =  absRisk(Age, 90, REN, REN_Beta, RRisk, RRisk50, 0);\n\nunit_parts = RiskLife_unit.options[RiskLife_unit.selectedIndex].value.split('|');\nif (doCalc) RiskLife_param.value = fixDP((RiskLife - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\nif (doCalc) document.getElementById('inputchk').innerHTML = '';\nelse document.getElementById('inputchk').innerHTML = inputchktxt;\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.Gail2018_form){\n\nif (Age_param.value && isNaN(Age_param.value)){ aDelay('This field is improperly formatted\\n\\nYou may only input the digits 0-9 and a decimal point', Age_param); }\nif (Age_param.value && (Age < (20 - 0.00001))) {\nAge = 0;\n aDelay(\"The minimum value for Age is 20 yr.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Age_param);\n}\n\nif (Age_param.value && Age > 85) {\nAge = 0;\n aDelay(\"The maximum value for Age is 85 yr.\\n\\nIf you are specifying a value with a different unit, change the unit selector first.\", Age_param);\n}\n\n\n\n}\n\n}"
+ }
+}

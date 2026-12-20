@@ -1,0 +1,134 @@
+{
+ "file": "UrineAnionGap.htm",
+ "stem": "UrineAnionGap",
+ "fields": [
+  {
+   "kind": "number",
+   "id": "Na",
+   "label": "Na",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "K",
+   "label": "K",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "id": "Cl",
+   "label": "Cl",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "kind": "field",
+   "id": "Urine_AG",
+   "label": "Urine AG",
+   "unit_options": [
+    {
+     "value": "1|0|mEq/L",
+     "label": "mEq/L",
+     "selected": true
+    }
+   ]
+  }
+ ],
+ "bands": [],
+ "tables": [
+  {
+   "index": 0,
+   "rows": [
+    [
+     "",
+     "Urine anion gap"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    [
+     "Na",
+     "",
+     "mEq/L"
+    ],
+    [
+     "K",
+     "",
+     "mEq/L"
+    ],
+    [
+     "Cl",
+     "",
+     "mEq/L"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    [
+     ""
+    ],
+    [
+     "Urine AG",
+     "",
+     "mEq/L"
+    ],
+    [
+     ""
+    ],
+    [
+     "Decimal Precision 0 1 2 3"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    [
+     "UrineAG = (Na + K) - Cl"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    [
+     "Legal Notices and Disclaimer All information contained in and produced by the EBMcalc system is provided for educational purposes only. This information should not be used for the diagnosis or treatment of any health problem or disease. THIS INFORMATION IS NOT INTENDED TO REPLACE CLINICAL JUDGMENT OR GUIDE INDIVIDUAL PATIENT CARE IN ANY MANNER. Click here for full notice and disclaimer. EBMcalc is Copyright \u00a9 1998-2022 Foundation Internet Services [Build 267312 v22.3]"
+    ]
+   ]
+  }
+ ],
+ "alerts": [],
+ "title": "Urine anion gap",
+ "equation": "> UrineAG = (Na + K) - Cl",
+ "fx_names": [
+  "UrineAnionGap_fx"
+ ],
+ "fx_name": "UrineAnionGap_fx",
+ "fx_body": "{\n\nwith(document.UrineAnionGap_form){\n\n\ndoCalc = true;\nparam_value = parseFloat(Na_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Na_unit.options[Na_unit.selectedIndex].value.split('|');\nNa = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(K_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = K_unit.options[K_unit.selectedIndex].value.split('|');\nK = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\nparam_value = parseFloat(Cl_param.value);\nif (isNaN(param_value)){param_value = \"\"; doCalc = false;}\nunit_parts = Cl_unit.options[Cl_unit.selectedIndex].value.split('|');\nCl = param_value * parseFloat(unit_parts[0]) + parseFloat(unit_parts[1]);\ndp = decpts.options[decpts.selectedIndex].text;\nUrine_AG =  (Na + K) - Cl;\n\nunit_parts = Urine_AG_unit.options[Urine_AG_unit.selectedIndex].value.split('|');\nif (doCalc) Urine_AG_param.value = fixDP((Urine_AG - parseFloat(unit_parts[1])) / parseFloat(unit_parts[0]), dp);\n\n\n\n\n\n}\n\n\n\n\n}",
+ "helpers": {
+  "minMaxCheck": "{\nif (printing) return;\n\n\n\nwith(document.UrineAnionGap_form){\n\nif (Na_param.value && isNaN(Na_param.value)){ clrValue(Na_param); alertNaN('Na'); }\nif (Na_param.value && (Na < (0 - 0.00001))) {\nNa = 0;\nclrValue(Na_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Na is 0 mEq/L.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Na_param.value && Na > 200) {\nclrValue(Na_param);\nclrResults();\nNa = 0;\ndoCalc = false;\n alert(\"The maximum value for Na is 200 mEq/L.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (K_param.value && isNaN(K_param.value)){ clrValue(K_param); alertNaN('K'); }\nif (Cl_param.value && isNaN(Cl_param.value)){ clrValue(Cl_param); alertNaN('Cl'); }\nif (Cl_param.value && (Cl < (0 - 0.00001))) {\nCl = 0;\nclrValue(Cl_param);\nclrResults();\ndoCalc = false;\n alert(\"The minimum value for Cl is 0 mEq/L.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\nif (Cl_param.value && Cl > 200) {\nclrValue(Cl_param);\nclrResults();\nCl = 0;\ndoCalc = false;\n alert(\"The maximum value for Cl is 200 mEq/L.\\nIf you are specifying a value with a different unit, change the unit selector first.\");\n}\n\n\n}\n\n}"
+ }
+}
