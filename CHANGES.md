@@ -1,5 +1,34 @@
 # Changes Summary — Nurse Vault (Nov 3, 2026)
 
+## Unreleased (v5.14.0 planned): Siri deep integration + I Need Help tab
+
+Workstreams 1–3 of `SIRI_INTEGRATION_TODO.md`, plus the emergency-guidance surface:
+
+1. **Scoped search (§A-R1)** — `SearchReferenceIntent` grew an optional `SearchScope`
+   AppEnum parameter (all / drugs / merckManual / dsmManual / books / documents; labs
+   excluded — not a search source). Scope gates `UniversalSearchManager`'s fan-out; the
+   results view shows a scoped chip with a clear action; gallery phrase
+   "Search {scope} in Nurse Vault" interpolates the enum.
+2. **Voice calculations, full coverage** — `CalculatorIntentEngine` (Core, unit-tested)
+   + `scripts/generate_calc_intents.py` generates one typed intent per catalog spec
+   (36 today; Part B batches self-enforce via `GeneratedCalculatorIntentsTests` +
+   `--check` mode). No per-calc gallery phrases (Apple's 10-shortcut cap) — the curated
+   OpenCalculatorIntent + entity typeahead reach the whole catalog.
+3. **Watch companion (§A-R3)** — `WatchRouter` + `WatchDrugEntity`/`WatchCalculatorEntity`
+   typeahead (Core's tested `DrugNameMatcher.rank`), `WatchOpenDrugCardIntent` /
+   `WatchOpenCalculatorIntent`, the two-entry `WatchShortcuts` gallery, and — new —
+   `WatchHomeView` consumes routes: drug = load-index-and-wait → detail, calculator =
+   detail jump, both with a dismiss button (fullScreenCover).
+4. **I Need Help tab + scene assessment** — `NeedHelpView` wizard + `SceneAssessment`
+   (Core, 16 tests): situation-type tiles, protocol checklist, verify-per-protocol line
+   always visible.
+5. **Native-calculator codegen pipeline** (scripts/native_calc/) — extract → IR (172 JSON,
+   tracked) → transpile → SwiftPM harness + JS oracle; `gen/` output gitignored as
+   regenerable.
+
+Gates: Core 141/141, Release device + watch builds 0 warnings, Siri integrity test green.
+
+
 ## v5.13.1: fix Merck Manual / DSM-5-TR article viewing (hang/blank on large topics)
 
 Tapping a large reference topic could hang or show a blank screen. Root cause:
@@ -136,7 +165,7 @@ fixed, plus 20 improvements. Gates: Core 87/87, LLM 30/30, device build 0 errors
     donation rewrite introduced).
 20. Release notes rewritten for TestFlight testers (below).
 
-## Unreleased: third-pass audit fixes — native calculators now render natively
+## v5.13.0 (build 117): third-pass audit fixes — native calculators now render natively
 
 All eight findings from the third-pass clean audit (`CLEAN_CODE_AUDIT.md`),
 implemented same day:
@@ -174,7 +203,7 @@ implemented same day:
 Gates: Core **77/77** (was 69), NurseVaultLLM 30/30, unsigned Release device
 build (iOS + watch) `BUILD SUCCEEDED` with no app-code warnings.
 
-## Unreleased: Siri / App Intents integration (Part A, Phases 0–1)
+## v5.13.0 (build 117): Siri / App Intents integration (Part A, Phases 0–1)
 
 Voice + Shortcuts entry points into the bundled references (plan:
 `SIRI_AND_NATIVE_CALCULATORS_PLAN.md`):

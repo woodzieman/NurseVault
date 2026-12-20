@@ -725,3 +725,32 @@ Not a regression — a known remainder.
    freshness-gated codegen path.
 4. UI-test scheme fix (finding 4, carried) — needs the Xcode GUI.
 5. Model-size copy reconciliation (finding 4, carried) — cosmetic.
+
+### Fixes applied (session of 2026-12-20, after the 5th pass)
+
+- **Finding 1 — RESOLVED.** `SIRI_INTEGRATION_TODO.md` checkboxes updated (workstreams 1–4
+  checked with naming-deviation notes) + session log entry, committed alongside the WIP.
+- **Finding 2 — RESOLVED.** `scripts/native_calc/gen/` added to `.gitignore` (verified via
+  `git check-ignore`); `ir/` (172 JSON, 2.8 MB) + `transpile.py` + `extract.py` + `oracle.js`
+  + `harness/` + `Tools/extract_calc_scaffold.py` + `scripts/generate_calc_intents.py`
+  committed with the Siri WIP.
+- **Finding 4 — PARTIALLY RESOLVED.** (4b) entitlements comment now says ~3.3 GB, matching
+  `ModelDownloader` and the Assistant UI. (4a) the scheme's empty `<Testables>` is fixed —
+  `NurseVaultUITests` is now a proper TestableReference + BuildActionEntry, and xcodebuild
+  accepts the scheme (it proceeds to the build phase). The *run* blocker is deeper and
+  upstream: the pinned `llama.xcframework` (official llama.cpp release b13037) ships only
+  `ios-arm64` (device) + `macos` slices — **no iOS-Simulator slice** — so the app cannot
+  build for simulator, and UI tests require one. Remedies: host a custom xcframework built
+  with a simulator slice, or run UI tests on a physical device. No physical iPhone is
+  currently paired.
+- **Finding 5 — CORRECTED + the real gap fixed.** The watch gallery EXISTS:
+  `struct WatchShortcuts: AppShortcutsProvider` (2 entries) at the end of
+  `Sources/Watch/Intents/WatchIntents.swift` — the 5th pass mis-grepped for the plan's name
+  "WatchShortcutsProvider". The genuine gap it sat next to: **`WatchHomeView` did not consume
+  `WatchRouter`** — watch Siri intents enqueued routes nothing read. Fixed: the app scene
+  injects `WatchRouter.shared`; `WatchHomeView` consumes on `onChange(routeID)` + `onAppear`
+  (cold-launch safe; the router clears payloads so double-consume is a no-op), presenting a
+  `fullScreenCover` with a dismiss button — drug routes load-index-and-wait (the proven
+  DEBUG-jump pattern) then jump to the card; calculator routes jump to the detail. Watch
+  Release build green, 0 warnings; binary verified to contain the new code.
+- **Finding 3 — unchanged** (optional, later; history rewrite needs explicit sign-off).

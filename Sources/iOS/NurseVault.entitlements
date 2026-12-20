@@ -25,7 +25,8 @@
 	<true/>
 	<key>com.apple.security.network.client</key>
 	<true/>
-	<!-- On-device LLM (MedGemma 2 E4B, 3.5 GB): raises the per-app resident
+	<!-- On-device LLM (MedGemma 2 E4B, ~3.3 GB — matches ModelDownloader and
+	     the Assistant UI copy; audit 5th-pass finding 4): raises the per-app resident
 	     memory ceiling so the model can load on 8 GB devices. Without this,
 	     loading is jetsam-killed during mmap (verified pattern for E4B-class
 	     models on iPhone; extended-virtual-addressing is the fallback if a

@@ -9,6 +9,31 @@ and Siri's calculator intents land last.
 
 ## Part A — Siri / App Intents integration
 
+### Status update (2026-12-20) — §A-R items
+
+- **§A-R1 (scoped search): DONE.** `SearchScope` (all/drugs/merckManual/dsmManual/books/
+  documents — *no* `labs`: audit found labs is not a search source; deviation recorded),
+  scope gating in `UniversalSearchManager`, scoped results chip, scope-interpolated gallery
+  phrase. Core tests: `SearchScopeTests`.
+- **§A-R2a (curated calculator intents): DONE, superseded by codegen.** All 36 ported specs
+  now have typed generated intents (`Sources/iOS/Intents/Generated/`); the curated-gallery cap
+  was relaxed to one phrase per intent per the codegen-now decision (deviation recorded in
+  `SIRI_INTEGRATION_TODO.md` workstream 2). **§A-R2b (full 172-spec coverage): mechanism
+  DONE, porting pending** — `CatalogDump` + generator + `GeneratedCalculatorIntentsTests`
+  make every Part B batch self-enforcing; the 136 unported specs remain Part B calculator
+  work (Part B + `calculator_triage.csv`).
+- **§A-R3 (watch companion): DONE.** Watch-local `WatchRouter` (deviation: payloads differ —
+  drug = Int entry id), `WatchDrugEntity`/`WatchCalculatorEntity` typeahead over Core's
+  tested rankers, two watch intents, `WatchShortcuts` gallery (2 entries), and `WatchHomeView`
+  route consumption (load-index-and-wait for drugs, detail jump for calculators, dismiss
+  affordance).
+- **§A-R4 (intent test hardening): PARTIAL.** Generated-intent integrity test + exhaustive
+  catalog walk landed; app-target *struct instantiation* tests remain blocked (no unit-test
+  target; UI-test run blocked by upstream llama.xcframework lacking an iOS-Simulator slice —
+  see `CLEAN_CODE_AUDIT.md`). Mitigated by invariant 1 (all logic in Core, tested).
+
+*(The "Current state" snapshot below predates all of this and is kept for history.)*
+
 ### Current state (verified 2026-12-19)
 
 - Zero Siri/Shortcuts/App Intents code anywhere (`grep` over `Sources/` + `Packages/` is empty).
