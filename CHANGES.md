@@ -27,7 +27,7 @@ entry load in `loadContent`.
 New file `ArticleParagraphText` (DesignSystem) renders one paragraph. Tests:
 `ArticleParagraphsTests` (9 cases). Gates: Core 97/97, Release device build 0/0.
 
-## v5.13.0: drug-list alphabet index + Nursing Implications surfaced on cards
+## v5.13.1: drug-list alphabet index + Nursing Implications surfaced on cards
 
 Two drug-reference usability features, plus a parser fix they surfaced:
 
@@ -53,7 +53,7 @@ Two drug-reference usability features, plus a parser fix they surfaced:
 
 Gates: Core 88/88, LLM 30/30, Release device build (iOS + watch) 0 errors / 0 warnings.
 
-## v5.13.0 post-audit: drug-card curation (16 OCR-garbage folders resolved)
+## v5.13.1: drug-card curation (16 OCR-garbage folders resolved)
 
 Follow-up to the fourth-pass audit (finding 1). The 16 OCR-garbage `DrugInfo`
 folders flagged in `CLEAN_CODE_AUDIT.md` were resolved and verified:
@@ -76,7 +76,7 @@ folders flagged in `CLEAN_CODE_AUDIT.md` were resolved and verified:
 - Library: **2,495 cards** (was 2,509). Gates: Core 87/87, LLM 30/30, device
   build 0 errors / 0 warnings.
 
-## Unreleased: fourth-pass audit fixes + 20 improvements (ships as v5.13.0 / build 117)
+## Shipped (v5.13.0 / build 117): fourth-pass audit fixes + 20 improvements
 
 Fourth clean-audit pass over everything the third pass touched: all 20 findings
 fixed, plus 20 improvements. Gates: Core 87/87, LLM 30/30, device build 0 errors / 0 warnings.

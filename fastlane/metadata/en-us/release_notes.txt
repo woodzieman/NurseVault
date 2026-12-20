@@ -1,8 +1,4 @@
-• New: Siri & Spotlight integration — open drug cards, references, and calculators by voice ("Hey Siri, open epinephrine in Nurse Vault")
-• New: Siri Suggestions — drugs and calculators you open often surface as suggestions in Spotlight and the Shortcuts app
-• Fixed: 36 clinical calculators now render natively — faster, and they work offline without the web view
-• Fixed: drug cards opened from search or Siri now show the drug's name (was a blank title)
-• Fixed: duplicate entries removed from the calculator list (172 unique calculators)
-• Improved: native calculator screens keep a link to the live Merck monograph
-• Improved: reference search has a Clear button and the Calculators tab works
-• Improved: calculator search results and watch list counts are consistent
+• New: Drug Reference alphabet index — the drug list is grouped A–Z with an index bar on the right edge; tap or drag to jump to a letter
+• New: Nursing Implications now appear in a highlighted card at the top of drug cards that have nursing guidance — full text, not a snippet (2,458 of 2,495 cards)
+• Fixed: large Merck Manual and DSM-5-TR topics no longer hang or show a blank screen — articles now render lazily, paragraph by paragraph, and failed loads show an "Unable to Load" state
+• Fixed: drug-library curation — 16 corrupted duplicate entries removed or renamed; the library stands at 2,495 clean cards
