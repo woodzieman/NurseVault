@@ -13,8 +13,9 @@
 	<array/>
 	<!-- Required-reason APIs used, with their non-tracking reasons:
 	     UserDefaults (assistant preferences, schema version, agreement
-	     state) and file/directory size via attributesOfItem (import
-	     size checks). -->
+	     state) and file size via attributesOfItem for bundled reference
+	     files (2A.2, managing the user's files). The watch target does
+	     no free-space check, so 2A.1 does not apply here. -->
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
 		<dict>
@@ -30,7 +31,7 @@
 			<string>NSPrivacyAccessedAPICategoryDiskSpace</string>
 			<key>NSPrivacyAccessedAPIReason</key>
 			<array>
-				<string>2A.1</string>
+				<string>2A.2</string>
 			</array>
 		</dict>
 	</array>

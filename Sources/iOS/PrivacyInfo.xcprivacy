@@ -13,8 +13,9 @@
 	<array/>
 	<!-- Required-reason APIs used, with their non-tracking reasons:
 	     UserDefaults (assistant preferences, schema version, agreement
-	     state) and file/directory size via attributesOfItem (import
-	     size checks). -->
+	     state); disk space — 2A.1 free-space check before model
+	     downloads, 2A.2 file sizes (fileSizeKey / attributesOfItem)
+	     for import and download-piece size checks. -->
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
 		<dict>
@@ -31,6 +32,7 @@
 			<key>NSPrivacyAccessedAPIReason</key>
 			<array>
 				<string>2A.1</string>
+				<string>2A.2</string>
 			</array>
 		</dict>
 	</array>
