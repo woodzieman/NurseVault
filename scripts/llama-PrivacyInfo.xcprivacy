@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- llama.cpp inference library (ggml-org/llama.cpp, pinned tag).
+	     Pure on-device model inference: no tracking, no data collected
+	     or shared, and no required-reason APIs (C++ only — no
+	     UserDefaults, file-size, timestamp, boot-time, or keyboard
+	     access). Copied into every framework slice by
+	     scripts/fetch_llama_artifact.sh so App Store Connect validation
+	     finds a complete manifest for the embedded framework. -->
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+</dict>
+</plist>

@@ -77,6 +77,16 @@ if [ ! -f "$SIM_FW/llama" ]; then
     install_name_tool -id "$OFFICIAL_ID" "$SIM_FW/llama"
 fi
 
+# --- 2b. privacy manifest ------------------------------------------------------
+# Every slice needs a complete PrivacyInfo.xcprivacy (App Store Connect
+# validation rejects a framework without one). The library is C++
+# inference only, so the manifest declares no tracking, no collected
+# data, and no required-reason APIs. Copied into the temp/official
+# slices here (never into the cached simulator binary's source tree).
+for FW in "$DEVICE_FW" "$MACOS_FW" "$SIM_FW"; do
+    cp "$REPO/scripts/llama-PrivacyInfo.xcprivacy" "$FW/PrivacyInfo.xcprivacy"
+done
+
 # --- 3. combine + verify -------------------------------------------------------
 rm -rf "$OUT"
 xcodebuild -create-xcframework \
