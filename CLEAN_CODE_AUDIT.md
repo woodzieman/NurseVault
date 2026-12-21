@@ -931,3 +931,180 @@ xcodebuild test -project NurseVault.xcodeproj -scheme NurseVault \
   -destination 'platform=iOS Simulator,name=iPhone 18 Pro' \
   -only-testing:NurseVaultUITests                     # exit 0 (1 pass, 2 documented skips)
 ```
+
+# Clean Code Audit — Nurse Vault (2026-12-20, seventh pass)
+
+Fresh audit of the current tree (`744e9dd`, v5.14.0 / build 120), covering
+all changes since the sixth-pass audit (`52ab227`, v5.13.1 / build 118):
+33 files, +1,473/−3,110 lines (dominated by deletion of completed task
+paperwork and `monograph_report.csv`; hand-written Swift is small — the
+Siri-hardening delta). Scope: build/test gates, static scans, new-code
+review (Siri hardening, `NurseVaultTests` unit-test target, `WatchRouter`
+move), reference-data integrity, and repository hygiene. No code or data
+was changed by this audit except this report file.
+
+## Verdict
+
+**Code health: good — no correctness, security, or concurrency defects
+found in shipped logic.** All gates green: Core 150/150, LLM 30/30,
+`NurseVaultTests` 16/16, device build (iOS + Watch + Watch Widget)
+0 errors / 0 warnings. The Siri-hardening delta fixes three real latent
+bugs (stale side channels, title-keyed donations, native-only calculator
+dead end) and closes the last shell-level test gap. Remaining findings
+are low-severity docs/tooling drift, all carried or newly noted below.
+
+## Gates (this audit)
+
+| Gate | Result |
+|---|---|
+| `swift test` — NurseVaultCore | **Pass — 150/150** (was 141 at sixth pass; +9: AppRouter symmetry ×2, WatchRouter ×5, `byIDs` ×2) |
+| `swift test` — NurseVaultLLM | **Pass — 30/30** (7 suites, Swift Testing) |
+| `xcodebuild test` — NurseVaultTests (iPhone 18 Pro simulator) | **Pass — 16/16** |
+| `xcodebuild build` — `generic/platform=iOS`, unsigned | **BUILD SUCCEEDED, 0 errors / 0 warnings** |
+| `python3 scripts/generate_calc_intents.py --check` | **OK — 36 specs in sync** |
+| Static scans: `try!`, `fatalError(`, `preconditionFailure(`, force-unwraps, `as!`, `print(` in app code, TODO/FIXME/HACK | **Clean** (only CLI tools `CatalogDump`/`spike-bench` use `print`; one TODO hit is a doc reference in `CalculatorIntentEngine.swift`) |
+| DrugInfo completeness | 2,495 folders; every folder has `drug-information.txt` + `names.txt`; 0 tiny (<200 B) files |
+| Watch `drugs.index` ↔ DrugInfo | 2,495 lines = 2,495 folders |
+| Calculator manifest ↔ `.htm` files | 172 rows / 172 unique files, 0 missing on disk; sole extra `.htm` is the known `disclaimer-en.htm` |
+| DSM5TR | 56 `.txt` files |
+| Version coherence | `MARKETING_VERSION` 5.14.0 / build 120 in all 10 pbxproj configurations; `CHANGES.md` in sync. `README.md` Changes section tops out at v5.13.1 — see finding 2 |
+| Repository hygiene | `.asc` down to 2 tracked files (archives untracked); `monograph_report.csv` removed; `.git` 248 MB |
+
+Not verified this pass: full `NurseVaultUITests` run (verified at the
+sixth pass / v5.14.0 upload gates: test03 pass, test01/test02 documented
+skips), signed archive (verified at the v5.14.0 upload — `fastlane
+upload` succeeded), on-device LLM runtime behaviour, manual VoiceOver
+pass. These remain release gates, not code findings.
+
+## New-code review (since sixth pass)
+
+- **`AppRouter.enqueue` (symmetric last-one-wins):** both deep-link side
+  channels are now cleared before the route's own channel is set. The
+  previous asymmetric form left a stale assistant question pending after
+  a calculator route (and vice versa) — a real latent bug, now covered by
+  two regression tests. Correct as written.
+- **`WatchRouter` moved to `NurseVaultCore`:** watch intent routing is
+  now unit-tested (`WatchRouterTests`, 5 tests) instead of living only in
+  the watch target. The move is mechanical (public API, same semantics);
+  the watch build still compiles and the synchronized-group target picks
+  it up via the existing `NurseVaultCore` dependency. No stale references
+  to the old `Sources/Watch/WatchRouter.swift`.
+- **`CalculatorIntentEngine.dialogText` (spoken-result policy):** success
+  dialogs are now navigational only — computed values live exclusively in
+  `.success.rows` for the in-app detail view. The policy is stated in the
+  header and pinned by tests (`testSuccessRowsCarryValuesButDialogIsNavigationalOnly`
+  asserts the dialog contains no value). Sound safety posture; the
+  `invalidInputs` dialog correctly names fields by display label.
+- **`WatchCalculatorCatalog.byIDs`:** order-preserving, deduping id
+  resolution shared by both entity queries (previously two shells each
+  used a `Set` + filter, losing requested order). Tested for order,
+  unknown-skip, and dedupe. Clean.
+- **Donations keyed by spec id** (`IntentDonations.donateCalculator(specID:)`)
+  and the `nativeOnly` destination in `ClinicalCalculatorListView`:
+  both address real silent-failure paths (manifest titles differ from
+  spec titles for remapped specs; ShockIndex had no manifest row). The
+  generated intents now donate on success and open the form on invalid
+  input — verified in the generated sample and by
+  `testGeneratedIntentWithInvalidInputStillOpensCalculatorForm`.
+- **`NurseVaultTests` unit-test target:** hosted by the app, synchronized
+  folder, `TEST_HOST`/`BUNDLE_LOADER`, `-undefined dynamic_lookup`, and
+  an explicit `NurseVaultCore` package dependency. 16 `IntentTests`
+  assert perform→router state, empty-query guards, scope defaults,
+  entity round-trips (all `ReferenceRouteSection`/`SearchScope` cases),
+  and query ordering. All pass. The one structural wart found during
+  this pass is in the *script that added it*, not the target — see
+  finding 1.
+- **Delta hygiene:** no secrets in the `52ab227..HEAD` diff (fastlane API
+  key stays gitignored); no entitlements or `PrivacyInfo.xcprivacy`
+  changes; AppIntents still needs no manifest declaration.
+
+## Data integrity
+
+- **DrugInfo:** 2,495 folders, 0 missing files, 0 tiny cards (unchanged
+  from the sixth pass; the 2,509 figure in the second pass was stale).
+- **`drugs.index`:** 2,495 lines, 1:1 with DrugInfo folders. The
+  duplicate `Smallpox` key from the sixth pass (lines 2020–2021, JYNNEOS
+  vs ACAM2000) is still present — carried over, see finding 3.
+- **Calculators:** 172 manifest rows, all files present; generated intents
+  in sync with the 36-spec native catalog (`--check` green).
+- **DSM5TR:** 56 `.txt` files.
+
+## Findings (ranked)
+
+1. **[Low] `scripts/patch_add_unit_test_target.py` would re-introduce the
+   bug it was hand-fixed around.** Its `XCBuildConfiguration` insertion
+   anchors on the line `};/* End XCBuildConfiguration section */` — that
+   line is simultaneously the closing brace of the preceding
+   (UITests Release) configuration, so `insert_before` nests the new
+   Debug/Release configs inside it. The committed `project.pbxproj` was
+   fixed by hand afterwards (preceding config closed first), but the
+   script still contains the flawed insertion and is not idempotent
+   (re-running it duplicates IDs). Fix: teach the script to close the
+   preceding config before inserting, or delete it now that the target
+   exists and note the target in `CHANGES.md` only. No shipped-code
+   impact.
+2. **[Low] `README.md` Changes section is two releases stale.** The top
+   entry is "Changes (v5.13.1)"; v5.13.2 and v5.14.0 are absent (the
+   "Added" summary line higher in the file does mention the Siri
+   integration, but the versioned history does not). `CHANGES.md` is
+   authoritative and in sync. Fix: prepend v5.13.2 and v5.14.0 entries
+   (or drop the versioned list from the README in favour of a pointer).
+3. **[Low, carried from sixth pass] Duplicate `Smallpox` key in
+   `drugs.index`.** Two distinct vaccines (JYNNEOS, ACAM2000) slug to
+   the same key; watch-side lookup is first-match-wins. Both entries are
+   valid data; the collision is inherent to the slug scheme. Fix options
+   unchanged: disambiguate one slug (requires index regeneration) or
+   suffix the key with the brand in the generator.
+4. **[Info] Disk-only bloat, not tracked:** `.asc/` is 6.2 GB and
+   `.ocr_out2/` 1.9 GB on disk (archives / OCR scratch), but only 2 files
+   under `.asc/` are tracked and `.ocr_out2/` is untracked — clones are
+   unaffected. `.git` is 248 MB. Optional cleanup: prune `.asc` archives
+   older than the last two releases locally; no repo action needed.
+5. **[Info, carried] UI suite skips.** `test01`/`test02` remain
+   skip-on-failure under the multi-test XCUI runner (documented; store
+   persistence proven out-of-band). Not a code defect; follow-ups filed
+   in `SIRI_INTEGRATION_TODO.md`.
+
+## Strengths worth preserving
+
+- Decision logic stays out of App Intent shells: `CalculatorIntentEngine`,
+  `DrugNameMatcher`, `WatchRouter`, and `AppRouter` are pure/tested in
+  Core, and the generated intents are thin, regenerated shells with a
+  `--check` drift gate. The new `NurseVaultTests` target now pins the
+  shell wiring itself.
+- Safety posture is explicit and tested end to end: Siri dialogs never
+  speak computed values, every native result carries the
+  verify-per-protocol line, and `NeedHelpView` routing is a deterministic
+  rule tree, never the on-device model.
+- Reference data cross-checks cleanly (2,495 drugs, 172 calculators,
+  56 DSM topics) and the manifest/generated-intent drift gates are
+  enforced by tests, not memory.
+- Documentation discipline: `CHANGES.md` and `SIRI_INTEGRATION_TODO.md`
+  were updated in the same commit as the v5.14.0 upload; the audit
+  trail (second–seventh passes) is preserved in this file.
+
+## Suggested order of work
+
+1. Fix or delete `scripts/patch_add_unit_test_target.py` (finding 1) —
+   10 minutes, prevents a future pbxproj corruption.
+2. Prepend v5.13.2 / v5.14.0 entries to the README Changes section
+   (finding 2).
+3. Disambiguate the `Smallpox` slug when the watch index next regenerates
+   (finding 3).
+4. Everything else stays as tracked in `SIRI_INTEGRATION_TODO.md`:
+   Part B calculator porting batches, `WatchUITests` for consumption,
+   interactive widgets, and the duplicate-content (CloudKit re-import)
+   investigation.
+
+## Verification
+
+```
+swift test --package-path Packages/NurseVaultCore     # 150/150
+swift test --package-path Packages/NurseVaultLLM      # 30/30
+python3 scripts/generate_calc_intents.py --check      # 36 specs in sync
+xcodebuild test -project NurseVault.xcodeproj -scheme NurseVault \
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro' \
+  -only-testing:NurseVaultTests                       # 16/16, TEST SUCCEEDED
+xcodebuild build -project NurseVault.xcodeproj -scheme NurseVault \
+  -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO   # 0 err / 0 warn
+```
