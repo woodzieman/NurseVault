@@ -24,6 +24,7 @@
 		A1000000000000000000233 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1000000000000000000224 /* XCTest.framework */; };
 		B10000000000000000000305 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1000000000000000000224 /* XCTest.framework */; };
 		B10000000000000000000311 /* NurseVaultCore in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000131 /* NurseVaultCore */; };
+		B10000000000000000000312 /* NurseVaultLLM in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000191 /* NurseVaultLLM */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -151,6 +152,7 @@
 			files = (
 				B10000000000000000000305 /* XCTest.framework in Frameworks */,
 				B10000000000000000000311 /* NurseVaultCore in Frameworks */,
+				B10000000000000000000312 /* NurseVaultLLM in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -337,6 +339,7 @@
 			name = NurseVaultTests;
 			packageProductDependencies = (
 				A10000000000000000000131 /* NurseVaultCore */,
+				A10000000000000000000191 /* NurseVaultLLM */,
 			);
 			productName = NurseVaultTests;
 			productReference = B10000000000000000000301 /* NurseVaultTests.xctest */;

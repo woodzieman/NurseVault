@@ -21,7 +21,11 @@ public struct RetrievalConfig: Sendable {
     public var minimumScore: Double
 
     public init(
-        maxExcerpts: Int = 4,
+        // Six slots (was four): the total character budget, not the count,
+        // is what bounds prompt tokens, so extra slots only help when
+        // sections are short — broader coverage (dosing + interactions +
+        // monitoring) for the same ~2,250-token excerpt budget.
+        maxExcerpts: Int = 6,
         maxSectionChars: Int = 2_600,
         totalCharBudget: Int = 9_000,
         minimumScore: Double = 0.15

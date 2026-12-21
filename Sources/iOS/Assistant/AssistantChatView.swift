@@ -873,21 +873,34 @@ struct AssistantChatView: View {
     }
 
     /// C-13: the conversation turns fed back with a new question when
-    /// "Carry conversation context" is on: everything before the current
-    /// question (the last user item), each side truncated to 800 characters
-    /// and capped at the 3 most recent messages, so the prompt stays small
-    /// on a 2B model.
+    /// "Carry conversation context" is on — everything before the current
+    /// question (the last user item). Budget-based, newest-first: up to 6
+    /// messages (3 full turns), each truncated to 1,200 characters, with
+    /// a 3,200-character total cap, so the prompt stays small on a 2B
+    /// model without the old flat 3×800-char window forgetting the
+    /// exchange the user is actually following up on.
     private func conversationHistory() -> [ChatMessage] {
+        Self.historyMessages(from: items)
+    }
+
+    /// Pure, testable form of `conversationHistory()` (see its doc comment).
+    static func historyMessages(from items: [AssistantChatItem]) -> [ChatMessage] {
         let currentIndex = items.lastIndex(where: { $0.role == .user }) ?? items.endIndex
-        return items[..<currentIndex]
-            .filter { !$0.text.isEmpty }
-            .suffix(3)
-            .map { item in
-                ChatMessage(
-                    role: item.role == .user ? "user" : "assistant",
-                    content: String(item.text.prefix(800))
-                )
-            }
+        var selected: [AssistantChatItem] = []
+        var usedChars = 0
+        for item in items[..<currentIndex].filter({ !$0.text.isEmpty }).reversed() {
+            guard selected.count < 6 else { break }
+            let truncated = String(item.text.prefix(1_200))
+            guard selected.isEmpty || usedChars + truncated.count <= 3_200 else { break }
+            usedChars += truncated.count
+            selected.append(item)
+        }
+        return selected.reversed().map { item in
+            ChatMessage(
+                role: item.role == .user ? "user" : "assistant",
+                content: String(item.text.prefix(1_200))
+            )
+        }
     }
 
     /// C-16: the follow-up questions for the latest answer — built from the

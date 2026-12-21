@@ -908,11 +908,18 @@ struct RenameSectionView: View {
 /// scope and title.
 struct AIAssistantView: View {
     var body: some View {
-        AssistantChatView(scope: .libraryWide)
-            .navigationTitle("AI Assistant")
+        // Every other reference tab owns a NavigationStack; the AI tab
+        // previously rendered bare in the split-view detail column, so it
+        // got no navigation bar at all — no title, and no system back
+        // button in compact (iPhone) layout. Wrapping it like its siblings
+        // restores both.
+        NavigationStack {
+            AssistantChatView(scope: .libraryWide)
+                .navigationTitle("AI Assistant")
 #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
+                .navigationBarTitleDisplayMode(.inline)
 #endif
+        }
     }
 }
 
