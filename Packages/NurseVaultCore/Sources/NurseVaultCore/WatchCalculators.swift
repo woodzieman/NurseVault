@@ -172,6 +172,21 @@ public enum WatchCalculatorCatalog {
         bodyMassIndex,
         meanArterialPressure,
         shockIndex,
+        // Batch 3 (CalculatorSpecs3.swift): single-formula calculations
+        // and unit conversions.
+        wintersFormula,
+        transferrinSaturation,
+        reticProductionIndex,
+        ureaReductionPercent,
+        vldl,
+        leanBodyWeightMale,
+        leanBodyWeightFemale,
+        probabilityFromOdds,
+        positivePredictiveValueData,
+        negativePredictiveValueData,
+        temperatureConversion,
+        weightConversion,
+        volumeConversion,
     ]
 
     /// Folded-contains filter over titles, used by Siri/Shortcuts typeahead

@@ -23,10 +23,13 @@ tracked there + in `calculator_triage.csv`.
       watch scheme's test runner is exercised; the watch target has no unit-test bundle.
       *The watch app does not link the LLM package, so it needs no xcframework
       workaround; the simulator-slice infrastructure is iOS-only by design.*
-- [ ] **Part B porting batches (136 specs)**: after each batch, run the regenerate command;
-      the integrity test enforces it. When the catalog is complete, Part B Phase 3 cutover
-      applies (plan). This is the only remaining path to "Siri can calculate every Merck
-      calculator" — it is calculator work, not Siri work.
+- [ ] **Part B porting batches (123 specs left)**: 49 of 172 native now — batches 1–2
+      (36) plus batch 3 (13 single-formula/conversion specs, `CalculatorSpecs3.swift`,
+      generated intents regenerated to 49). After each batch, run the regenerate command;
+      the integrity test enforces it. Transpiler covers only 9 mechanical stems; the
+      rest need hand transcription with hand-computed tests. When the catalog is
+      complete, Part B Phase 3 cutover applies (plan). This is calculator work,
+      not Siri work.
 - [~] **Interactive/configurable widgets** via App Intents (plan §A-R4 "future"): the
       section intent shipped (`WatchOpenReferenceSectionIntent` + `WatchRouter` section
       channel, watch app pushes the destination). Per-button complication actions are

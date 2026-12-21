@@ -165,6 +165,7 @@ final class CalculatorSpecs2Tests: XCTestCase {
                    "BodyMassIndex", "MeanArterialPressure", "ShockIndex"] {
             XCTAssertTrue(ids.contains(id), "missing spec: \(id)")
         }
-        XCTAssertEqual(WatchCalculatorCatalog.all.count, 36)
+        // 36 through batch 2; batch 3 (CalculatorSpecs3.swift) adds 13.
+        XCTAssertEqual(WatchCalculatorCatalog.all.count, 49)
     }
 }

@@ -2144,3 +2144,660 @@ struct CalcShockIndexIntent: AppIntent {
         ))
     }
 }
+
+
+
+/// Winter's Formula for Expected PCO2 — one of the bundled native calculators (Electrolytes & Acid-Base).
+/// Generated from the catalog; edit the spec (and regenerate), not this file.
+struct CalcWinterFormulaIntent: AppIntent {
+    static let title: LocalizedStringResource = "Winter's Formula for Expected PCO2"
+    static let description = IntentDescription(
+        "Computes Winter's Formula for Expected PCO2 from your inputs and opens the result in Nurse Vault."
+    )
+    static let openAppWhenRun = true
+
+    // catalog-id: WinterFormula
+    @Parameter(title: "HCO3 (mEq/L)")
+    var hco3: Double
+
+    func perform() async throws -> some IntentResult {
+        let inputs: [String: String] = [
+            "hco3": String(hco3),
+        ]
+        let outcome = CalculatorIntentEngine.run(specID: "WinterFormula", inputs: inputs)
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
+            await AppRouter.shared.enqueue(.calculator(specID: "WinterFormula"))
+            await IntentDonations.donateCalculator(specID: "WinterFormula")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "WinterFormula"))
+        case .unknownSpec:
+            break
+        }
+        return .result(dialog: IntentDialog(
+            "\(CalculatorIntentEngine.dialogText(for: outcome))"
+        ))
+    }
+}
+
+
+
+/// Transferrin Saturation — one of the bundled native calculators (Hematology).
+/// Generated from the catalog; edit the spec (and regenerate), not this file.
+struct CalcTransferrinIntent: AppIntent {
+    static let title: LocalizedStringResource = "Transferrin Saturation"
+    static let description = IntentDescription(
+        "Computes Transferrin Saturation from your inputs and opens the result in Nurse Vault."
+    )
+    static let openAppWhenRun = true
+
+    // catalog-id: Transferrin
+    @Parameter(title: "Serum iron (Fe) (mcg/dL)")
+    var fe: Double
+
+    @Parameter(title: "TIBC (mcg/dL)")
+    var tibc: Double
+
+    func perform() async throws -> some IntentResult {
+        let inputs: [String: String] = [
+            "fe": String(fe),
+            "tibc": String(tibc),
+        ]
+        let outcome = CalculatorIntentEngine.run(specID: "Transferrin", inputs: inputs)
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
+            await AppRouter.shared.enqueue(.calculator(specID: "Transferrin"))
+            await IntentDonations.donateCalculator(specID: "Transferrin")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "Transferrin"))
+        case .unknownSpec:
+            break
+        }
+        return .result(dialog: IntentDialog(
+            "\(CalculatorIntentEngine.dialogText(for: outcome))"
+        ))
+    }
+}
+
+
+
+/// Reticulocyte Production Index — one of the bundled native calculators (Hematology).
+/// Generated from the catalog; edit the spec (and regenerate), not this file.
+struct CalcReticProdIndexIntent: AppIntent {
+    static let title: LocalizedStringResource = "Reticulocyte Production Index"
+    static let description = IntentDescription(
+        "Computes Reticulocyte Production Index from your inputs and opens the result in Nurse Vault."
+    )
+    static let openAppWhenRun = true
+
+    // catalog-id: ReticProdIndex
+    @Parameter(title: "Hematocrit (Hct) (%)")
+    var hct: Double
+
+    @Parameter(title: "Reticulocytes (%)")
+    var retic: Double
+
+    func perform() async throws -> some IntentResult {
+        let inputs: [String: String] = [
+            "hct": String(hct),
+            "retic": String(retic),
+        ]
+        let outcome = CalculatorIntentEngine.run(specID: "ReticProdIndex", inputs: inputs)
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
+            await AppRouter.shared.enqueue(.calculator(specID: "ReticProdIndex"))
+            await IntentDonations.donateCalculator(specID: "ReticProdIndex")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "ReticProdIndex"))
+        case .unknownSpec:
+            break
+        }
+        return .result(dialog: IntentDialog(
+            "\(CalculatorIntentEngine.dialogText(for: outcome))"
+        ))
+    }
+}
+
+
+
+/// Urea Reduction Percentage in Hemodialysis (PRU) — one of the bundled native calculators (Renal).
+/// Generated from the catalog; edit the spec (and regenerate), not this file.
+struct CalcUreaReducPercentIntent: AppIntent {
+    static let title: LocalizedStringResource = "Urea Reduction Percentage in Hemodialysis (PRU)"
+    static let description = IntentDescription(
+        "Computes Urea Reduction Percentage in Hemodialysis (PRU) from your inputs and opens the result in Nurse Vault."
+    )
+    static let openAppWhenRun = true
+
+    // catalog-id: UreaReducPercent
+    @Parameter(title: "Urea Pre HD (mg/dL)")
+    var pre: Double
+
+    @Parameter(title: "Urea Post HD (mg/dL)")
+    var post: Double
+
+    func perform() async throws -> some IntentResult {
+        let inputs: [String: String] = [
+            "pre": String(pre),
+            "post": String(post),
+        ]
+        let outcome = CalculatorIntentEngine.run(specID: "UreaReducPercent", inputs: inputs)
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
+            await AppRouter.shared.enqueue(.calculator(specID: "UreaReducPercent"))
+            await IntentDonations.donateCalculator(specID: "UreaReducPercent")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "UreaReducPercent"))
+        case .unknownSpec:
+            break
+        }
+        return .result(dialog: IntentDialog(
+            "\(CalculatorIntentEngine.dialogText(for: outcome))"
+        ))
+    }
+}
+
+
+
+/// Very Low Density Lipoprotein (VLDL) — one of the bundled native calculators (Lipids).
+/// Generated from the catalog; edit the spec (and regenerate), not this file.
+struct CalcVeryLowDensityLipoproteinIntent: AppIntent {
+    static let title: LocalizedStringResource = "Very Low Density Lipoprotein (VLDL)"
+    static let description = IntentDescription(
+        "Computes Very Low Density Lipoprotein (VLDL) from your inputs and opens the result in Nurse Vault."
+    )
+    static let openAppWhenRun = true
+
+    // catalog-id: VeryLowDensityLipoprotein
+    @Parameter(title: "Triglycerides (mg/dL)")
+    var tg: Double
+
+    func perform() async throws -> some IntentResult {
+        let inputs: [String: String] = [
+            "tg": String(tg),
+        ]
+        let outcome = CalculatorIntentEngine.run(specID: "VeryLowDensityLipoprotein", inputs: inputs)
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
+            await AppRouter.shared.enqueue(.calculator(specID: "VeryLowDensityLipoprotein"))
+            await IntentDonations.donateCalculator(specID: "VeryLowDensityLipoprotein")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "VeryLowDensityLipoprotein"))
+        case .unknownSpec:
+            break
+        }
+        return .result(dialog: IntentDialog(
+            "\(CalculatorIntentEngine.dialogText(for: outcome))"
+        ))
+    }
+}
+
+
+
+/// Lean Body Weight (Male) — one of the bundled native calculators (Body Metrics).
+/// Generated from the catalog; edit the spec (and regenerate), not this file.
+struct CalcLeanBodyWgtMIntent: AppIntent {
+    static let title: LocalizedStringResource = "Lean Body Weight (Male)"
+    static let description = IntentDescription(
+        "Computes Lean Body Weight (Male) from your inputs and opens the result in Nurse Vault."
+    )
+    static let openAppWhenRun = true
+
+    // catalog-id: LeanBodyWgtM
+    @Parameter(title: "Height (cm)")
+    var height: Double
+
+    func perform() async throws -> some IntentResult {
+        let inputs: [String: String] = [
+            "height": String(height),
+        ]
+        let outcome = CalculatorIntentEngine.run(specID: "LeanBodyWgtM", inputs: inputs)
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
+            await AppRouter.shared.enqueue(.calculator(specID: "LeanBodyWgtM"))
+            await IntentDonations.donateCalculator(specID: "LeanBodyWgtM")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "LeanBodyWgtM"))
+        case .unknownSpec:
+            break
+        }
+        return .result(dialog: IntentDialog(
+            "\(CalculatorIntentEngine.dialogText(for: outcome))"
+        ))
+    }
+}
+
+
+
+/// Lean Body Weight (Female) — one of the bundled native calculators (Body Metrics).
+/// Generated from the catalog; edit the spec (and regenerate), not this file.
+struct CalcLeanBodyWgtFIntent: AppIntent {
+    static let title: LocalizedStringResource = "Lean Body Weight (Female)"
+    static let description = IntentDescription(
+        "Computes Lean Body Weight (Female) from your inputs and opens the result in Nurse Vault."
+    )
+    static let openAppWhenRun = true
+
+    // catalog-id: LeanBodyWgtF
+    @Parameter(title: "Height (cm)")
+    var height: Double
+
+    func perform() async throws -> some IntentResult {
+        let inputs: [String: String] = [
+            "height": String(height),
+        ]
+        let outcome = CalculatorIntentEngine.run(specID: "LeanBodyWgtF", inputs: inputs)
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
+            await AppRouter.shared.enqueue(.calculator(specID: "LeanBodyWgtF"))
+            await IntentDonations.donateCalculator(specID: "LeanBodyWgtF")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "LeanBodyWgtF"))
+        case .unknownSpec:
+            break
+        }
+        return .result(dialog: IntentDialog(
+            "\(CalculatorIntentEngine.dialogText(for: outcome))"
+        ))
+    }
+}
+
+
+
+/// Probability from Odds — one of the bundled native calculators (Statistics).
+/// Generated from the catalog; edit the spec (and regenerate), not this file.
+struct CalcProbOddsIntent: AppIntent {
+    static let title: LocalizedStringResource = "Probability from Odds"
+    static let description = IntentDescription(
+        "Computes Probability from Odds from your inputs and opens the result in Nurse Vault."
+    )
+    static let openAppWhenRun = true
+
+    // catalog-id: ProbOdds
+    @Parameter(title: "Odds (ratio)")
+    var odds: Double
+
+    func perform() async throws -> some IntentResult {
+        let inputs: [String: String] = [
+            "odds": String(odds),
+        ]
+        let outcome = CalculatorIntentEngine.run(specID: "ProbOdds", inputs: inputs)
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
+            await AppRouter.shared.enqueue(.calculator(specID: "ProbOdds"))
+            await IntentDonations.donateCalculator(specID: "ProbOdds")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "ProbOdds"))
+        case .unknownSpec:
+            break
+        }
+        return .result(dialog: IntentDialog(
+            "\(CalculatorIntentEngine.dialogText(for: outcome))"
+        ))
+    }
+}
+
+
+
+/// Positive Predictive Value from Raw Data — one of the bundled native calculators (Statistics).
+/// Generated from the catalog; edit the spec (and regenerate), not this file.
+struct CalcPosPredValueDataIntent: AppIntent {
+    static let title: LocalizedStringResource = "Positive Predictive Value from Raw Data"
+    static let description = IntentDescription(
+        "Computes Positive Predictive Value from Raw Data from your inputs and opens the result in Nurse Vault."
+    )
+    static let openAppWhenRun = true
+
+    // catalog-id: PosPredValueData
+    @Parameter(title: "True Pos (#)")
+    var tp: Double
+
+    @Parameter(title: "False Pos (#)")
+    var fp: Double
+
+    func perform() async throws -> some IntentResult {
+        let inputs: [String: String] = [
+            "tp": String(tp),
+            "fp": String(fp),
+        ]
+        let outcome = CalculatorIntentEngine.run(specID: "PosPredValueData", inputs: inputs)
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
+            await AppRouter.shared.enqueue(.calculator(specID: "PosPredValueData"))
+            await IntentDonations.donateCalculator(specID: "PosPredValueData")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "PosPredValueData"))
+        case .unknownSpec:
+            break
+        }
+        return .result(dialog: IntentDialog(
+            "\(CalculatorIntentEngine.dialogText(for: outcome))"
+        ))
+    }
+}
+
+
+
+/// Negative Predictive Value from Raw Data — one of the bundled native calculators (Statistics).
+/// Generated from the catalog; edit the spec (and regenerate), not this file.
+struct CalcNegPredValueDataIntent: AppIntent {
+    static let title: LocalizedStringResource = "Negative Predictive Value from Raw Data"
+    static let description = IntentDescription(
+        "Computes Negative Predictive Value from Raw Data from your inputs and opens the result in Nurse Vault."
+    )
+    static let openAppWhenRun = true
+
+    // catalog-id: NegPredValueData
+    @Parameter(title: "True Neg (#)")
+    var tn: Double
+
+    @Parameter(title: "False Neg (#)")
+    var fn: Double
+
+    func perform() async throws -> some IntentResult {
+        let inputs: [String: String] = [
+            "tn": String(tn),
+            "fn": String(fn),
+        ]
+        let outcome = CalculatorIntentEngine.run(specID: "NegPredValueData", inputs: inputs)
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
+            await AppRouter.shared.enqueue(.calculator(specID: "NegPredValueData"))
+            await IntentDonations.donateCalculator(specID: "NegPredValueData")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "NegPredValueData"))
+        case .unknownSpec:
+            break
+        }
+        return .result(dialog: IntentDialog(
+            "\(CalculatorIntentEngine.dialogText(for: outcome))"
+        ))
+    }
+}
+
+
+enum CalcTemperatureFromOptions: String, AppEnum {
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "From"
+
+    case option0
+    case option1
+
+    static let caseDisplayRepresentations: [CalcTemperatureFromOptions: DisplayRepresentation] = [
+        .option0: DisplayRepresentation(title: "degC"),
+        .option1: DisplayRepresentation(title: "degF")
+    ]
+}
+
+enum CalcTemperatureToOptions: String, AppEnum {
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "To"
+
+    case option0
+    case option1
+
+    static let caseDisplayRepresentations: [CalcTemperatureToOptions: DisplayRepresentation] = [
+        .option0: DisplayRepresentation(title: "degC"),
+        .option1: DisplayRepresentation(title: "degF")
+    ]
+}
+
+/// Temperature Unit Conversions — one of the bundled native calculators (Conversions).
+/// Generated from the catalog; edit the spec (and regenerate), not this file.
+struct CalcTemperatureIntent: AppIntent {
+    static let title: LocalizedStringResource = "Temperature Unit Conversions"
+    static let description = IntentDescription(
+        "Computes Temperature Unit Conversions from your inputs and opens the result in Nurse Vault."
+    )
+    static let openAppWhenRun = true
+
+    // catalog-id: Temperature
+    @Parameter(title: "Value")
+    var value: Double
+
+    @Parameter(title: "From")
+    var from: CalcTemperatureFromOptions
+
+    @Parameter(title: "To")
+    var to: CalcTemperatureToOptions
+
+    func perform() async throws -> some IntentResult {
+        let inputs: [String: String] = [
+            "value": String(value),
+            "from": from.rawValue,
+            "to": to.rawValue,
+        ]
+        let outcome = CalculatorIntentEngine.run(specID: "Temperature", inputs: inputs)
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
+            await AppRouter.shared.enqueue(.calculator(specID: "Temperature"))
+            await IntentDonations.donateCalculator(specID: "Temperature")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "Temperature"))
+        case .unknownSpec:
+            break
+        }
+        return .result(dialog: IntentDialog(
+            "\(CalculatorIntentEngine.dialogText(for: outcome))"
+        ))
+    }
+}
+
+
+enum CalcWeightFromOptions: String, AppEnum {
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "From"
+
+    case option0
+    case option1
+    case option2
+    case option3
+    case option4
+
+    static let caseDisplayRepresentations: [CalcWeightFromOptions: DisplayRepresentation] = [
+        .option0: DisplayRepresentation(title: "kilogram"),
+        .option1: DisplayRepresentation(title: "gram"),
+        .option2: DisplayRepresentation(title: "milligram"),
+        .option3: DisplayRepresentation(title: "microgram"),
+        .option4: DisplayRepresentation(title: "nanogram")
+    ]
+}
+
+enum CalcWeightToOptions: String, AppEnum {
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "To"
+
+    case option0
+    case option1
+    case option2
+    case option3
+    case option4
+
+    static let caseDisplayRepresentations: [CalcWeightToOptions: DisplayRepresentation] = [
+        .option0: DisplayRepresentation(title: "kilogram"),
+        .option1: DisplayRepresentation(title: "gram"),
+        .option2: DisplayRepresentation(title: "milligram"),
+        .option3: DisplayRepresentation(title: "microgram"),
+        .option4: DisplayRepresentation(title: "nanogram")
+    ]
+}
+
+/// Weight Unit Conversions — one of the bundled native calculators (Conversions).
+/// Generated from the catalog; edit the spec (and regenerate), not this file.
+struct CalcWeightIntent: AppIntent {
+    static let title: LocalizedStringResource = "Weight Unit Conversions"
+    static let description = IntentDescription(
+        "Computes Weight Unit Conversions from your inputs and opens the result in Nurse Vault."
+    )
+    static let openAppWhenRun = true
+
+    // catalog-id: Weight
+    @Parameter(title: "Value")
+    var value: Double
+
+    @Parameter(title: "From")
+    var from: CalcWeightFromOptions
+
+    @Parameter(title: "To")
+    var to: CalcWeightToOptions
+
+    func perform() async throws -> some IntentResult {
+        let inputs: [String: String] = [
+            "value": String(value),
+            "from": from.rawValue,
+            "to": to.rawValue,
+        ]
+        let outcome = CalculatorIntentEngine.run(specID: "Weight", inputs: inputs)
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
+            await AppRouter.shared.enqueue(.calculator(specID: "Weight"))
+            await IntentDonations.donateCalculator(specID: "Weight")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "Weight"))
+        case .unknownSpec:
+            break
+        }
+        return .result(dialog: IntentDialog(
+            "\(CalculatorIntentEngine.dialogText(for: outcome))"
+        ))
+    }
+}
+
+
+enum CalcVolumeFromOptions: String, AppEnum {
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "From"
+
+    case option0
+    case option1
+    case option2
+    case option3
+    case option4
+
+    static let caseDisplayRepresentations: [CalcVolumeFromOptions: DisplayRepresentation] = [
+        .option0: DisplayRepresentation(title: "litre"),
+        .option1: DisplayRepresentation(title: "millilitre"),
+        .option2: DisplayRepresentation(title: "microlitre"),
+        .option3: DisplayRepresentation(title: "fluid ounce (US)"),
+        .option4: DisplayRepresentation(title: "gallon (US, liquid)")
+    ]
+}
+
+enum CalcVolumeToOptions: String, AppEnum {
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "To"
+
+    case option0
+    case option1
+    case option2
+    case option3
+    case option4
+
+    static let caseDisplayRepresentations: [CalcVolumeToOptions: DisplayRepresentation] = [
+        .option0: DisplayRepresentation(title: "litre"),
+        .option1: DisplayRepresentation(title: "millilitre"),
+        .option2: DisplayRepresentation(title: "microlitre"),
+        .option3: DisplayRepresentation(title: "fluid ounce (US)"),
+        .option4: DisplayRepresentation(title: "gallon (US, liquid)")
+    ]
+}
+
+/// Volume Unit Conversions — one of the bundled native calculators (Conversions).
+/// Generated from the catalog; edit the spec (and regenerate), not this file.
+struct CalcVolumeIntent: AppIntent {
+    static let title: LocalizedStringResource = "Volume Unit Conversions"
+    static let description = IntentDescription(
+        "Computes Volume Unit Conversions from your inputs and opens the result in Nurse Vault."
+    )
+    static let openAppWhenRun = true
+
+    // catalog-id: Volume
+    @Parameter(title: "Value")
+    var value: Double
+
+    @Parameter(title: "From")
+    var from: CalcVolumeFromOptions
+
+    @Parameter(title: "To")
+    var to: CalcVolumeToOptions
+
+    func perform() async throws -> some IntentResult {
+        let inputs: [String: String] = [
+            "value": String(value),
+            "from": from.rawValue,
+            "to": to.rawValue,
+        ]
+        let outcome = CalculatorIntentEngine.run(specID: "Volume", inputs: inputs)
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
+            await AppRouter.shared.enqueue(.calculator(specID: "Volume"))
+            await IntentDonations.donateCalculator(specID: "Volume")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "Volume"))
+        case .unknownSpec:
+            break
+        }
+        return .result(dialog: IntentDialog(
+            "\(CalculatorIntentEngine.dialogText(for: outcome))"
+        ))
+    }
+}
