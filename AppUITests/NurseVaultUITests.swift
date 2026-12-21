@@ -536,4 +536,33 @@ import XCTest
                       || app.buttons["AI Assistant"].firstMatch.waitForExistence(timeout: 5),
                       "Sidebar did not reappear after tapping back")
     }
+
+    /// The Siri tour appears once on first launch past the agreement gate
+    /// (fresh clone ⇒ `siriTourSeen` unset), and stepping through it
+    /// marks it seen so it never auto-shows again.
+    func test06_siriTourAppearsOnFirstLaunch() throws {
+        attachApp()
+        app.terminate()
+        app.launch()
+        // Accept the first-run agreement gate (same flow as launchAndSettle).
+        let agree = app.buttons["I Agree"].firstMatch
+        if agree.waitForExistence(timeout: 5) {
+            for toggle in app.switches.allElementsBoundByIndex
+            where (toggle.value as? String) != "1" {
+                toggle.tap()
+                let deadline = Date().addingTimeInterval(5)
+                while (toggle.value as? String) != "1" && Date() < deadline { sleep(1) }
+            }
+            agree.tap()
+            _ = agree.waitForNonExistence(timeout: 10)
+        }
+        XCTAssertTrue(app.navigationBars["Siri & Shortcuts"].waitForExistence(timeout: 15),
+                      "Siri tour did not auto-appear on first launch")
+        XCTAssertTrue(app.staticTexts["Step 1 of 10"].waitForExistence(timeout: 5),
+                      "Tour progress indicator missing")
+        XCTAssertTrue(app.buttons["Skip"].waitForExistence(timeout: 5), "Tour Skip button missing")
+        app.buttons["Skip"].tap()
+        XCTAssertTrue(app.navigationBars["Siri & Shortcuts"].waitForNonExistence(timeout: 10),
+                      "Tour did not dismiss on Skip")
+    }
 }

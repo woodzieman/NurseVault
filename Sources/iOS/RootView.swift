@@ -25,6 +25,10 @@ struct RootView: View {
     @State private var showingDeleteDialog = false
     @State private var showingResetAlert = false
     @State private var showingSettings = false
+    /// One-time Siri tour after the first-run agreement gate; re-openable
+    /// from Settings ("Siri & Shortcuts").
+    @State private var showingSiriTour = false
+    @AppStorage("siriTourSeen") private var siriTourSeen = false
     /// Safari-style sidebar toggle: `.all` shows the menu column, `.detailOnly`
     /// hides it so the reference/documents get the full width (landscape
     /// iPhone and iPad).
@@ -321,6 +325,14 @@ struct RootView: View {
         }
         .sheet(isPresented: $showingSettings) {
             VaultSettingsView()
+        }
+        .sheet(isPresented: $showingSiriTour) {
+            SiriTourView(onFinish: { siriTourSeen = true })
+        }
+        .onAppear {
+            // First launch past the agreement gate: one guided tour
+            // through the Siri surface, then never again automatically.
+            if !siriTourSeen { showingSiriTour = true }
         }
         .sheet(isPresented: $showingNewSection) {
             NewSectionView()

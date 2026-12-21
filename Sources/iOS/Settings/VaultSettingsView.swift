@@ -12,6 +12,7 @@ struct VaultSettingsView: View {
     @State private var showDeleteModelConfirm = false
     @AppStorage("assistant.metrics.enabled") private var showPerformanceStats = false
     @State private var aiModelPresent = false
+    @State private var showingSiriTour = false
 
     private var appVersion: String {
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "—"
@@ -99,7 +100,7 @@ struct VaultSettingsView: View {
                     )) {
                         Label("Carry conversation context", systemImage: "bubble.left.and.bubble.right")
                     }
-                    Text("On by default: the assistant sees the 3 most recent messages of the conversation, so follow-ups like \"and its side effects?\" work. Each message is truncated to keep the prompt small on the on-device model.")
+                    Text("On by default: the assistant sees the last 3 turns (up to 6 messages) of the conversation, so follow-ups like \"and its side effects?\" work. Messages are truncated within a character budget to keep the prompt small on the on-device model.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
 
@@ -108,6 +109,17 @@ struct VaultSettingsView: View {
                     if aiModelPresent {
                         Button("Delete AI Model", role: .destructive) { showDeleteModelConfirm = true }
                     }
+                }
+
+                Section("Siri & Shortcuts") {
+                    Button {
+                        showingSiriTour = true
+                    } label: {
+                        Label("Take the Siri Tour", systemImage: "mic.fill")
+                    }
+                    Text("A guided walkthrough of everything Nurse Vault does by voice: opening drug cards, searching references, running calculators, and asking the AI Assistant — with live demos for each.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
 
                 Section("Agreement & Compliance") {
@@ -135,6 +147,9 @@ struct VaultSettingsView: View {
             .frame(minWidth: 420, minHeight: 380)
             #endif
             .onAppear { aiModelPresent = ModelDownloader.hasStoredModelFiles() }
+            .sheet(isPresented: $showingSiriTour) {
+                SiriTourView(onFinish: {})
+            }
             .confirmationDialog(
                 "Delete the downloaded AI model?",
                 isPresented: $showDeleteModelConfirm,
