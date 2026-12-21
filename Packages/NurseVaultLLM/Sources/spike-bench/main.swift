@@ -127,7 +127,6 @@ do {
 
         if CommandLine.arguments.contains("--dump-prompt") {
             let formatted = try await engine.formattedPrompt(messages: [
-                ChatMessage(role: "system", content: grounded.systemPrompt),
                 ChatMessage(role: "user", content: grounded.userPrompt)
             ])
             print("== formatted prompt (\(formatted.count) chars) ==")
@@ -142,7 +141,6 @@ do {
         var metrics: GenerationMetrics?
         for try await event in await engine.generate(
             messages: [
-                ChatMessage(role: "system", content: grounded.systemPrompt),
                 ChatMessage(role: "user", content: grounded.userPrompt)
             ],
             maxTokens: GroundingSampling.maxTokens,

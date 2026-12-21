@@ -4,19 +4,21 @@ import Foundation
 
 /// A fully assembled, grounded prompt plus the excerpts it cites — the UI uses
 /// `excerpts` to render the collapsible "Sources" list next to the answer.
+///
+/// No system/default prompt is attached: the model is a tuned medical AI
+/// and the excerpt context alone is sent, so no prompt tokens are spent
+/// on instructions the model already has. `isUngrounded` (not prompt text)
+/// is how the UI badges answers that had no reference text to ground on.
 public struct GroundedPrompt: Sendable {
-    public let systemPrompt: String
     public let userPrompt: String
     /// Positionally labeled (S1…Sn), identical order to what appears in
     /// `userPrompt`. Empty for ungrounded prompts.
     public let excerpts: [RetrievedExcerpt]
     /// True when no reference text matched the question: the model answers
-    /// from general knowledge and is instructed to say so in its reply.
-    /// The UI renders a distinct badge from this flag.
+    /// from general knowledge. The UI renders a distinct badge from this flag.
     public let isUngrounded: Bool
 
-    public init(systemPrompt: String, userPrompt: String, excerpts: [RetrievedExcerpt], isUngrounded: Bool = false) {
-        self.systemPrompt = systemPrompt
+    public init(userPrompt: String, excerpts: [RetrievedExcerpt], isUngrounded: Bool = false) {
         self.userPrompt = userPrompt
         self.excerpts = excerpts
         self.isUngrounded = isUngrounded
@@ -32,80 +34,11 @@ public enum GroundingSampling {
 
 // MARK: - Builder
 
-/// Assembles the system + user prompts for a grounded question.
-///
-/// Safety contract (mirrored in the system prompt text):
-/// - The model may use ONLY the provided excerpts.
-/// - If the excerpts don't cover the question, it must say so instead of guessing.
-/// - Doses/rates/lab values must be quoted exactly — never rounded or converted.
-/// - Every statement sourced from an excerpt carries its [S#] label.
+/// Assembles the user prompt for a grounded question: the ranked
+/// reference excerpts plus the question. No system/default prompt is
+/// sent — the model is a tuned medical AI, so excerpt context alone
+/// is the prompt (see `GroundedPrompt`).
 public enum GroundingPromptBuilder {
-    public static let systemPrompt = """
-    You are a clinical reference assistant built into a nursing reference app. \
-    You answer strictly from the reference excerpts provided with each question.
-
-    Rules:
-    1. Prefer the information in the excerpt blocks. Answer from outside knowledge \
-    only for the parts the excerpts do not cover.
-    2. Cite the excerpt labels you used (for example [S1]) inline after each \
-    statement taken from them.
-    3. For any part of your answer NOT supported by the excerpts, begin that part \
-    with the exact phrase "(general knowledge — not in the bundled references)" \
-    and do not attach a citation to it.
-    4. Quote doses, rates, intervals, and lab values exactly as written in the \
-    excerpts; never round, convert units, or infer numbers. Numbers you give from \
-    general knowledge must be flagged as approximate and institution-dependent.
-    5. Be concise: short paragraphs or bullets, no preamble, no sign-off.
-
-    The reader is a nurse who will verify against the full monograph; your job is \
-    to surface the relevant reference text accurately, not to replace clinical judgment.
-    """
-
-    /// System prompt for questions with NO matching reference text. The model \
-    /// answers from general knowledge but must state that it did so — the app's \
-    /// grounding-first contract, with an explicit, labeled fallback.
-    public static let fallbackSystemPrompt = """
-    You are a clinical reference assistant built into a nursing reference app. \
-    The app's bundled references had nothing relevant for this question, so you \
-    are answering from your general medical knowledge.
-
-    Rules:
-    1. Begin your reply with exactly this sentence: \
-    "The bundled references don't cover this — answering from general knowledge."
-    2. After that sentence, answer the question helpfully and accurately from \
-    general knowledge.
-    3. Do not attach excerpt citations — there are no reference sources for \
-    this answer. Flag doses, rates, and values that vary by institution or \
-    protocol as approximate.
-    4. Be concise: short paragraphs or bullets, no sign-off.
-
-    The reader is a nurse who will verify independently; make clear that this \
-    answer is general knowledge rather than reference text.
-    """
-
-    /// System prompt for general-knowledge-only mode: the user has turned the
-    /// app's references off (chat header / Settings → AI Assistant), so no
-    /// retrieval ran and no excerpts exist. Unlike `fallbackSystemPrompt`
-    /// (retrieval found nothing), this mode must not claim the bundled
-    /// references were consulted or came up empty — they were never used.
-    public static let generalKnowledgeSystemPrompt = """
-    You are a clinical reference assistant built into a nursing reference app. \
-    The user has turned the app's bundled references off, so you are answering \
-    purely from your general medical knowledge.
-
-    Rules:
-    1. Answer the question helpfully and accurately from general knowledge.
-    2. Do not cite or claim to consult any reference sources — none were \
-    provided with this question.
-    3. Flag doses, rates, intervals, and lab values that vary by institution \
-    or protocol as approximate, and remind the reader to verify against the \
-    full reference and facility protocol.
-    4. Be concise: short paragraphs or bullets, no sign-off.
-
-    The reader is a nurse who will verify independently; make clear that this \
-    answer is general knowledge rather than reference text.
-    """
-
     /// Hybrid-reasoning models (Qwen3 family) otherwise leak chain-of-thought
     /// into the answer — "1. Analyze the Request…" can consume the entire token
     /// budget before any content is produced. Appending this suffix to a user
@@ -121,8 +54,8 @@ public enum GroundingPromptBuilder {
 
     /// Builds the prompt from ranked excerpts. When `excerpts` is empty (or all
     /// below the relevance threshold) the result is an **ungrounded** prompt:
-    /// the model answers from general knowledge and states that it did so
-    /// (`isUngrounded == true`), instead of refusing.
+    /// the model answers from general knowledge (`isUngrounded == true`,
+    /// badged by the UI), instead of refusing.
     ///
     /// - Parameter disableThinking: Appends the `/no_think` control suffix to the
     ///   question for models that leak reasoning otherwise (see
@@ -136,7 +69,6 @@ public enum GroundingPromptBuilder {
             var fallbackQuestion = question.trimmingCharacters(in: .whitespacesAndNewlines)
             if disableThinking { fallbackQuestion += " \(noThinkingSuffix)" }
             return GroundedPrompt(
-                systemPrompt: fallbackSystemPrompt,
                 userPrompt: "Question: \(fallbackQuestion)",
                 excerpts: [],
                 isUngrounded: true
@@ -157,17 +89,17 @@ public enum GroundingPromptBuilder {
         if disableThinking {
             effectiveQuestion += " \(noThinkingSuffix)"
         }
+        // Excerpts + question only: no instruction boilerplate — the
+        // tuned model is expected to answer from the supplied context.
         let userPrompt = """
         Reference excerpts:
 
         \(blocks.joined(separator: "\n"))
 
         Question: \(effectiveQuestion)
-
-        Answer using only the excerpts above, citing [S#] labels as instructed.
         """
 
-        return GroundedPrompt(systemPrompt: systemPrompt, userPrompt: userPrompt, excerpts: excerpts)
+        return GroundedPrompt(userPrompt: userPrompt, excerpts: excerpts)
     }
 
     /// Builds a prompt for general-knowledge-only mode (the "use app data"
@@ -185,7 +117,6 @@ public enum GroundingPromptBuilder {
         var effectiveQuestion = question.trimmingCharacters(in: .whitespacesAndNewlines)
         if disableThinking { effectiveQuestion += " \(noThinkingSuffix)" }
         return GroundedPrompt(
-            systemPrompt: generalKnowledgeSystemPrompt,
             userPrompt: "Question: \(effectiveQuestion)",
             excerpts: [],
             isUngrounded: true

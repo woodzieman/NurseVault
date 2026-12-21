@@ -687,10 +687,10 @@ struct AssistantChatView: View {
                 let assistantIndex = items.count - 1
                 lastPrompt = prompt
 
-                // 3. Stream the answer.
-                var messages: [ChatMessage] = [
-                    ChatMessage(role: "system", content: prompt.systemPrompt)
-                ]
+                // 3. Stream the answer. No system/default prompt: the
+                // tuned model answers from conversation history + the
+                // grounded user prompt (excerpts + question) alone.
+                var messages: [ChatMessage] = []
                 if carryContext {
                     // C-13: multi-turn context (on by default) — the turns
                     // before the question being asked, each side truncated and
@@ -792,7 +792,6 @@ struct AssistantChatView: View {
                 var sincePersist = 0
                 for try await event in await controller.engine.generate(
                     messages: [
-                        ChatMessage(role: "system", content: prompt.systemPrompt),
                         ChatMessage(role: "user", content: lastQuestion),
                         ChatMessage(role: "assistant", content: partial),
                         ChatMessage(role: "user", content: "Continue the answer above exactly from where it stopped. Do not repeat or restate anything already written — resume mid-sentence and finish the answer.")

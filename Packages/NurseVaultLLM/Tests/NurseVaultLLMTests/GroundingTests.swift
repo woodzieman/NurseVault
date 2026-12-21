@@ -211,9 +211,10 @@ struct PromptTests {
         #expect(prompt.userPrompt.contains("[S1]"))
         #expect(prompt.userPrompt.contains("Source: Digoxin and Digitek — Dosage and Administration"))
         #expect(prompt.userPrompt.contains("Question: digoxin dosage"))
-        // Safety rules are present in the system prompt.
-        #expect(prompt.systemPrompt.contains("general knowledge"))
-        #expect(prompt.systemPrompt.contains("[S1]"))
+        // No default/system prompt: the user prompt is excerpts + question
+        // only — no instruction boilerplate to spend context on.
+        #expect(!prompt.userPrompt.contains("Answer using only"))
+        #expect(!prompt.userPrompt.contains("You are a clinical reference assistant"))
         #expect(prompt.excerpts.count == excerpts.count)
     }
 
@@ -222,7 +223,7 @@ struct PromptTests {
         let ungrounded = GroundingPromptBuilder.build(question: "anything", excerpts: [])
         #expect(ungrounded.isUngrounded)
         #expect(ungrounded.excerpts.isEmpty)
-        #expect(ungrounded.systemPrompt == GroundingPromptBuilder.fallbackSystemPrompt)
+        #expect(ungrounded.userPrompt == "Question: anything")
     }
 
     @Test("disableThinking appends /no_think to the question; default does not")
