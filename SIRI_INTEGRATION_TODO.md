@@ -27,9 +27,12 @@ tracked there + in `calculator_triage.csv`.
       the integrity test enforces it. When the catalog is complete, Part B Phase 3 cutover
       applies (plan). This is the only remaining path to "Siri can calculate every Merck
       calculator" — it is calculator work, not Siri work.
-- [ ] **Interactive/configurable widgets** via App Intents (plan §A-R4 "future"): natural
-      follow-on now that typed calculation intents exist; Widget target currently ships only
-      the watch complication.
+- [~] **Interactive/configurable widgets** via App Intents (plan §A-R4 "future"): the
+      section intent shipped (`WatchOpenReferenceSectionIntent` + `WatchRouter` section
+      channel, watch app pushes the destination). Per-button complication actions are
+      blocked on the deployment target: `WidgetButton` is iOS-only and `ControlWidget`
+      needs watchOS 26 (current target: watchOS 10). Revisit only if the watchOS floor
+      is raised to 26.
 - [x] **Spoken-result policy** (decided 2026-12-20, v5.14.0): calc-intent dialogs are
       navigational only — `CalculatorIntentEngine.dialogText` never contains a computed
       value; results render solely in the in-app detail view under the verify-per-protocol

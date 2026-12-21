@@ -109,6 +109,10 @@ struct ComplicationEntryView: View {
         return "Open the app"
     }
 
+    /// Builds a section intent the way `IntentDonations` builds its
+    /// donated intents: no-arg `init()`, then assign the `@Parameter`
+    /// through its wrapper setter.
+
     var body: some View {
         Group {
             switch family {
@@ -133,6 +137,11 @@ struct ComplicationEntryView: View {
             case .accessoryInline:
                 Text(entry.documentCount == nil ? "Nurse Vault" : subtitle)
             case .accessoryRectangular:
+                // Timeline complications on watchOS 10–25 cannot host
+                // per-button AppIntents (WidgetButton is iOS-only;
+                // ControlWidget needs watchOS 26). Tapping the
+                // complication opens the app; the section intent below
+                // (WatchIntents) covers voice/Shortcuts jumps.
                 HStack(spacing: 6) {
                     icon
                     VStack(alignment: .leading, spacing: 1) {

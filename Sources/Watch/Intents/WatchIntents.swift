@@ -83,6 +83,39 @@ struct WatchOpenCalculatorIntent: AppIntent {
     }
 }
 
+// MARK: - Section entity + intent
+
+/// Home destinations addressable by voice/Shortcuts (the two the
+/// complication's future ControlWidget would also target; see the
+/// watchOS-26 note in NurseVaultComplication.swift).
+enum WatchReferenceSectionEntity: String, AppEnum {
+    case drugReference
+    case calculators
+
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Reference Section"
+    static let caseDisplayRepresentations: [WatchReferenceSectionEntity: DisplayRepresentation] = [
+        .drugReference: DisplayRepresentation(title: "Drug Reference", image: .init(systemName: "pills")),
+        .calculators: DisplayRepresentation(title: "Calculators", image: .init(systemName: "calculator")),
+    ]
+}
+
+/// "Open the drug reference in Nurse Vault" (on Watch) → the section.
+struct WatchOpenReferenceSectionIntent: AppIntent {
+    static let title: LocalizedStringResource = "Open a Reference"
+    static let description = IntentDescription(
+        "Opens the drug reference or the clinical calculators in Nurse Vault on your Watch."
+    )
+    static let openAppWhenRun = true
+
+    @Parameter(title: "Section")
+    var section: WatchReferenceSectionEntity
+
+    func perform() async throws -> some IntentResult {
+        await WatchRouter.shared.enqueueSection(id: section.rawValue)
+        return .result()
+    }
+}
+
 // MARK: - Voice gallery (watch)
 
 /// One or two phrases each (curated beats exhaustive); the app name is in
@@ -105,6 +138,14 @@ struct WatchShortcuts: AppShortcutsProvider {
             ],
             shortTitle: "Open Calculator",
             systemImageName: "calculator"
+        )
+        AppShortcut(
+            intent: WatchOpenReferenceSectionIntent(),
+            phrases: [
+                "Open \(\.$section) in \(.applicationName)",
+            ],
+            shortTitle: "Open a Reference",
+            systemImageName: "books.vertical"
         )
     }
 }

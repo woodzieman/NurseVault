@@ -47,6 +47,30 @@ final class WatchRouterTests: XCTestCase {
     }
 
     @MainActor
+    func testEnqueueSectionSetsChannelAndIncrementsID() {
+        let router = WatchRouter()
+        router.enqueueSection(id: "calculators")
+        XCTAssertEqual(router.routeID, 1)
+        XCTAssertEqual(router.pendingSectionID, "calculators")
+        XCTAssertNil(router.pendingDrugEntryID)
+        XCTAssertNil(router.pendingCalculatorSpecID)
+    }
+
+    @MainActor
+    func testSectionSupersedesAndIsSuperseded() {
+        let router = WatchRouter()
+        router.enqueueDrug(entryID: 3)
+        router.enqueueSection(id: "drugReference")
+        XCTAssertNil(router.pendingDrugEntryID)
+        XCTAssertEqual(router.consumeSectionID(), "drugReference")
+        XCTAssertNil(router.consumeSectionID())
+        router.enqueueSection(id: "calculators")
+        router.enqueueCalculator(specID: "MELD")
+        XCTAssertNil(router.pendingSectionID)
+        XCTAssertEqual(router.pendingCalculatorSpecID, "MELD")
+    }
+
+    @MainActor
     func testSharedInstanceExists() {
         XCTAssertNotNil(WatchRouter.shared)
     }

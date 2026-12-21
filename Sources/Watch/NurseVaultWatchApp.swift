@@ -67,6 +67,9 @@ struct WatchHomeView: View {
 
     /// The pending Siri/Shortcuts route, if one arrived (nil = show home).
     @State private var intentRoute: IntentRoute?
+    /// Navigation path for the home list; widget buttons push onto it
+    /// via `consumeRouteIfNeeded` (App Group marker → router → path).
+    @State private var path: [WatchHomeDestination] = []
 
     var body: some View {
         homeContent
@@ -143,11 +146,20 @@ struct WatchHomeView: View {
             }
             intentRoute = .calculator(spec)
         }
+        // Section intent (voice/Shortcuts): push the matching home
+        // destination onto the navigation path.
+        if let sectionID = router.consumeSectionID() {
+            switch sectionID {
+            case "drugReference": path.append(.drugReference)
+            case "calculators": path.append(.calculators)
+            default: NSLog("NurseVault (watch): unknown widget section '\(sectionID)'")
+            }
+        }
     }
 
     /// The normal watch home: sync status + reference destinations.
     private var normalHome: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             List {
                 // Sync status indicator
                 Section {

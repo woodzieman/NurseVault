@@ -23,6 +23,12 @@ public final class WatchRouter {
     public private(set) var routeID = 0
     public private(set) var pendingDrugEntryID: Int?
     public private(set) var pendingCalculatorSpecID: String?
+    /// Raw destination id from an interactive-widget button ("drugReference"
+    /// or "calculators"); the watch app maps it onto its navigation
+    /// destination type. Widget buttons run in the extension process, so
+    /// the handoff is via the App Group (see WatchWidgetIntents) and this
+    /// channel is set when the app consumes that marker on appear.
+    public private(set) var pendingSectionID: String?
 
     public init() {}
 
@@ -32,12 +38,21 @@ public final class WatchRouter {
         routeID += 1
         pendingDrugEntryID = entryID
         pendingCalculatorSpecID = nil
+        pendingSectionID = nil
     }
 
     public func enqueueCalculator(specID: String) {
         routeID += 1
         pendingCalculatorSpecID = specID
         pendingDrugEntryID = nil
+        pendingSectionID = nil
+    }
+
+    public func enqueueSection(id: String) {
+        routeID += 1
+        pendingSectionID = id
+        pendingDrugEntryID = nil
+        pendingCalculatorSpecID = nil
     }
 
     /// Clears and returns the pending drug entry, if any (single-consumer).
@@ -49,5 +64,10 @@ public final class WatchRouter {
     public func consumeCalculatorSpecID() -> String? {
         defer { pendingCalculatorSpecID = nil }
         return pendingCalculatorSpecID
+    }
+
+    public func consumeSectionID() -> String? {
+        defer { pendingSectionID = nil }
+        return pendingSectionID
     }
 }
