@@ -765,7 +765,7 @@ struct AssistantChatView: View {
     /// prompt with the partial answer as an assistant turn plus an explicit
     /// resume instruction. No KV history, no stale context.
     private func continueLastAnswer() {
-        guard let prompt = lastPrompt, !isBusy,
+        guard lastPrompt != nil, !isBusy,
               let index = items.lastIndex(where: { $0.role == .assistant }),
               items[index].hitTokenLimit, !items[index].text.isEmpty else { return }
         let partial = items[index].text

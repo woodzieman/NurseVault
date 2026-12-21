@@ -1,5 +1,27 @@
 # Changes Summary — Nurse Vault (Nov 3, 2026)
 
+## v5.15.0 (build 121): Siri tour, AI tab navigation, Code Blue seeding fix
+
+- **Siri tour:** a guided 10-step first-run walkthrough (Settings → Siri &
+  Shortcuts to replay) with live "Try it" demos wired to the same
+  `AppRouter` routes the intents use.
+- **AI Assistant:** the tab now owns a `NavigationStack` like every other
+  tab — navigation bar and back button in compact layout. Conversation
+  context widened to a budget-based window (last 3 turns, up to 6
+  messages) and retrieval defaults to 6 excerpts. All default/system
+  prompts removed — the tuned medical model receives excerpts + question
+  only.
+- **Drug Reference index bar:** actually scrolls now (ScrollViewReader +
+  per-letter Buttons; the old `List` + `scrollPosition(id:)` never
+  resolved). Native scroll thumb hidden so only the alphabet bar shows.
+- **Code Blue seeding:** dedupes against the store (viewContext) instead
+  of the in-memory snapshot array, stopping the +14 duplicate docs per
+  launch. Watch: section intent (`WatchOpenReferenceSectionIntent`) for
+  voice/Shortcuts jumps. Smallpox watch-index titles disambiguated.
+
+Gates: Core 157/157, LLM 30/30, NurseVaultTests 27/27, device build
+clean.
+
 ## v5.14.0 (build 120): Siri deep integration + I Need Help tab
 
 Workstreams 1–3 of `SIRI_INTEGRATION_TODO.md`, plus the emergency-guidance surface:
