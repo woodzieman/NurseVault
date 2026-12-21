@@ -167,8 +167,8 @@ struct CalculatorEntityQuery: EntityQuery {
     }
 
     func entities(for identifiers: [String]) async throws -> [CalculatorEntity] {
-        let wanted = Set(identifiers)
-        return Self.specs.filter { wanted.contains($0.id) }.map(Self.entity)
+        // Order-preserving, deduping resolution lives in Core (tested).
+        WatchCalculatorCatalog.byIDs(identifiers).map(Self.entity)
     }
 
     func suggestedEntities() async throws -> [CalculatorEntity] {
@@ -255,7 +255,7 @@ struct OpenDrugCardIntent: AppIntent {
 struct SearchReferenceIntent: AppIntent {
     static let title: LocalizedStringResource = "Search Nurse Vault"
     static let description = IntentDescription(
-        "Runs a universal search across the bundled drug, Merck Manual, DSM-5-TR, lab, and book references."
+        "Runs a universal search across the bundled drug, Merck Manual, DSM-5-TR, and book references and your vault documents."
     )
     static let openAppWhenRun = true
 

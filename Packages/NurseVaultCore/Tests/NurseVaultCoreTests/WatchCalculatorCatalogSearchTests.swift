@@ -23,6 +23,27 @@ final class WatchCalculatorCatalogSearchTests: XCTestCase {
         XCTAssertTrue(results.contains { $0.id == "AnionGap" })
     }
 
+    func testByIDsPreservesRequestedOrder() {
+        // Siri resolves saved selections in the order given, not catalog
+        // order (catalog order has MELD before AnionGap in `all`).
+        XCTAssertEqual(
+            WatchCalculatorCatalog.byIDs(["AnionGap", "MELD"]).map(\.id),
+            ["AnionGap", "MELD"]
+        )
+        XCTAssertEqual(
+            WatchCalculatorCatalog.byIDs(["MELD", "AnionGap"]).map(\.id),
+            ["MELD", "AnionGap"]
+        )
+    }
+
+    func testByIDsSkipsUnknownAndDedupes() {
+        XCTAssertEqual(
+            WatchCalculatorCatalog.byIDs(["MELD", "NotACalculator", "MELD", ""]).map(\.id),
+            ["MELD"]
+        )
+        XCTAssertTrue(WatchCalculatorCatalog.byIDs([]).isEmpty)
+    }
+
     func testNoMatch() {
         XCTAssertTrue(WatchCalculatorCatalog.search(matching: "zzznope").isEmpty)
     }

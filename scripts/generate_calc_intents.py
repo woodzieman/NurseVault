@@ -32,8 +32,13 @@ Design (plan §A-R2, SIRI_INTEGRATION_TODO.md):
   * perform() maps parameters to the [String: String] input dictionary
     the calculator UI uses and delegates every decision to Core's
     CalculatorIntentEngine — generated code is a thin, tested shell.
-  * Safety: results render in an IntentDialog + the calculator's detail
-    view under the verify-per-protocol line; Siri never speaks values.
+    On success it enqueues the calculator route (detail view behind the
+    dialog) and donates the OpenCalculator shortcut; on invalid inputs
+    it still enqueues the route so the user lands on the form to fix
+    the values the dialog named.
+  * Safety: computed values render only in the in-app detail view under
+    the verify-per-protocol line; the IntentDialog is navigational
+    ("Opening X in Nurse Vault") and never speaks a value.
 """
 from __future__ import annotations
 
@@ -215,10 +220,19 @@ struct {struct}: AppIntent {{
 {input_block}
         ]
         let outcome = CalculatorIntentEngine.run(specID: "{sid}", inputs: inputs)
-        if case .success = outcome {{
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {{
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "{sid}"))
+            await IntentDonations.donateCalculator(specID: "{sid}")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "{sid}"))
+        case .unknownSpec:
+            break
         }}
         return .result(dialog: IntentDialog(
             "\\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -240,8 +254,9 @@ INTENTS_HEADER = """import AppIntents\nimport NurseVaultCore\n\n//  CalculatorIn
 //  Every intent is a thin shell: @Parameters map to the [String: String]
 //  input dictionary the calculator UI uses, and all decision logic lives in
 //  Core's CalculatorIntentEngine (unit-tested without App Intents/device).
-//  Safety: results render in a dialog + the calculator's detail view under
-//  the verify-per-protocol line; nothing here is optimized for speech.
+//  Safety: computed values render only in the calculator's detail view
+//  under the verify-per-protocol line; the dialog is navigational
+//  ("Opening X in Nurse Vault") and never speaks a value.
 """
 
 def main() -> None:

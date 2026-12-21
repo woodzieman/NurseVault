@@ -184,6 +184,21 @@ public enum WatchCalculatorCatalog {
         return all.filter { VaultSearch.normalize($0.title).contains(folded) }
     }
 
+    /// Resolves spec ids in the order the caller requested (Siri resolves
+    /// saved selections in the order given, not catalog order), skipping
+    /// unknown ids and dropping duplicates after their first occurrence.
+    /// The iOS and watch `CalculatorEntityQuery`s both delegate here so
+    /// the ordering contract lives in tested Core code, not two shells.
+    public static func byIDs(_ identifiers: [String]) -> [WatchCalculatorSpec] {
+        var byID: [String: WatchCalculatorSpec] = [:]
+        for spec in all where byID[spec.id] == nil { byID[spec.id] = spec }
+        var seen = Set<String>()
+        return identifiers.compactMap { id in
+            guard seen.insert(id).inserted else { return nil }
+            return byID[id]
+        }
+    }
+
     // MARK: Electrolytes & acid-base
 
     public static let anionGap = WatchCalculatorSpec(

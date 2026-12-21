@@ -1,6 +1,6 @@
 # Changes Summary — Nurse Vault (Nov 3, 2026)
 
-## Unreleased (v5.14.0 planned): Siri deep integration + I Need Help tab
+## v5.14.0 (build 120): Siri deep integration + I Need Help tab
 
 Workstreams 1–3 of `SIRI_INTEGRATION_TODO.md`, plus the emergency-guidance surface:
 
@@ -55,7 +55,27 @@ Workstreams 1–3 of `SIRI_INTEGRATION_TODO.md`, plus the emergency-guidance sur
    finding 6 — replacing its tracked skip (23). Docs: this entry (25), audit
    finding 6 (26), TODO session log (27).
 
-Gates: Core 141/141, Release device + watch builds 0 warnings, Siri integrity test green.
+8. **Siri hardening pass (2026-12-20).** `AppRouter` side channels now clear
+   symmetrically (a calculator route no longer leaves a stale assistant
+   question pending to auto-send, and vice versa). `WatchRouter` moved into
+   `NurseVaultCore` so watch intent routing is unit-tested like `AppRouter`'s.
+   Calculator donations are keyed by spec id (manifest titles differ from
+   spec titles for remapped specs, so title-keyed donations silently never
+   fired); generated calc intents donate on success and open the calculator
+   form on invalid input. Native-only ShockIndex now opens its detail view
+   from Siri instead of dead-ending at the list root. **Spoken-result
+   policy decided:** calc-intent dialogs are navigational only — computed
+   values render solely in the in-app detail view, never spoken.
+   Calculator entity queries resolve in requested order via Core's new
+   `WatchCalculatorCatalog.byIDs`. **New `NurseVaultTests` unit-test target**
+   (hosted by the app) asserts the intent shells directly — 16 tests:
+   perform→router state, empty-query guards, scope defaults, entity
+   round-trips, query ordering, generated-intent routing.
+
+Gates: Core 150/150, `generate_calc_intents.py --check` green, full scheme
+`xcodebuild test` on iPhone 18 Pro simulator — NurseVaultTests 16/16,
+NurseVaultUITests test03 passed (test01/test02 skip-on-failure per the
+documented multi-test XCUI limitation), TEST SUCCEEDED.
 
 
 ## v5.13.1: fix Merck Manual / DSM-5-TR article viewing (hang/blank on large topics)

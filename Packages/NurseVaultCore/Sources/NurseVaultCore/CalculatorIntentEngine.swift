@@ -9,9 +9,13 @@ import Foundation
 // it is unit-tested without App Intents or a device (workstream invariant 1
 // in SIRI_INTEGRATION_TODO.md).
 //
-// SAFETY: outcomes only produce text for on-screen dialogs and the detail
-// view. Every successful result ends with the verify-per-protocol line; the
-// engine never optimizes for spoken output.
+// SAFETY: result values (the `rows` in `.success`) are for the in-app
+// detail view ONLY. `dialogText` — the text Siri may speak aloud — is
+// navigational: it names the calculator and says the results are shown in
+// the app, and never contains a computed value. Every successful dialog
+// ends with the verify-per-protocol line. (Spoken-result policy, decided
+// 2026-12-20: values in dialogs were plan-accepted for on-screen rendering,
+// but an IntentDialog can be spoken, so the safer posture wins.)
 
 /// One rendered result line (label + pre-formatted value).
 public struct CalculationOutputRow: Hashable, Sendable {
@@ -62,22 +66,18 @@ public enum CalculatorIntentEngine {
                         rows: rows.map { CalculationOutputRow(label: $0.label, value: $0.value) })
     }
 
-    /// Dialog text for an outcome. Success lists result rows then the
-    /// verify line; failure names what is missing/invalid (Siri re-prompts)
-    /// or explains the unknown calculator.
+    /// Dialog text for an outcome — the only text Siri may speak, so it is
+    /// navigational and value-free. Success says the calculator is opening
+    /// and the results render in-app under the verify line; failure names
+    /// what is missing/invalid or explains the unknown calculator.
     public static func dialogText(for outcome: CalculatorIntentOutcome) -> String {
         switch outcome {
-        case .success(_, let title, let rows):
-            var text = "\(title)\n"
-            for row in rows {
-                text += "\n\(row.label): \(row.value)"
-            }
-            text += "\n\n\(verifyLine)"
-            return text
+        case .success(_, let title, _):
+            return "Opening \(title) in Nurse Vault — the results are shown in the app.\n\n\(verifyLine)"
         case .invalidInputs(_, let title, let missingFields):
             let list = missingFields.joined(separator: ", ")
             return "I couldn't calculate \(title) — missing or invalid: \(list). "
-                + "Open the calculator in Nurse Vault to enter the values."
+                + "Opening \(title) in Nurse Vault to enter the values."
         case .unknownSpec(let specID):
             return "I don't know the calculator '\(specID)' — it may have been renamed. "
                 + "Open the calculator list in Nurse Vault."

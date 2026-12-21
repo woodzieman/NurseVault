@@ -76,6 +76,28 @@ final class AppRouterTests: XCTestCase {
     }
 
     @MainActor
+    func testCalculatorRouteClearsStaleAssistantQuestion() {
+        // Symmetric last-one-wins: a calculator route must not leave an
+        // earlier assistant question pending to auto-send later.
+        let router = AppRouter()
+        router.enqueue(.assistant(question: "warfarin reversal?"))
+        router.enqueue(.calculator(specID: "MELD"))
+        XCTAssertNil(router.pendingAssistantQuestion)
+        XCTAssertEqual(router.pendingCalculatorSpecID, "MELD")
+        XCTAssertEqual(router.consumeRoute(), .calculator(specID: "MELD"))
+    }
+
+    @MainActor
+    func testAssistantRouteClearsStaleCalculator() {
+        let router = AppRouter()
+        router.enqueue(.calculator(specID: "MELD"))
+        router.enqueue(.assistant(question: "warfarin reversal?"))
+        XCTAssertNil(router.pendingCalculatorSpecID)
+        XCTAssertEqual(router.pendingAssistantQuestion, "warfarin reversal?")
+        XCTAssertEqual(router.consumeRoute(), .assistant(question: "warfarin reversal?"))
+    }
+
+    @MainActor
     func testSharedInstanceExists() {
         // Intents and the view environment must resolve to one bus; the
         // instance itself is trivially constructible for tests.

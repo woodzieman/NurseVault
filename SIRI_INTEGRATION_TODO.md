@@ -8,21 +8,20 @@ tracked there + in `calculator_triage.csv`.
 
 ## Open items
 
-- [ ] **iOS unit-test target**: intent *structs* still can't be instantiated in tests (no unit
-      test target for the app; `NurseVaultUITests` is UI-only). Mitigated by invariant 1
-      (all logic in Core, tested) + generated shells being ~15 mechanical lines each. Adding a
-      unit-test target = pbxproj target surgery; do it only if shell-level testing becomes
-      necessary.
-      *Re-evaluated 2026-12-20 after the workstream landed: still NOT necessary — invariant 1
-      holds (all intent logic lives in Core and is unit-tested; the generated app-side shells
-      are ~15 mechanical lines each), and the iOS UI suite now runs end-to-end on simulator.
-      Revisit only if shell-level behavior ever needs asserting.*
-- [ ] **WatchUITests for intent routing**: watch intent consumption (jump host, dismiss)
-      deserves a UI test once the watch scheme's test runner is exercised; the watch target
-      has no unit-test bundle (plan §A-R3 accepted Core-side testing instead).
-      *Status 2026-12-20: the iOS UI-test runner now works on simulator (CHANGES item 6);
-      the watch runner still has no test target at all — creating one is pbxproj target
-      surgery. The watch app does not link the LLM package, so it needs no xcframework
+- [x] **iOS unit-test target** (done 2026-12-20, v5.14.0): `NurseVaultTests`
+      (hosted by the app, synchronized `NurseVaultTests/` folder, in the
+      `NurseVault` scheme) runs 16 `IntentTests` asserting intent shells
+      directly — perform→router state, empty-query guards, scope defaults,
+      entity round-trips, query ordering, generated-intent routing. The
+      pbxproj addition is scripted in `scripts/patch_add_unit_test_target.py`
+      (hand-edited configs initially nested inside the preceding
+      `XCBuildConfiguration` — the section marker shared a line with its
+      closing `};`; fixed by closing that config first).
+- [ ] **WatchUITests for intent routing**: the watch *routing logic* is now unit-tested
+      (`WatchRouter` moved into `NurseVaultCore` + `WatchRouterTests`, 5 tests, v5.14.0);
+      what still deserves a UI test is watch *consumption* (jump host, dismiss) once the
+      watch scheme's test runner is exercised; the watch target has no unit-test bundle.
+      *The watch app does not link the LLM package, so it needs no xcframework
       workaround; the simulator-slice infrastructure is iOS-only by design.*
 - [ ] **Part B porting batches (136 specs)**: after each batch, run the regenerate command;
       the integrity test enforces it. When the catalog is complete, Part B Phase 3 cutover
@@ -31,8 +30,10 @@ tracked there + in `calculator_triage.csv`.
 - [ ] **Interactive/configurable widgets** via App Intents (plan §A-R4 "future"): natural
       follow-on now that typed calculation intents exist; Widget target currently ships only
       the watch complication.
-- [ ] **Spoken-result policy revisit**: dialogs render values on-screen (plan-accepted); if a
-      HomePod/Speaker surface ever matters, re-audit what Siri speaks aloud.
+- [x] **Spoken-result policy** (decided 2026-12-20, v5.14.0): calc-intent dialogs are
+      navigational only — `CalculatorIntentEngine.dialogText` never contains a computed
+      value; results render solely in the in-app detail view under the verify-per-protocol
+      line. Revisit only if a HomePod/Speaker surface ever matters.
 
 ## Known app issues (2026-12-20, from UI-suite work)
 

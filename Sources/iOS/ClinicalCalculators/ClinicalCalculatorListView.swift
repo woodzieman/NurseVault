@@ -2,6 +2,16 @@ import SwiftUI
 import OSLog
 import NurseVaultCore
 
+/// One calculator-list destination. Manifest rows (the usual case) render
+/// through `ClinicalCalculatorDetailView` (native spec when ported, HTML
+/// fallback otherwise); native-only specs with no manifest row at all
+/// (e.g. ShockIndex) render their spec directly — Siri's "open
+/// ShockIndex" used to dead-end at the list root.
+enum CalcDestination: Hashable {
+    case manifest(ClinicalCalculator)
+    case nativeOnly(WatchCalculatorSpec)
+}
+
 public struct ClinicalCalculatorListView: View {
     @State private var catalog = ClinicalCalculatorCatalog.shared
     /// Siri/Shortcuts route bus (same instance App Intents enqueue onto).
@@ -9,7 +19,7 @@ public struct ClinicalCalculatorListView: View {
     /// Navigation path for the calculator list; also lets the DEBUG
     /// `-debugCalcOpen <name>` launch argument deep-open a specific
     /// calculator (see `applyDebugOpen`).
-    @State private var navPath: [ClinicalCalculator] = []
+    @State private var navPath: [CalcDestination] = []
 
     private static let log = Logger(subsystem: "com.josephwoods.nursevault", category: "ClinicalCalculators")
 
@@ -29,15 +39,22 @@ public struct ClinicalCalculatorListView: View {
                     }
                 } else {
                     List(catalog.calculators) { calculator in
-                        NavigationLink(value: calculator) {
+                        NavigationLink(value: CalcDestination.manifest(calculator)) {
                             Text(calculator.title)
                         }
                     }
                 }
             }
             .navigationTitle("Clinical Calculators")
-            .navigationDestination(for: ClinicalCalculator.self) { calculator in
-                ClinicalCalculatorDetailView(calculator: calculator)
+            .navigationDestination(for: CalcDestination.self) { destination in
+                switch destination {
+                case .manifest(let calculator):
+                    ClinicalCalculatorDetailView(calculator: calculator)
+                case .nativeOnly(let spec):
+                    // NativeCalculatorDetailView sets its own title.
+                    NativeCalculatorDetailView(spec: spec)
+                        .task { await IntentDonations.donateCalculator(specID: spec.id) }
+                }
             }
             .onAppear {
                 catalog.load()
@@ -73,15 +90,18 @@ public struct ClinicalCalculatorListView: View {
 
     private func openCalculator(specID: String) {
         let fileNames = catalog.calculators.map(\.fileName)
-        guard let fileName = CalculatorManifestMapping.matchingFileName(forSpecID: specID, fileNames: fileNames),
-              let calculator = catalog.calculators.first(where: { $0.fileName == fileName })
-        else {
-            // Native-only extras (e.g. ShockIndex) have no manifest row —
-            // stay at the list root rather than dead-end.
-            Self.log.debug("Siri calculator route: no manifest row for spec '\(specID)'")
+        if let fileName = CalculatorManifestMapping.matchingFileName(forSpecID: specID, fileNames: fileNames),
+           let calculator = catalog.calculators.first(where: { $0.fileName == fileName }) {
+            navPath.append(.manifest(calculator))
             return
         }
-        navPath.append(calculator)
+        // Native-only extras (e.g. ShockIndex) have no manifest row —
+        // open the spec directly instead of dead-ending at the list root.
+        if let spec = WatchCalculatorCatalog.all.first(where: { $0.id == specID }) {
+            navPath.append(.nativeOnly(spec))
+        } else {
+            Self.log.debug("Siri calculator route: unknown spec '\(specID)'")
+        }
     }
 
     #if DEBUG
@@ -95,17 +115,12 @@ public struct ClinicalCalculatorListView: View {
         // A native spec id opens that spec's manifest row (headless
         // verification of the native set — audit 4th-pass improvement 6);
         // otherwise fall back to a title-fragment match on any row.
-        if let spec = WatchCalculatorCatalog.all.first(where: { $0.id.caseInsensitiveCompare(needle) == .orderedSame }),
-           let fileName = CalculatorManifestMapping.matchingFileName(
-               forSpecID: spec.id,
-               fileNames: catalog.calculators.map(\.fileName)
-           ),
-           let row = catalog.calculators.first(where: { $0.fileName == fileName }) {
-            navPath.append(row)
+        if let spec = WatchCalculatorCatalog.all.first(where: { $0.id.caseInsensitiveCompare(needle) == .orderedSame }) {
+            openCalculator(specID: spec.id)
             return
         }
         if let match = catalog.calculators.first(where: { $0.title.localizedCaseInsensitiveContains(needle) }) {
-            navPath.append(match)
+            navPath.append(.manifest(match))
         } else {
             Self.log.debug("-debugCalcOpen: no calculator matching '\(needle)'")
         }
@@ -164,10 +179,14 @@ struct ClinicalCalculatorDetailView: View {
                 #endif
             }
         }
-        // Siri Suggestions: opened calculators become Siri Suggestions /
-        // Spotlight entries (donated once per launch, throttled inside).
+        // Siri Suggestions: opened native calculators become Siri
+        // Suggestions / Spotlight entries (donated once per launch,
+        // throttled inside, keyed by spec id). Unported HTML-only rows
+        // have no native intent to donate.
         .task {
-            await IntentDonations.donateCalculator(title: calculator.title)
+            if let spec = nativeSpec {
+                await IntentDonations.donateCalculator(specID: spec.id)
+            }
         }
     }
 }

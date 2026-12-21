@@ -12,8 +12,9 @@ import NurseVaultCore
 //  Every intent is a thin shell: @Parameters map to the [String: String]
 //  input dictionary the calculator UI uses, and all decision logic lives in
 //  Core's CalculatorIntentEngine (unit-tested without App Intents/device).
-//  Safety: results render in a dialog + the calculator's detail view under
-//  the verify-per-protocol line; nothing here is optimized for speech.
+//  Safety: computed values render only in the calculator's detail view
+//  under the verify-per-protocol line; the dialog is navigational
+//  ("Opening X in Nurse Vault") and never speaks a value.
 
 
 
@@ -43,10 +44,19 @@ struct CalcAnionGapIntent: AppIntent {
             "hco3": String(hco3),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "AnionGap", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "AnionGap"))
+            await IntentDonations.donateCalculator(specID: "AnionGap")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "AnionGap"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -90,10 +100,19 @@ struct CalcAnionGapHypoAlbIntent: AppIntent {
             "albNorm": String(albNorm),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "AnionGapHypoAlb", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "AnionGapHypoAlb"))
+            await IntentDonations.donateCalculator(specID: "AnionGapHypoAlb")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "AnionGapHypoAlb"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -129,10 +148,19 @@ struct CalcOsmolalityIntent: AppIntent {
             "bun": String(bun),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "Osmolality", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "Osmolality"))
+            await IntentDonations.donateCalculator(specID: "Osmolality")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "Osmolality"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -164,10 +192,19 @@ struct CalcSodiumHyperglycemiaKatzIntent: AppIntent {
             "glu": String(glu),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "SodiumHyperglycemiaKatz", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "SodiumHyperglycemiaKatz"))
+            await IntentDonations.donateCalculator(specID: "SodiumHyperglycemiaKatz")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "SodiumHyperglycemiaKatz"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -248,10 +285,19 @@ struct CalcHyponatremiaCorrectionIntent: AppIntent {
             "ivK": String(ivK),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "HyponatremiaCorrection", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "HyponatremiaCorrection"))
+            await IntentDonations.donateCalculator(specID: "HyponatremiaCorrection")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "HyponatremiaCorrection"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -302,10 +348,19 @@ struct CalcSodiumDeficitIntent: AppIntent {
             "naWant": String(naWant),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "SodiumDeficit", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "SodiumDeficit"))
+            await IntentDonations.donateCalculator(specID: "SodiumDeficit")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "SodiumDeficit"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -333,10 +388,19 @@ struct CalcTBW_58Intent: AppIntent {
             "weight": String(weight),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "TBW_58", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "TBW_58"))
+            await IntentDonations.donateCalculator(specID: "TBW_58")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "TBW_58"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -387,10 +451,19 @@ struct CalcTBW_WatsonIntent: AppIntent {
             "weight": String(weight),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "TBW_Watson", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "TBW_Watson"))
+            await IntentDonations.donateCalculator(specID: "TBW_Watson")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "TBW_Watson"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -422,10 +495,19 @@ struct CalcBurnInjuryFluidParklandIntent: AppIntent {
             "tbSA": String(tbSA),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "BurnInjuryFluidParkland", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "BurnInjuryFluidParkland"))
+            await IntentDonations.donateCalculator(specID: "BurnInjuryFluidParkland")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "BurnInjuryFluidParkland"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -476,10 +558,19 @@ struct CalcCreatinineCl_CG_SIIntent: AppIntent {
             "scr": String(scr),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "CreatinineCl_CG_SI", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "CreatinineCl_CG_SI"))
+            await IntentDonations.donateCalculator(specID: "CreatinineCl_CG_SI")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "CreatinineCl_CG_SI"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -515,10 +606,19 @@ struct CalcCreatinineClIntent: AppIntent {
             "volDay": String(volDay),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "CreatinineCl", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "CreatinineCl"))
+            await IntentDonations.donateCalculator(specID: "CreatinineCl")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "CreatinineCl"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -558,10 +658,19 @@ struct CalcFractExcSodiumIntent: AppIntent {
             "scr": String(scr),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "FractExcSodium", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "FractExcSodium"))
+            await IntentDonations.donateCalculator(specID: "FractExcSodium")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "FractExcSodium"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -612,10 +721,19 @@ struct CalcMELDIntent: AppIntent {
             "dialysis": dialysis.rawValue,
         ]
         let outcome = CalculatorIntentEngine.run(specID: "MELD", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "MELD"))
+            await IntentDonations.donateCalculator(specID: "MELD")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "MELD"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -651,10 +769,19 @@ struct CalcCalciumAlbuminIntent: AppIntent {
             "albNormal": String(albNormal),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "CalciumAlbumin", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "CalciumAlbumin"))
+            await IntentDonations.donateCalculator(specID: "CalciumAlbumin")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "CalciumAlbumin"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -686,10 +813,19 @@ struct CalcBodySurfaceAreaIntent: AppIntent {
             "weight": String(weight),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "BodySurfaceArea", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "BodySurfaceArea"))
+            await IntentDonations.donateCalculator(specID: "BodySurfaceArea")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "BodySurfaceArea"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -766,10 +902,19 @@ struct CalcAtrialFibCHADSVAScIntent: AppIntent {
             "sex": sex.rawValue,
         ]
         let outcome = CalculatorIntentEngine.run(specID: "AtrialFibCHADSVASc", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "AtrialFibCHADSVASc"))
+            await IntentDonations.donateCalculator(specID: "AtrialFibCHADSVASc")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "AtrialFibCHADSVASc"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -882,10 +1027,19 @@ struct CalcApgarScoreIntent: AppIntent {
             "color": color.rawValue,
         ]
         let outcome = CalculatorIntentEngine.run(specID: "ApgarScore", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "ApgarScore"))
+            await IntentDonations.donateCalculator(specID: "ApgarScore")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "ApgarScore"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -976,10 +1130,19 @@ struct CalcGlasgowComaScaleIntent: AppIntent {
             "verbal": verbal.rawValue,
         ]
         let outcome = CalculatorIntentEngine.run(specID: "GlasgowComaScale", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "GlasgowComaScale"))
+            await IntentDonations.donateCalculator(specID: "GlasgowComaScale")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "GlasgowComaScale"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -1023,10 +1186,19 @@ struct CalcBISAPScoreIntent: AppIntent {
             "effusion": effusion ? "Present" : "",
         ]
         let outcome = CalculatorIntentEngine.run(specID: "BISAPScore", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "BISAPScore"))
+            await IntentDonations.donateCalculator(specID: "BISAPScore")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "BISAPScore"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -1082,10 +1254,19 @@ struct CalcPERCIntent: AppIntent {
             "estrogen": estrogen ? "Present" : "",
         ]
         let outcome = CalculatorIntentEngine.run(specID: "PERC", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "PERC"))
+            await IntentDonations.donateCalculator(specID: "PERC")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "PERC"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -1164,10 +1345,19 @@ struct CalcCentorMcIssacSoreThroatCriteriaIntent: AppIntent {
             "tonsils": tonsils.rawValue,
         ]
         let outcome = CalculatorIntentEngine.run(specID: "CentorMcIssacSoreThroatCriteria", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "CentorMcIssacSoreThroatCriteria"))
+            await IntentDonations.donateCalculator(specID: "CentorMcIssacSoreThroatCriteria")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "CentorMcIssacSoreThroatCriteria"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -1227,10 +1417,19 @@ struct CalcDVTScoreWellsIntent: AppIntent {
             "alternative": alternative ? "Present" : "",
         ]
         let outcome = CalculatorIntentEngine.run(specID: "DVTScoreWells", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "DVTScoreWells"))
+            await IntentDonations.donateCalculator(specID: "DVTScoreWells")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "DVTScoreWells"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -1282,10 +1481,19 @@ struct CalcPulmonaryEmbRiskIntent: AppIntent {
             "malignancy": malignancy ? "Present" : "",
         ]
         let outcome = CalculatorIntentEngine.run(specID: "PulmonaryEmbRisk", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "PulmonaryEmbRisk"))
+            await IntentDonations.donateCalculator(specID: "PulmonaryEmbRisk")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "PulmonaryEmbRisk"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -1321,10 +1529,19 @@ struct CalcQSOFAIntent: AppIntent {
             "rr": rr ? "Present" : "",
         ]
         let outcome = CalculatorIntentEngine.run(specID: "QSOFA", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "QSOFA"))
+            await IntentDonations.donateCalculator(specID: "QSOFA")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "QSOFA"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -1360,10 +1577,19 @@ struct CalcAbsNeutrophileCntIntent: AppIntent {
             "bands": String(bands),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "AbsNeutrophileCnt", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "AbsNeutrophileCnt"))
+            await IntentDonations.donateCalculator(specID: "AbsNeutrophileCnt")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "AbsNeutrophileCnt"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -1395,10 +1621,19 @@ struct CalcAbsLymphocyteCntIntent: AppIntent {
             "lymphs": String(lymphs),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "AbsLymphocyteCnt", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "AbsLymphocyteCnt"))
+            await IntentDonations.donateCalculator(specID: "AbsLymphocyteCnt")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "AbsLymphocyteCnt"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -1430,10 +1665,19 @@ struct CalcAbsEoCountIntent: AppIntent {
             "eos": String(eos),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "AbsEoCount", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "AbsEoCount"))
+            await IntentDonations.donateCalculator(specID: "AbsEoCount")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "AbsEoCount"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -1465,10 +1709,19 @@ struct CalcAbsReticCntIntent: AppIntent {
             "hct": String(hct),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "AbsReticCnt", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "AbsReticCnt"))
+            await IntentDonations.donateCalculator(specID: "AbsReticCnt")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "AbsReticCnt"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -1500,10 +1753,19 @@ struct CalcAscitesAlbGradientIntent: AppIntent {
             "ascites": String(ascites),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "AscitesAlbGradient", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "AscitesAlbGradient"))
+            await IntentDonations.donateCalculator(specID: "AscitesAlbGradient")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "AscitesAlbGradient"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -1555,10 +1817,19 @@ struct CalcAAGradientIntent: AppIntent {
             "pao2": String(pao2),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "AAGradient", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "AAGradient"))
+            await IntentDonations.donateCalculator(specID: "AAGradient")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "AAGradient"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -1598,10 +1869,19 @@ struct CalcAnionGapDeltaGradientIntent: AppIntent {
             "baseline": String(baseline),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "AnionGapDeltaGradient", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "AnionGapDeltaGradient"))
+            await IntentDonations.donateCalculator(specID: "AnionGapDeltaGradient")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "AnionGapDeltaGradient"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -1658,10 +1938,19 @@ struct CalcWaterDeficitIntent: AppIntent {
             "naWant": String(naWant),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "WaterDeficit", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "WaterDeficit"))
+            await IntentDonations.donateCalculator(specID: "WaterDeficit")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "WaterDeficit"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -1704,10 +1993,19 @@ struct CalcIdealBodyWgtIntent: AppIntent {
             "height": String(height),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "IdealBodyWgt", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "IdealBodyWgt"))
+            await IntentDonations.donateCalculator(specID: "IdealBodyWgt")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "IdealBodyWgt"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -1739,10 +2037,19 @@ struct CalcBodyMassIndexIntent: AppIntent {
             "height": String(height),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "BodyMassIndex", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "BodyMassIndex"))
+            await IntentDonations.donateCalculator(specID: "BodyMassIndex")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "BodyMassIndex"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -1774,10 +2081,19 @@ struct CalcMeanArterialPressureIntent: AppIntent {
             "dbp": String(dbp),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "MeanArterialPressure", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "MeanArterialPressure"))
+            await IntentDonations.donateCalculator(specID: "MeanArterialPressure")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "MeanArterialPressure"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"
@@ -1809,10 +2125,19 @@ struct CalcShockIndexIntent: AppIntent {
             "sbp": String(sbp),
         ]
         let outcome = CalculatorIntentEngine.run(specID: "ShockIndex", inputs: inputs)
-        if case .success = outcome {
-            // Open the detail view behind the dialog so the values also
-            // render under the in-app verify-per-protocol disclaimer.
+        switch outcome {
+        case .success:
+            // Open the detail view behind the dialog so the values render
+            // under the in-app verify-per-protocol disclaimer, and donate
+            // the open-calculator shortcut (once per launch).
             await AppRouter.shared.enqueue(.calculator(specID: "ShockIndex"))
+            await IntentDonations.donateCalculator(specID: "ShockIndex")
+        case .invalidInputs:
+            // Land on the calculator form so the user can fix the values
+            // the dialog just named (no donation: nothing computed yet).
+            await AppRouter.shared.enqueue(.calculator(specID: "ShockIndex"))
+        case .unknownSpec:
+            break
         }
         return .result(dialog: IntentDialog(
             "\(CalculatorIntentEngine.dialogText(for: outcome))"

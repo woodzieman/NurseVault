@@ -35,6 +35,20 @@
                ReferencedContainer = "container:NurseVault.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "B10000000000000000000300"
+               BuildableName = "NurseVaultTests.xctest"
+               BlueprintName = "NurseVaultTests"
+               ReferencedContainer = "container:NurseVault.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -52,6 +66,17 @@
                BlueprintIdentifier = "A1000000000000000000250"
                BuildableName = "NurseVaultUITests.xctest"
                BlueprintName = "NurseVaultUITests"
+               ReferencedContainer = "container:NurseVault.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "B10000000000000000000300"
+               BuildableName = "NurseVaultTests.xctest"
+               BlueprintName = "NurseVaultTests"
                ReferencedContainer = "container:NurseVault.xcodeproj">
             </BuildableReference>
          </TestableReference>

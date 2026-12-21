@@ -49,8 +49,8 @@ struct WatchCalculatorEntityQuery: EntityQuery {
     }
 
     func entities(for identifiers: [String]) async throws -> [WatchCalculatorEntity] {
-        let wanted = Set(identifiers)
-        return WatchCalculatorCatalog.all.filter { wanted.contains($0.id) }.map(Self.entity)
+        // Same Core resolution as the iPhone's query (order-preserving).
+        WatchCalculatorCatalog.byIDs(identifiers).map(Self.entity)
     }
 
     func suggestedEntities() async throws -> [WatchCalculatorEntity] {

@@ -8,8 +8,10 @@ import XCTest
 /// expectation here would be a clinical error, not a cosmetic one.
 final class CalculatorIntentEngineTests: XCTestCase {
 
-    func testSuccessRendersRowsAndEndsWithVerifyLine() {
+    func testSuccessRowsCarryValuesButDialogIsNavigationalOnly() {
         // Anion Gap: 140 - (102 + 24) = 14.0 (matches WatchCalculatorTests).
+        // The rows carry the computed values for the in-app detail view;
+        // the dialog Siri may speak must NOT — it only opens the app.
         let outcome = CalculatorIntentEngine.run(
             specID: "AnionGap",
             inputs: ["na": "140", "cl": "102", "hco3": "24"])
@@ -21,7 +23,9 @@ final class CalculatorIntentEngineTests: XCTestCase {
         XCTAssertEqual(rows.first?.value, "14.0 mmol/L")
 
         let text = CalculatorIntentEngine.dialogText(for: outcome)
-        XCTAssertTrue(text.contains("14.0 mmol/L"))
+        XCTAssertFalse(text.contains("14.0"), "a success dialog never speaks a computed value")
+        XCTAssertTrue(text.contains("Anion Gap"))
+        XCTAssertTrue(text.contains("Opening"))
         XCTAssertTrue(text.hasSuffix(CalculatorIntentEngine.verifyLine),
                       "every successful dialog ends with the verify-per-protocol line")
     }

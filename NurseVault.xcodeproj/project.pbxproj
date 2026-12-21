@@ -22,6 +22,8 @@
 		A1000000000000000000231 /* Amiodarone Dosing.pdf in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000222 /* Amiodarone Dosing.pdf */; };
 		A1000000000000000000232 /* push-fixture.sh in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000223 /* push-fixture.sh */; };
 		A1000000000000000000233 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1000000000000000000224 /* XCTest.framework */; };
+		B10000000000000000000305 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1000000000000000000224 /* XCTest.framework */; };
+		B10000000000000000000311 /* NurseVaultCore in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000131 /* NurseVaultCore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -38,6 +40,14 @@
 			proxyType = 1;
 			remoteGlobalIDString = A10000000000000000000121;
 			remoteInfo = "NurseVault Watch";
+		};
+
+		B10000000000000000000310 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A10000000000000000000101 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000120;
+			remoteInfo = NurseVault;
 		};
 
 		A1000000000000000000252 /* PBXContainerItemProxy */ = {
@@ -86,6 +96,7 @@
 		AF9F3BB63069E5DB00E8A97A /* TestPlan.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = TestPlan.xctestplan; sourceTree = "<group>"; };
 
 		A1000000000000000000220 /* NurseVaultUITests.xctest */ = {isa = PBXFileReference; lastKnownFileType = wrapper.cfbundle; path = NurseVaultUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000000000000000000301 /* NurseVaultTests.xctest */ = {isa = PBXFileReference; lastKnownFileType = wrapper.cfbundle; path = NurseVaultTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1000000000000000000221 /* NurseVaultUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NurseVaultUITests.swift; sourceTree = "<group>"; };
 		A1000000000000000000222 /* Amiodarone Dosing.pdf */ = {isa = PBXFileReference; lastKnownFileType = application/pdf; path = "Amiodarone Dosing.pdf"; sourceTree = "<group>"; };
 		A1000000000000000000223 /* push-fixture.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = push-fixture.sh; sourceTree = "<group>"; };
@@ -96,6 +107,7 @@
 		A10000000000000000000106 /* Sources/iOS */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Sources/iOS; sourceTree = "<group>"; };
 		A10000000000000000000107 /* Sources/Watch */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Sources/Watch; sourceTree = "<group>"; };
 		A10000000000000000000108 /* Sources/Widget */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Sources/Widget; sourceTree = "<group>"; };
+		B10000000000000000000302 /* NurseVaultTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = NurseVaultTests; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -133,6 +145,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B10000000000000000000304 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000305 /* XCTest.framework in Frameworks */,
+				B10000000000000000000311 /* NurseVaultCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -150,6 +171,7 @@
 				A10000000000000000000105 /* Products */,
 				AF8135FB30A6406000BCE25E /* Recovered References */,
 				A1000000000000000000225 /* AppUITests */,
+				B10000000000000000000302 /* NurseVaultTests */,
 			);
 			name = "=This Project=";
 			sourceTree = "<group>";
@@ -161,6 +183,7 @@
 				A10000000000000000000111 /* NurseVault Watch.app */,
 				A10000000000000000000112 /* NurseVault Watch Widget.appex */,
 				A1000000000000000000220 /* NurseVaultUITests.xctest */,
+				B10000000000000000000301 /* NurseVaultTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -296,6 +319,29 @@
 			productReference = A1000000000000000000220 /* NurseVaultUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		B10000000000000000000300 /* NurseVaultTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B10000000000000000000307 /* Build configuration list for PBXNativeTarget "NurseVaultTests" */;
+			buildPhases = (
+				B10000000000000000000303 /* Sources */,
+				B10000000000000000000304 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B10000000000000000000306 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B10000000000000000000302 /* NurseVaultTests */,
+			);
+			name = NurseVaultTests;
+			packageProductDependencies = (
+				A10000000000000000000131 /* NurseVaultCore */,
+			);
+			productName = NurseVaultTests;
+			productReference = B10000000000000000000301 /* NurseVaultTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -338,6 +384,7 @@
 				A10000000000000000000121 /* NurseVault Watch */,
 				A10000000000000000000160 /* NurseVault Watch Widget */,
 				A1000000000000000000250 /* NurseVaultUITests */,
+				B10000000000000000000300 /* NurseVaultTests */,
 			);
 		};
 /* End PBXProject section */
@@ -411,6 +458,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B10000000000000000000303 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -432,6 +486,12 @@
 			target = A10000000000000000000120 /* NurseVault */;
 			targetProxy = A1000000000000000000252 /* PBXContainerItemProxy */;
 		};
+		B10000000000000000000306 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			platformFilter = ios;
+			target = A10000000000000000000120 /* NurseVault */;
+			targetProxy = B10000000000000000000310 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
@@ -441,7 +501,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Sources/iOS/NurseVault.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 119;
+				CURRENT_PROJECT_VERSION = 120;
 				DEVELOPMENT_TEAM = 2LFBN27WK8;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
@@ -469,7 +529,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 5.13.2;
+				MARKETING_VERSION = 5.14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.josephwoods.nursevault;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -487,7 +547,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Sources/iOS/NurseVault.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 119;
+				CURRENT_PROJECT_VERSION = 120;
 				DEVELOPMENT_TEAM = 2LFBN27WK8;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
@@ -515,7 +575,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 5.13.2;
+				MARKETING_VERSION = 5.14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.josephwoods.nursevault;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -562,7 +622,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Sources/Watch/WatchEntitlements.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 119;
+				CURRENT_PROJECT_VERSION = 120;
 				DEVELOPMENT_TEAM = 2LFBN27WK8;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -573,7 +633,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 5.13.2;
+				MARKETING_VERSION = 5.14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.josephwoods.nursevault.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -614,7 +674,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 119;
+				CURRENT_PROJECT_VERSION = 120;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = 2LFBN27WK8;
@@ -637,7 +697,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 5.13.2;
+				MARKETING_VERSION = 5.14.0;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = auto;
@@ -675,7 +735,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 119;
+				CURRENT_PROJECT_VERSION = 120;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 2LFBN27WK8;
@@ -692,7 +752,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 5.13.2;
+				MARKETING_VERSION = 5.14.0;
 				MTL_FAST_MATH = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -732,7 +792,7 @@
 				CODE_SIGN_ENTITLEMENTS = Sources/Widget/WatchWidget.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 119;
+				CURRENT_PROJECT_VERSION = 120;
 				DEVELOPMENT_TEAM = 2LFBN27WK8;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = Support/Info.plist;
@@ -740,7 +800,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 5.13.2;
+				MARKETING_VERSION = 5.14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.josephwoods.nursevault.watchkitapp.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -756,12 +816,12 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 119;
+				CURRENT_PROJECT_VERSION = 120;
 				DEVELOPMENT_TEAM = 2LFBN27WK8;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 5.13.2;
+				MARKETING_VERSION = 5.14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.josephwoods.nursevault.UITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PRODUCT_BUNDLE_PACKAGE_TYPE = com.apple.product-type.bundle.ui-testing;
@@ -777,12 +837,12 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 119;
+				CURRENT_PROJECT_VERSION = 120;
 				DEVELOPMENT_TEAM = 2LFBN27WK8;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 5.13.2;
+				MARKETING_VERSION = 5.14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.josephwoods.nursevault.UITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PRODUCT_BUNDLE_PACKAGE_TYPE = com.apple.product-type.bundle.ui-testing;
@@ -793,7 +853,56 @@
 				TEST_TARGET_NAME = NurseVault;
 			};
 			name = Release;
-		};/* End XCBuildConfiguration section */
+		};
+		B10000000000000000000308 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 120;
+				DEVELOPMENT_TEAM = 2LFBN27WK8;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 5.14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.josephwoods.nursevault.Tests;
+				PRODUCT_BUNDLE_PACKAGE_TYPE = com.apple.product-type.bundle.unit-test;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				OTHER_LDFLAGS = "-undefined dynamic_lookup";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NurseVault.app/NurseVault";
+				TEST_TARGET_NAME = NurseVault;
+			};
+			name = Debug;
+		};
+		B10000000000000000000309 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 120;
+				DEVELOPMENT_TEAM = 2LFBN27WK8;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 5.14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.josephwoods.nursevault.Tests;
+				PRODUCT_BUNDLE_PACKAGE_TYPE = com.apple.product-type.bundle.unit-test;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				OTHER_LDFLAGS = "-undefined dynamic_lookup";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NurseVault.app/NurseVault";
+				TEST_TARGET_NAME = NurseVault;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
 		A10000000000000000000146 /* Build configuration list for PBXProject "NurseVault" */ = {
@@ -828,6 +937,16 @@
 			buildConfigurations = (
 				A10000000000000000000161 /* Debug */,
 				A10000000000000000000162 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+
+		B10000000000000000000307 /* Build configuration list for PBXNativeTarget "NurseVaultTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10000000000000000000308 /* Debug */,
+				B10000000000000000000309 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

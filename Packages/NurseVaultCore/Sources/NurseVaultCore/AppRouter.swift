@@ -111,19 +111,21 @@ public final class AppRouter {
         Self.log.debug("enqueue \(route.debugDescription, privacy: .private)")
         routeID += 1
         pendingRoute = route
+        // Last-one-wins, symmetrically (audit 4th-pass finding 9, completed
+        // here): clear BOTH deep-link side channels first, then set only
+        // the one this route owns. Previously a calculator route did not
+        // clear a pending assistant question (and vice versa), so a stale
+        // question could auto-send on a later visit to the AI Assistant
+        // tab — or a stale calculator could open on a later tab visit.
+        pendingCalculatorSpecID = nil
+        pendingAssistantQuestion = nil
         switch route {
         case .calculator(let specID):
             pendingCalculatorSpecID = specID
         case .assistant(let question):
             pendingAssistantQuestion = question
         case .drug, .search, .section:
-            // A newer non-deep-link intent supersedes any stale deep-link
-            // side channel (audit 4th-pass finding 9): without this, a
-            // calculator/assistant route that arrived a moment earlier would
-            // fire unexpectedly on the next visit to its tab — or auto-send
-            // an old question in the chat.
-            pendingCalculatorSpecID = nil
-            pendingAssistantQuestion = nil
+            break
         }
     }
 

@@ -23,7 +23,7 @@ enum IntentDonations {
     private static var donatedCalculators: Set<String> = []
 
     /// Donates `OpenDrugCardIntent` for the given card, once per folder per launch.
-    static func donateDrug(folderName: String, drugName: String) async {
+    static func donateDrug(folderName: String) async {
         guard donatedDrugs.insert(folderName).inserted else { return }
         // The donated intent needs its full entity; the scan is cached, so
         // this is a dictionary hit in practice.
@@ -42,10 +42,14 @@ enum IntentDonations {
         _ = try? await IntentDonationManager.shared.donate(intent: intent)
     }
 
-    /// Donates `OpenCalculatorIntent` for the given calculator, once per title per launch.
-    static func donateCalculator(title: String) async {
-        guard donatedCalculators.insert(title).inserted else { return }
-        guard let spec = WatchCalculatorCatalog.all.first(where: { $0.title == title }) else { return }
+    /// Donates `OpenCalculatorIntent` for the given spec, once per spec id
+    /// per launch. Keyed by spec id, not title: manifest row titles differ
+    /// from spec titles for remapped specs ("Mean Vascular Pressure…" vs
+    /// "Mean Arterial Pressure", the two Watson rows vs one spec), so a
+    /// title lookup silently never donated those calculators.
+    static func donateCalculator(specID: String) async {
+        guard donatedCalculators.insert(specID).inserted else { return }
+        guard let spec = WatchCalculatorCatalog.all.first(where: { $0.id == specID }) else { return }
         let entity = CalculatorEntity(id: spec.id, title: spec.title)
         let intent = OpenCalculatorIntent()
         intent.calculator = entity
