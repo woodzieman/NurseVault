@@ -1,10 +1,10 @@
 import SwiftUI
 
 /// A Contacts-style alphabetical index bar for quick scroll-to-letter
-/// navigation. Tap or drag along the bar to select a letter; the host view
-/// scrolls to the matching section. Only the letters present in `letters`
-/// are tappable — absent letters render dimmed and ignore touches, so the
-/// bar always reflects the current result set (e.g. a filtered search).
+/// navigation. Tap a letter to scroll to the matching section. Only the
+/// letters present in `letters` are tappable — absent letters render
+/// dimmed and ignore touches, so the bar always reflects the current
+/// result set (e.g. a filtered search).
 struct AlphabetIndexBar: View {
     /// Every letter the bar renders, in display order (typically A…Z plus "#").
     let letters: [String]
@@ -21,32 +21,25 @@ struct AlphabetIndexBar: View {
             VStack(spacing: 0) {
                 ForEach(letters, id: \.self) { letter in
                     let isAvailable = available.contains(letter)
-                    Text(letter)
-                        .font(letterFont)
-                        .foregroundStyle(isAvailable ? Color.accentColor : Color.secondary.opacity(0.35))
-                        .frame(maxWidth: .infinity)
-                        .frame(height: rowHeight)
-                        .contentShape(Rectangle())
-                        // Tap on an available letter jumps to it.
-                        .onTapGesture {
-                            guard isAvailable else { return }
-                            onSelect(letter)
-                        }
+                    // A real Button per letter (not DragGesture coordinate
+                    // math): the gesture mapping selected the letter *above*
+                    // the one touched, consistently off by one row.
+                    Button {
+                        guard isAvailable else { return }
+                        onSelect(letter)
+                    } label: {
+                        Text(letter)
+                            .font(letterFont)
+                            .foregroundStyle(isAvailable ? Color.accentColor : Color.secondary.opacity(0.35))
+                            .frame(maxWidth: .infinity)
+                            .frame(height: rowHeight)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("alphabet-index-\(letter)")
+                    .disabled(!isAvailable)
                 }
             }
-            // Drag anywhere along the bar selects the letter under the finger.
-            .gesture(
-                DragGesture(minimumDistance: 0)
-                    .onChanged { value in
-                        let index = min(
-                            max(Int(value.location.y / rowHeight), 0),
-                            letters.count - 1
-                        )
-                        let letter = letters[index]
-                        guard available.contains(letter) else { return }
-                        onSelect(letter)
-                    }
-            )
         }
         .frame(width: 22)
         .accessibilityElement(children: .contain)

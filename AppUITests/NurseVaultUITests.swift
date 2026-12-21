@@ -53,6 +53,14 @@ import XCTest
             sleep(1)
         }
         acceptTermsIfPresent()
+        // First launch past the agreement gate shows the one-time Siri
+        // tour sheet over the sidebar; dismiss it before querying rows
+        // (taps behind a sheet go nowhere). Tests that verify the tour
+        // itself (test06) launch manually instead of using this helper.
+        if app.navigationBars["Siri & Shortcuts"].waitForExistence(timeout: 5) {
+            app.buttons["Skip"].tap()
+            _ = app.navigationBars["Siri & Shortcuts"].waitForNonExistence(timeout: 10)
+        }
         let sidebar = app.staticTexts["All Documents"].firstMatch
         // Assert, don't discard: a silent failure here used to cascade
         // into stale-element taps in openSection.
@@ -488,20 +496,22 @@ import XCTest
             if let label = firstDrugLabel() { initial = label; break }
             sleep(1)
         }
-        XCTAssertNotNil(initial, "Drug list did not load")
+        XCTAssertNotNil(initial,
+                      "Drug list did not load; staticTexts=\(app.staticTexts.allElementsBoundByIndex.prefix(25).map(\.label)) buttons=\(app.buttons.allElementsBoundByIndex.prefix(10).map(\.label))")
         XCTAssertTrue(initial?.hasPrefix("Drug: A") == true,
                       "List should start at A; first drug row is \(initial ?? "<none>")")
-        let letter = app.descendants(matching: .staticText)["alphabet-index-M"].firstMatch
+        let letter = app.buttons["alphabet-index-M"].firstMatch
         XCTAssertTrue(letter.waitForExistence(timeout: 10), "Index bar letter M not found")
-        // After the jump, the first visible drug row must be an M drug.
-        // Tap by coordinate, up to three times: element-based taps fail
-        // with "Failed to get matching snapshot" while the lazy list
-        // re-renders and shifts the hierarchy between query and tap.
+        // After the jump, the M section header must be on screen. (The
+        // first "Drug:" match is not reliable: LazyVStack keeps rows
+        // loaded above the viewport, so firstMatch can still report an
+        // L row after a correct scroll. The header is unique — the bar
+        // letter is a button now, not a static text.)
         var landed = false
         for _ in 0..<3 {
-            letter.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            letter.tap()
             for _ in 0..<5 {
-                if firstDrugLabel()?.hasPrefix("Drug: M") == true {
+                if app.staticTexts["M"].firstMatch.isHittable {
                     landed = true
                     break
                 }

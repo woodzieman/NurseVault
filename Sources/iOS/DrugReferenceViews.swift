@@ -30,31 +30,58 @@ struct DrugReferenceView: View {
     }()
 
     /// The letter-sectioned drug list (rows + the content-scan indicator).
+    ///
+    /// A `ScrollView` + `LazyVStack` (not a `List`) so the alphabet index
+    /// bar can jump with `ScrollViewReader.scrollTo`: `.scrollPosition(id:)`
+    /// does not resolve ids in a `List` reliably (neither on `Section`
+    /// headers nor on row content), which left the bar visibly dead.
     @ViewBuilder
     private var drugList: some View {
-        List {
-            ForEach(sectionedHits) { section in
-                Section {
-                    ForEach(section.hits) { hit in
-                        NavigationLink(value: hit.entry) {
-                            DrugRow(entry: hit.entry, snippet: hit.snippet)
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    ForEach(sectionedHits) { section in
+                        Text(section.id)
+                            .font(.headline)
+                            .padding(.horizontal, 16)
+                            .padding(.top, 12)
+                            .padding(.bottom, 4)
+                            .background(Color(.systemGroupedBackground))
+                            // Scroll target for the index bar; unique per
+                            // section (one header per letter).
+                            .id(section.id)
+                        ForEach(section.hits) { hit in
+                            NavigationLink(value: hit.entry) {
+                                DrugRow(entry: hit.entry, snippet: hit.snippet)
+                                    .padding(.horizontal, 16)
+                                    .padding(.vertical, 8)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            Divider()
+                                .padding(.leading, 16)
                         }
                     }
-                } header: {
-                    Text(section.id)
-                        .font(.headline)
+                    if isScanning {
+                        HStack(spacing: 8) {
+                            ProgressView()
+                            Text("Searching content…")
+                        }
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .padding(12)
+                    }
                 }
-                // Give the section a stable identity so `.scrollPosition(id:)`
-                // can jump to it when the index bar selects a letter.
-                .id(section.id)
             }
-            if isScanning {
-                HStack(spacing: 8) {
-                    ProgressView()
-                    Text("Searching content…")
+            // Jump-to-letter: the index bar sets `scrollTargetLetter`;
+            // scroll the matching section header to the top. (One-way:
+            // manual scrolling doesn't need to write the selection back.)
+            .onChange(of: scrollTargetLetter) { _, letter in
+                guard let letter else { return }
+                withAnimation(.easeOut(duration: 0.25)) {
+                    proxy.scrollTo(letter, anchor: .top)
                 }
-                .font(.callout)
-                .foregroundStyle(.secondary)
             }
         }
     }
@@ -75,10 +102,10 @@ struct DrugReferenceView: View {
     var body: some View {
         NavigationStack(path: $path) {
             drugList
-                // Jump-to-letter: the index bar sets `scrollTargetLetter`;
-                // the list scrolls that section into view. Two-way binding
-                // keeps the bar in sync when the user scrolls manually.
-                .scrollPosition(id: $scrollTargetLetter, anchor: .top)
+                // The alphabet bar is the scroll indicator; hide the
+                // native grey thumb that otherwise appears alongside it
+                // while scrolling (two competing sliders on the right edge).
+                .scrollIndicators(.hidden)
                 .overlay(alignment: .trailing) { indexBarOverlay }
                 .overlay { emptyState }
                 .searchable(text: $searchText, prompt: "Name, brand, or content")

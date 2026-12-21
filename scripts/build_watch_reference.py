@@ -223,6 +223,29 @@ def build(dataset: str) -> None:
             raw,
         ))
 
+    # Disambiguate duplicate titles: distinct drugs can share a generic
+    # (e.g. the two Smallpox vaccines, both titled "Smallpox" from their
+    # folder names). Suffix each colliding title with its `extra` (brands
+    # for drugs) so list rows and Siri suggestions are distinguishable;
+    # fall back to a numeric suffix if extras also collide. Entry ids are
+    # positional, so navigation is unaffected.
+    by_title: dict[str, list[int]] = {}
+    for i, (line, _) in enumerate(records):
+        by_title.setdefault(line.split("|")[0], []).append(i)
+    for title, indices in by_title.items():
+        if len(indices) < 2:
+            continue
+        extras = [records[i][0].split("|")[4] for i in indices]
+        for n, i in enumerate(indices):
+            fields = records[i][0].split("|")
+            if extras[n] and extras.count(extras[n]) == 1:
+                fields[0] = f"{title} \u2014 {extras[n]}"
+            else:
+                fields[0] = f"{title} ({n + 1})"
+            records[i] = ("|".join(fields), records[i][1])
+    titles = [line.split("|")[0] for line, _ in records]
+    assert len(titles) == len(set(titles)), f"[{dataset}] duplicate titles remain after disambiguation"
+
     with open(content_path, "wb") as fh:
         fh.write(bytes(blob))
     index_plain = ("\n".join(r[0] for r in records) + "\n").encode("utf-8")

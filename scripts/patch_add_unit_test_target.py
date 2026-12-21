@@ -2,14 +2,24 @@
 """One-off: add the NurseVaultTests unit-test target to project.pbxproj.
 
 Line-based insertion anchored on unique substrings (not whole-line
-matches), so whitespace/ID-length drift can't abort it midway. Deletes
-itself after a successful xcodebuild -list check is not required — the
-script is harmless and documents how the target was added.
+matches), so whitespace/ID-length drift can't abort it midway. The
+target already exists in the committed project (v5.14.0); this script
+now exits cleanly if it is present, and is kept as documentation of how
+the target was added.
+
+NOTE (seventh-pass audit): the XCBuildConfiguration section marker
+shares a line with the previous configuration's closing `};`, so the
+new configs must be inserted AFTER that line — inserting before it
+nests them inside the previous configuration and Xcode ignores them.
 """
 # NOTE: builtin open() only — pathlib is broken by the studio sandbox shim.
 PBX = "NurseVault.xcodeproj/project.pbxproj"
 with open(PBX, "r", encoding="utf-8") as _fh:
-    lines = _fh.read().splitlines(keepends=True)
+    _text = _fh.read()
+if "B10000000000000000000300 /* NurseVaultTests */" in _text:
+    print("NurseVaultTests target already present — nothing to do")
+    raise SystemExit(0)
+lines = _text.splitlines(keepends=True)
 
 TGT = "B10000000000000000000300"   # PBXNativeTarget
 PROD = "B10000000000000000000301"  # PBXFileReference (.xctest)
@@ -158,9 +168,17 @@ def cfg(name, cid):
         "\t\t};\n"
     )
 
-# 11. Build configurations + configuration list.
-insert_before("/* End XCBuildConfiguration section */",
-    cfg("Debug", DBG) + cfg("Release", REL), "build configurations")
+# 11. Build configurations + configuration list. The marker line
+# carries the previous configuration's closing `};` on the same line,
+# so split it: keep the `};` closing the old config, put the new
+# configs inside the section, then the marker on its own line. (A plain
+# insert_before would nest the new configs inside the old one.)
+_marker = find_unique("/* End XCBuildConfiguration section */",
+                      "XCBuildConfiguration section end")
+_marker_line = lines[_marker]
+assert _marker_line.strip().startswith("};"), _marker_line
+lines[_marker] = "\t\t};\n" + cfg("Debug", DBG) + cfg("Release", REL) \
+    + "/* End XCBuildConfiguration section */\n"
 insert_before('A1000000000000000000260 /* Build configuration list for PBXNativeTarget "NurseVaultUITests" */ = {',
     f"\t\t{CFG} /* Build configuration list for PBXNativeTarget \"NurseVaultTests\" */ = {{\n"
     "\t\t\tisa = XCConfigurationList;\n"

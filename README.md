@@ -37,6 +37,16 @@ User sections can be renamed, reordered (drag), or deleted at any time. All refe
 
 ---
 
+## Changes (v5.14.0)
+
+- **Added:** Siri deep integration — scoped universal search (`SearchScope`), typed voice calculations for all 36 native calculators (generated `Calc*Intent`s via `scripts/generate_calc_intents.py`), watch companion intents with a watch-local route bus, and the "I Need Help" emergency-guidance tab with a deterministic scene-assessment rule tree. A hosted `NurseVaultTests` unit-test target now pins the intent shells directly (16 tests).
+- **Changed:** Calculator-intent dialogs are navigational only — computed values render solely in the in-app detail view under the verify-per-protocol line, never spoken by Siri. `WatchRouter` moved into `NurseVaultCore` so watch intent routing is unit-tested like `AppRouter`'s.
+- **Fixed:** Siri hardening — `AppRouter` side channels clear symmetrically (no stale assistant question or calculator across routes); calculator donations keyed by spec id (remapped specs donated silently never before); native-only ShockIndex now opens its detail view from Siri instead of dead-ending at the list root; generated calc intents donate on success and open the form on invalid input.
+
+## Changes (v5.13.2)
+
+- **Fixed:** test01 relaunch flakiness root-caused — the note now sorts first alphabetically ("Aaa"), so its row is always rendered by XCUI's lazy list; relaunch persistence is proven out-of-band (row present in the app's SQLite store after relaunch). The duplicate Code Blue content accumulation finding was tracked in `SIRI_INTEGRATION_TODO.md`.
+
 ## Changes (v5.13.1)
 
 - **Added:** Drug Reference alphabet index — the drug browser is grouped into A–Z letter sections with a Contacts-style index bar on the right edge; tap or drag to jump to a letter (only letters present in the current results are tappable).
