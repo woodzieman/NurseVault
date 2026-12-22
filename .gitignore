@@ -98,3 +98,6 @@ Packages/NurseVaultLLM/Artifacts/
 
 # Test result bundles
 *.xcresult
+
+# fastlane run logs (regenerated on every run)
+fastlane/*.log
