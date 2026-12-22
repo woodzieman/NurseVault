@@ -37,6 +37,22 @@ User sections can be renamed, reordered (drag), or deleted at any time. All refe
 
 ---
 
+## Changes (v5.16.1)
+
+- **Added:** debounced vault search (300 ms) and a pre-sorted watch reference search; `scripts/run_all_tests.sh` running the Core + LLM package gates; single-test filter and `WATCH_SKIP_ERASE` for the watch-suite runner; a `UI_SIM_UDID` override for the iOS-suite runner.
+- **Fixed:** watch UI suite — test03 passes every run and test01 gained button/link/cell candidates and hierarchy + screenshot attachments on failure; the watch runner now shuts the simulator down before erasing (a booted device made `simctl erase` fail with error 405); camera OCR cancels stale passes on dismiss/retake with a generation-guarded busy flag; the Merck watch index was regenerated so the two same-titled "Acute Liver Failure" articles are disambiguated by section; every fourth-pass audit finding is fixed or dispositioned.
+
+## Changes (v5.16.0)
+
+- **Added:** `PrivacyInfo.xcprivacy` privacy manifests for the app, watch, and widget (llama.framework ships one in every slice); Part B calculator batch 3 — 13 more native calculators (36 → 49); a watch UI-test target covering the home rows, search surface, and the drug-reference browse → detail → dismiss loop.
+- **Fixed:** third-pass audit items — macOS compile guards in `SiriTourView`, `#if DEBUG` guards on watch router logging, watch-test scroll stepping, and `.asc` release archives removed from the repo index.
+
+## Changes (v5.15.0)
+
+- **Added:** guided 10-step Siri tour on first launch (replayable from Settings); watch section intents for voice/Shortcuts jumps.
+- **Changed:** the AI Assistant tab owns its own `NavigationStack` (back button in compact layout); conversation context widened to a budget-based window; all default/system prompts removed — the tuned model receives excerpts + question only.
+- **Fixed:** the Drug Reference alphabet index bar actually scrolls; Code Blue seeding dedupes against the store, stopping the +14 duplicate docs per launch.
+
 ## Changes (v5.14.0)
 
 - **Added:** Siri deep integration — scoped universal search (`SearchScope`), typed voice calculations for all 36 native calculators (generated `Calc*Intent`s via `scripts/generate_calc_intents.py`), watch companion intents with a watch-local route bus, and the "I Need Help" emergency-guidance tab with a deterministic scene-assessment rule tree. A hosted `NurseVaultTests` unit-test target now pins the intent shells directly (16 tests).

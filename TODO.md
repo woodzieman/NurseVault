@@ -7,6 +7,25 @@ Open SDK research notes spilled over into this repo (the app-side
 The full Phase 4/5 task lists and SDK reference live in this file's git history
 (`git log -p --follow TODO.md`).
 
-**No open NurseVault items here.** Active workstreams are tracked in:
-- `SIRI_INTEGRATION_TODO.md` — Part B calculator batches, watch test surface,
-  and known app issues.
+## v5.16.1 (build 123) — batch complete (2026-12-22)
+
+The fourth-pass-audit fix batch is code-complete, gate-verified, and
+committed: iOS/watch/macOS builds SUCCEEDED with 0 warnings, Core 169/169,
+LLM 30/30, watch suite 3 passed + 1 documented skip.
+
+**Two documented platform/tooling gaps remain (neither is an app defect):**
+
+- [ ] **watchOS 27 simulator automation gap** — XCUI taps on *pushed-screen*
+      list rows do not activate value-based `NavigationLinks` (element
+      hittable, frame correct, screenshot-verified list; home-screen row taps
+      always activate). Four verified iterations documented in
+      `CLEAN_CODE_AUDIT_PASS4.md` → "Post-audit fixes". test01 `XCTSkip`s on
+      exactly this condition and fails loudly on real regressions (no
+      candidate / never hittable); entry open/dismiss is verified out-of-band.
+      Revisit if Xcode/watchOS changes the automation bridge.
+- [ ] **test03 scan flake** — `findRow`'s 14-step scan missed the "Drug
+      Reference" home row in one intermediate run (passed in every other run
+      including the final gate). Pre-existing lazy-rendering flakiness;
+      harden the scan if it recurs.
+
+Workstream detail + audit status: `SIRI_INTEGRATION_TODO.md`.

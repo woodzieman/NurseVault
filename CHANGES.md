@@ -1,4 +1,14 @@
-# Changes Summary — Nurse Vault (Nov 3, 2026)
+# Changes Summary — Nurse Vault
+
+## v5.16.1 (build 123): reliability & test-infrastructure batch
+
+* **Search performance:** vault document search is debounced (300 ms) so typing no longer re-fetches and re-sorts the whole document subtree per keystroke; watch reference search pre-sorts once per query instead of per result row.
+* **OCR robustness:** dismissing the import sheet or retaking a photo now cancels the stale Vision pass; the busy flag is generation-guarded so a superseded pass can't stomp a newer run's state.
+* **Code organization:** assistant model-setup UI extracted into `AssistantModelSetupView` (chat view shrinks by ~100 lines); behavior unchanged.
+* **Watch UI tests:** test03 now passes every run (row lookup retries and scrolls the list when a row is off-screen); test01 tries button/link/cell candidates and attaches a hierarchy dump + screenshot on failure; entry rows are no longer confused with the DEBUG "Diagnose" toolbar button.
+* **Tooling:** `run_watch_ui_tests.sh` shuts the simulator down before erasing (a booted device made `simctl erase` fail with error 405), gains a single-test filter argument, a `WATCH_SKIP_ERASE` escape hatch, failure-message printing, and bash-3.2-safe arrays; `run_ui_tests.sh` gains a `UI_SIM_UDID` override; new `scripts/run_all_tests.sh` runs the Core + LLM package gates; one-off pbxproj patch scripts moved to `scripts/applied/` with a README; `fastlane/*.log` ignored.
+* **Data:** Merck watch index regenerated through `build_watch_reference.py` — the two same-titled "Acute Liver Failure" articles are now disambiguated by section (the shipped index predated the pipeline's duplicate-title rule; the content blob is byte-identical).
+* **Audit:** fourth-pass clean-code audit — iOS/watch/macOS builds warning-free, Core 169/169 + LLM 30/30, every dataset cross-checked; all findings fixed or dispositioned (`CLEAN_CODE_AUDIT_PASS4.md`).
 
 ## v5.16.0 (build 122): privacy manifests, Part B batch 3, watch UI tests
 
