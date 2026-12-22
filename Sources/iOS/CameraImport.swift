@@ -46,6 +46,15 @@ struct CameraImportSection: View {
     @State private var ocrTitle = ""
     @State private var ocrText = ""
     @State private var ocrInProgress = false
+    /// Handle for the in-flight Vision OCR request so a dismissed sheet or
+    /// a retake cancels the stale pass instead of letting it finish
+    /// invisibly (and overwrite a newer capture's result).
+    @State private var ocrTask: Task<Void, Never>?
+    /// Incremented on every OCR start. A pass only clears `ocrInProgress`
+    /// while it is still the newest, so a superseded pass can't stomp a
+    /// newer run's state and a cancel with no successor still clears it
+    /// (fourth-pass audit, finding 6).
+    @State private var ocrGeneration = 0
     @State private var showingErrorAlert = false
     @State private var errorMessage: String?
 
@@ -127,6 +136,11 @@ struct CameraImportSection: View {
         } message: {
             Text(errorMessage ?? "")
         }
+        .onDisappear {
+            // The import sheet can be dismissed mid-OCR; cancel the stale
+            // pass so its completion can't mutate a gone view's state.
+            ocrTask?.cancel()
+        }
     }
 
     private func saveCapturedPhoto() {
@@ -152,20 +166,31 @@ struct CameraImportSection: View {
     }
 
     private func startOCR(_ image: UIImage) {
+        // A retake cancels the previous pass first.
+        ocrTask?.cancel()
+        ocrGeneration += 1
+        let generation = ocrGeneration
         ocrInProgress = true
-        Task {
+        ocrTask = Task {
+            defer {
+                // Only the newest pass clears the flag: a cancelled
+                // (superseded) pass must not stomp a newer run's state, and
+                // a cancellation with no successor still clears it.
+                if generation == ocrGeneration { ocrInProgress = false }
+            }
             do {
                 let result = try await OCRSupport.recognizeText(image: image)
+                guard !Task.isCancelled else { return }
                 if result.isEmpty {
                     errorMessage = "No text was detected in the photo. You can try retaking it in better light, or type your notes manually below."
                     showingErrorAlert = true
                 }
                 ocrText = result
             } catch {
+                guard !Task.isCancelled else { return }
                 errorMessage = "Couldn't read text from the photo. Retake it in better light, or type the text yourself."
                 showingErrorAlert = true
             }
-            ocrInProgress = false
         }
     }
 

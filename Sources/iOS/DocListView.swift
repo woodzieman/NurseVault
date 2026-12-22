@@ -104,6 +104,12 @@ struct VaultListView: View {
     @State private var dropImportTask: Task<Void, Never>?
     /// Current sidebar/section search query; empty means "show everything".
     @State private var searchText = ""
+    /// Debounced copy of `searchText` that `visibleItems` filters on.
+    /// `.searchable` fires on every keystroke; without the debounce a full
+    /// subtree walk + CoreData fetch + sort ran per character typed.
+    @State private var debouncedSearch = ""
+    /// Handle for the pending debounce so rapid edits collapse to one run.
+    @State private var searchDebounceTask: Task<Void, Never>?
 
     enum VaultItem: Hashable {
         case doc(VaultDoc)
@@ -139,7 +145,7 @@ struct VaultListView: View {
     private var subtreeDocs: [VaultDoc] { container.subtreeDocs(in: library) }
 
     private var visibleItems: [VaultItem] {
-        let trimmed = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmed = debouncedSearch.trimmingCharacters(in: .whitespacesAndNewlines)
 
         let items: [VaultItem]
         if trimmed.isEmpty {
@@ -219,6 +225,16 @@ struct VaultListView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .navigationTitle(navigationTitle)
         .searchable(text: $searchText, prompt: Text("Search documents"))
+        .onChange(of: searchText) { _, newValue in
+            // 300 ms debounce: typing "aspirin" costs one subtree walk +
+            // fetch + sort instead of seven.
+            searchDebounceTask?.cancel()
+            searchDebounceTask = Task {
+                try? await Task.sleep(nanoseconds: 300_000_000)
+                guard !Task.isCancelled else { return }
+                debouncedSearch = newValue
+            }
+        }
         .overlay {
             if visibleItems.isEmpty {
                 VaultListEmptyStateView(

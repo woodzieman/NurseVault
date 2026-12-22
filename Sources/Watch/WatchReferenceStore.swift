@@ -403,17 +403,21 @@ final class WatchReference {
     func search(_ query: String) -> [WatchReferenceEntry] {
         let needle = VaultSearch.normalize(query.trimmingCharacters(in: .whitespacesAndNewlines))
         guard !needle.isEmpty else { return [] }
-        let titleMatches = { (entry: WatchReferenceEntry) in
-            entry.title.range(of: needle, options: [.caseInsensitive, .diacriticInsensitive]) != nil
+        let matches = entries.filter { $0.search.contains(needle) }
+        // Precompute each entry's title-match flag once. The sort comparator
+        // runs O(n log n) times; doing a `range(of:)` scan per comparison
+        // turned the filter into a quadratic-ish hot path over the full
+        // (unbounded) watch reference.
+        let titleHit = Dictionary(uniqueKeysWithValues: matches.map {
+            ($0.id, $0.title.range(of: needle,
+                                   options: [.caseInsensitive, .diacriticInsensitive]) != nil)
+        })
+        return matches.sorted { a, b in
+            let aName = titleHit[a.id] ?? false
+            let bName = titleHit[b.id] ?? false
+            if aName != bName { return aName }
+            return a.title.localizedCaseInsensitiveCompare(b.title) == .orderedAscending
         }
-        return entries
-            .filter { $0.search.contains(needle) }
-            .sorted { a, b in
-                let aName = titleMatches(a)
-                let bName = titleMatches(b)
-                if aName != bName { return aName }
-                return a.title.localizedCaseInsensitiveCompare(b.title) == .orderedAscending
-            }
     }
 
     /// Releases the cached content blob to free up RAM.
