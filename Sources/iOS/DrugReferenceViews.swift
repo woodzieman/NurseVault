@@ -46,7 +46,11 @@ struct DrugReferenceView: View {
                             .padding(.horizontal, 16)
                             .padding(.top, 12)
                             .padding(.bottom, 4)
+                            #if canImport(UIKit)
                             .background(Color(.systemGroupedBackground))
+                            #else
+                            .background(Color(nsColor: .windowBackgroundColor))
+                            #endif
                             // Scroll target for the index bar; unique per
                             // section (one header per letter).
                             .id(section.id)

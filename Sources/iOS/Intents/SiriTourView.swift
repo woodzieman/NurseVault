@@ -169,12 +169,16 @@ struct SiriTourView: View {
                 footer
             }
             .navigationTitle("Siri & Shortcuts")
+            #if os(iOS)
+            // The inline title style and the top-bar placement are
+            // iOS-only; the macOS target keeps the footer navigation.
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Skip") { finish() }
                 }
             }
+            #endif
         }
     }
 

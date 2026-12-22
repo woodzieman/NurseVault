@@ -35,6 +35,20 @@
                ReferencedContainer = "container:NurseVault.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "C10000000000000000000300"
+               BuildableName = "NurseVaultWatchUITests.xctest"
+               BlueprintName = "NurseVaultWatchUITests"
+               ReferencedContainer = "container:NurseVault.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -44,6 +58,17 @@
       shouldUseLaunchSchemeArgsEnv = "YES"
       onlyGenerateCoverageForTheseTargets = "NurseVault Watch">
       <Testables>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "C10000000000000000000300"
+               BuildableName = "NurseVaultWatchUITests.xctest"
+               BlueprintName = "NurseVaultWatchUITests"
+               ReferencedContainer = "container:NurseVault.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction

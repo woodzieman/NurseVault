@@ -82,7 +82,7 @@ struct ImportView: View {
         return .section
     }
 
-    // MARK: - CZUR ET Max scan state
+    // MARK: - Save destination
 
     /// The folder the content should be stored in, or nil for the section
     /// top level.

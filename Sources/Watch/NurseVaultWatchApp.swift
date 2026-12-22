@@ -133,7 +133,9 @@ struct WatchHomeView: View {
                     try? await Task.sleep(for: .milliseconds(200))
                 }
                 guard let entry = store.entries.first(where: { $0.id == entryID }) else {
+                    #if DEBUG
                     NSLog("NurseVault (watch): drug route id \(entryID) not in index (\(store.entries.count) entries)")
+                    #endif
                     return
                 }
                 intentRoute = .drug(store, entry)
@@ -141,7 +143,9 @@ struct WatchHomeView: View {
         }
         if let specID = router.consumeCalculatorSpecID() {
             guard let spec = WatchCalculatorCatalog.all.first(where: { $0.id == specID }) else {
+                #if DEBUG
                 NSLog("NurseVault (watch): calculator route '\(specID)' not in catalog")
+                #endif
                 return
             }
             intentRoute = .calculator(spec)
@@ -152,7 +156,10 @@ struct WatchHomeView: View {
             switch sectionID {
             case "drugReference": path.append(.drugReference)
             case "calculators": path.append(.calculators)
-            default: NSLog("NurseVault (watch): unknown widget section '\(sectionID)'")
+            default:
+                #if DEBUG
+                NSLog("NurseVault (watch): unknown widget section '\(sectionID)'")
+                #endif
             }
         }
     }

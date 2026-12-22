@@ -83,7 +83,7 @@ scan_inventory.csv
 dsm_*.png
 
 # Release archives / export plists (local only)
-.asc/artifacts/
+.asc/
 
 # Test fixture (tracked, despite the *.pdf rule above)
 !AppUITests/Support/*.pdf

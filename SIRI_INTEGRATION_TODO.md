@@ -43,13 +43,14 @@ tracked there + in `calculator_triage.csv`.
 
 ## Known app issues (2026-12-20, from UI-suite work)
 
-- **OPEN finding: duplicate content accumulation.** Every app
-  launch adds ~14 Code Blue docs to the store (base simulator: 14 titles × 6
-  copies = 84 docs). Probes showed this is NOT `ensureCodeBlueContent`
-  re-seeding (its dedupe probe never fired) — prime suspect is CloudKit
-  re-import of inherited/ambiguous sync state (ANSCK metadata). Unbounded
-  store growth + duplicated clinical content; needs a fix (dedupe on import,
-  or guard the re-import path) before wide distribution.
+- ~~**OPEN finding: duplicate content accumulation.**~~ **CLOSED 2026-12-21
+  (v5.15.0/121, `c5af188`):** root cause was `ensureCodeBlueContent` checking
+  `docs(in:)` over `reload()`'s throwaway background-context snapshot — the
+  identity (`===`) checks missed existing docs and re-seeded all 14 algorithms
+  per launch. Seeding now dedupes against the store's context
+  (`existingCodeBlueTitles(context:)` + pure `missingAlgorithms` helper,
+  unit-tested; Core 155/155). The earlier "dedupe probe never fired" reading
+  was a misdiagnosis of the same stale-snapshot bug. Ships in 121 + 122.
 - **test01 relaunch row-query** stays skip-on-failure under the multi-test XCUI
   runner (post-terminate hierarchy attachment). Store persistence across
   relaunch is proven out-of-band (row present in the app's SQLite store after

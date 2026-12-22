@@ -1,5 +1,21 @@
 # Changes Summary — Nurse Vault (Nov 3, 2026)
 
+## v5.16.0 (build 122): privacy manifests, Part B batch 3, watch UI tests
+
+- **Privacy manifests:** app, watch, and widget ship
+  `PrivacyInfo.xcprivacy`; the app manifest declares UserDefaults (CA92.1)
+  and DiskSpace (2A.1/2A.2). `llama.framework` now ships a complete
+  manifest in every xcframework slice (the app-store validator rejects
+  binaries without one).
+- **Part B calculator batch 3:** 13 native calculators ported (36 → 49).
+- **Watch UI-test target:** `NurseVaultWatchUITests` wired into the
+  `NurseVault Watch` scheme; covers the home rows, the search surface, and
+  the drug-reference browse → detail → dismiss loop on the watch simulator.
+- **Third-pass audit fixes:** macOS compile guard in `SiriTourView`
+  (iOS-only toolbar modifiers), `#if DEBUG` guards on the three remaining
+  unguarded watch `NSLog` sites, watch-test scroll stepping, CHANGES sync,
+  and `.asc` index cleanup (see `CLEAN_CODE_AUDIT_PASS3.md`).
+
 ## v5.15.0 (build 121): Siri tour, AI tab navigation, Code Blue seeding fix
 
 - **Siri tour:** a guided 10-step first-run walkthrough (Settings → Siri &
