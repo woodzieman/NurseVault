@@ -7,6 +7,13 @@ Open SDK research notes spilled over into this repo (the app-side
 The full Phase 4/5 task lists and SDK reference live in this file's git history
 (`git log -p --follow TODO.md`).
 
+## v5.17.1 (build 125) — fifth-pass audit round (2026-12-23)
+
+iOS UI suite fixed (test06 order-dependency, runner fresh-erase) and joined
+the standing gate; full five-suite chain verified green. Audit findings all
+fixed or dispositioned (`CLEAN_CODE_AUDIT_PASS5.md`). The watchOS 27 test01
+automation gap below remains the only open item.
+
 ## v5.17.0 (build 124) — Part B Phase 3 cutover complete (2026-12-23)
 
 All 172 calculators are native; the WebView path and the 4.6 MB HTML data

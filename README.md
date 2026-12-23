@@ -37,11 +37,17 @@ User sections can be renamed, reordered (drag), or deleted at any time. All refe
 
 ---
 
+## Changes (v5.17.1)
+
+- **Fixed:** fifth-pass audit — the iOS UI suite ran for the first time and its two test-infrastructure defects were fixed (order-dependent Siri-tour test → DEBUG-only `-debugResetTour` argument; the runner now erases the simulator before each run); it passes end-to-end.
+- **Changed:** the standing gate (`make all` / `run_all_tests.sh` / `fastlane test`) now includes the iOS UI suite — all five suites in one command.
+- **Added:** `scripts/native_calc` pipeline README (how to restore the removed `.htm` inputs); stale pre-cutover comments and the watch footer corrected.
+
 ## Changes (v5.17.0)
 
 - **Changed:** all 172 clinical calculators are now native Swift — the last 123 were ported with hand-computed/oracle-diffed tests, Siri intents regenerated for the full catalog, and the HTML WebView path plus its 4.6 MB of bundled `.htm` files deleted; the manifest survives only for "Merck Manual source" provenance links, enforced by an integrity test that every row maps to a native spec.
 - **Fixed:** watch Refresh row shows an in-flight spinner; the watch UI suite's test03 row scan hardened against the documented lazy-rendering flake.
-- **Added:** root `Makefile` build/test gates; `fastlane test` lane (Core + LLM + app unit + watch UI) that runs without the App Store Connect key; fifth-pass clean-code audit — the iOS UI suite ran for the first time, its two test-infrastructure defects fixed (order-dependent Siri-tour test, missing fresh-device erase in the runner), and it now passes end-to-end.
+- **Added:** root `Makefile` build/test gates; `fastlane test` lane (Core + LLM + app unit + watch UI) that runs without the App Store Connect key.
 
 ## Changes (v5.16.1)
 

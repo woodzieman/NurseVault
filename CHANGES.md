@@ -1,5 +1,11 @@
 # Changes Summary — Nurse Vault
 
+## v5.17.1 (build 125): fifth-pass audit round — iOS UI suite fixed, standing gate extended
+
+* **Fifth-pass clean-code audit** (`CLEAN_CODE_AUDIT_PASS5.md`) — first-ever run of the iOS UI suite; two test-infrastructure defects found and fixed: `test06_siriTourAppearsOnFirstLaunch` was order-dependent and could never pass in a full-suite run (Skip marks the tour seen; earlier tests consume it) — fixed with a DEBUG-only `-debugResetTour` launch argument; `run_ui_tests.sh` now erases the simulator before each run (mirroring the watch runner) after dirty-device state failed test01's store-load wait. iOS UI suite now passes end-to-end (test03–06 pass; test01/02 documented skips). Also fixed in-pass: stale pre-cutover comments/watch footer, missing `scripts/native_calc` pipeline README (the `.htm` inputs left the tree with the WebView path), batch formatting noise.
+* **Standing gate extended:** the iOS UI suite joined `make all`, `scripts/run_all_tests.sh` (`IOS_UI=0` for the fast path), and the `fastlane test` lane — the gate now covers all five suites; the full chain verified green end-to-end.
+* **Docs reconciled:** historical plan checkboxes closed (calculator-intent codegen, §A-R3 watch companion, search scope enum); TODO test03 item closed; plan §A-R4 blocker note corrected.
+
 ## v5.17.0 (build 124): Part B Phase 3 cutover — all 172 calculators native
 
 * **Full native-calculator catalog:** every remaining Merck calculator is ported to pure Swift (49 → 172 specs, `CalculatorSpecs4–13.swift`), each with hand-computed or oracle-diffed tests; the codegen pipeline in `scripts/native_calc/` (extract → IR → transpile, plus hand-port and oracle-diff harnesses) covered the remainder. Generated Siri intents regenerated to all 172 specs (`make intents-check` enforces sync).
@@ -7,7 +13,6 @@
 * **Watch:** the home Refresh row shows an in-flight spinner instead of silently doing nothing; the UI suite's test03 row scan gained a second pass from the top (hardens the documented lazy-rendering flake).
 * **Tooling:** new root `Makefile` mirroring the build/test gates; `fastlane test` lane runs Core + LLM + app unit + watch UI suites and no longer requires the App Store Connect key at load time; watch-suite runner updates.
 * **Gates (2026-12-23):** Core 317/317, LLM 30/30, intents-check 172 in sync; iOS / watchOS / macOS builds SUCCEEDED with 0 warnings; app unit tests 35/35 (iPhone 18 Pro simulator); watch UI suite 6 passed + the documented test01 skip (watchOS 27 simulator); zero `WKWebView` references remain in `Sources/iOS`.
-* **Fifth-pass clean-code audit** (`CLEAN_CODE_AUDIT_PASS5.md`) — first-ever run of the iOS UI suite; two test-infrastructure defects found and fixed: `test06_siriTourAppearsOnFirstLaunch` was order-dependent and could never pass in a full-suite run (Skip marks the tour seen; earlier tests consume it) — fixed with a DEBUG-only `-debugResetTour` launch argument; `run_ui_tests.sh` now erases the simulator before each run (mirroring the watch runner) after dirty-device state failed test01's store-load wait. iOS UI suite now passes end-to-end (test03–06 pass; test01/02 documented skips). Also fixed in-pass: stale pre-cutover comments/watch footer, missing `scripts/native_calc` pipeline README (the `.htm` inputs left the tree with the WebView path), batch formatting noise. The audit's gate recommendation was implemented the same day: the iOS UI suite joined the standing gate (`make all`, `scripts/run_all_tests.sh` — `IOS_UI=0` for the fast path — and the `fastlane test` lane).
 
 ## v5.16.1 (build 123): reliability & test-infrastructure batch
 
