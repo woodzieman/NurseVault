@@ -490,7 +490,7 @@ struct RootView: View {
                 .tag(SidebarItem.drugReference)
 
             Label("Clinical Calculators", systemImage: "calculator.fill")
-                .badge(ClinicalCalculatorCatalog.shared.calculators.count)
+                .badge(WatchCalculatorCatalog.all.count)
                 .tag(SidebarItem.clinicalCalculators)
 
             Label("Merck Manual", systemImage: "book")

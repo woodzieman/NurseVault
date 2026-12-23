@@ -6,7 +6,7 @@
    "kind": "radio",
    "group": "cc1",
    "id": "cc1",
-   "label": "cc1",
+   "label": "Level of Consciousness",
    "options": [
     {
      "value": "Option 1",
@@ -34,7 +34,7 @@
    "kind": "radio",
    "group": "cc2",
    "id": "cc2",
-   "label": "cc2",
+   "label": "Patient Knows Month and Own Age",
    "options": [
     {
      "value": "Option 1",
@@ -57,7 +57,7 @@
    "kind": "radio",
    "group": "cc3",
    "id": "cc3",
-   "label": "cc3",
+   "label": "Patient Opens and Close Eyes on Command",
    "options": [
     {
      "value": "Option 1",
@@ -80,7 +80,7 @@
    "kind": "radio",
    "group": "cc4",
    "id": "cc4",
-   "label": "cc4",
+   "label": "Best Gaze (only horizontal eye movement)",
    "options": [
     {
      "value": "Option 1",
@@ -103,7 +103,7 @@
    "kind": "radio",
    "group": "cc5",
    "id": "cc5",
-   "label": "cc5",
+   "label": "Visual Field testing",
    "options": [
     {
      "value": "Option 1",
@@ -131,7 +131,7 @@
    "kind": "radio",
    "group": "cc6",
    "id": "cc6",
-   "label": "cc6",
+   "label": "Facial Paresis (Ask patient to show teeth or raise eyebrows and close eye",
    "options": [
     {
      "value": "Option 1",
@@ -159,7 +159,7 @@
    "kind": "radio",
    "group": "cc7",
    "id": "cc7",
-   "label": "cc7",
+   "label": "Motor Function of Right Arm",
    "options": [
     {
      "value": "Option 1",
@@ -197,7 +197,7 @@
    "kind": "radio",
    "group": "cc8",
    "id": "cc8",
-   "label": "cc8",
+   "label": "Motor Function of Left Arm",
    "options": [
     {
      "value": "Option 1",
@@ -235,7 +235,7 @@
    "kind": "radio",
    "group": "cc9",
    "id": "cc9",
-   "label": "cc9",
+   "label": "Motor Function of Right Leg",
    "options": [
     {
      "value": "Option 1",
@@ -273,7 +273,7 @@
    "kind": "radio",
    "group": "cc10",
    "id": "cc10",
-   "label": "cc10",
+   "label": "Motor Function of Left Leg",
    "options": [
     {
      "value": "Option 1",
@@ -311,7 +311,7 @@
    "kind": "radio",
    "group": "cc11",
    "id": "cc11",
-   "label": "cc11",
+   "label": "Limb Ataxia",
    "options": [
     {
      "value": "Option 1",
@@ -334,7 +334,7 @@
    "kind": "radio",
    "group": "cc12",
    "id": "cc12",
-   "label": "cc12",
+   "label": "Sensory by Pinprick",
    "options": [
     {
      "value": "Option 1",
@@ -357,7 +357,7 @@
    "kind": "radio",
    "group": "cc13",
    "id": "cc13",
-   "label": "cc13",
+   "label": "Language",
    "options": [
     {
      "value": "Option 1",
@@ -385,7 +385,7 @@
    "kind": "radio",
    "group": "cc14",
    "id": "cc14",
-   "label": "cc14",
+   "label": "Dysarthria",
    "options": [
     {
      "value": "Option 1",
@@ -413,7 +413,7 @@
    "kind": "radio",
    "group": "cc15",
    "id": "cc15",
-   "label": "cc15",
+   "label": "Extinction and Inattention",
    "options": [
     {
      "value": "Option 1",

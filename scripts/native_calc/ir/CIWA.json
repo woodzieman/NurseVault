@@ -6,7 +6,7 @@
    "kind": "radio",
    "group": "cc1",
    "id": "cc1",
-   "label": "cc1",
+   "label": "NAUSEA AND VOMITING: Ask \"Do you feel sick to your stomach? Have you vomited?\" Observation.",
    "options": [
     {
      "value": "Option 1",
@@ -54,7 +54,7 @@
    "kind": "radio",
    "group": "cc2",
    "id": "cc2",
-   "label": "cc2",
+   "label": "TREMOR: Arms extended and fingers spread apart. Observation.",
    "options": [
     {
      "value": "Option 1",
@@ -102,7 +102,7 @@
    "kind": "radio",
    "group": "cc3",
    "id": "cc3",
-   "label": "cc3",
+   "label": "PAROXYSMAL SWEATS: Observation.",
    "options": [
     {
      "value": "Option 1",
@@ -150,7 +150,7 @@
    "kind": "radio",
    "group": "cc4",
    "id": "cc4",
-   "label": "cc4",
+   "label": "ANXIETY: Ask \"Do you feel nervous?\" Observation.",
    "options": [
     {
      "value": "Option 1",
@@ -198,7 +198,7 @@
    "kind": "radio",
    "group": "cc5",
    "id": "cc5",
-   "label": "cc5",
+   "label": "AGITATION: Observation.",
    "options": [
     {
      "value": "Option 1",
@@ -246,7 +246,7 @@
    "kind": "radio",
    "group": "cc6",
    "id": "cc6",
-   "label": "cc6",
+   "label": "TACTILE DISTURBANCES: Ask \"Have you any itching, pins and needles sensations, burning sensations, numbness or do you feel bugs crawling on or under your skin?\" Observation.",
    "options": [
     {
      "value": "Option 1",
@@ -294,7 +294,7 @@
    "kind": "radio",
    "group": "cc7",
    "id": "cc7",
-   "label": "cc7",
+   "label": "AUDITORY DISTURBANCES: Ask \"Are you more aware of sounds around you? Are they harsh? Do they frighten you? Are you hearing anything that is disturbing to you? Are you hearing things you know are not there?\" Observation.",
    "options": [
     {
      "value": "Option 1",
@@ -342,7 +342,7 @@
    "kind": "radio",
    "group": "cc8",
    "id": "cc8",
-   "label": "cc8",
+   "label": "VISUAL DISTURBANCES: Ask \"Does the light appear to be too bright? Is its color different? Does it hurt your eyes? Are you seeing anything that is disturbing to you? Are you seeing things you know are not there?\" Observation.",
    "options": [
     {
      "value": "Option 1",
@@ -390,7 +390,7 @@
    "kind": "radio",
    "group": "cc9",
    "id": "cc9",
-   "label": "cc9",
+   "label": "HEADACHE, FULLNESS IN HEAD: Ask \"Does your head feel different? Does it feel as if there is a band around your head?\" Do not rate for dizziness or lightheadedness. Otherwise, rate severity.",
    "options": [
     {
      "value": "Option 1",
@@ -438,7 +438,7 @@
    "kind": "radio",
    "group": "cc10",
    "id": "cc10",
-   "label": "cc10",
+   "label": "ORIENTATION AND CLOUDING OF SENSORIUM: Ask \"What day is this? Where are you? Who am I?\" Count forward by three.",
    "options": [
     {
      "value": "Option 1",

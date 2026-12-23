@@ -7,7 +7,9 @@
 # device before each run keeps the suite reproducible:
 #
 #   ./scripts/run_watch_ui_tests.sh                  # full suite, fresh device
-#   ./scripts/run_watch_ui_tests.sh test01           # one test (prefix match)
+#   ./scripts/run_watch_ui_tests.sh test05_calculatorIntentRouteOpensAndDismisses
+#                                                   # one test (exact method name;
+#                                                   # -only-testing does not prefix-match)
 #   WATCH_SKIP_ERASE=1 ./scripts/run_watch_ui_tests.sh   # keep device state
 #
 # Device: Apple Watch Series 12 (46mm), watchOS 27 simulator.
@@ -49,27 +51,11 @@ if [ ! -d /tmp/watchuitests.xcresult ]; then
   echo "NO RESULT BUNDLE — xcodebuild failed before testing (rc=$rc)"
   exit 1
 fi
+# Parser lives in scripts/parse_watch_results.py: the previous inline
+# `python3 -c '...'` form contained an apostrophe, which terminated the
+# single-quoted shell string and made this whole script a syntax error.
 xcrun xcresulttool get test-results tests --path /tmp/watchuitests.xcresult 2>/dev/null \
-  | python3 -c '
-import json, sys
-d = json.load(sys.stdin)
-fails = 0
-def walk(n):
-    global fails
-    if n.get("nodeType") == "Test Case":
-        r = n.get("result")
-        print(r, ":", n.get("name", ""))
-        # Skipped tests carry a documented reason (e.g. test01's watchOS
-        # simulator automation gap) — they must not redden the gate.
-        if r not in ("Passed", "Skipped"):
-            fails += 1
-    if n.get("nodeType") == "Failure Message":
-        print("   FAIL MSG:", (n.get("name", "") or "")[:300].replace(chr(10), " | "))
-    for c in n.get("children", []) or []:
-        walk(c)
-for s in d.get("testNodes", []):
-    walk(s)
-sys.exit(1 if fails else 0)'
+  | python3 scripts/parse_watch_results.py
 parse_rc=$?
 # A failed xcodebuild (compile error, simulator problem, ...) must never
 # look like a passing suite even if the bundle parsed cleanly.

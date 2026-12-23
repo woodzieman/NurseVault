@@ -98,7 +98,10 @@ import CoreGraphics
         var previous: [String] = []
         // 14 patient steps: on a first launch the list renders slowly and
         // the middle rows can take ~30-60 s to appear; a fast scan runs
-        // out of positions before they do.
+        // out of positions before they do. A second, shorter pass from
+        // the top follows if the first exhausts (see below) — the
+        // 2026-12-22 test03 miss was a row that never materialized
+        // during one 14-step pass, not a row the scan stepped over.
         for attempt in 0..<14 {
             if attempt > 0 {
                 scrollDownStep()
@@ -123,6 +126,26 @@ import CoreGraphics
             for query in [app.buttons, app.cells, app.staticTexts] {
                 let elements = query.allElementsBoundByIndex
                 if let hit = elements.first(where: {
+                    $0.label.localizedCaseInsensitiveContains(label)
+                }) {
+                    return hit
+                }
+            }
+        }
+        // Second pass from the top: a row can fail to materialize during
+        // the first pass (lazy rendering racing the async library reload)
+        // and appear on a fresh pass. Shorter — the list is usually
+        // settled by now — but still patient steps, never a fling.
+        for _ in 0..<3 { app.swipeDown() }
+        sleep(1)
+        waitForSettledList()
+        for attempt in 0..<8 {
+            if attempt > 0 {
+                scrollDownStep()
+                sleep(1)
+            }
+            for query in [app.buttons, app.cells, app.staticTexts] {
+                if let hit = query.allElementsBoundByIndex.first(where: {
                     $0.label.localizedCaseInsensitiveContains(label)
                 }) {
                     return hit
@@ -335,15 +358,25 @@ import CoreGraphics
         // miss rows that a later pass sees.
         for pass in 0..<3 {
             if pass > 0 {
+                // Reset to the top before each retry: a pass that
+                // ended at the bottom (or flung there) would otherwise
+                // rescan only the last screenful, and rows that failed
+                // to materialize in pass 1 stay unseen.
+                for _ in 0..<3 { app.swipeDown() }
+                sleep(1)
                 waitForSettledList()
             }
             // 16 positions at the ~62 pt step cover the ~774 pt home list
             // with overlap; an 8-position pass could step over a row
             // between snapshots (the lazy list only materializes cells
-            // near the viewport, so a skipped row is never seen).
+            // near the viewport, so a skipped row is never seen). Cells
+            // are the primary query, but rows occasionally surface as
+            // buttons/static texts mid-rebuild, so collect all three.
             for _ in 0..<16 {
-                for cell in app.cells.allElementsBoundByIndex {
-                    seen.insert(cell.label)
+                for query in [app.cells, app.buttons, app.staticTexts] {
+                    for element in query.allElementsBoundByIndex {
+                        seen.insert(element.label)
+                    }
                 }
                 if missing().isEmpty { break }
                 scrollDownStep()
@@ -373,5 +406,59 @@ import CoreGraphics
             sleep(1)
         }
         XCTAssertTrue(opened, "Merck Manual screen did not open")
+    }
+
+    // MARK: - Intent-route consumption (DEBUG -watchTestRoute hook)
+
+    /// A calculator route enqueued the way `WatchOpenCalculatorIntent`
+    /// enqueues it presents the calculator detail in a full-screen cover,
+    /// and the cover's Close button returns to home. This is the
+    /// consumption half of Siri→watch routing; the enqueue half is
+    /// unit-tested in Core (WatchRouterTests).
+    func test05_calculatorIntentRouteOpensAndDismisses() throws {
+        attachApp()
+        app.terminate()
+        app.launchArguments = ["-watchTestRoute", "calculator:AnionGap"]
+        app.launch()
+        XCTAssertTrue(app.navigationBars["Anion Gap"].waitForExistence(timeout: 20),
+                      "calculator intent route did not present Anion Gap")
+        let close = app.buttons["Close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 10), "cover Close button missing")
+        close.tap()
+        XCTAssertTrue(app.navigationBars["Nurse Vault"].waitForExistence(timeout: 15),
+                      "Close did not dismiss the calculator cover back to home")
+    }
+
+    /// A drug route enqueued the way `WatchOpenDrugCardIntent` enqueues
+    /// it (entry id 0 = first index entry) presents the monograph detail
+    /// in a full-screen cover; Close returns home.
+    func test06_drugIntentRouteOpensAndDismisses() throws {
+        attachApp()
+        app.terminate()
+        app.launchArguments = ["-watchTestRoute", "drug:0"]
+        app.launch()
+        let detailBar = waitForDetailBar(excluding: ["Nurse Vault", "Drug Reference"], polls: 20)
+        XCTAssertNotNil(detailBar, "drug intent route did not present an entry detail")
+        let close = app.buttons["Close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 10), "cover Close button missing")
+        close.tap()
+        XCTAssertTrue(app.navigationBars["Nurse Vault"].waitForExistence(timeout: 15),
+                      "Close did not dismiss the drug cover back to home")
+    }
+
+    /// A section route enqueued the way `WatchOpenReferenceSectionIntent`
+    /// enqueues it pushes the matching home destination. Both section ids
+    /// are exercised, each on a fresh launch.
+    func test07_sectionIntentRoutePushesDestination() throws {
+        for (sectionID, title) in [("calculators", "Calculators"),
+                                   ("drugReference", "Drug Reference")] {
+            attachApp()
+            app.terminate()
+            app.launchArguments = ["-watchTestRoute", "section:\(sectionID)"]
+            app.launch()
+            XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 20),
+                          "section intent route '\(sectionID)' did not push '\(title)'")
+            app.terminate()
+        }
     }
 }

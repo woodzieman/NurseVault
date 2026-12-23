@@ -1,6 +1,7 @@
 # Nurse Vault — fastlane lanes
 # Usage: fastlane upload            (archive + export + binary & metadata upload)
 #        fastlane upload_metadata   (push fastlane/metadata/ only; no build, no new build record)
+#        fastlane test              (Core + LLM package gates, app unit tests, watch UI suite)
 # Credentials: App Store Connect API key (AuthKey_*.p8 are gitignored; never commit them)
 # Auth was verified against api.appstoreconnect.apple.com on 2026-10-02.
 
@@ -9,12 +10,18 @@ ASC_KEY_ID    = "Y9YADVN9Z2"
 ASC_ISSUER_ID = "c8e01104-d43c-4d1a-9e8f-c09f5bc5dfea"
 
 # fastlane 2.240 requires api_key as a Hash (string path is rejected);
-# spaceship's Token.create expects the raw PEM under :key.
-ASC_API_KEY = {
-  key_id: ASC_KEY_ID,
-  issuer_id: ASC_ISSUER_ID,
-  key: File.read(File.expand_path("../#{ASC_KEY_PATH}", __dir__))
-}
+# spaceship's Token.create expects the raw PEM under :key. Built lazily
+# so lanes that never touch App Store Connect (`test`) run on machines
+# without the gitignored key file.
+ASC_API_KEY = nil
+
+def asc_api_key
+  ASC_API_KEY ||= {
+    key_id: ASC_KEY_ID,
+    issuer_id: ASC_ISSUER_ID,
+    key: File.read(File.expand_path("../#{ASC_KEY_PATH}", __dir__))
+  }
+end
 
 # MARKETING_VERSION is read from the project so the metadata lane can never
 # drift from the shipped build (the hardcoded pin went stale at 5.11.0).
@@ -37,7 +44,7 @@ platform :ios do
     )
 
     upload_to_app_store(
-      api_key: ASC_API_KEY,
+      api_key: asc_api_key,
       # Pin the ipa explicitly: deliver's :ipa default is "newest *.ipa in cwd",
       # and stale .ipas from earlier sessions sit in the repo root.
       ipa: "build/export/fastlane/NurseVault.ipa",
@@ -57,7 +64,7 @@ platform :ios do
   # Push fastlane/metadata/ to App Store Connect without building or uploading a binary.
   lane :upload_metadata do
     upload_to_app_store(
-      api_key: ASC_API_KEY,
+      api_key: asc_api_key,
       # Version comes from MARKETING_VERSION (read from the pbxproj above):
       # with no ipa passed, deliver's dynamic :ipa default (newest *.ipa in
       # cwd) would make it infer the version from a stale repo-root .ipa.
@@ -69,5 +76,18 @@ platform :ios do
       # that aren't valid locale names; we never upload from them here.
       ignore_language_directory_validation: true
     )
+  end
+
+  # Test gates, no App Store Connect access: Core + LLM package suites,
+  # the hosted app unit tests, then the watch UI suite. Equivalent to
+  # `make all` / scripts/run_all_tests.sh (which remains the canonical
+  # script; this lane exists so `fastlane test` works from the same
+  # entry point as the upload lanes). Simulator prerequisites: see
+  # scripts/run_watch_ui_tests.sh and scripts/fetch_llama_artifact.sh.
+  lane :test do
+    sh("make", "test-core")
+    sh("make", "test-llm")
+    sh("make", "unit")
+    sh("./scripts/run_watch_ui_tests.sh")
   end
 end

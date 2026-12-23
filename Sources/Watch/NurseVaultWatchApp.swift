@@ -67,6 +67,9 @@ struct WatchHomeView: View {
 
     /// The pending Siri/Shortcuts route, if one arrived (nil = show home).
     @State private var intentRoute: IntentRoute?
+    /// True while a user-tapped Refresh reload is in flight, so the row
+    /// shows progress instead of silently doing nothing.
+    @State private var isRefreshing = false
     /// Navigation path for the home list; widget buttons push onto it
     /// via `consumeRouteIfNeeded` (App Group marker → router → path).
     @State private var path: [WatchHomeDestination] = []
@@ -107,6 +110,7 @@ struct WatchHomeView: View {
             normalHome
                 .onAppear {
                     maybeStartDebugJump()
+                    maybeStartTestRoute()
                     consumeRouteIfNeeded()
                 }
         }
@@ -182,12 +186,29 @@ struct WatchHomeView: View {
                 }
 
                 Button(action: {
-                    Task { await library.reload() }
+                    guard !isRefreshing else { return }
+                    Task {
+                        isRefreshing = true
+                        defer { isRefreshing = false }
+                        await library.reload()
+                    }
                 }) {
-                    Label("Refresh", systemImage: "arrow.clockwise")
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    HStack(spacing: 6) {
+                        if isRefreshing {
+                            ProgressView()
+                                .controlSize(.mini)
+                        } else {
+                            Image(systemName: "arrow.clockwise")
+                        }
+                        Text(isRefreshing ? "Refreshing…" : "Refresh")
+                        Spacer(minLength: 0)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .disabled(isRefreshing)
+                .accessibilityLabel(isRefreshing ? "Refreshing" : "Refresh")
 
                 NavigationLink(value: WatchHomeDestination.search) {
                     Label("Search", systemImage: "magnifyingglass")
@@ -263,6 +284,36 @@ struct WatchHomeView: View {
     /// that entry's detail view directly, enabling headless screenshot
     /// verification via `simctl io <device> screenshot` (the watch simulator
     /// has no public UI-scripting API).
+    /// DEBUG-only intent-route rehearsal: launch with
+    /// `-watchTestRoute drug:<entryID>` / `calculator:<specID>` /
+    /// `section:<id>` to enqueue exactly what the matching App Intent
+    /// enqueues, so WatchUITests can verify route consumption (cover
+    /// open + dismiss, section push) without driving Siri. Production
+    /// builds never see this path.
+    private func maybeStartTestRoute() {
+        let args = ProcessInfo.processInfo.arguments
+        guard let i = args.firstIndex(of: "-watchTestRoute"), i + 1 < args.count else { return }
+        let parts = args[i + 1].split(separator: ":", maxSplits: 1).map(String.init)
+        guard parts.count == 2 else {
+            NSLog("NurseVault (watch debug): unknown -watchTestRoute '\(args[i + 1])'")
+            return
+        }
+        switch parts[0] {
+        case "drug":
+            if let entryID = Int(parts[1]) {
+                router.enqueueDrug(entryID: entryID)
+            } else {
+                NSLog("NurseVault (watch debug): bad drug id in -watchTestRoute '\(parts[1])'")
+            }
+        case "calculator":
+            router.enqueueCalculator(specID: parts[1])
+        case "section":
+            router.enqueueSection(id: parts[1])
+        default:
+            NSLog("NurseVault (watch debug): unknown -watchTestRoute '\(args[i + 1])'")
+        }
+    }
+
     private func maybeStartDebugJump() {
         let args = ProcessInfo.processInfo.arguments
         guard let i = args.firstIndex(of: "-debugDetail"), i + 1 < args.count else { return }

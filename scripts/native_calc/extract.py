@@ -82,12 +82,16 @@ def extract(path):
         units = parse_options(um.group(1)) if um else []
         ir['fields'].append({'kind': 'number', 'id': name, 'label': label,
                              'unit_options': units})
-    # checkboxes
+    # checkboxes: the option's own text follows the input (joint names
+    # in checkbox arrays); fall back to the preceding bold label.
     for m in re.finditer(r'<input[^>]*type="checkbox"[^>]*name="(\w+)"[^>]*>', inp_html):
         name = m.group(1)
-        pre = inp_html[:m.start()]
-        lm = re.findall(r'medCalcFontOneBold">(.*?)</span>', pre, re.S)
-        label = clean(lm[-1]) if lm else name
+        post = inp_html[m.end():m.end() + 200].split('</')[0]
+        label = clean(post)
+        if not label or label == name:
+            pre = inp_html[:m.start()]
+            lm = re.findall(r'medCalcFontOneBold">(.*?)</span>', pre, re.S)
+            label = clean(lm[-1]) if lm else name
         ir['fields'].append({'kind': 'checkbox', 'id': name, 'label': label})
     # radio groups
     for m in re.finditer(r'<input[^>]*type="radio"[^>]*name="(\w+)"[^>]*>', inp_html):
@@ -119,7 +123,11 @@ def extract(path):
                              'label': 'Option %d' % (len(opts) + 1)})
         pre = inp_html[:m.start()]
         lm = re.findall(r'medCalcFontOneBold">(.*?)</span>', pre, re.S)
-        label = clean(lm[-1]) if lm else gname.replace('_radio', '').replace('_', ' ')
+        label = clean(lm[-1]) if lm else None
+        if not label:
+            # Question headers use medCalcFontCCTabBold in most pages.
+            lm = re.findall(r'medCalcFontCCTabBold">(.*?)</span>', pre, re.S)
+            label = clean(lm[-1]) if lm else gname.replace('_radio', '').replace('_', ' ')
         ir['fields'].append({'kind': 'radio', 'group': gname, 'id': gname.replace('_radio', ''),
                              'label': label, 'options': opts})
     # non-unit selects on input side (exclude decpts and *_unit)
@@ -128,7 +136,10 @@ def extract(path):
         if name.endswith('_unit') or name == 'decpts': continue
         pre = inp_html[:m.start()]
         lm = re.findall(r'medCalcFontOneBold">(.*?)</span>', pre, re.S)
-        label = clean(lm[-1]) if lm else name
+        label = clean(lm[-1]) if lm else None
+        if not label:
+            lm = re.findall(r'medCalcFontCCTabBold">(.*?)</span>', pre, re.S)
+            label = clean(lm[-1]) if lm else name
         ir['fields'].append({'kind': 'select', 'id': name, 'label': label,
                              'options': parse_options(body)})
 

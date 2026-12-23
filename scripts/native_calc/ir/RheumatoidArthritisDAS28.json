@@ -66,7 +66,17 @@
   {
    "kind": "checkbox",
    "id": "TJC_box",
-   "label": "GH"
+   "label": "Shoulder"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "Elbow"
+  },
+  {
+   "kind": "checkbox",
+   "id": "TJC_box",
+   "label": "Wrist"
   },
   {
    "kind": "checkbox",
@@ -121,17 +131,7 @@
   {
    "kind": "checkbox",
    "id": "TJC_box",
-   "label": "GH"
-  },
-  {
-   "kind": "checkbox",
-   "id": "TJC_box",
-   "label": "GH"
-  },
-  {
-   "kind": "checkbox",
-   "id": "TJC_box",
-   "label": "GH"
+   "label": "Knee"
   },
   {
    "kind": "checkbox",
@@ -206,7 +206,17 @@
   {
    "kind": "checkbox",
    "id": "SJC_box",
-   "label": "GH"
+   "label": "Shoulder"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "Elbow"
+  },
+  {
+   "kind": "checkbox",
+   "id": "SJC_box",
+   "label": "Wrist"
   },
   {
    "kind": "checkbox",
@@ -261,17 +271,7 @@
   {
    "kind": "checkbox",
    "id": "SJC_box",
-   "label": "GH"
-  },
-  {
-   "kind": "checkbox",
-   "id": "SJC_box",
-   "label": "GH"
-  },
-  {
-   "kind": "checkbox",
-   "id": "SJC_box",
-   "label": "GH"
+   "label": "Knee"
   },
   {
    "kind": "checkbox",

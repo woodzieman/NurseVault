@@ -6,7 +6,7 @@
    "kind": "radio",
    "group": "cc14",
    "id": "cc14",
-   "label": "cc14",
+   "label": "Chronic Health Problems: 1) Cirrhosis of the liver confirmed by biopsy 2) New York Heart Association Class IV 3) Severe COPD -- Hypercapnia, home O2 use, or pulmonary hypertension 4) On regular dialysis or 5) Immunocompromised",
    "options": [
     {
      "value": "Option 1",
@@ -33,7 +33,7 @@
   {
    "kind": "select",
    "id": "cc1",
-   "label": "cc1",
+   "label": "Temperature (Degrees C)",
    "options": [
     {
      "value": "4",
@@ -85,7 +85,7 @@
   {
    "kind": "select",
    "id": "cc2",
-   "label": "cc2",
+   "label": "Mean Arterial Pressure (mmHg)",
    "options": [
     {
      "value": "4",
@@ -127,7 +127,7 @@
   {
    "kind": "select",
    "id": "cc3",
-   "label": "cc3",
+   "label": "Heart Rate",
    "options": [
     {
      "value": "4",
@@ -174,7 +174,7 @@
   {
    "kind": "select",
    "id": "cc4",
-   "label": "cc4",
+   "label": "Respiratory Rate",
    "options": [
     {
      "value": "4",
@@ -221,7 +221,7 @@
   {
    "kind": "select",
    "id": "cc5",
-   "label": "cc5",
+   "label": "A-aPO2(FiO2>50%) or PaO2(FiO2<50%)",
    "options": [
     {
      "value": "4",
@@ -268,7 +268,7 @@
   {
    "kind": "select",
    "id": "cc6",
-   "label": "cc6",
+   "label": "Arterial pH or HCO3",
    "options": [
     {
      "value": "4",
@@ -315,7 +315,7 @@
   {
    "kind": "select",
    "id": "cc7",
-   "label": "cc7",
+   "label": "Serum Na+ (mEq/L)",
    "options": [
     {
      "value": "4",
@@ -367,7 +367,7 @@
   {
    "kind": "select",
    "id": "cc8",
-   "label": "cc8",
+   "label": "Serum K+ (mEq/L)",
    "options": [
     {
      "value": "4",
@@ -414,7 +414,7 @@
   {
    "kind": "select",
    "id": "cc9",
-   "label": "cc9",
+   "label": "Serum Creatinine (ARF means Acute Renal Failure)",
    "options": [
     {
      "value": "4",
@@ -466,7 +466,7 @@
   {
    "kind": "select",
    "id": "cc10",
-   "label": "cc10",
+   "label": "Hematocrit",
    "options": [
     {
      "value": "4",
@@ -508,7 +508,7 @@
   {
    "kind": "select",
    "id": "cc11",
-   "label": "cc11",
+   "label": "WBC Count(10^9/L)",
    "options": [
     {
      "value": "4",
@@ -550,7 +550,7 @@
   {
    "kind": "select",
    "id": "cc12",
-   "label": "cc12",
+   "label": "Glasgow",
    "options": [
     {
      "value": "0",
@@ -627,7 +627,7 @@
   {
    "kind": "select",
    "id": "cc13",
-   "label": "cc13",
+   "label": "Age (years)",
    "options": [
     {
      "value": "6",

@@ -27,6 +27,8 @@ final class ManifestIntegrityTests: XCTestCase {
 
     /// (manifest rows, their file names). Skips the whole suite when the
     /// manifest is unreachable (e.g. package checked out standalone).
+    /// Post-cutover the manifest is provenance-only: no HTML files are
+    /// expected on disk.
     private func loadManifest() throws -> [String] {
         guard FileManager.default.fileExists(atPath: manifestURL.path) else {
             throw XCTSkip("manifest.json not reachable from \(manifestURL.path)")
@@ -43,12 +45,16 @@ final class ManifestIntegrityTests: XCTestCase {
         )
     }
 
-    func testEveryRowHasAFileOnDisk() throws {
+    func testEveryRowHasANativeSpec() throws {
+        // Phase 3 cutover: the HTML pages are gone; the manifest survives
+        // for provenance only. Every row must map to a native spec
+        // (the reverse of testEveryPortedSpecResolvesToARow).
         let fileNames = try loadManifest()
-        let missing = fileNames.filter {
-            !FileManager.default.fileExists(atPath: dataDirectory.appendingPathComponent($0).path)
+        let specIDs = WatchCalculatorCatalog.all.map(\.id)
+        let orphans = fileNames.filter {
+            CalculatorManifestMapping.specID(forManifestFile: $0, specIDs: specIDs) == nil
         }
-        XCTAssertTrue(missing.isEmpty, "manifest rows without a file: \(missing)")
+        XCTAssertTrue(orphans.isEmpty, "manifest rows without a native spec: \(orphans)")
     }
 
     func testNoOrphanFiles() throws {

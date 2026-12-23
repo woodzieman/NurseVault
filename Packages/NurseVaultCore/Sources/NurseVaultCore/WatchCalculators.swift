@@ -129,6 +129,85 @@ func calcFixed(_ value: Double, _ decimals: Int = 1) -> String {
     String(format: "%.\(decimals)f", value)
 }
 
+/// JS template `fixNearest(x, y)`: `Math.round(x / y) * y` — rounds to
+/// the nearest multiple of `y` (half toward +INF, JS round semantics).
+func calcFixNearest(_ value: Double, _ step: Double) -> Double {
+    step == 0 ? value : calcJsRound(value / step) * step
+}
+
+/// JavaScript `Math.round`: half toward +INF (unlike Swift's rounded(),
+/// which rounds half away from zero — they differ on negative halves).
+func calcJsRound(_ value: Double) -> Double {
+    floor(value + 0.5)
+}
+///
+/// JS `String.indexOf` (first occurrence index, -1 when absent).
+func calcIndexOf(_ string: String, _ substring: String) -> Double {
+    guard let range = string.range(of: substring) else { return -1.0 }
+    return Double(string.distance(from: string.startIndex, to: range.lowerBound))
+}
+
+/// Value of a plain `<select>` from its selected label (pulldown fields
+/// store labels in inputs; the JS reads .value, which is this mapping).
+func pulldownValue(_ inputs: [String: String], _ key: String, _ byLabel: [String: String]) -> String {
+    byLabel[inputs[key] ?? ""] ?? ""
+}
+
+/// Z-score to percentile, from the Merck dataset's `ZtoPercentile`
+/// helper (shared lookup table, identical across the CDC/WHO/BP
+/// percentile pages): clamp to [0.1, 99.9] at |z| >= 3.09, else table
+/// lookup at round(|z| * 100), mirrored for negative z.
+/// LMS Z-score by linear interpolation between the bracketing table
+/// rows — ported from the Merck dataset's `zScoreInterp` helper
+/// (scan for the first row with index >= target, then interpolate
+/// between it and the previous row).
+func calcZScoreInterp(_ table: [[Double]], _ index: Double, _ ptValue: Double) -> Double {
+    var upper = 0
+    while upper < table.count - 1 && index > table[upper][0] {
+        upper += 1
+    }
+    let zs2 = (pow(ptValue / table[upper][2], table[upper][1]) - 1.0) / (table[upper][1] * table[upper][3])
+    if upper == 0 { return zs2 }
+    let zs1 = (pow(ptValue / table[upper - 1][2], table[upper - 1][1]) - 1.0) / (table[upper - 1][1] * table[upper - 1][3])
+    return zs1 + (zs2 - zs1) * (index - table[upper - 1][0]) / (table[upper][0] - table[upper - 1][0])
+}
+
+/// LMS (L, M, S) for the first table row whose index >= target —
+/// ported from the Merck dataset's `getLMS` helper.
+func calcGetLMS(_ table: [[Double]], _ index: Double) -> (L: Double, M: Double, S: Double) {
+    var upper = 0
+    while upper < table.count - 1 && index > table[upper][0] {
+        upper += 1
+    }
+    return (L: table[upper][1], M: table[upper][2], S: table[upper][3])
+}
+
+/// Linear interpolation between consecutive rows of a spline table —
+/// ported from the Merck dataset's `interpSpline` helper (pft_gli_22).
+func calcInterpSpline(_ table: [[Double]], _ line1: Double, _ linediff: Double, _ thiscol: Double) -> Double {
+    if Int(line1) == 368 { return table[Int(line1)][Int(thiscol)] }
+    return (table[Int(line1) + 1][Int(thiscol)] - table[Int(line1)][Int(thiscol)]) * linediff + table[Int(line1)][Int(thiscol)]
+}
+
+/// Z-score plus lower/upper limits of normal — ported from the Merck
+/// dataset's `zScoreLN` helper. Returns [zScore, LLN, ULN].
+func calcZScoreLN(_ measured: Double, _ l: Double, _ m: Double, _ s: Double) -> [Double] {
+    let zs = (pow(measured / m, l) - 1.0) / (l * s)
+    let lln = m * pow(l * s * -1.645 + 1.0, 1.0 / l)
+    let uln = m * pow(l * s * 1.645 + 1.0, 1.0 / l)
+    return [zs, lln, uln]
+}
+
+func calcZtoPercentile(_ z: Double) -> Double {
+    guard z.isFinite else { return Double.nan }  // propagate NaN like the JS helper (no Int trap)
+    if z < -3.09 { return 0.1 }
+    if z > 3.09 { return 99.9 }
+    let table: [Int: Double] = [0: 50.0, 1: 50.399, 2: 50.798, 3: 51.197, 4: 51.595, 5: 51.994, 6: 52.392, 7: 52.79, 8: 53.188, 9: 53.586, 10: 53.983, 11: 54.38, 12: 54.776, 13: 55.172, 14: 55.567, 15: 55.962, 16: 56.356, 17: 56.749, 18: 57.142, 19: 57.535, 20: 57.926, 21: 58.317, 22: 58.706, 23: 59.095, 24: 59.483, 25: 59.871, 26: 60.257, 27: 60.642, 28: 61.026, 29: 61.409, 30: 61.791, 31: 62.172, 32: 62.552, 33: 62.93, 34: 63.307, 35: 63.683, 36: 64.058, 37: 64.431, 38: 64.803, 39: 65.173, 40: 65.542, 41: 65.91, 42: 66.276, 43: 66.64, 44: 67.003, 45: 67.364, 46: 67.724, 47: 68.082, 48: 68.439, 49: 68.793, 50: 69.146, 51: 69.497, 52: 69.847, 53: 70.194, 54: 70.54, 55: 70.884, 56: 71.226, 57: 71.566, 58: 71.904, 59: 72.24, 60: 72.575, 61: 72.907, 62: 73.237, 63: 73.565, 64: 73.891, 65: 74.215, 66: 74.537, 67: 74.857, 68: 75.175, 69: 75.49, 70: 75.804, 71: 76.115, 72: 76.424, 73: 76.73, 74: 77.035, 75: 77.337, 76: 77.637, 77: 77.935, 78: 78.23, 79: 78.524, 80: 78.814, 81: 79.103, 82: 79.389, 83: 79.673, 84: 79.955, 85: 80.234, 86: 80.511, 87: 80.785, 88: 81.057, 89: 81.327, 90: 81.594, 91: 81.859, 92: 82.121, 93: 82.381, 94: 82.639, 95: 82.894, 96: 83.147, 97: 83.398, 98: 83.646, 99: 83.891, 100: 84.134, 101: 84.375, 102: 84.614, 103: 84.849, 104: 85.083, 105: 85.314, 106: 85.543, 107: 85.769, 108: 85.993, 109: 86.214, 110: 86.433, 111: 86.65, 112: 86.864, 113: 87.076, 114: 87.286, 115: 87.493, 116: 87.698, 117: 87.9, 118: 88.1, 119: 88.298, 120: 88.493, 121: 88.686, 122: 88.877, 123: 89.065, 124: 89.251, 125: 89.435, 126: 89.617, 127: 89.796, 128: 89.973, 129: 90.147, 130: 90.32, 131: 90.49, 132: 90.658, 133: 90.824, 134: 90.988, 135: 91.149, 136: 91.308, 137: 91.466, 138: 91.621, 139: 91.774, 140: 91.924, 141: 92.073, 142: 92.22, 143: 92.364, 144: 92.507, 145: 92.647, 146: 92.785, 147: 92.922, 148: 93.056, 149: 93.189, 150: 93.319, 151: 93.448, 152: 93.574, 153: 93.699, 154: 93.822, 155: 93.943, 156: 94.062, 157: 94.179, 158: 94.295, 159: 94.408, 160: 94.52, 161: 94.63, 162: 94.738, 163: 94.845, 164: 94.95, 165: 95.053, 166: 95.154, 167: 95.254, 168: 95.352, 169: 95.449, 170: 95.543, 171: 95.637, 172: 95.728, 173: 95.818, 174: 95.907, 175: 95.994, 176: 96.08, 177: 96.164, 178: 96.246, 179: 96.327, 180: 96.407, 181: 96.485, 182: 96.562, 183: 96.638, 184: 96.712, 185: 96.784, 186: 96.856, 187: 96.926, 188: 96.995, 189: 97.062, 190: 97.128, 191: 97.193, 192: 97.257, 193: 97.32, 194: 97.381, 195: 97.441, 196: 97.5, 197: 97.558, 198: 97.615, 199: 97.67, 200: 97.725, 201: 97.778, 202: 97.831, 203: 97.882, 204: 97.932, 205: 97.982, 206: 98.03, 207: 98.077, 208: 98.124, 209: 98.169, 210: 98.214, 211: 98.257, 212: 98.3, 213: 98.341, 214: 98.382, 215: 98.422, 216: 98.461, 217: 98.5, 218: 98.537, 219: 98.574, 220: 98.61, 221: 98.645, 222: 98.679, 223: 98.713, 224: 98.745, 225: 98.778, 226: 98.809, 227: 98.84, 228: 98.87, 229: 98.899, 230: 98.928, 231: 98.956, 232: 98.983, 233: 99.01, 234: 99.036, 235: 99.061, 236: 99.086, 237: 99.111, 238: 99.134, 239: 99.158, 240: 99.18, 241: 99.202, 242: 99.224, 243: 99.245, 244: 99.266, 245: 99.286, 246: 99.305, 247: 99.324, 248: 99.343, 249: 99.361, 250: 99.379, 251: 99.396, 252: 99.413, 253: 99.43, 254: 99.446, 255: 99.461, 256: 99.477, 257: 99.492, 258: 99.506, 259: 99.52, 260: 99.534, 261: 99.547, 262: 99.56, 263: 99.573, 264: 99.585, 265: 99.598, 266: 99.609, 267: 99.621, 268: 99.632, 269: 99.643, 270: 99.653, 271: 99.664, 272: 99.674, 273: 99.683, 274: 99.693, 275: 99.702, 276: 99.711, 277: 99.72, 278: 99.728, 279: 99.736, 280: 99.744, 281: 99.752, 282: 99.76, 283: 99.767, 284: 99.774, 285: 99.781, 286: 99.788, 287: 99.795, 288: 99.801, 289: 99.807, 290: 99.813, 291: 99.819, 292: 99.825, 293: 99.831, 294: 99.836, 295: 99.841, 296: 99.846, 297: 99.851, 298: 99.856, 299: 99.861, 300: 99.865, 301: 99.869, 302: 99.874, 303: 99.878, 304: 99.882, 305: 99.886, 306: 99.889, 307: 99.893, 308: 99.896, 309: 99.9]
+    let value = table[Int(calcJsRound(abs(z) * 100.0))] ?? 50.0
+    return z >= 0 ? value : 100.0 - value
+}
+
+
 // MARK: - Catalog
 
 public enum WatchCalculatorCatalog {
@@ -187,6 +266,195 @@ public enum WatchCalculatorCatalog {
         temperatureConversion,
         weightConversion,
         volumeConversion,
+        bloodPressurePercent2017,
+
+
+
+        newbornHyperbili2022,
+
+        anthraxScreening,
+        arterialBloodGas,
+        barrettProgRisk,
+        smallPox,
+
+
+
+
+
+        basic,
+        flow,
+        length,
+        oxygen,
+        energy,
+        peldcr,
+
+
+
+
+
+        glycemicAssessment,
+        gestationDate,
+
+        ahaPrev,
+        gail2018,
+        benefitIncrease,
+        bodyMassIndexBoys,
+        bodyMassIndexGirls,
+        communityAcqPneumonia,
+        creatinineClSanaka,
+        dlcoAnemia,
+        gfrCKDEPI,
+        gfrCKDEPI2021,
+        gfrCKDEPIByCystatin2012,
+        grace2score,
+        pediatricETTubeSize,
+        solitaryPulmNodCummings,
+        whoInfantHeadCircForAge,
+        whoInfantLengthForAge,
+        whoInfantWeightForAge,
+        whoInfantWeightForLength,
+        abc,
+        acetaminophentox2023,
+        cirrhosisprobabilityMc,
+        ecog,
+        fib4Multidx,
+        gfrCkdEpiWithCystatin2021,
+        maggic,
+        meld3,
+        neonatalsepsis,
+        pftGli22,
+        qtintervalcorrection,
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        ktVFormulaeMulti,
+        likelihood,
+        likelihoodRNData,
+        likelihoodRPData,
+        lungVolumes,
+        miCriteriaLBBB,
+        mods,
+        maintenanceFluidChildren,
+        martinLDL,
+        medsScore,
+        mifflinStJeor,
+        milan,
+        nihStrokeScore,
+        negPredVal,
+        paO2FIO2Ratio,
+        peakExpFlow,
+        pneumoThorax,
+        posPredValue,
+        prostatismSymptomScore,
+        rheumatoidArthritisCDAI,
+        rheumatoidArthritisDAS28,
+        romhiltEstes,
+        sofa,
+        sensitivity,
+        sodiumLipids,
+        sodiumProtein,
+        specificity,
+        timiSTEMI,
+        timiUANSTEMI,
+        tipsRisk,
+        urinaryProteinExcretion,
+        urineAnionGap,
+        volumeDistUrea,
+        autoImmunehepatitis,
+        clockdrawing,
+        epworthsleepscale,
+        oddsprob,
+        plasmic,
+        revisedgenevascore,
+        westleycroupscore,
+
+
+
+
+        alcoholScreen,
+        androgenDef,
+        apacheScore,
+        bode,
+        bayesianAnalysis1,
+        bayesianAnalysis2,
+        bloodPressurePercentBoys,
+        bloodPressurePercentGirls,
+        cdai,
+        cdcWeightForAgeBoys,
+        cdcWeightForAgeGirls,
+        cdcWeightForHeightBoys,
+        cdcWeightForHeightGirls,
+        ciwa,
+        csfProtein,
+        csfWBC,
+        cvDinDM1,
+        cvRiskRevised2018,
+        calciumAlbuminSI,
+        cardiacOutput,
+        cardiacOutputMC,
+        childTurPuScore,
+        creatinineClSI,
+        dmSelfAssess,
+        euroSCOREAdd,
+        falseNegativeRateSSP,
+        falsePositiveRateSSP,
+        fractExcAmylase,
+        fractExcSodiumSI,
+        friedewald,
+        friedewaldSI,
+        gfrMDRDFull,
+        gipss,
+        geriatricDepression,
+        hasbled,
+        hit,
+        heightPotential,
+        hendersonHasselbach,
+        hepatitisCriteria,
+        intracranialBleedingRiskThrombolytics,
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     ]
 
     /// Folded-contains filter over titles, used by Siri/Shortcuts typeahead

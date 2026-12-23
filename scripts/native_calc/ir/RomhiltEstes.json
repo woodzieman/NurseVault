@@ -31,7 +31,7 @@
    "kind": "radio",
    "group": "cc6",
    "id": "cc6",
-   "label": "cc6",
+   "label": "ST-T segment changes (\"LV strain\" = ST-T vector shifted opposite to QRS vector)",
    "options": [
     {
      "value": "Option 1",

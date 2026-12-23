@@ -6,7 +6,7 @@
    "kind": "radio",
    "group": "cc1",
    "id": "cc1",
-   "label": "cc1",
+   "label": "Level of consciousness",
    "options": [
     {
      "value": "Option 1",
@@ -24,7 +24,7 @@
    "kind": "radio",
    "group": "cc2",
    "id": "cc2",
-   "label": "cc2",
+   "label": "Cyanosis",
    "options": [
     {
      "value": "Option 1",
@@ -47,7 +47,7 @@
    "kind": "radio",
    "group": "cc3",
    "id": "cc3",
-   "label": "cc3",
+   "label": "Stridor",
    "options": [
     {
      "value": "Option 1",
@@ -70,7 +70,7 @@
    "kind": "radio",
    "group": "cc4",
    "id": "cc4",
-   "label": "cc4",
+   "label": "Air entry",
    "options": [
     {
      "value": "Option 1",
@@ -93,7 +93,7 @@
    "kind": "radio",
    "group": "cc5",
    "id": "cc5",
-   "label": "cc5",
+   "label": "Retractions",
    "options": [
     {
      "value": "Option 1",

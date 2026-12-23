@@ -6,7 +6,7 @@
    "kind": "radio",
    "group": "cc1",
    "id": "cc1",
-   "label": "cc1",
+   "label": "Encephalopathy",
    "options": [
     {
      "value": "Option 1",
@@ -39,7 +39,7 @@
    "kind": "radio",
    "group": "cc2",
    "id": "cc2",
-   "label": "cc2",
+   "label": "Ascites",
    "options": [
     {
      "value": "Option 1",
@@ -62,7 +62,7 @@
    "kind": "radio",
    "group": "cc3",
    "id": "cc3",
-   "label": "cc3",
+   "label": "Bilirubin",
    "options": [
     {
      "value": "Option 1",
@@ -85,7 +85,7 @@
    "kind": "radio",
    "group": "cc4",
    "id": "cc4",
-   "label": "cc4",
+   "label": "Albumin",
    "options": [
     {
      "value": "Option 1",
@@ -108,7 +108,7 @@
    "kind": "radio",
    "group": "cc5",
    "id": "cc5",
-   "label": "cc5",
+   "label": "Prothrombin time prolongation",
    "options": [
     {
      "value": "Option 1",

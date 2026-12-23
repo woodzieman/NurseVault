@@ -90,11 +90,22 @@ for (const m of src.matchAll(/<select\b([^>]*)name="(\w+)"[^>]*>([\s\S]*?)<\/sel
   }
   formObj[name] = sel;
 }
+// textareas (result fields like AndrogenDef's mccriteria)
+for (const m of src.matchAll(/<textarea\b[^>]*name="(\w+)"[^>]*>/g)) {
+  formObj[m[1]] = makeInput(m[1]);
+}
 // text/hidden inputs
 for (const m of src.matchAll(/<input\b[^>]*name="(\w+)"[^>]*>/g)) {
   const attrs = m[0], name = m[1];
   if (/type="checkbox"/i.test(attrs)) {
-    formObj[name] = makeInput(name), formObj[name].type = 'checkbox';
+    if (Array.isArray(formObj[name])) {
+      const cb = makeInput(name); cb.type = 'checkbox';
+      formObj[name].push(cb);
+    } else if (formObj[name] && formObj[name].type === 'checkbox') {
+      formObj[name] = [formObj[name], (() => { const cb = makeInput(name); cb.type = 'checkbox'; return cb; })()];
+    } else {
+      formObj[name] = makeInput(name), formObj[name].type = 'checkbox';
+    }
   } else if (/type="radio"/i.test(attrs)) {
     const gname = name; // radios share group name
     if (!Array.isArray(formObj[gname])) {
@@ -148,6 +159,10 @@ for (const m of src.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
 // ---------- apply inputs ----------
 function resolveEl(key) {
   if (formObj[key] !== undefined) return formObj[key];
+  // Plain inputs are named `cc1`, not `cc1_param` (REQNUM-style fields).
+  if (key.endsWith('_param') && formObj[key.slice(0, -6)] !== undefined) {
+    return formObj[key.slice(0, -6)];
+  }
   for (const suffix of ['_param', '_unit', '_radio', '_chk', '_select', '']) {
     const cand = formObj[key + suffix];
     if (cand !== undefined) return cand;
@@ -160,7 +175,9 @@ function applyInputs() {
   for (const [key, val] of Object.entries(inputs)) {
     const el = resolveEl(key);
     if (el === undefined) { problems.push('no form element: ' + key); continue; }
-    if (Array.isArray(el)) {
+    if (Array.isArray(el) && el[0] && el[0].type === 'checkbox') {
+      el.forEach(r => { r.checked = !!val; });
+    } else if (Array.isArray(el)) {
       // radio group
       let idx = val;
       if (typeof val === 'string' && !/^\d+$/.test(val)) {
@@ -193,7 +210,8 @@ const problems = applyInputs();
 const fxNames = Object.getOwnPropertyNames(context)
   .filter(k => /_fx$/.test(k) && typeof context[k] === 'function');
 // prefer the form-name-matching one
-let target = fxNames.find(n => n.toLowerCase().startsWith(formName.toLowerCase().slice(0, 6))) || fxNames[0];
+let target = fxNames.find(n => n.toLowerCase().startsWith(formName.toLowerCase().slice(0, 6))) || fxNames[0]
+  || (typeof context.unitConvert === 'function' ? 'unitConvert' : undefined);
 let runError = null;
 if (target) {
   try { vm.runInContext(target + '();', context); }
@@ -210,6 +228,7 @@ for (const key of Object.keys(formObj)) {
     if (el.value !== '' && el.value !== undefined) values[key] = el.value;
   }
   if (el && el.type === 'checkbox') values[key] = el.checked;
+  if (Array.isArray(el) && el[0] && el[0].type === 'checkbox') values[key] = el.map(e => e.checked);
 }
 const doCalc = context.doCalc;
 const rr = {};

@@ -6,7 +6,7 @@
    "kind": "radio",
    "group": "cc1",
    "id": "cc1",
-   "label": "cc1",
+   "label": "Thrombocytopenia",
    "options": [
     {
      "value": "Option 1",
@@ -29,7 +29,7 @@
    "kind": "radio",
    "group": "cc2",
    "id": "cc2",
-   "label": "cc2",
+   "label": "Timing of platelet count fall",
    "options": [
     {
      "value": "Option 1",
@@ -52,7 +52,7 @@
    "kind": "radio",
    "group": "cc3",
    "id": "cc3",
-   "label": "cc3",
+   "label": "Thrombosis or other sequelae",
    "options": [
     {
      "value": "Option 1",
@@ -75,7 +75,7 @@
    "kind": "radio",
    "group": "cc4",
    "id": "cc4",
-   "label": "cc4",
+   "label": "Other causes for thrombocytopenia present",
    "options": [
     {
      "value": "Option 1",

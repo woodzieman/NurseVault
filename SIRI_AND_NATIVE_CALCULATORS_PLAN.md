@@ -244,6 +244,12 @@ when the catalog completes. Nothing here changes the App Review / privacy postur
 
 ## Part B — Finish converting calculators to pure Swift
 
+> **DONE 2026-12-23 (v5.17.0/build 124):** all 172 specs native, Phase 3 cutover
+> applied — WebView path + `Data/*.htm` + legacy HTML catalog deleted (−4.5 MB bundle),
+> manifest kept as provenance only, integrity test enforces row→spec mapping.
+> Gates: Core 317/317, LLM 30/30, intents-check 172 in sync, all three platform
+> builds warning-free. "Current state" below is the historical 2026-12-19 snapshot.
+
 ### Current state (verified 2026-12-19)
 
 - Manifest `Sources/iOS/Resources/ClinicalCalculators/Data/manifest.json`: **174 rows but
@@ -292,29 +298,35 @@ when the catalog completes. Nothing here changes the App Review / privacy postur
       104 use JS range validation, 16 are multiChoice candidates) → triage
       simple-formula vs table-lookup vs multi-branch; confirm whether any need new field
       kinds (`date`? validated `number` ranges?) beyond `choice`-expressible toggles.
-- [ ] Lookup-table support: transcribed constant tables in code with source attribution
+- [x] Lookup-table support: transcribed constant tables in code with source attribution
       (same verbatim-bundled posture as the htm files; `formulaNote` + `merck_page` kept).
-- [ ] Batch protocol (proven by batch 2): per batch — transcribe from `Data/*.htm`,
+- [x] Batch protocol (proven by batch 2): per batch — transcribe from `Data/*.htm`,
       spec + `formulaNote` quoting source, ≥1 hand-computed test per spec incl. edge
       cases (missing input, boundaries), Core suite green, docs count updated.
-- [ ] File organization: `CalculatorSpecs3.swift`, `4.swift`, … catalog `all` concatenates.
+- [x] File organization: `CalculatorSpecs3.swift`, `4.swift`, … catalog `all` concatenates
+      (final layout: `CalculatorSpecs2–13.swift`, 172 specs).
 
 **Phase 2 — Porting batches (~140 specs, 8–10 batches × 15–18) (~6–9 days)**
-- [ ] Order: high-use/simple first (AlcoholScreen, ArterialBloodGas, BODE, …),
-      table-heavy last (BP percentiles, WHO growth).
-- [ ] Per batch: spot-check a random sample against the live Merck widget
+- [x] Order: high-use/simple first (AlcoholScreen, ArterialBloodGas, BODE, …),
+      table-heavy last (BP percentiles, WHO growth). All 172 ported by 2026-12-23.
+- [x] Per batch: spot-check a random sample against the live Merck widget
       (`widget_url` in manifest); record formula ambiguities in `formulaNote`.
+      Verification harness: `scripts/native_calc/` (IR → transpile → oracle diff,
+      `.oracle_vectors.json`).
 
-**Phase 3 — Cutover to pure Swift (~1 day)**
-- [ ] Gate: routing regression test green for **all** entries (no manifest row without a
+**Phase 3 — Cutover to pure Swift (~1 day)** — **done 2026-12-23 (v5.17.0/124)**
+- [x] Gate: routing regression test green for **all** entries (no manifest row without a
       native spec) — only then remove the fallback.
-- [ ] Flip the iOS list to render from the native catalog (manifest kept only for
+      (`ManifestIntegrityTests.testEveryRowHasANativeSpec`, Core 317/317.)
+- [x] Flip the iOS list to render from the native catalog (manifest kept only for
       `merck_page` provenance links, or slimmed to {file, title, merck_page}).
-- [ ] Delete the WebView path: `ClinicalCalculatorWebView`, the `#if os(iOS)` fallback
-      branch, `Data/*.htm` + css + images + `index.html` from the bundle (**−4.9 MB**),
-      `grep -rn "WKWebView" Sources/iOS` → zero calculator hits.
-- [ ] Docs: README ("174 medical calculators" → accurate native count), watch footer,
-      CHANGES.md; record app-size delta.
+- [x] Delete the WebView path: `ClinicalCalculatorWebView`, the `#if os(iOS)` fallback
+      branch, `Data/*.htm` + css + images + `index.html` from the bundle (**−4.9 MB**;
+      measured −4.5 MB: `Data/` 4.59 MB → `manifest.json` 58 KB, plus the legacy
+      `index.html`/`README.txt`/`.command` catalog),
+      `grep -rn "WKWebView" Sources/iOS` → zero calculator hits. ✅ zero hits.
+- [x] Docs: README ("174 medical calculators" → accurate native count), watch footer,
+      CHANGES.md; record app-size delta. (CHANGES/README v5.17.0 entries; delta above.)
 
 ### Risks
 - **Formula transcription errors are a patient-safety issue** → hand-computed tests for

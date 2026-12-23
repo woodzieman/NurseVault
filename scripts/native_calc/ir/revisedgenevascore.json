@@ -20,7 +20,7 @@
   {
    "kind": "checkbox",
    "id": "cc4",
-   "label": "cc4"
+   "label": "*"
   },
   {
    "kind": "checkbox",
@@ -41,7 +41,7 @@
    "kind": "radio",
    "group": "cc7",
    "id": "cc7",
-   "label": "cc7",
+   "label": "Signs",
    "options": [
     {
      "value": "Option 1",

@@ -44,17 +44,17 @@
   {
    "kind": "checkbox",
    "id": "Active_checkbox",
-   "label": "Height"
+   "label": "(-1)"
   },
   {
    "kind": "checkbox",
    "id": "HTN_checkbox",
-   "label": "Height"
+   "label": "(1)"
   },
   {
    "kind": "checkbox",
    "id": "FMH_checkbox",
-   "label": "Height"
+   "label": "(1)"
   },
   {
    "kind": "radio",

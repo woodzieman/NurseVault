@@ -16,6 +16,7 @@ guard let data = try? Data(contentsOf: url),
     exit(2)
 }
 
+FileHandle.standardError.write(Data("DEBUG catalog count=\(WatchCalculatorCatalog.all.count) peldcrMatches=\(WatchCalculatorCatalog.all.filter { $0.id == "peldcr" }.count)\n".utf8))
 let byID = Dictionary(uniqueKeysWithValues: WatchCalculatorCatalog.all.map { ($0.id.lowercased(), $0) })
 var out: [[String: Any]] = []
 for vector in vectors {
@@ -26,6 +27,7 @@ for vector in vectors {
         continue
     }
     do {
+        FileHandle.standardError.write(Data("DEBUG id=\(id) spec=\(spec.id) inputs=\(inputs)\n".utf8))
         let rows = spec.compute(inputs)
         if let rows {
             out.append(["id": id, "ok": true,

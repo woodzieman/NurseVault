@@ -41,7 +41,7 @@
    "kind": "radio",
    "group": "cc8",
    "id": "cc8",
-   "label": "cc8",
+   "label": "Age",
    "options": [
     {
      "value": "Option 1",

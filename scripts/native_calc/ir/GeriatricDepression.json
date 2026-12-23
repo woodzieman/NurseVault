@@ -6,7 +6,7 @@
    "kind": "radio",
    "group": "cc1",
    "id": "cc1",
-   "label": "cc1",
+   "label": "Are you basically satisfied with your life?",
    "options": [
     {
      "value": "Option 1",
@@ -24,7 +24,7 @@
    "kind": "radio",
    "group": "cc2",
    "id": "cc2",
-   "label": "cc2",
+   "label": "Have you dropped many of your activities and interests?",
    "options": [
     {
      "value": "Option 1",
@@ -42,7 +42,7 @@
    "kind": "radio",
    "group": "cc3",
    "id": "cc3",
-   "label": "cc3",
+   "label": "Do you feel your life is empty?",
    "options": [
     {
      "value": "Option 1",
@@ -60,7 +60,7 @@
    "kind": "radio",
    "group": "cc4",
    "id": "cc4",
-   "label": "cc4",
+   "label": "Do you often get bored?",
    "options": [
     {
      "value": "Option 1",
@@ -78,7 +78,7 @@
    "kind": "radio",
    "group": "cc5",
    "id": "cc5",
-   "label": "cc5",
+   "label": "Are you in good spirits most of the time?",
    "options": [
     {
      "value": "Option 1",
@@ -96,7 +96,7 @@
    "kind": "radio",
    "group": "cc6",
    "id": "cc6",
-   "label": "cc6",
+   "label": "Are you afraid something bad is going to happen to you?",
    "options": [
     {
      "value": "Option 1",
@@ -114,7 +114,7 @@
    "kind": "radio",
    "group": "cc7",
    "id": "cc7",
-   "label": "cc7",
+   "label": "Do you feel happy most of the time?",
    "options": [
     {
      "value": "Option 1",
@@ -132,7 +132,7 @@
    "kind": "radio",
    "group": "cc8",
    "id": "cc8",
-   "label": "cc8",
+   "label": "Do you often feel helpless?",
    "options": [
     {
      "value": "Option 1",
@@ -150,7 +150,7 @@
    "kind": "radio",
    "group": "cc9",
    "id": "cc9",
-   "label": "cc9",
+   "label": "Do you prefer to stay home, rather than going out and doing new things?",
    "options": [
     {
      "value": "Option 1",
@@ -168,7 +168,7 @@
    "kind": "radio",
    "group": "cc10",
    "id": "cc10",
-   "label": "cc10",
+   "label": "Do you feel you have more problems with memory than most?",
    "options": [
     {
      "value": "Option 1",
@@ -186,7 +186,7 @@
    "kind": "radio",
    "group": "cc11",
    "id": "cc11",
-   "label": "cc11",
+   "label": "Do you think it is wonderful to be alive now?",
    "options": [
     {
      "value": "Option 1",
@@ -204,7 +204,7 @@
    "kind": "radio",
    "group": "cc12",
    "id": "cc12",
-   "label": "cc12",
+   "label": "Do you feel pretty worthless the way you are now?",
    "options": [
     {
      "value": "Option 1",
@@ -222,7 +222,7 @@
    "kind": "radio",
    "group": "cc13",
    "id": "cc13",
-   "label": "cc13",
+   "label": "Do you feel full of energy?",
    "options": [
     {
      "value": "Option 1",
@@ -240,7 +240,7 @@
    "kind": "radio",
    "group": "cc14",
    "id": "cc14",
-   "label": "cc14",
+   "label": "Do you feel that your situation is hopeless?",
    "options": [
     {
      "value": "Option 1",
@@ -258,7 +258,7 @@
    "kind": "radio",
    "group": "cc15",
    "id": "cc15",
-   "label": "cc15",
+   "label": "Do you think that most people are better off than you?",
    "options": [
     {
      "value": "Option 1",

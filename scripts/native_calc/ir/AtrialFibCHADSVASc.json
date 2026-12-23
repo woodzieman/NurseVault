@@ -31,7 +31,7 @@
    "kind": "radio",
    "group": "cc6",
    "id": "cc6",
-   "label": "cc6",
+   "label": "Age",
    "options": [
     {
      "value": "Option 1",
@@ -49,7 +49,7 @@
    "kind": "radio",
    "group": "cc7",
    "id": "cc7",
-   "label": "cc7",
+   "label": "Sex",
    "options": [
     {
      "value": "Option 1",

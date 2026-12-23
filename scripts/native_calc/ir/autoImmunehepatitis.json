@@ -21,7 +21,7 @@
    "kind": "radio",
    "group": "cc1",
    "id": "cc1",
-   "label": "cc1",
+   "label": "Sex",
    "options": [
     {
      "value": "Option 1",
@@ -39,7 +39,7 @@
    "kind": "radio",
    "group": "cc2",
    "id": "cc2",
-   "label": "cc2",
+   "label": "Alkaline phosphatase / aminotransferase ratio",
    "options": [
     {
      "value": ">3",
@@ -57,7 +57,7 @@
    "kind": "radio",
    "group": "cc3",
    "id": "cc3",
-   "label": "cc3",
+   "label": "Ratio of serum globulin, gamma globulin or IgG to corresponding normal",
    "options": [
     {
      "value": ">2",
@@ -85,7 +85,7 @@
    "kind": "radio",
    "group": "cc4",
    "id": "cc4",
-   "label": "cc4",
+   "label": "Autoantibodies (titres by immunofluorescence on rodent tissues)",
    "options": [
     {
      "value": "Option 1",
@@ -138,7 +138,7 @@
    "kind": "radio",
    "group": "cc6",
    "id": "cc6",
-   "label": "cc6",
+   "label": "Viral markers",
    "options": [
     {
      "value": "Option 1",
@@ -171,7 +171,7 @@
    "kind": "radio",
    "group": "cc7",
    "id": "cc7",
-   "label": "cc7",
+   "label": "History of recent hepatotoxic drug exposure or parenteral exposure to blood products",
    "options": [
     {
      "value": "Option 1",
@@ -189,7 +189,7 @@
    "kind": "radio",
    "group": "cc8",
    "id": "cc8",
-   "label": "cc8",
+   "label": "Alcohol consumption",
    "options": [
     {
      "value": "Option 1",
@@ -217,7 +217,7 @@
    "kind": "radio",
    "group": "cc11",
    "id": "cc11",
-   "label": "cc11",
+   "label": "Histology",
    "options": [
     {
      "value": "Option 1",
@@ -255,7 +255,7 @@
    "kind": "radio",
    "group": "cc12",
    "id": "cc12",
-   "label": "cc12",
+   "label": "Response to therapy",
    "options": [
     {
      "value": "Option 1",

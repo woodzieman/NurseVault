@@ -6,7 +6,7 @@
    "kind": "radio",
    "group": "cc1",
    "id": "cc1",
-   "label": "cc1",
+   "label": "Strength and regularity of heart rate",
    "options": [
     {
      "value": "Option 1",
@@ -29,7 +29,7 @@
    "kind": "radio",
    "group": "cc2",
    "id": "cc2",
-   "label": "cc2",
+   "label": "Lung maturity",
    "options": [
     {
      "value": "Option 1",
@@ -52,7 +52,7 @@
    "kind": "radio",
    "group": "cc3",
    "id": "cc3",
-   "label": "cc3",
+   "label": "Muscle tone and movement",
    "options": [
     {
      "value": "Option 1",
@@ -75,7 +75,7 @@
    "kind": "radio",
    "group": "cc4",
    "id": "cc4",
-   "label": "cc4",
+   "label": "Skin color / oxygenation",
    "options": [
     {
      "value": "Option 1",
@@ -98,7 +98,7 @@
    "kind": "radio",
    "group": "cc5",
    "id": "cc5",
-   "label": "cc5",
+   "label": "Reflex response to irritable stimuli",
    "options": [
     {
      "value": "Option 1",

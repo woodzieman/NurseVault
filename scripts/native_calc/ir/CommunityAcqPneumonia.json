@@ -96,7 +96,7 @@
    "kind": "radio",
    "group": "cc1",
    "id": "cc1",
-   "label": "cc1",
+   "label": "Sex",
    "options": [
     {
      "value": "Option 1",

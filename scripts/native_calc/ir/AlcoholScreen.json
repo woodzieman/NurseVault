@@ -6,7 +6,7 @@
    "kind": "radio",
    "group": "cc1",
    "id": "cc1",
-   "label": "cc1",
+   "label": "1) How often do you drink anything containing alcohol?",
    "options": [
     {
      "value": "Option 1",
@@ -39,7 +39,7 @@
    "kind": "radio",
    "group": "cc2",
    "id": "cc2",
-   "label": "cc2",
+   "label": "2) How many alcohol drinks do you have on a typical day?",
    "options": [
     {
      "value": "Option 1",
@@ -72,7 +72,7 @@
    "kind": "radio",
    "group": "cc3",
    "id": "cc3",
-   "label": "cc3",
+   "label": "3) How often do you have 5 or more drinks on one occasion?",
    "options": [
     {
      "value": "Option 1",
@@ -105,7 +105,7 @@
    "kind": "radio",
    "group": "cc4",
    "id": "cc4",
-   "label": "cc4",
+   "label": "4) How often in the last year were not able to stop drinking once you had started?",
    "options": [
     {
      "value": "Option 1",
@@ -138,7 +138,7 @@
    "kind": "radio",
    "group": "cc5",
    "id": "cc5",
-   "label": "cc5",
+   "label": "5) How often in the last year have not been able to do what was normally expected of you because of drinking?",
    "options": [
     {
      "value": "Option 1",
@@ -171,7 +171,7 @@
    "kind": "radio",
    "group": "cc6",
    "id": "cc6",
-   "label": "cc6",
+   "label": "6) How often during the last year have you needed a drink in the morning to get going after a night of heavy drinking?",
    "options": [
     {
      "value": "Option 1",
@@ -204,7 +204,7 @@
    "kind": "radio",
    "group": "cc7",
    "id": "cc7",
-   "label": "cc7",
+   "label": "7) How often during the last year have you felt guilty or remorsefull after drinking?",
    "options": [
     {
      "value": "Option 1",
@@ -237,7 +237,7 @@
    "kind": "radio",
    "group": "cc8",
    "id": "cc8",
-   "label": "cc8",
+   "label": "8) How often during the last year have you forgotten what happened the night before because of drinking?",
    "options": [
     {
      "value": "Option 1",
@@ -270,7 +270,7 @@
    "kind": "radio",
    "group": "cc9",
    "id": "cc9",
-   "label": "cc9",
+   "label": "9) Have you or someone else been injured as a result of your drinking?",
    "options": [
     {
      "value": "Option 1",
@@ -293,7 +293,7 @@
    "kind": "radio",
    "group": "cc10",
    "id": "cc10",
-   "label": "cc10",
+   "label": "10) Has a relative, friend, or health care worker been concerned about your drinking or suggested you cut back?",
    "options": [
     {
      "value": "Option 1",

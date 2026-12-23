@@ -76,7 +76,7 @@
    "kind": "radio",
    "group": "cc2",
    "id": "cc2",
-   "label": "cc2",
+   "label": "Sex",
    "options": [
     {
      "value": "Option 1",
@@ -94,7 +94,7 @@
    "kind": "radio",
    "group": "cc3",
    "id": "cc3",
-   "label": "cc3",
+   "label": "Ejection fraction",
    "options": [
     {
      "value": "Option 1",
@@ -111,7 +111,7 @@
   {
    "kind": "select",
    "id": "cc1",
-   "label": "cc1",
+   "label": "Age",
    "options": [
     {
      "value": "0",

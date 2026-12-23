@@ -7,6 +7,14 @@ Open SDK research notes spilled over into this repo (the app-side
 The full Phase 4/5 task lists and SDK reference live in this file's git history
 (`git log -p --follow TODO.md`).
 
+## v5.17.0 (build 124) — Part B Phase 3 cutover complete (2026-12-23)
+
+All 172 calculators are native; the WebView path and the 4.6 MB HTML data
+are deleted; gates green (Core 317/317, LLM 30/30, intents-check 172 in
+sync; iOS/watch/macOS builds SUCCEEDED, 0 warnings). No new open items —
+the two documented platform/tooling gaps from v5.16.1 below remain the
+only open entries (test03's scan was additionally hardened this batch).
+
 ## v5.16.1 (build 123) — batch complete (2026-12-22)
 
 The fourth-pass-audit fix batch is code-complete, gate-verified, and
