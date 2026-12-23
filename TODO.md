@@ -33,9 +33,9 @@ LLM 30/30, watch suite 3 passed + 1 documented skip.
       exactly this condition and fails loudly on real regressions (no
       candidate / never hittable); entry open/dismiss is verified out-of-band.
       Revisit if Xcode/watchOS changes the automation bridge.
-- [ ] **test03 scan flake** — `findRow`'s 14-step scan missed the "Drug
-      Reference" home row in one intermediate run (passed in every other run
-      including the final gate). Pre-existing lazy-rendering flakiness;
-      harden the scan if it recurs.
+- [x] **test03 scan flake — closed 2026-12-23.** The scan was hardened
+      (second pass from the top after a swipe-down reset) and has passed
+      every run since, including two fresh-erase runs on 2026-12-23 (the
+      fifth-pass audit gate). The "if it recurs" condition never fired.
 
 Workstream detail + audit status: `SIRI_INTEGRATION_TODO.md`.

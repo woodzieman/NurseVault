@@ -1,7 +1,9 @@
 # Nurse Vault — build & test gates.
 #
 #   make test        # Core + LLM package gates (fast, no simulator)
-#   make all         # Core + LLM + app unit + watch UI (mirrors scripts/run_all_tests.sh)
+#   make all         # full standing gate: Core + LLM + app unit + watch UI +
+#                    # iOS UI (mirrors scripts/run_all_tests.sh; the UI stages
+#                    # erase + boot their simulators, so allow ~40 min)
 #   make build-ios   # unsigned iOS build, generic destination
 #   make build-watch # unsigned watchOS build, generic destination
 #   make build-mac   # unsigned macOS build, generic destination
@@ -15,7 +17,7 @@
 # app unit tests, the assembled llama.xcframework — see
 # scripts/fetch_llama_artifact.sh.
 
-.PHONY: test test-core test-llm all build-ios build-watch build-mac builds unit watch-ui ios-ui intents intents-check clean
+.PHONY: all test test-core test-llm build-ios build-watch build-mac builds unit watch-ui ios-ui intents intents-check clean
 
 test: test-core test-llm
 
@@ -36,7 +38,10 @@ watch-ui:
 ios-ui:
 	./scripts/run_ui_tests.sh
 
-all: test unit watch-ui
+# The full standing gate (fifth-pass audit, 2026-12-23: the iOS UI suite joined
+# after it became reproducible — fresh-erase runner + the test06 order fix).
+# IOS_UI=0 skips the iOS stage for a faster pass.
+all: test unit watch-ui ios-ui
 
 build-ios:
 	xcodebuild -scheme NurseVault -destination generic/platform=iOS \

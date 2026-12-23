@@ -50,7 +50,8 @@ a source-quoting `formulaNote`).
 
 Not verified: on-device LLM runtime behaviour, a signed archive/upload, a
 manual VoiceOver pass, and watch-suite repeatability beyond the single
-fresh-erase run above.
+fresh-erase run above. (The iOS UI suite — unverified in passes 1–4 — was
+run and fixed in this pass; see findings 1–2.)
 
 ## Findings (ranked)
 
@@ -135,3 +136,11 @@ Recommendation: add the iOS UI suite to the standing gate (`make all` or the
 `fastlane test` lane) now that it is reproducible; an unrun gate rots
 invisibly, which is exactly how a deterministically-failing test survived
 three audits.**
+
+**UPDATE (same day, post-audit): the recommendation was implemented.**
+`scripts/run_all_tests.sh` now runs the iOS UI stage by default (`IOS_UI=0`
+opts out), `make all` includes `ios-ui`, and the `fastlane test` lane runs
+`scripts/run_ui_tests.sh` — the standing gate is now every suite the repo
+has: Core + LLM + app unit + watch UI + iOS UI. The full gate chain was
+re-run end-to-end to verify the new definition (see the commit message).
+**

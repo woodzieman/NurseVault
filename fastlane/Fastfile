@@ -85,9 +85,13 @@ platform :ios do
   # entry point as the upload lanes). Simulator prerequisites: see
   # scripts/run_watch_ui_tests.sh and scripts/fetch_llama_artifact.sh.
   lane :test do
+    # Full standing gate (matches scripts/run_all_tests.sh / `make all`):
+    # packages, app unit, watch UI, and — as of the fifth-pass audit — the
+    # iOS UI suite (self-managing fresh-erase runner).
     sh("make", "test-core")
     sh("make", "test-llm")
     sh("make", "unit")
     sh("./scripts/run_watch_ui_tests.sh")
+    sh("./scripts/run_ui_tests.sh")
   end
 end

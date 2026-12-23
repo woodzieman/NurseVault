@@ -31,6 +31,9 @@ and Siri's calculator intents land last.
   catalog walk landed; app-target *struct instantiation* tests remain blocked (no unit-test
   target; UI-test run blocked by upstream llama.xcframework lacking an iOS-Simulator slice —
   see `CLEAN_CODE_AUDIT.md`). Mitigated by invariant 1 (all logic in Core, tested).
+  *(Correction 2026-12-23: both blockers are gone — the hosted `NurseVaultTests` target
+  exists since v5.14.0 (35 tests, incl. `IntentTests` pinning the intent shells), and
+  `scripts/fetch_llama_artifact.sh` assembles the simulator slice.)*
 
 *(The "Current state" snapshot below predates all of this and is kept for history.)*
 
@@ -85,7 +88,9 @@ and Siri's calculator intents land last.
       Phrases: "Open *X* in Nurse Vault", "Look up *X* in Nurse Vault".
       perform(): exact folded match → `pendingItem = .drug(entry)`; ambiguous → open
       universal search results for the term.
-- [~] `SearchReferenceIntent` — free-text `query` ✓ shipped; **scope enum pending**
+- [x] `SearchReferenceIntent` — free-text `query` ✓ shipped; scope enum ✓ shipped as
+      §A-R1 `SearchScope` (2026-12-20 — see the status update above; this list is the
+      historical plan).
       (UniversalSearchManager has no scopes yet — detailed pass: §A-R1).
 - [x] `OpenReferenceSectionIntent` — enum parameter over the reference tabs; sets
       `selection`. Phrases: "Open Code Blue in Nurse Vault", "Open the drug reference".
@@ -98,8 +103,10 @@ and Siri's calculator intents land last.
 - [x] `AskAssistantIntent` — pre-fills and sends in `AssistantChatView`. The model-
       not-downloaded case routes into the chat, whose existing model-check UI is the
       actionable path (a separate dialog would duplicate it).
-- [ ] `CalculateWithIntent` (stretch — split per §A-R2: **2a** curated typed intents ship
-      now on the 36 ported specs; **2b** full-catalog codegen lands after Part B Phase 2) —
+- [x] `CalculateWithIntent` (stretch — split per §A-R2: **2a** curated typed intents shipped
+      in v5.14.0 on the 36 ported specs; **2b** full-catalog codegen landed with the Part B
+      Phase 3 cutover, v5.17.0 — all 172 specs have generated typed intents, enforced by
+      `make intents-check` + `GeneratedCalculatorIntentsTests`) —
       runs a native spec with provided parameters, returns result rows as `.dialog`
       **plus** opens the detail view; parameter schema from each spec's `fields`; every
       dialog ends with the verify-per-protocol line.
@@ -112,10 +119,10 @@ and Siri's calculator intents land last.
       drug/calculator/section entities mirror the in-app sidebar icons.
 
 **Phase 3 — Watch + polish (~1 day)**
-- [ ] watchOS companion intents (§A-R3) (App Intents availability is satisfied by the watch
-      deployment target): "Hey Siri, open epinephrine on my Watch". Duplicate minimal
-      intent types in the watch target, or extract the shared package from Phase 2 if the
-      surface grows.
+- [x] watchOS companion intents (§A-R3) — **DONE** (see "Status update (2026-12-20)" above):
+      watch-local `WatchRouter` + drug/calculator entities + two watch intents +
+      `WatchShortcuts` gallery + `WatchHomeView` route consumption; consumption side
+      UI-tested (test05–07, v5.17.0). "Hey Siri, open epinephrine on my Watch" works.
 - [x] Docs: README section + CHANGES.md entry. No App Store listing/privacy changes needed.
 
 ### Risks / notes
