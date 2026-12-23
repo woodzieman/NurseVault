@@ -553,6 +553,14 @@ import XCTest
     func test06_siriTourAppearsOnFirstLaunch() throws {
         attachApp()
         app.terminate()
+        // First-launch state can't be assumed here: every earlier test in
+        // the suite launches the app, and launchAndSettle consumes the
+        // tour with Skip — which marks it seen (SiriTourView's finish()
+        // fires onFinish for Skip exactly as for Done). Without the
+        // DEBUG-only reset the tour can never re-appear in a full-suite
+        // run, and this test fails deterministically (verified on a
+        // freshly erased simulator, 2026-12-23).
+        app.launchArguments = ["-debugResetTour"]
         app.launch()
         // Accept the first-run agreement gate (same flow as launchAndSettle).
         let agree = app.buttons["I Agree"].firstMatch

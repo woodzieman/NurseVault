@@ -41,7 +41,7 @@ User sections can be renamed, reordered (drag), or deleted at any time. All refe
 
 - **Changed:** all 172 clinical calculators are now native Swift — the last 123 were ported with hand-computed/oracle-diffed tests, Siri intents regenerated for the full catalog, and the HTML WebView path plus its 4.6 MB of bundled `.htm` files deleted; the manifest survives only for "Merck Manual source" provenance links, enforced by an integrity test that every row maps to a native spec.
 - **Fixed:** watch Refresh row shows an in-flight spinner; the watch UI suite's test03 row scan hardened against the documented lazy-rendering flake.
-- **Added:** root `Makefile` build/test gates; `fastlane test` lane (Core + LLM + app unit + watch UI) that runs without the App Store Connect key.
+- **Added:** root `Makefile` build/test gates; `fastlane test` lane (Core + LLM + app unit + watch UI) that runs without the App Store Connect key; fifth-pass clean-code audit — the iOS UI suite ran for the first time, its two test-infrastructure defects fixed (order-dependent Siri-tour test, missing fresh-device erase in the runner), and it now passes end-to-end.
 
 ## Changes (v5.16.1)
 

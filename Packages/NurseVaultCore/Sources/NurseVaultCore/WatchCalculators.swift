@@ -1,15 +1,16 @@
 import Foundation
 
-// MARK: - Clinical calculator specs (watch)
+// MARK: - Clinical calculator specs (watch + native iOS)
 //
-// Native re-implementations of a curated set of the bundled Merck Manual
-// Professional Edition calculators (`ClinicalCalculators/Data/*.htm`), for
-// surfaces that cannot render the HTML pages — chiefly watchOS, which has no
-// WKWebView. Every formula below was transcribed and verified against its
-// source file (noted per spec); `id` is the source filename so provenance is
-// permanent. Adding a calculator = adding one spec entry here plus nothing
-// else; both the watch list and any future native iOS list render from this
-// catalog.
+// Native re-implementations of the Merck Manual Professional Edition
+// calculators — since the Part B Phase 3 cutover (v5.17.0) this catalog is
+// the complete set (172 specs) and renders on both iPhone and watchOS; the
+// original HTML sources (`ClinicalCalculators/Data/*.htm`, removed with the
+// WebView path) live on in git history and in `scripts/native_calc/ir/`.
+// Every formula was transcribed and verified against its source file (noted
+// per spec); `id` is the source filename stem so provenance is permanent.
+// Adding a calculator = adding one spec entry here plus nothing else; both
+// the watch list and the iOS list render from this catalog.
 //
 // SAFETY: these are reference calculations for clinicians, not autonomous
 // medical advice. The UI appends a verify-per-protocol disclaimer on every
@@ -140,6 +141,7 @@ func calcFixNearest(_ value: Double, _ step: Double) -> Double {
 func calcJsRound(_ value: Double) -> Double {
     floor(value + 0.5)
 }
+
 ///
 /// JS `String.indexOf` (first occurrence index, -1 when absent).
 func calcIndexOf(_ string: String, _ substring: String) -> Double {
@@ -207,7 +209,6 @@ func calcZtoPercentile(_ z: Double) -> Double {
     return z >= 0 ? value : 100.0 - value
 }
 
-
 // MARK: - Catalog
 
 public enum WatchCalculatorCatalog {
@@ -268,8 +269,6 @@ public enum WatchCalculatorCatalog {
         volumeConversion,
         bloodPressurePercent2017,
 
-
-
         newbornHyperbili2022,
 
         anthraxScreening,
@@ -277,20 +276,12 @@ public enum WatchCalculatorCatalog {
         barrettProgRisk,
         smallPox,
 
-
-
-
-
         basic,
         flow,
         length,
         oxygen,
         energy,
         peldcr,
-
-
-
-
 
         glycemicAssessment,
         gestationDate,
@@ -324,35 +315,6 @@ public enum WatchCalculatorCatalog {
         neonatalsepsis,
         pftGli22,
         qtintervalcorrection,
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
         ktVFormulaeMulti,
         likelihood,
@@ -395,9 +357,6 @@ public enum WatchCalculatorCatalog {
         revisedgenevascore,
         westleycroupscore,
 
-
-
-
         alcoholScreen,
         androgenDef,
         apacheScore,
@@ -438,22 +397,6 @@ public enum WatchCalculatorCatalog {
         hendersonHasselbach,
         hepatitisCriteria,
         intracranialBleedingRiskThrombolytics,
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     ]
 

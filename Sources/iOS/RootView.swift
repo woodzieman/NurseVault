@@ -332,6 +332,16 @@ struct RootView: View {
         .onAppear {
             // First launch past the agreement gate: one guided tour
             // through the Siri surface, then never again automatically.
+            #if DEBUG
+            // `-debugResetTour` (UI tests): clears the seen flag so the
+            // tour shows again. The suite's other tests consume the
+            // first-launch tour through launchAndSettle's Skip (which
+            // marks it seen), so test06 can only see first-launch state
+            // on a device where this ran. Inert in Release builds.
+            if ProcessInfo.processInfo.arguments.contains("-debugResetTour") {
+                siriTourSeen = false
+            }
+            #endif
             if !siriTourSeen { showingSiriTour = true }
         }
         .sheet(isPresented: $showingNewSection) {

@@ -4,11 +4,11 @@ import NurseVaultCore
 // MARK: - Clinical calculators on the watch
 //
 // Native calculator screens driven entirely by `WatchCalculatorCatalog` in
-// NurseVaultCore (formulas transcribed from, and verified against, the bundled
-// Merck dataset — see each spec's `formulaNote`). The iPhone keeps the full
-// 172-calculator HTML collection via WKWebView; watchOS has no WKWebView, so
-// the curated native set lives here. Adding a calculator = adding one spec to
-// the catalog; this UI needs no changes.
+// NurseVaultCore (formulas transcribed from, and verified against, the Merck
+// Manual sources — see each spec's `formulaNote`). Since the Part B Phase 3
+// cutover (v5.17.0) this is the same full 172-spec native catalog the iPhone
+// renders — the HTML/WebView path is gone from both platforms. Adding a
+// calculator = adding one spec to the catalog; this UI needs no changes.
 
 /// Browsable, searchable list of the native calculators, grouped by category.
 struct WatchCalculatorListView: View {
@@ -51,7 +51,7 @@ struct WatchCalculatorListView: View {
         .navigationTitle("Calculators")
         .searchable(text: $searchText, prompt: "Calculator")
         .safeAreaInset(edge: .bottom) {
-            Text("\(WatchCalculatorCatalog.all.count) native calculators — the full 172-calculator collection is on iPhone.")
+            Text("\(WatchCalculatorCatalog.all.count) native calculators — the same catalog as on iPhone.")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .padding(.vertical, 4)
