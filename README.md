@@ -31,11 +31,16 @@ The sidebar ships with fixed read-only reference entries (plus your own user sec
 | DSM-5-TR | book.fill | 54 disorders with full diagnostic criteria, searchable |
 | Labs | testtube.2 | Normal lab values (~70 tests in 15 categories, each described), standardized panels, therapeutic drug monitoring |
 | Books | book.closed | Bundled PDF reference books with page-aware search and an AI-groundable text layer (scaffolded — the entry appears automatically when `Books/` data ships) |
-| AI Assistant | brain.head.profile | On-device grounded Q&A (MedGemma 2) over the bundled references — drug monographs, Merck topics, DSM-5-TR, lab ranges; the model downloads once (~3.3 GB, SHA-256 verified) |
+| AI Assistant | brain.head.profile | On-device grounded Q&A (MedGemma 2) over your vault documents (priority) and the bundled references — drug monographs, Merck topics, DSM-5-TR, lab ranges; the model downloads once (~3.3 GB, SHA-256 verified) |
 
 User sections can be renamed, reordered (drag), or deleted at any time. All reference entries are bundled with the app — read-only, offline-capable, never synced to iCloud.
 
 ---
+
+## Changes (v5.18.0)
+
+- **Added:** the AI assistant now grounds answers **first** in your own vault documents — scanned/imported facility policy handbooks, notes, and photos become priority reference sections (long handbooks are chunked per policy clause), cited alongside the bundled references; a relevance-boost applied after the ranking gate means facility data wins ties without ever slipping in irrelevant matches.
+- **Fixed:** the scan/import feature's accumulated dead weight is gone — 11 one-shot data-pipeline scripts moved to `scripts/applied/data-pipelines/` (documented), ~30 hidden intermediate files deleted from the repo root, and the shared vault-views file verified live (its watch image viewer is same-file referenced).
 
 ## Changes (v5.17.1)
 

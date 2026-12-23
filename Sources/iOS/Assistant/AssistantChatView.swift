@@ -94,6 +94,9 @@ struct AssistantChatView: View {
     @Environment(MerckTopicLibrary.self) private var merckLibrary
     @Environment(DsmTopicLibrary.self) private var dsmLibrary
     @Environment(PdfBookLibrary.self) private var books
+    /// The user's vault — scanned/imported documents (facility policies) are
+    /// a priority grounding source for library-wide answers.
+    @Environment(Library.self) private var library
     @ObservationIgnored private let controller = AssistantController.shared
 
     /// F10: decode stats are a tuning signal, not clinical information.
@@ -180,10 +183,10 @@ struct AssistantChatView: View {
         case .libraryWide:
             AssistantSurfaceConfig(
                 emptyTitle: "Ask about any drug, condition, or lab value",
-                emptyDescription: "Questions are answered only from the bundled nursing references, with sources shown.",
+                emptyDescription: "Answered from your vault documents and the bundled nursing references, with sources shown.",
                 placeholder: "e.g. max dose of digoxin in renal impairment?",
                 modelSizeText: "~3.3 GB",
-                disclaimer: "Experimental on-device AI. Answers are grounded in the bundled references; when nothing matches, the model answers from general knowledge and says so. Verify doses and guidance against the full reference and facility protocol."
+                disclaimer: "Experimental on-device AI. Answers are grounded first in your own vault documents (scanned policies, notes, imports), then in the bundled references; when nothing matches, the model answers from general knowledge and says so. Verify doses and guidance against the full reference and facility protocol."
             )
         case .drug(let entry):
             AssistantSurfaceConfig(
@@ -202,7 +205,13 @@ struct AssistantChatView: View {
     private func makeProvider() -> any ReferenceProviding {
         switch scope {
         case .libraryWide:
-            return LibraryWideProvider(library: drugs, merck: merckLibrary, dsm: dsmLibrary, books: books)
+            return LibraryWideProvider(
+                library: drugs,
+                merck: merckLibrary,
+                dsm: dsmLibrary,
+                books: books,
+                vault: VaultReferenceSource(library: library)
+            )
         case .drug(let entry):
             return DrugMonographProvider(library: drugs, entry: entry)
         }

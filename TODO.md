@@ -7,6 +7,19 @@ Open SDK research notes spilled over into this repo (the app-side
 The full Phase 4/5 task lists and SDK reference live in this file's git history
 (`git log -p --follow TODO.md`).
 
+## v5.18.0 (build 126) — scan cleanup + vault-priority AI grounding (2026-12-23)
+
+The AI assistant's library-wide retrieval now searches the user's vault
+(scanned/imported documents — facility policy handbooks et al.) as a priority
+source: `VaultGrounding` (NurseVaultLLM) chunks long documents per policy
+clause and applies a post-gate `priorityBoost`, so facility data is cited
+first without ever bypassing the relevance threshold. The scan feature's
+accumulated dead weight is cleaned up: 11 one-shot data-pipeline scripts moved
+to `scripts/applied/data-pipelines/` (documented), ~30 hidden intermediates
+deleted from the repo root. 6 new LLM tests; gates green (Core 317/317,
+LLM 36/36, three platform builds 0 warnings). No new open items — the
+watchOS 27 test01 automation gap below remains the only open item.
+
 ## v5.17.1 (build 125) — fifth-pass audit round (2026-12-23)
 
 iOS UI suite fixed (test06 order-dependency, runner fresh-erase) and joined

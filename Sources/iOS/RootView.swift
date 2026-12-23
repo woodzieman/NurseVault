@@ -959,17 +959,22 @@ final class LibraryWideProvider: ReferenceProviding {
     private let merckLibrary: MerckTopicLibrary?
     private let dsmLibrary: DsmTopicLibrary?
     private let bookLibrary: PdfBookLibrary?
+    /// The user's vault (imported/scanned documents — facility policies et
+    /// al.), retrieved as a priority source via `VaultGrounding`'s boost.
+    private let vaultSource: (any ReferenceProviding)?
 
     init(
         library: DrugLibrary,
         merck: MerckTopicLibrary? = nil,
         dsm: DsmTopicLibrary? = nil,
-        books: PdfBookLibrary? = nil
+        books: PdfBookLibrary? = nil,
+        vault: (any ReferenceProviding)? = nil
     ) {
         self.drugLibrary = library
         self.merckLibrary = merck
         self.dsmLibrary = dsm
         self.bookLibrary = books
+        self.vaultSource = vault
     }
 
     func candidateDocuments(for query: String, limit: Int) async -> [ReferenceDocument] {
@@ -978,18 +983,23 @@ final class LibraryWideProvider: ReferenceProviding {
         async let merckDocs = searchMerck(query: query, limit: limit / 2)
         async let dsmDocs = searchDSM(query: query, limit: limit / 2)
         async let bookDocs = searchBooks(query: query, limit: limit / 2)
+        async let vaultDocs: [ReferenceDocument] = {
+            guard let vaultSource else { return [] }
+            return await vaultSource.candidateDocuments(for: query, limit: limit / 2)
+        }()
         // Labs are in-memory code, not files — no I/O to overlap, so this
         // runs synchronously alongside the async library searches.
         let labDocs = searchLabs(query: query, limit: limit / 2)
 
-        let (drugs, merck, dsm, bookList) = await (drugDocs, merckDocs, dsmDocs, bookDocs)
+        let (drugs, merck, dsm, bookList, vaultList) =
+            await (drugDocs, merckDocs, dsmDocs, bookDocs, vaultDocs)
 
         // Round-robin interleave so no source starves the others. The old
         // drugs-first + `prefix(limit)` cut silently dropped *every* Merck/DSM
         // candidate whenever six drug hits existed (audit 2026-12-09 F2) —
         // the pool is deliberately larger than `limit` now: SectionRanker is
         // the relevance oracle and picks the final excerpts from all of it.
-        let sources = [drugs, merck, dsm, bookList, labDocs]
+        let sources = [drugs, merck, dsm, bookList, labDocs, vaultList]
         var pool: [ReferenceDocument] = []
         var next = [Int](repeating: 0, count: sources.count)
         let poolLimit = limit * 2

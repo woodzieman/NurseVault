@@ -155,6 +155,12 @@ public enum SectionRanker {
 
                 guard score >= config.minimumScore else { continue }
 
+                // Priority-source boost (vault documents): applied strictly
+                // after the relevance gate, so a boost can reorder or
+                // promote *relevant* sections but never rescue an
+                // irrelevant one.
+                score += document.priorityBoost
+
                 var text = section.text
                 var truncated = false
                 if text.count > config.maxSectionChars {

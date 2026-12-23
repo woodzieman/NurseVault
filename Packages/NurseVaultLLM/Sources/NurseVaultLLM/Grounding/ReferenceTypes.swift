@@ -16,7 +16,9 @@ public struct ReferenceSection: Sendable, Hashable {
 }
 
 /// A reference document the retriever can rank: a drug monograph today, but the
-/// shape also fits Merck topics, DSM-5-TR entries, or lab panels later.
+/// shape also fits Merck topics, DSM-5-TR entries, lab panels, and the user's
+/// own vault documents (imported/scanned facility policies — see
+/// `VaultGrounding`).
 public struct ReferenceDocument: Sendable, Hashable {
     /// Stable identifier (e.g. the DrugInfo folder name) used for citations.
     public let id: String
@@ -26,12 +28,26 @@ public struct ReferenceDocument: Sendable, Hashable {
     /// the user's question.
     public let alternateNames: [String]
     public let sections: [ReferenceSection]
+    /// Added to every section score **after** the relevance gate, so a
+    /// priority source (the user's vault: facility policy handbooks, scanned
+    /// procedures) wins ties and near-ties against bundled references without
+    /// being able to slip an irrelevant section past `minimumScore`.
+    /// Recorded in `RetrievedExcerpt.score`, so the confidence tier reflects
+    /// the priority the retrieval system now places on the match.
+    public let priorityBoost: Double
 
-    public init(id: String, title: String, alternateNames: [String] = [], sections: [ReferenceSection]) {
+    public init(
+        id: String,
+        title: String,
+        alternateNames: [String] = [],
+        sections: [ReferenceSection],
+        priorityBoost: Double = 0
+    ) {
         self.id = id
         self.title = title
         self.alternateNames = alternateNames
         self.sections = sections
+        self.priorityBoost = priorityBoost
     }
 }
 

@@ -69,7 +69,9 @@ DSM-5-TR_source_text.txt
 # Source books / drug guides (multi-GB, never commit)
 *.pdf
 
-# Import pipelines and their artifacts (regenerable from scripts/)
+# Import pipelines and their artifacts (regenerable from scripts/ and
+# scripts/applied/data-pipelines/; the dotfile pipeline scripts moved there
+# 2026-12-23 — only the regenerable artifacts remain ignorable here)
 .davis16_*
 .ocr_*
 .ocr_out/

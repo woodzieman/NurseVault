@@ -312,11 +312,15 @@ public struct ZoomableImageView: View {
     }
 }
 
+
+
+
 // MARK: - Watch Zoomable Image (for watchOS only)
 
 #if os(watchOS)
 /// Specialized image view for the Apple Watch that supports zooming with the Digital Crown
-/// and panning via drag gestures.
+/// and panning via drag gestures. Referenced from `VaultImageView`'s watchOS
+/// branch (same file) — not dead code, despite zero external references.
 public struct WatchZoomableImageView: View {
     public let data: Data
     @State private var scale: CGFloat = 1.0
@@ -368,5 +372,3 @@ public struct WatchZoomableImageView: View {
     }
 }
 #endif
-
-
