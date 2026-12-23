@@ -248,7 +248,8 @@ when the catalog completes. Nothing here changes the App Review / privacy postur
 > applied — WebView path + `Data/*.htm` + legacy HTML catalog deleted (−4.5 MB bundle),
 > manifest kept as provenance only, integrity test enforces row→spec mapping.
 > Gates: Core 317/317, LLM 30/30, intents-check 172 in sync, all three platform
-> builds warning-free. "Current state" below is the historical 2026-12-19 snapshot.
+> builds warning-free, app unit tests 35/35, watch UI suite 6 passed + documented
+> test01 skip. "Current state" below is the historical 2026-12-19 snapshot.
 
 ### Current state (verified 2026-12-19)
 

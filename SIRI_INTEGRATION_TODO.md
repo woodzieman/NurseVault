@@ -17,10 +17,13 @@ tracked there + in `calculator_triage.csv`.
       (hand-edited configs initially nested inside the preceding
       `XCBuildConfiguration` — the section marker shared a line with its
       closing `};`; fixed by closing that config first).
-- [ ] **WatchUITests for intent routing**: the watch *routing logic* is now unit-tested
-      (`WatchRouter` moved into `NurseVaultCore` + `WatchRouterTests`, 5 tests, v5.14.0);
-      what still deserves a UI test is watch *consumption* (jump host, dismiss) once the
-      watch scheme's test runner is exercised; the watch target has no unit-test bundle.
+- [x] **WatchUITests for intent routing — done (verified 2026-12-23, v5.17.0):** the
+      watch *consumption* side (jump host, dismiss) is now UI-tested — test05
+      (calculator intent route opens + dismisses), test06 (drug intent route), and
+      test07 (section intent pushes the destination) all pass on the watchOS 27
+      simulator; the routing *logic* stays unit-tested (`WatchRouter` in
+      `NurseVaultCore` + `WatchRouterTests`, 7 tests). Suite runner: 6 passed +
+      the documented test01 skip, exit 0.
       *The watch app does not link the LLM package, so it needs no xcframework
       workaround; the simulator-slice infrastructure is iOS-only by design.*
 - [x] **Part B porting batches — complete (2026-12-23, v5.17.0):** all 172 specs

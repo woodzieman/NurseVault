@@ -6,7 +6,7 @@
 * **WebView path deleted (Phase 3 cutover):** `ClinicalCalculatorWebView`, `ClinicalCalculator`, all 177 `Data/*.htm` files, and the legacy HTML catalog (`index.html`, `README.txt`, `Open Calculators.command`) are gone — the bundle loses ~4.5 MB (`Data/` 4.59 MB → `manifest.json` only). The list and detail views render exclusively from `WatchCalculatorCatalog`; `manifest.json` survives as provenance for the per-spec "Merck Manual source" links, and `ManifestIntegrityTests` now enforces that every manifest row maps to a native spec (the Phase 3 gate).
 * **Watch:** the home Refresh row shows an in-flight spinner instead of silently doing nothing; the UI suite's test03 row scan gained a second pass from the top (hardens the documented lazy-rendering flake).
 * **Tooling:** new root `Makefile` mirroring the build/test gates; `fastlane test` lane runs Core + LLM + app unit + watch UI suites and no longer requires the App Store Connect key at load time; watch-suite runner updates.
-* **Gates (2026-12-23):** Core 317/317, LLM 30/30, intents-check 172 in sync; iOS / watchOS / macOS builds SUCCEEDED with 0 warnings; zero `WKWebView` references remain in `Sources/iOS`.
+* **Gates (2026-12-23):** Core 317/317, LLM 30/30, intents-check 172 in sync; iOS / watchOS / macOS builds SUCCEEDED with 0 warnings; app unit tests 35/35 (iPhone 18 Pro simulator); watch UI suite 6 passed + the documented test01 skip (watchOS 27 simulator); zero `WKWebView` references remain in `Sources/iOS`.
 
 ## v5.16.1 (build 123): reliability & test-infrastructure batch
 
