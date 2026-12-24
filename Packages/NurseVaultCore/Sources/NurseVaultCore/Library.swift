@@ -219,6 +219,11 @@ public final class Library {
         observeSyncEvents()
         refreshAccountStatus()
         await reload()
+        // Empty placeholder shells (placeholder title, no file bytes, no
+        // text) have nothing to retitle from and nothing worth keeping:
+        // prune them before the title repair, which would otherwise stamp
+        // them with a date and make them look like real scans.
+        pruneEmptyPlaceholderDocuments()
         // Backfill titles for rows saved before FileSupport guarded against
         // empty filename stems (the "Untitled" pile-up in All Documents).
         // Idempotent: only placeholder/blank titles are rewritten.
@@ -242,6 +247,27 @@ public final class Library {
         VaultModel.saveCurrentSchemaVersion()
         
         isReady = true
+    }
+
+    /// Deletes every empty placeholder doc (see `VaultDoc.isEmptyPlaceholder`)
+    /// in a single save and returns how many were removed. Docs with any
+    /// content — file bytes or text — are never touched. On a failed save
+    /// the context is rolled back, so a failed prune leaves the store
+    /// exactly as it was instead of half-deleted.
+    @discardableResult
+    public func pruneEmptyPlaceholderDocuments() -> Int {
+        let request: NSFetchRequest<VaultDoc> = NSFetchRequest(entityName: "Doc")
+        guard let all = try? context.fetch(request) else { return 0 }
+        let shells = all.filter(\.isEmptyPlaceholder)
+        guard !shells.isEmpty else { return 0 }
+        let ids = Set(shells.map(\.objectID))
+        for shell in shells { context.delete(shell) }
+        guard save() else {
+            context.rollback()
+            return 0
+        }
+        docs.removeAll { ids.contains($0.objectID) }
+        return shells.count
     }
 
     /// Rewrites blank / placeholder doc titles from the best available
@@ -691,12 +717,38 @@ public final class Library {
     /// This method is synchronous but spawns an async reload task so the
     /// UI updates quickly via the synchronous `docs.removeAll` and then
     /// receives the definitive list from the store.
-    public func deleteDocument(_ doc: VaultDoc) {
+    @discardableResult
+    public func deleteDocument(_ doc: VaultDoc) -> Bool {
         context.delete(doc)
-        let saved = save()
+        guard save() else {
+            // A failed save leaves the row in the store; keep it in
+            // memory too, so the row does not vanish and then resurrect
+            // on the next reload (the "deletion didn't stick" report).
+            context.rollback()
+            return false
+        }
         // Update in-memory arrays immediately for responsive UI.
         docs.removeAll { $0.objectID == doc.objectID }
-        scheduleReload(suppressIfSaved: saved)
+        scheduleReload(suppressIfSaved: true)
+        return true
+    }
+
+    /// Deletes several documents in one save. Returns `false` (with the
+    /// context rolled back, store and memory untouched) if the save fails.
+    @discardableResult
+    public func deleteDocuments(_ targets: [VaultDoc]) -> Bool {
+        var seen = Set<NSManagedObjectID>()
+        let unique = targets.filter { seen.insert($0.objectID).inserted }
+        guard !unique.isEmpty else { return true }
+        let ids = Set(unique.map { $0.objectID })
+        for doc in unique { context.delete(doc) }
+        guard save() else {
+            context.rollback()
+            return false
+        }
+        docs.removeAll { ids.contains($0.objectID) }
+        scheduleReload(suppressIfSaved: true)
+        return true
     }
 
     /// Pass `section: nil` to remove the document from any section.

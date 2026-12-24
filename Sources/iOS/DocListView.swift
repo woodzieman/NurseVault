@@ -98,6 +98,7 @@ struct VaultListView: View {
     @State private var deleteTarget: DeleteTarget?
     @State private var isDropTargeted = false
     @State private var showingImportAlert = false
+    @State private var showingRemoveEmptyConfirmation = false
     @State private var importErrorMessage: String?
     /// Handle for the in-flight drop-import task so a new drop cancels it
     /// (audit §8.5).
@@ -137,6 +138,9 @@ struct VaultListView: View {
     
     /// Documents directly inside the container.
     private var directDocs: [VaultDoc] { container.directDocs(in: library) }
+
+    /// Empty untitled shells in this container, offered for one-tap bulk removal.
+    private var emptyPlaceholders: [VaultDoc] { directDocs.filter(\.isEmptyPlaceholder) }
     
     /// Every folder in the container's subtree (for search + move menus).
     private var subtreeFolders: [VaultFolder] { container.subtreeFolders(in: library) }
@@ -250,12 +254,34 @@ struct VaultListView: View {
             }
         }
         .toolbar {
+            if !emptyPlaceholders.isEmpty {
+                ToolbarItem(placement: .primaryAction) {
+                    Button(role: .destructive) {
+                        showingRemoveEmptyConfirmation = true
+                    } label: {
+                        Label("Remove Empty (\(emptyPlaceholders.count))", systemImage: "trash")
+                    }
+                    .accessibilityIdentifier("removeEmptyDocuments")
+                }
+            }
             ToolbarItem(placement: .primaryAction) {
                 VaultListToolbarView(
                     importKind: $importKind,
                     showingNewFolder: $showingNewFolder
                 )
             }
+        }
+        .confirmationDialog(
+            "Remove \(emptyPlaceholders.count) empty document\(emptyPlaceholders.count == 1 ? "" : "s")?",
+            isPresented: $showingRemoveEmptyConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("Remove Empty", role: .destructive) {
+                library.deleteDocuments(emptyPlaceholders)
+            }
+            Button("Cancel", role: .cancel) { }
+        } message: {
+            Text("These rows have no file, photo, or text — they are empty untitled shells. Documents with any content are kept.")
         }
         .sheet(item: $importKind) { kind in
             ImportView(

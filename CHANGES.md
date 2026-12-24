@@ -1,5 +1,11 @@
 # Changes Summary — Nurse Vault
 
+## v5.18.3 (build 129): empty untitled shells pruned + bulk-removable
+
+* **Empty shells removed on launch:** the 5.18.2 repair could not retitle rows with no file, no text, and no date — they stayed "Untitled". `VaultDoc.isEmptyPlaceholder` now identifies rows with a placeholder title and no file bytes and no note/extracted text (a filename alone does not count); `Library.pruneEmptyPlaceholderDocuments()` deletes them on store load, before the title repair. Rows with a real title are never auto-pruned.
+* **User-removable, reliably:** All Documents (and any list) now shows a **Remove Empty (N)** toolbar button with confirmation when empty shells are present, backed by `Library.deleteDocuments(_:)` (one save). Single and batch deletes now roll the context back on a failed save instead of vanishing from memory and resurrecting on reload.
+* **Gates (2026-12-24):** Core 326/326 (incl. `testEmptyPlaceholderDetection`); iOS build SUCCEEDED.
+
 ## v5.18.2 (build 128): "Untitled" scan pile-up fixed + tour re-shows after updates
 
 * **Untitled-document fix:** imported titles were derived from the filename stem with no empty-stem guard, so bare-extension files fell back to Core Data's "Untitled Document" default and piled up in All Documents. `FileSupport.title(forFileName:)` now guarantees a non-empty title (stem → filename → timestamped fallback); `VaultDoc.displayTitle` falls back to filename stem, then first line of note/extracted text, then date; `Library.repairUntitledDocumentTitles()` runs on store load and retitles existing placeholder rows once. List/detail views use `displayTitle`. 5 new Core tests.

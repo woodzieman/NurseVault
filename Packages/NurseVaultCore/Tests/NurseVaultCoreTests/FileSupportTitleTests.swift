@@ -15,6 +15,26 @@ final class FileSupportTitleTests: XCTestCase {
         XCTAssertFalse(FileSupport.title(forFileName: "").isEmpty)
         XCTAssertFalse(FileSupport.title(forFileName: "   ").isEmpty)
     }
+    func testEmptyPlaceholderDetection() {
+        let container = NSPersistentContainer(name: "Test", managedObjectModel: VaultModel.makeModel())
+        container.persistentStoreDescriptions.first?.url = URL(fileURLWithPath: "/dev/null")
+        let ctx = container.viewContext
+        let shell = VaultDoc(context: ctx)
+        shell.title = "Untitled Document"
+        shell.fileName = "scan.pdf" // filename alone is not content
+        XCTAssertTrue(shell.isEmptyPlaceholder)
+        shell.noteText = "  \n "
+        XCTAssertTrue(shell.isEmptyPlaceholder)
+        shell.noteText = "Hand hygiene"
+        XCTAssertFalse(shell.isEmptyPlaceholder)
+        shell.noteText = nil
+        shell.fileData = Data([1])
+        XCTAssertFalse(shell.isEmptyPlaceholder)
+        shell.fileData = nil
+        shell.title = "My Note"
+        XCTAssertFalse(shell.isEmptyPlaceholder) // real title: never auto-pruned
+    }
+
     func testPlaceholderDetection() {
         XCTAssertTrue(VaultDoc.isPlaceholderTitle(nil))
         XCTAssertTrue(VaultDoc.isPlaceholderTitle("  "))

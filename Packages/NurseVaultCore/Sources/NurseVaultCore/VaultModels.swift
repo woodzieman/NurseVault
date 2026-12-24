@@ -162,6 +162,22 @@ extension VaultDoc: Identifiable {
         return placeholderTitles.contains(trimmed.lowercased())
     }
 
+    /// True when this row carries no content at all: a placeholder title
+    /// and neither file bytes nor note/extracted text. A filename alone
+    /// does not count as content — the row is a shell, safe to prune.
+    /// Docs with a real title are never empty placeholders, however
+    /// sparse, so user-authored content is never auto-removed.
+    public var isEmptyPlaceholder: Bool {
+        guard Self.isPlaceholderTitle(title) else { return false }
+        if let fileData, !fileData.isEmpty { return false }
+        for text in [noteText, extractedText] {
+            if let trimmed = text?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty {
+                return false
+            }
+        }
+        return true
+    }
+
     /// The best title available for this doc, even when `title` itself is
     /// blank or a placeholder: the stored title, then the filename stem,
     /// then the first line of the note/extracted text, then a date stamp.
