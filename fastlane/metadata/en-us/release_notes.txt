@@ -1,6 +1,3 @@
-• New: the AI assistant now searches your vault first — scanned/imported facility policy handbooks, notes, and photos become priority reference sections, cited with sources alongside the bundled references (on-device; your documents never leave your device)
-• New: Siri & Shortcuts — open drug cards, references, and any of the 172 clinical calculators by voice; scoped search; a guided first-run tour
-• New: "I Need Help" tab — step-by-step emergency guidance (Code Blue, rapid response, fall workup) with a scene-assessment checklist
-• Changed: all 172 clinical calculators rebuilt natively in Swift — faster, fully offline, each with a "Merck Manual source" link; results are always shown in-app for you to verify
-• Improved: vault search debounced (no typing stutter); camera import cancels cleanly on dismiss; watch Refresh row shows progress
-• Fixed: Code Blue algorithms no longer duplicate on launch; the Drug Reference alphabet index bar scrolls correctly
+• Fixed: drug cards no longer clip the Quick Reference Summary mid-sentence — the full nursing text is restored for ~1,400 entries (including the epinephrine example in the first-run tutorial)
+• Fixed: the watch drug reference now carries the same restored full text
+• Improved: synthesized drug summaries no longer cut long nursing instructions or dosing lines short
