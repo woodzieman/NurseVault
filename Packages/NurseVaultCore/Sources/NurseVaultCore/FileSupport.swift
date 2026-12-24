@@ -73,7 +73,7 @@ public enum FileSupport {
                 throw VaultImportError.fileTooLarge(maxMB: maxFileBytes / (1024 * 1024))
             }
             let name = url.lastPathComponent
-            let title = url.deletingPathExtension().lastPathComponent
+            let title = Self.title(forFileName: name)
             let mimeType = UTType(filenameExtension: url.pathExtension)?.preferredMIMEType
             return ImportedFile(data: data, fileName: name, title: title, mimeType: mimeType)
         } catch let error as VaultImportError {
@@ -122,9 +122,25 @@ public enum FileSupport {
 
         let name = suggestedName ?? "document"
         let mimeType = suggestedMIMEType
-        let title = URL(fileURLWithPath: name).deletingPathExtension().lastPathComponent
+        let title = Self.title(forFileName: name)
 
         return ImportedFile(data: data, fileName: name, title: title, mimeType: mimeType)
+    }
+
+    /// A display title for an imported file, derived from its filename.
+    ///
+    /// Never empty: a bare extension (`.pdf`), a dot-only name, or a
+    /// whitespace-only stem used to produce an empty title, which Core
+    /// Data then filled with the "Untitled Document" default — the source
+    /// of the run of identical "Untitled" rows in All Documents. Falls
+    /// back to the full filename, then to a timestamped name.
+    nonisolated public static func title(forFileName fileName: String) -> String {
+        let stem = URL(fileURLWithPath: fileName).deletingPathExtension().lastPathComponent
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        if !stem.isEmpty { return stem }
+        let name = fileName.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !name.isEmpty { return name }
+        return "Document \(Int(Date().timeIntervalSince1970))"
     }
 
     /// Whether a URL points at a directory that should be imported as a

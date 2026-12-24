@@ -548,8 +548,8 @@ import XCTest
     }
 
     /// The Siri tour appears once on first launch past the agreement gate
-    /// (fresh clone ⇒ `siriTourSeen` unset), and stepping through it
-    /// marks it seen so it never auto-shows again.
+    /// (fresh clone ⇒ `siriTourSeenVersion` unset), and stepping through it
+    /// records the version so it stays hidden until the next update.
     func test06_siriTourAppearsOnFirstLaunch() throws {
         attachApp()
         app.terminate()

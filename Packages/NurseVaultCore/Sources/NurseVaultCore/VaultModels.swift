@@ -153,6 +153,42 @@ extension VaultFolder {
 }
 
 extension VaultDoc: Identifiable {
+    /// Titles Core Data / older imports used as placeholders. A doc carrying
+    /// one of these is indistinguishable from a scan that never got named.
+    public static let placeholderTitles: Set<String> = ["untitled", "untitled document", "document"]
+
+    public static func isPlaceholderTitle(_ title: String?) -> Bool {
+        guard let trimmed = title?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty else { return true }
+        return placeholderTitles.contains(trimmed.lowercased())
+    }
+
+    /// The best title available for this doc, even when `title` itself is
+    /// blank or a placeholder: the stored title, then the filename stem,
+    /// then the first line of the note/extracted text, then a date stamp.
+    /// Never returns an empty string, so rows can never collapse into an
+    /// anonymous "Untitled" again.
+    public var displayTitle: String {
+        if !Self.isPlaceholderTitle(title) {
+            return title!.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        if let fileName, !fileName.isEmpty {
+            let stem = URL(fileURLWithPath: fileName).deletingPathExtension().lastPathComponent
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            if !stem.isEmpty { return stem }
+            let name = fileName.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !name.isEmpty { return name }
+        }
+        for text in [noteText, extractedText] {
+            if let first = text?.split(separator: Character("\n")).first?.trimmingCharacters(in: .whitespaces),
+               !first.isEmpty {
+                return String(first.prefix(80))
+            }
+        }
+        if let addedDate {
+            return "Scanned \(addedDate.formatted(date: .abbreviated, time: .omitted))"
+        }
+        return "Untitled Document"
+    }
 }
 
 

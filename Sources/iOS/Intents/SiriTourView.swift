@@ -128,6 +128,17 @@ extension SiriTourStep {
     ]
 }
 
+/// Whether the Siri tour should auto-show for this launch. Keyed on the
+/// app version (not a one-time flag) so the tour reappears once after
+/// every update — new Siri features need re-teaching — and stays hidden
+/// on repeat launches within the same version. An empty `seenVersion`
+/// (fresh install, or the pre-versioning boolean flag) always shows.
+enum SiriTourGate {
+    static func shouldShow(seenVersion: String, currentVersion: String) -> Bool {
+        seenVersion != currentVersion
+    }
+}
+
 struct SiriTourView: View {
     /// Called whenever the tour leaves the screen (Done, Skip, or a
     /// "Try it" demo) so the host can record that it was seen.

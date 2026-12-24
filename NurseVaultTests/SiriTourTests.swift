@@ -8,6 +8,18 @@ import XCTest
 /// (the gallery's collision-avoidance rule).
 final class SiriTourTests: XCTestCase {
 
+    func testTourGateShowsOnFreshInstall() {
+        XCTAssertTrue(SiriTourGate.shouldShow(seenVersion: "", currentVersion: "5.18.2"))
+    }
+
+    func testTourGateStaysHiddenWithinSameVersion() {
+        XCTAssertFalse(SiriTourGate.shouldShow(seenVersion: "5.18.2", currentVersion: "5.18.2"))
+    }
+
+    func testTourGateReshowsAfterUpdate() {
+        XCTAssertTrue(SiriTourGate.shouldShow(seenVersion: "5.18.1", currentVersion: "5.18.2"))
+    }
+
     func testTourHasStepsWithUniqueIDs() {
         XCTAssertGreaterThanOrEqual(SiriTourStep.steps.count, 8)
         XCTAssertEqual(Set(SiriTourStep.steps.map(\.id)).count, SiriTourStep.steps.count)

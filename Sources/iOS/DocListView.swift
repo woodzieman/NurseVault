@@ -181,7 +181,7 @@ struct VaultListView: View {
 
     private func itemName(_ item: VaultItem) -> String {
         switch item {
-        case .doc(let doc): return doc.title ?? VaultTitles.untitled
+        case .doc(let doc): return doc.displayTitle
         case .folder(let folder): return folder.name ?? VaultTitles.untitled
         }
     }
@@ -541,7 +541,7 @@ struct DocRow: View {
                 .foregroundStyle(.tint)
                 .frame(width: 28)
             VStack(alignment: .leading, spacing: 2) {
-                Text(doc.title ?? VaultTitles.untitled)
+                Text(doc.displayTitle)
                     .lineLimit(2)
                 if let fileName = doc.fileName, !fileName.isEmpty {
                     Text("\(fileName) · \(Self.dateString(for: doc))")

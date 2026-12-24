@@ -64,7 +64,7 @@ struct DocDetailView: View {
         }
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .navigationTitle(doc.title ?? "Untitled")
+        .navigationTitle(doc.displayTitle)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button {

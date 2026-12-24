@@ -1,5 +1,11 @@
 # Changes Summary — Nurse Vault
 
+## v5.18.2 (build 128): "Untitled" scan pile-up fixed + tour re-shows after updates
+
+* **Untitled-document fix:** imported titles were derived from the filename stem with no empty-stem guard, so bare-extension files fell back to Core Data's "Untitled Document" default and piled up in All Documents. `FileSupport.title(forFileName:)` now guarantees a non-empty title (stem → filename → timestamped fallback); `VaultDoc.displayTitle` falls back to filename stem, then first line of note/extracted text, then date; `Library.repairUntitledDocumentTitles()` runs on store load and retitles existing placeholder rows once. List/detail views use `displayTitle`. 5 new Core tests.
+* **Siri tour after every update:** the auto-show gate is now keyed on the app version (`siriTourSeenVersion` via `SiriTourGate.shouldShow`) instead of a one-time boolean, so the walkthrough reappears once after each update and stays hidden on repeat launches within a version. 3 new gate tests.
+* **Gates (2026-12-24):** Core 325/325; iOS build SUCCEEDED (unsigned, signing cert unavailable in this environment — see upload note).
+
 ## v5.18.1 (build 127): drug-card truncation fix — every clipped summary value restored
 
 * **The bug:** Davis-sourced monographs showed Quick Reference Summary values clipped mid-sentence behind a trailing "…" on the nursing card — first thing visible in the tutorial's epinephrine example ("Key Nursing Considerations" ending "…coronary insufficiency…"). The digest generator cut fragments at body-line boundaries and marked them with ellipses, and nothing downstream ever restored them; the parser added a second clip of its own, capping Davis-synthesized values at 250/300 chars.

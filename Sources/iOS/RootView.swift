@@ -25,10 +25,15 @@ struct RootView: View {
     @State private var showingDeleteDialog = false
     @State private var showingResetAlert = false
     @State private var showingSettings = false
-    /// One-time Siri tour after the first-run agreement gate; re-openable
+    /// Siri tour after the first-run agreement gate, re-shown once after
+    /// every update (keyed on the version it was last seen in); re-openable
     /// from Settings ("Siri & Shortcuts").
     @State private var showingSiriTour = false
-    @AppStorage("siriTourSeen") private var siriTourSeen = false
+    @AppStorage("siriTourSeenVersion") private var siriTourSeenVersion = ""
+
+    private var currentAppVersion: String {
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
+    }
     /// Safari-style sidebar toggle: `.all` shows the menu column, `.detailOnly`
     /// hides it so the reference/documents get the full width (landscape
     /// iPhone and iPad).
@@ -327,22 +332,26 @@ struct RootView: View {
             VaultSettingsView()
         }
         .sheet(isPresented: $showingSiriTour) {
-            SiriTourView(onFinish: { siriTourSeen = true })
+            SiriTourView(onFinish: { siriTourSeenVersion = currentAppVersion })
         }
         .onAppear {
-            // First launch past the agreement gate: one guided tour
-            // through the Siri surface, then never again automatically.
+            // First launch past the agreement gate, and once after each
+            // update: a guided tour through the Siri surface. The gate
+            // compares the seen version with the running version, so
+            // repeat launches in the same version stay quiet.
             #if DEBUG
-            // `-debugResetTour` (UI tests): clears the seen flag so the
-            // tour shows again. The suite's other tests consume the
+            // `-debugResetTour` (UI tests): clears the seen version so
+            // the tour shows again. The suite's other tests consume the
             // first-launch tour through launchAndSettle's Skip (which
             // marks it seen), so test06 can only see first-launch state
             // on a device where this ran. Inert in Release builds.
             if ProcessInfo.processInfo.arguments.contains("-debugResetTour") {
-                siriTourSeen = false
+                siriTourSeenVersion = ""
             }
             #endif
-            if !siriTourSeen { showingSiriTour = true }
+            if SiriTourGate.shouldShow(seenVersion: siriTourSeenVersion, currentVersion: currentAppVersion) {
+                showingSiriTour = true
+            }
         }
         .sheet(isPresented: $showingNewSection) {
             NewSectionView()

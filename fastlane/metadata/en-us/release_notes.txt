@@ -1,3 +1,2 @@
-• Fixed: drug cards no longer clip the Quick Reference Summary mid-sentence — the full nursing text is restored for ~1,400 entries (including the epinephrine example in the first-run tutorial)
-• Fixed: the watch drug reference now carries the same restored full text
-• Improved: synthesized drug summaries no longer cut long nursing instructions or dosing lines short
+• Fixed: scanned and imported documents no longer collapse into dozens of identical “Untitled” rows in All Documents — titles now come from the filename (or the first line of the scan), and existing untitled rows are retitled automatically on update
+• Improved: the Siri & Shortcuts walkthrough now reappears once after each update, so new voice features are re-taught; it stays hidden on repeat launches within the same version

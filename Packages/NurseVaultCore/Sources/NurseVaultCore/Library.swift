@@ -219,6 +219,10 @@ public final class Library {
         observeSyncEvents()
         refreshAccountStatus()
         await reload()
+        // Backfill titles for rows saved before FileSupport guarded against
+        // empty filename stems (the "Untitled" pile-up in All Documents).
+        // Idempotent: only placeholder/blank titles are rewritten.
+        repairUntitledDocumentTitles()
         #if !os(watchOS)
         if sections.isEmpty {
             ensureDefaultSections()
@@ -238,6 +242,25 @@ public final class Library {
         VaultModel.saveCurrentSchemaVersion()
         
         isReady = true
+    }
+
+    /// Rewrites blank / placeholder doc titles from the best available
+    /// evidence (filename stem, then note/extracted text, then date) and
+    /// saves once. Returns how many docs were retitled. Docs with a real
+    /// title are untouched.
+    @discardableResult
+    public func repairUntitledDocumentTitles() -> Int {
+        let request: NSFetchRequest<VaultDoc> = NSFetchRequest(entityName: "Doc")
+        guard let all = try? context.fetch(request) else { return 0 }
+        var repaired = 0
+        for doc in all where VaultDoc.isPlaceholderTitle(doc.title) {
+            let replacement = doc.displayTitle
+            guard replacement != doc.title else { continue }
+            doc.title = replacement
+            repaired += 1
+        }
+        if repaired > 0 { _ = save() }
+        return repaired
     }
 
     // MARK: - Store location
