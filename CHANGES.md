@@ -1,5 +1,9 @@
 # Changes Summary — Nurse Vault
 
+## v5.18.4 (build 130): 5.18.3 fixes re-shipped (5.18.3 was never uploaded — signing blocked)
+
+* No functional change from 5.18.3 (build 129), which was bumped and pushed to GitHub but never uploaded to App Store Connect. Re-bumped so the uploaded build carries the empty-shell prune + “Remove Empty” work; store release notes corrected to describe it.
+
 ## v5.18.3 (build 129): empty untitled shells pruned + bulk-removable
 
 * **Empty shells removed on launch:** the 5.18.2 repair could not retitle rows with no file, no text, and no date — they stayed "Untitled". `VaultDoc.isEmptyPlaceholder` now identifies rows with a placeholder title and no file bytes and no note/extracted text (a filename alone does not count); `Library.pruneEmptyPlaceholderDocuments()` deletes them on store load, before the title repair. Rows with a real title are never auto-pruned.

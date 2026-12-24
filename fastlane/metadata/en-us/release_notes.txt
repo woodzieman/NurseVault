@@ -1,2 +1,3 @@
-• Fixed: scanned and imported documents no longer collapse into dozens of identical “Untitled” rows in All Documents — titles now come from the filename (or the first line of the scan), and existing untitled rows are retitled automatically on update
+• Fixed: empty “Untitled” rows in All Documents are now removed automatically on update, and a “Remove Empty” button lets you clear any that remain — documents with any content are never touched
+• Fixed: imported documents no longer collapse into dozens of identical “Untitled” rows — titles now come from the filename (or the first line of the scan), and existing untitled rows are retitled automatically
 • Improved: the Siri & Shortcuts walkthrough now reappears once after each update, so new voice features are re-taught; it stays hidden on repeat launches within the same version
