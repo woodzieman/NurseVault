@@ -231,8 +231,15 @@ public static func parse(_ text: String) -> DrugInfoParsed {
     func snippetValue(_ text: String, _ limit: Int) -> String {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard t.count > limit else { return t }
-        let end = t.index(t.startIndex, offsetBy: limit)
-        return String(t[..<end]) + "\u{2026}"
+        // Cut at the last sentence end inside the window so a synthesized
+        // value never ends mid-sentence; only a window with no sentence
+        // end at all falls back to a hard cut marked with an ellipsis.
+        let windowEnd = t.index(t.startIndex, offsetBy: limit)
+        let window = t[..<windowEnd]
+        if let end = window.lastIndex(where: { ".!?".contains($0) }) {
+            return String(t[...end])
+        }
+        return String(window) + "\u{2026}"
     }
     // Davis pages wrap values mid-word (hyphen) or mid-sentence, so a
     // single physical line is often a fragment. Keep appending following
@@ -262,6 +269,12 @@ public static func parse(_ text: String) -> DrugInfoParsed {
         return value
     }
     if isDavis {
+        // Generous ceiling for synthesized summary values. joinedValue
+        // stops at sentence ends on its own and snippetValue cuts at a
+        // sentence boundary if the ceiling is ever hit, so this is a
+        // safety valve, not the normal path. The old 250/300-char caps
+        // truncated long nursing bullets and dosing lines mid-sentence.
+        let summaryValueLimit = 2000
         let classification = (content["Classification"] ?? [])
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty }
@@ -283,7 +296,7 @@ public static func parse(_ text: String) -> DrugInfoParsed {
             let value = String(tail).trimmingCharacters(in: .whitespaces)
             guard !value.isEmpty else { continue }
             let joined = joinedValue(
-                classification, from: index, limit: 300,
+                classification, from: index, limit: summaryValueLimit,
                 stop: { next in
                     var l = next.lowercased()
                     for _ in 0...2 {
@@ -300,7 +313,7 @@ public static func parse(_ text: String) -> DrugInfoParsed {
             if let s = stripped, !s.isEmpty { classBits.append(s) }
         }
         if classBits.isEmpty, let first = classification.first {
-            classBits.append(joinedValue(classification, from: 0, limit: 300) ?? first)
+            classBits.append(joinedValue(classification, from: 0, limit: summaryValueLimit) ?? first)
         }
         if !classBits.isEmpty {
             addSummary("Class", classBits.joined(separator: "; "))
@@ -313,24 +326,24 @@ public static func parse(_ text: String) -> DrugInfoParsed {
         if let index = doseLines.firstIndex(where: { line in
             let lower = line.lowercased()
             return routePrefixes.contains { lower.hasPrefix($0 + " ") || lower.hasPrefix($0 + "(") }
-        }), let dose = joinedValue(doseLines, from: index, limit: 300) {
-            addSummary("Routes", snippetValue(dose, 300))
+        }), let dose = joinedValue(doseLines, from: index, limit: summaryValueLimit) {
+            addSummary("Routes", snippetValue(dose, summaryValueLimit))
         }
 
         let reactionLines = (content["Adverse Reactions"] ?? [])
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty }
         if !reactionLines.isEmpty,
-           let sideEffects = joinedValue(reactionLines, from: 0, limit: 300) {
-            addSummary("Side Effects", snippetValue(sideEffects, 300))
+           let sideEffects = joinedValue(reactionLines, from: 0, limit: summaryValueLimit) {
+            addSummary("Side Effects", snippetValue(sideEffects, summaryValueLimit))
         }
 
         let overdoseLines = (content["Overdose"] ?? [])
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty }
         if !overdoseLines.isEmpty,
-           let overdose = joinedValue(overdoseLines, from: 0, limit: 300) {
-            addSummary("Overdose", snippetValue(overdose, 300))
+           let overdose = joinedValue(overdoseLines, from: 0, limit: summaryValueLimit) {
+            addSummary("Overdose", snippetValue(overdose, summaryValueLimit))
         }
 
         // The first nursing line is often a sub-header (Assessment, …);
@@ -349,10 +362,10 @@ public static func parse(_ text: String) -> DrugInfoParsed {
             var linesToJoin = nursingLines
             linesToJoin[0] = lead
             let joined = joinedValue(
-                linesToJoin, from: 0, limit: 250,
+                linesToJoin, from: 0, limit: summaryValueLimit,
                 stop: { nursingSubheaders.contains($0.lowercased()) }
             ) ?? lead
-            addSummary("Nursing", snippetValue(joined, 250))
+            addSummary("Nursing", snippetValue(joined, summaryValueLimit))
         }
     }
 

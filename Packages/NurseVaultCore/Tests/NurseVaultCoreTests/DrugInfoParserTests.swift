@@ -198,3 +198,69 @@ extension DrugInfoParserTests {
         XCTAssertEqual(Array(titles.prefix(3)), ["Pharmacokinetics", "Classification", "Action"])
     }
 }
+
+extension DrugInfoParserTests {
+    /// Regression: Davis synthesis used to cap summary values at 250/300
+    /// characters and cut mid-sentence with an ellipsis, which truncated
+    /// nursing bullets and dosing lines. Values must now survive intact;
+    /// only a pathological run with no sentence ends may be cut, and then
+    /// at a sentence boundary.
+    func testLongDavisNursingBulletSurvivesIntact() {
+        let bullet = "\u{2022} Monitor renal function, electrolytes, and blood pressure closely throughout therapy because acute kidney injury and hypertension have been reported; adjust the dose accordingly, and instruct the patient to report decreased urine output, swelling, or shortness of breath immediately. Reassess blood pressure at each visit and educate the patient about the signs of fluid overload."
+        XCTAssertGreaterThan(bullet.count, 300, "fixture must exceed the old 300-char cap")
+        let text = """
+            === Updated with Davis's Drug Guide for Nurses (16th ed.) ===
+
+            Test Drug
+            Classification
+            Therapeutic: test agents
+
+            NURSING IMPLICATIONS
+            Assessment
+            \(bullet)
+            """
+        let parsed = DrugInfoParser.parse(text)
+        let byKey = Dictionary(uniqueKeysWithValues: parsed.summary.map { ($0.key, $0.value) })
+        let nursing = byKey["Nursing"] ?? ""
+        XCTAssertFalse(nursing.contains("\u{2026}"), "complete bullet must not be ellipsized: \(nursing.suffix(40))")
+        XCTAssertTrue(nursing.hasSuffix("overload."), "bullet tail must survive: \(nursing.suffix(40))")
+    }
+
+    func testOversizedDavisValueCutsAtSentenceBoundary() {
+        // 100 sentences ≈ 3000 chars: beyond the 2000-char safety valve,
+        // so the cut must land on a sentence end without an ellipsis.
+        let bullet = String(repeating: "Assess the patient carefully. ", count: 100)
+        let text = """
+            === Updated with Davis's Drug Guide for Nurses (16th ed.) ===
+
+            Test Drug
+            NURSING IMPLICATIONS
+            Assessment
+            \(bullet)
+            """
+        let parsed = DrugInfoParser.parse(text)
+        let byKey = Dictionary(uniqueKeysWithValues: parsed.summary.map { ($0.key, $0.value) })
+        let nursing = byKey["Nursing"] ?? ""
+        XCTAssertLessThanOrEqual(nursing.count, 2000)
+        XCTAssertFalse(nursing.contains("\u{2026}"), "sentence-boundary cut needs no ellipsis")
+        XCTAssertTrue(nursing.hasSuffix("."), "cut must land on a sentence end: \(nursing.suffix(20))")
+    }
+
+    func testRunWithoutSentenceEndsFallsBackToEllipsis() {
+        // Last resort only: a 2500-char run with no sentence end at all.
+        let bullet = String(repeating: "word ", count: 500)
+        let text = """
+            === Updated with Davis's Drug Guide for Nurses (16th ed.) ===
+
+            Test Drug
+            NURSING IMPLICATIONS
+            Assessment
+            \(bullet)
+            """
+        let parsed = DrugInfoParser.parse(text)
+        let byKey = Dictionary(uniqueKeysWithValues: parsed.summary.map { ($0.key, $0.value) })
+        let nursing = byKey["Nursing"] ?? ""
+        XCTAssertTrue(nursing.hasSuffix("\u{2026}"), "no sentence end in window: hard cut must be marked")
+        XCTAssertEqual(nursing.count, 2001)
+    }
+}

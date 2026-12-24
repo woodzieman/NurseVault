@@ -103,3 +103,6 @@ Packages/NurseVaultLLM/Artifacts/
 
 # fastlane run logs (regenerated on every run)
 fastlane/*.log
+
+# Python bytecode caches (data-pipeline scripts regenerate them)
+__pycache__/
