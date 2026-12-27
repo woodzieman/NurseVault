@@ -7,6 +7,34 @@ Open SDK research notes spilled over into this repo (the app-side
 The full Phase 4/5 task lists and SDK reference live in this file's git history
 (`git log -p --follow TODO.md`).
 
+## v5.18.4 (build 131) — encryption fix + submitted for review (2026-12-27)
+
+Build 131 uploaded, attached to the 5.18.4 version, and **submitted —
+WAITING_FOR_REVIEW** (submission `2e7a6dfc…`). Build 130's staging blockers
+(wrong build 113 attached; encryption state unset) are closed via
+`ITSAppUsesNonExemptEncryption = NO`. What's New stays empty by design:
+5.18.4 is the first iOS App Store release and Apple rejects `whatsNew`
+edits for first releases — the notes in `fastlane/metadata/en-us/release_notes.txt`
+carry to the next version. No new open items — the watchOS 27 test01
+automation gap below remains the only open item.
+
+## v5.18.3 (build 129) — empty untitled shells pruned + bulk-removable (2026-12-24)
+
+Empty-placeholder documents pruned on launch; “Remove Empty (N)” toolbar
+button added; failed saves roll back. Core 326/326. (129 never uploaded;
+re-shipped as 130/131.)
+
+## v5.18.2 (build 128) — “Untitled” scan pile-up fixed + tour re-shows after updates (2026-12-24)
+
+Titles guaranteed non-empty from filename stem / first line of text / date;
+untitled rows repaired on load; Siri tour re-shows once per app version.
+Core 325/325.
+
+## v5.18.1 (build 127) — drug-card truncation fix (2026-12-23)
+
+1,173 files / 1,376 Quick Reference Summary values re-mended against the
+monograph body; parser caps raised to sentence-boundary cuts. Core 320/320.
+
 ## v5.18.0 (build 126) — scan cleanup + vault-priority AI grounding (2026-12-23)
 
 The AI assistant's library-wide retrieval now searches the user's vault

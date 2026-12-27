@@ -1,8 +1,10 @@
 # Changes Summary — Nurse Vault
 
-## v5.18.4 (build 130): 5.18.3 fixes re-shipped (5.18.3 was never uploaded — signing blocked)
+## v5.18.4 (build 131): encryption fix + submitted for review (2026-12-27)
 
-* No functional change from 5.18.3 (build 129), which was bumped and pushed to GitHub but never uploaded to App Store Connect. Re-bumped so the uploaded build carries the empty-shell prune + “Remove Empty” work; store release notes corrected to describe it.
+* **Build 130 staging blockers closed:** build 130 was uploaded but the 5.18.4 version had build 113 attached and build 130's encryption state was unset (`build.encryption.missing`). `INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO` added to the NurseVault target (Debug + Release) — the app uses only SHA-1/SHA-256 hashing and system TLS, i.e. exempt cryptography — and build 131 was built, uploaded (VALID, `usesNonExemptEncryption=false`), attached, and submitted: **WAITING_FOR_REVIEW** (submission `2e7a6dfc-e5ec-43e7-8e64-f710b9d9df3b`). Validate: 0 blocking.
+* **What's New: first-release rule, not a defect.** 5.18.4 is the app's first iOS App Store version (no prior live version exists), so Apple rejects `whatsNew` edits with "cannot be edited at this time" (verified via API both before and after attaching the correct build). The field stays empty (warning only); `fastlane/metadata/en-us/release_notes.txt` is held for the next version. App description drug count corrected 2,556 → 2,495 on ASC (and in `fastlane/metadata/en-us/description.txt`); keywords trailing-newline warning cleared.
+* No functional change from 5.18.3 (build 129), which was bumped and pushed to GitHub but never uploaded to App Store Connect. Build 130 carried the empty-shell prune + “Remove Empty” work; store release notes corrected to describe it.
 
 ## v5.18.3 (build 129): empty untitled shells pruned + bulk-removable
 

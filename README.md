@@ -25,7 +25,7 @@ The sidebar ships with fixed read-only reference entries (plus your own user sec
 | Entry | Icon | Typical use |
 |---|---|---|
 | All Documents | books.vertical | Everything in your vault |
-| Drug Reference | cross.case | 2,556 Merck Manual drug monographs, name/brand/content search |
+| Drug Reference | cross.case | 2,495 Merck Manual drug monographs, name/brand/content search |
 | Clinical Calculators | calculator.fill | 172 medical calculators with tube-color-coded lab reference and saved results |
 | Merck Manual | book | 2,834 medical topics by specialty |
 | DSM-5-TR | book.fill | 54 disorders with full diagnostic criteria, searchable |
@@ -36,6 +36,23 @@ The sidebar ships with fixed read-only reference entries (plus your own user sec
 User sections can be renamed, reordered (drag), or deleted at any time. All reference entries are bundled with the app — read-only, offline-capable, never synced to iCloud.
 
 ---
+
+## Changes (v5.18.4, build 131)
+
+- **Fixed:** submission blockers found when staging build 130 — the version had build 113 attached instead of 130, and build 130's encryption state was unset. `ITSAppUsesNonExemptEncryption = NO` is now set in the app target (the app uses only SHA hashing and system TLS — exempt cryptography), and build 131 was uploaded, attached, and submitted. This is the app's first iOS App Store release, so Apple rejects a What's New field; the release notes in `fastlane/metadata/en-us/release_notes.txt` are held for the next version.
+
+## Changes (v5.18.3)
+
+- **Fixed:** empty “Untitled” shells (no file, text, or date) are pruned automatically on launch, and a “Remove Empty” toolbar button clears any that remain; single/batch deletes now roll back on a failed save instead of resurrecting on reload.
+
+## Changes (v5.18.2)
+
+- **Fixed:** imported documents no longer collapse into dozens of identical “Untitled” rows — titles now come from the filename (or the first line of the scan), and existing untitled rows are retitled automatically on launch.
+- **Changed:** the Siri & Shortcuts walkthrough reappears once after each update, then stays hidden on repeat launches within the same version.
+
+## Changes (v5.18.1)
+
+- **Fixed:** drug-card Quick Reference Summary values that were clipped mid-sentence (behind a trailing “…” on Davis-sourced cards) are restored in full — 1,173 files / 1,376 values re-mended against the monograph body, with parser caps raised so values cut only at sentence boundaries.
 
 ## Changes (v5.18.0)
 
@@ -154,7 +171,7 @@ User sections can be renamed, reordered (drag), or deleted at any time. All refe
 
 - **Files** — PDFs (in-app viewer), images (pinch-to-zoom viewer), text/RTF, and any other file up to **48 MB** each. Import via **Add → Import Files…**, **Add → Import Photos…**, or drag & drop (Mac/iPad).
 - **Folders** — Drag a folder onto a list to import it as a vault folder: files become documents, subfolders are mirrored as nested vault folders. Oversized/unreadable files are skipped and reported.
-- **Bundled drug reference** — Complete Merck Manual Professional drug dataset (2,556 drugs, ~350 MB in `DrugInfo/`). Lives in the app bundle, not the vault: always present, offline-capable, never synced to iCloud. Search by name, brand name (instant), or full content (few-second scan with snippets).
+- **Bundled drug reference** — Complete Merck Manual Professional drug dataset (2,495 drugs, ~350 MB in `DrugInfo/`). Lives in the app bundle, not the vault: always present, offline-capable, never synced to iCloud. Search by name, brand name (instant), or full content (few-second scan with snippets).
 - **Notes** — Pure text references (**Add → New Note**).
 - **Camera** — Capture from camera and store as a syncing image (iPhone/iPad).
 - **Search** — Find documents by title, file name, notes, or file content (PDFs/text). Available in main app toolbar and watch search pages.
@@ -297,7 +314,7 @@ Sources/Watch/Resources/WatchReference/
 
 ### Build Process
 
-**Full drug reference (iPhone):** All 2,556 drugs from `DrugInfo/` are bundled directly into the iOS app. No build script needed.
+**Full drug reference (iPhone):** All 2,495 drugs from `DrugInfo/` are bundled directly into the iOS app. No build script needed.
 
 **Watch drug reference:** All `DrugInfo/` drugs are bundled into the watch app
 as a brotli-compressed per-entry content blob plus a small plain-text index
@@ -729,7 +746,7 @@ Nursing app/
 │   │   └── Resources/WatchReference/  # Bundled watch reference data
 │   └── Widget/           # Watch face complication widget
 ├── Packages/NurseVaultCore/  # Shared Swift package (models, library, views)
-├── DrugInfo/             # Full drug dataset (2,556 drugs, iPhone only)
+├── DrugInfo/             # Full drug dataset (2,495 drugs, iPhone only)
 ├── MerckTopics/          # Full Merck Manual topics (iPhone only)
 ├── scripts/              # Build & data processing scripts
 │   ├── build_watch_reference.py      # Current: builds all 3 watch datasets

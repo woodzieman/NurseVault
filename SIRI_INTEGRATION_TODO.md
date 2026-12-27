@@ -88,7 +88,7 @@ Findings fixed or dispositioned:
 - test01 diagnostics landed: failure attachments (hierarchy dump + screenshot)
   via `XCTContext.runActivity` + `activity.add` — note ObjC `addAttachment:`
   is renamed in Swift, and `XCUIElement` has **no** `activate()`. Root cause
-  found (see "Known app issues" above); final tap-strategy iteration pending.
+  found (see "Known app issues" above); dispositioned as a documented `XCTSkip` (v5.16.1) — no further tap-strategy iteration.
 - Runner tooling also gained: single-test filter arg, `WATCH_SKIP_ERASE`,
   failure-message printing, bash-3.2-safe arrays (`run_watch_ui_tests.sh`);
   `UI_SIM_UDID` override (`run_ui_tests.sh`); new `scripts/run_all_tests.sh`
