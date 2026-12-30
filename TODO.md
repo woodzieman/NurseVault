@@ -14,6 +14,10 @@ privacy manifests — app root + watch app). Fixed: the three `PrivacyInfo.xcpri
 files moved to Apple's current required-reason schema (keys `NSPrivacyAccessedAPIType`
 / `NSPrivacyAccessedAPITypeReasons`; reasons `CA92.1` / `E174.1`; widget gains
 UserDefaults `CA92.1`; malformed DOCTYPE normalized). Build bumped to 132.
+Also in build 132: **watchOS floor 10.0 → 26.0** (all six pbxproj settings) —
+Phase 1 of the interactive-widget workstream (`ControlWidget`/`AppIntentConfiguration`
+need watchOS 26). Builds SUCCEEDED 0 warnings on all three platforms; gates
+(Core/LLM/intents-check/unit/watch-UI/iOS-UI) recorded in CHANGES.md.
 **Upload / attach / resubmit pending** — signing must run from Terminal
 (`scripts/upload-to-asc.command`; the Studio process sees no signing identities).
 The `INVALID_BINARY` version state was stale collateral from the Dec 27 re-staging;

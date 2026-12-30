@@ -12,10 +12,12 @@
 #                                                   # -only-testing does not prefix-match)
 #   WATCH_SKIP_ERASE=1 ./scripts/run_watch_ui_tests.sh   # keep device state
 #
-# Device: Apple Watch Series 12 (46mm), watchOS 27 simulator.
+# Device: Apple Watch Series 12 (46mm), watchOS 27 simulator (recreated
+# 2026-12-30 after the Xcode 27.3 / watchOS 27.0 runtime update invalidated
+# the previous device and its UDID).
 set -uo pipefail
 
-UDID="${WATCH_SIM_UDID:-E7B2472A-9FEC-4B81-8F5D-965474CF678E}"
+UDID="${WATCH_SIM_UDID:-7DFCD6FB-4577-4761-827C-356090D81678}"
 FILTER="${1:-}"
 cd "$(dirname "$0")/.." || exit 1
 

@@ -16,7 +16,9 @@ SIM_NAME="${IOS_SIM_NAME:-iPhone 18 Pro}"
 # fail test01's Code Blue seeding wait on a dirty device (2026-12-23).
 # Erase only when the UDID is known: the default device's, or an explicit
 # IOS_SIM_UDID. Skip entirely with IOS_SKIP_ERASE=1.
-DEFAULT_UDID="B27B9B00-19C2-4823-BFCA-B9A0ACFA9543"  # iPhone 18 Pro
+# iPhone 18 Pro — recreated 2026-12-30 after the Xcode 27.3 / iOS 27.0
+# runtime update invalidated the previous device and its UDID.
+DEFAULT_UDID="89CB8511-D98A-410A-AE11-D0D48400E9F4"
 UDID="${IOS_SIM_UDID:-}"
 if [ -z "$UDID" ] && [ "$SIM_NAME" = "iPhone 18 Pro" ]; then
   UDID="$DEFAULT_UDID"
