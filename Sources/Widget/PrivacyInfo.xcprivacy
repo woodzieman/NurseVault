@@ -1,10 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
 	<!-- No tracking, no third-party SDKs, no data collected or shared.
 	     The only network activity is user-initiated model download and
-	     private CloudKit sync to the user's own iCloud account. -->
+	     private CloudKit sync to the user's own iCloud account.
+	     Required-reason APIs (schema: "Describing use of required reason
+	     API"): UserDefaults CA92.1 — the widget binary links Core, whose
+	     code reads/writes app-only defaults; each executable's bundle
+	     must report the APIs it uses. -->
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSPrivacyTracking</key>
 	<false/>
 	<key>NSPrivacyTrackingDomains</key>

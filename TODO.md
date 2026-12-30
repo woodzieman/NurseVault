@@ -7,6 +7,19 @@ Open SDK research notes spilled over into this repo (the app-side
 The full Phase 4/5 task lists and SDK reference live in this file's git history
 (`git log -p --follow TODO.md`).
 
+## v5.18.4 (build 132) — ITMS-91056 privacy-manifest fix (2026-12-30)
+
+Build 131 was rejected twice by Apple's automated validation (ITMS-91056: invalid
+privacy manifests — app root + watch app). Fixed: the three `PrivacyInfo.xcprivacy`
+files moved to Apple's current required-reason schema (keys `NSPrivacyAccessedAPIType`
+/ `NSPrivacyAccessedAPITypeReasons`; reasons `CA92.1` / `E174.1`; widget gains
+UserDefaults `CA92.1`; malformed DOCTYPE normalized). Build bumped to 132.
+**Upload / attach / resubmit pending** — signing must run from Terminal
+(`scripts/upload-to-asc.command`; the Studio process sees no signing identities).
+The `INVALID_BINARY` version state was stale collateral from the Dec 27 re-staging;
+ASC's "Update Review" cleared it, but resubmits were deterministically rejected
+by the manifest validator until this fix.
+
 ## v5.18.4 (build 131) — encryption fix + submitted for review (2026-12-27)
 
 Build 131 uploaded, attached to the 5.18.4 version, and **submitted —

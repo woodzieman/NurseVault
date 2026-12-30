@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
 	<!-- No tracking, no third-party SDKs, no data collected or shared.
@@ -11,27 +11,23 @@
 	<array/>
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array/>
-	<!-- Required-reason APIs used, with their non-tracking reasons:
-	     UserDefaults (assistant preferences, schema version, agreement
-	     state) and file size via attributesOfItem for bundled reference
-	     files (2A.2, managing the user's files). The watch target does
-	     no free-space check, so 2A.1 does not apply here. -->
+	<!-- Required-reason APIs used, with Apple's approved reasons
+	     (schema: "Describing use of required reason API" — keys are
+	     NSPrivacyAccessedAPIType / NSPrivacyAccessedAPITypeReasons):
+	     UserDefaults CA92.1 — via the linked Core code (VaultModels,
+	     Library, Agreement); app-only defaults.
+	     File-size queries (attributesOfItem[.size] for bundled reference
+	     files) are not a required-reason API and need no declaration.
+	     The watch target uses no DiskSpace API (no free-space check),
+	     so no DiskSpace entry here. -->
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
 		<dict>
-			<key>NSPrivacyAccessedAPICategory</key>
+			<key>NSPrivacyAccessedAPIType</key>
 			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
-			<key>NSPrivacyAccessedAPIReason</key>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
 			<array>
 				<string>CA92.1</string>
-			</array>
-		</dict>
-		<dict>
-			<key>NSPrivacyAccessedAPICategory</key>
-			<string>NSPrivacyAccessedAPICategoryDiskSpace</string>
-			<key>NSPrivacyAccessedAPIReason</key>
-			<array>
-				<string>2A.2</string>
 			</array>
 		</dict>
 	</array>

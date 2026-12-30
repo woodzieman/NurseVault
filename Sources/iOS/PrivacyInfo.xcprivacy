@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
 	<!-- No tracking, no third-party SDKs, no data collected or shared.
@@ -11,28 +11,35 @@
 	<array/>
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array/>
-	<!-- Required-reason APIs used, with their non-tracking reasons:
-	     UserDefaults (assistant preferences, schema version, agreement
-	     state); disk space — 2A.1 free-space check before model
-	     downloads, 2A.2 file sizes (fileSizeKey / attributesOfItem)
-	     for import and download-piece size checks. -->
+	<!-- Required-reason APIs used, with Apple's approved reasons
+	     (schema: "Describing use of required reason API" — keys are
+	     NSPrivacyAccessedAPIType / NSPrivacyAccessedAPITypeReasons):
+	     UserDefaults CA92.1 — assistant preferences, schema version,
+	     agreement state; app-only defaults (no App Group defaults are
+	     written, so 1C8F.1 does not apply).
+	     DiskSpace E174.1 — ModelDownloader.hasEnoughFreeSpace checks
+	     volumeAvailableCapacityForImportantUsage before the on-device
+	     model download and declines it when space is insufficient
+	     (the approved skip-download use; the insufficientDiskSpace
+	     error is surfaced to the user).
+	     File-size queries (fileSizeKey / attributesOfItem[.size]) are
+	     not a required-reason API and need no declaration. -->
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
 		<dict>
-			<key>NSPrivacyAccessedAPICategory</key>
+			<key>NSPrivacyAccessedAPIType</key>
 			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
-			<key>NSPrivacyAccessedAPIReason</key>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
 			<array>
 				<string>CA92.1</string>
 			</array>
 		</dict>
 		<dict>
-			<key>NSPrivacyAccessedAPICategory</key>
+			<key>NSPrivacyAccessedAPIType</key>
 			<string>NSPrivacyAccessedAPICategoryDiskSpace</string>
-			<key>NSPrivacyAccessedAPIReason</key>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
 			<array>
-				<string>2A.1</string>
-				<string>2A.2</string>
+				<string>E174.1</string>
 			</array>
 		</dict>
 	</array>
